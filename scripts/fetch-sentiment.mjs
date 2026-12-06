@@ -127,6 +127,8 @@ const num = (s) => {
   if (!m) return null;
   return Math.round(parseFloat(m[1]) * (m[2] ? (/k/i.test(m[2]) ? 1e3 : 1e6) : 1));
 };
+const decode = (t) =>
+  t.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const strip = (html) => html.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, " ").trim();
 
 async function telegram(handle) {
@@ -189,6 +191,7 @@ const excerpt = (t) => {
  * Comments under a channel's posts, from Telegram's official discussion widget
  * (the embed Telegram offers for showing a post's comments on other sites).
  */
+let tgDebugged = false;
 async function telegramComments(handle, postIds, postTexts) {
   const own = new Set(postTexts.map((t) => t.slice(0, 80)));
   const out = [];
@@ -196,6 +199,11 @@ async function telegramComments(handle, postIds, postTexts) {
     const html = await get(`https://t.me/${handle}/${id}?embed=1&discussion=1&comments_limit=50`, { json: false });
     if (!html) continue;
     const blocks = html.split(/class="tgme_widget_message[ "]/).slice(1);
+    if (!tgDebugged) {
+      tgDebugged = true;
+      const classes = [...new Set(html.match(/class="tgme_[a-z_]+/g) ?? [])].slice(0, 25).join(" ");
+      console.log(`  telegram widget ${handle}/${id}: ${html.length} bytes, ${blocks.length} message blocks; ${classes}`);
+    }
     for (const b of blocks) {
       const t = b.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
       if (!t) continue;
@@ -226,13 +234,17 @@ async function stocktwits(ticker, name) {
   // Make sure the symbol is this project, not another coin with the same ticker.
   const title = (d.symbol?.title ?? "").toLowerCase();
   const first = name.toLowerCase().split(/\s+/)[0];
-  if (title && !title.includes(first) && !first.includes(title.split(/\s+/)[0])) return { tags: null, comments: [] };
-  const msgs = d.messages.filter((m) => m.body && !m.user?.official);
+  if (!title || !(title.includes(first) || first.includes(title.split(/\s+/)[0]))) {
+    console.log(`  stocktwits ${ticker}.X is "${d.symbol?.title ?? "?"}", not ${name}; skipped`);
+    return { tags: null, comments: [] };
+  }
+  // Posts tagging many tickers at once are rarely about this project.
+  const msgs = d.messages.filter((m) => m.body && !m.user?.official && (m.body.match(/\$[A-Z][A-Z0-9.]*/g) ?? []).length <= 3);
   const bullish = msgs.filter((m) => m.entities?.sentiment?.basic === "Bullish").length;
   const bearish = msgs.filter((m) => m.entities?.sentiment?.basic === "Bearish").length;
   return {
     tags: { messages: msgs.length, bullish, bearish },
-    comments: msgs.map((m) => ({ id: `st${m.id}`, text: m.body, url: `https://stocktwits.com/message/${m.id}`, platform: "stocktwits" })),
+    comments: msgs.map((m) => ({ id: `st${m.id}`, text: decode(m.body), url: `https://stocktwits.com/message/${m.id}`, platform: "stocktwits" })),
   };
 }
 
@@ -264,10 +276,12 @@ async function googleNews(name, ticker) {
     .slice(1, 61)
     .map((it, i) => {
       const tag = (t) => it.match(new RegExp(`<${t}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${t}>`))?.[1]?.trim() ?? "";
-      const title = tag("title").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
+      const title = decode(tag("title"));
       return { id: `nw${i}`, text: title, url: tag("link"), platform: "news" };
     })
-    .filter((n) => n.text && n.url && n.text.toLowerCase().includes(want));
+    .filter((n) => n.text && n.url && n.text.toLowerCase().includes(want))
+    // A one-word name ("Olympus", "Sun") also matches unrelated news: ask for a crypto context.
+    .filter((n) => name.includes(" ") || new RegExp(`\\b${ticker}\\b|crypto|token|coin|defi|blockchain|price|protocol|etf|staking|airdrop`, "i").test(n.text));
 }
 
 /** Rate every collected comment good / bad / neutral and summarise. */
@@ -295,7 +309,8 @@ async function rateComments(all, projectLabel) {
   });
   const pick = (label) =>
     rated
-      .filter((c) => c.label === label && c.text.length >= 25)
+      // Word-list labels are too rough to quote ("good riddance" reads as good).
+      .filter((c) => method === "claude" && c.label === label && c.text.length >= 25)
       .slice(0, 2)
       .map((c) => ({ text: excerpt(c.text), url: c.url, reason: c.reason, platform: c.platform }));
   const platforms = {};
@@ -342,18 +357,18 @@ function score(s) {
   if (cm && cm.positive + cm.negative >= 10)
     parts.push({
       id: "text",
-      label: cm.method === "claude" ? "Comments · AI-rated" : "Comments · word list",
+      label: cm.method === "claude" ? "Comments · AI-rated" : "Comments · word list (rough)",
       value: clamp(50 + ((cm.positive - cm.negative) / (cm.positive + cm.negative)) * 50),
-      weight: 0.35,
+      weight: cm.method === "claude" ? 0.35 : 0.15,
       sample: cm.comments,
     });
   const nw = s.news;
   if (nw && nw.positive + nw.negative >= 5)
     parts.push({
       id: "news",
-      label: nw.method === "claude" ? "News, last 5 days · AI-rated" : "News, last 5 days · word list",
+      label: nw.method === "claude" ? "News, last 5 days · AI-rated" : "News, last 5 days · word list (rough)",
       value: clamp(50 + ((nw.positive - nw.negative) / (nw.positive + nw.negative)) * 50),
-      weight: 0.2,
+      weight: nw.method === "claude" ? 0.2 : 0.1,
       sample: nw.comments,
     });
   const st = s.stocktwits;

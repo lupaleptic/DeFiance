@@ -116,7 +116,7 @@ function CommentMood({ r, news = false }: { r: RatedText; news?: boolean }) {
       <div className="flex flex-wrap justify-between gap-2 text-muted">
         <span>
           {news ? `${r.comments} news headlines, last 5 days` : `${r.comments} comments`}{" "}
-          {r.method === "claude" ? "read by AI" : "scanned for mood words"}
+          {r.method === "claude" ? "read by AI" : "scanned for mood words (rough; AI reading needs an API key)"}
           {news ? "" : ` · ${where}`}
         </span>
         <span>

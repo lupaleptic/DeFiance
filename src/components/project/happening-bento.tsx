@@ -336,14 +336,14 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
                   <span className="text-faint">· {shortDate(a.date)}</span>
                 </div>
                 <div className="mt-1.5 text-sm leading-snug">{a.title}</div>
-                <div className="mt-2">
-                  <VerificationBadge v={a.verification} />
-                </div>
+                {a.verification.status !== "aggregated" && (
+                  <div className="mt-2">
+                    <VerificationBadge v={a.verification} />
+                  </div>
+                )}
                 {a.body && <p className="mt-1.5 text-xs leading-relaxed text-muted">{a.body}</p>}
-                {!confirmed && (
-                  <p className="mt-2 text-[11px] leading-relaxed text-warn">
-                    {a.verification.status === "aggregated" ? "Collected automatically. Check it before acting on it." : "Unconfirmed report. Don't act on this alone."}
-                  </p>
+                {!confirmed && a.verification.status !== "aggregated" && (
+                  <p className="mt-2 text-[11px] leading-relaxed text-warn">Unconfirmed report. Don&apos;t act on this alone.</p>
                 )}
               </li>
             );

@@ -313,7 +313,6 @@ export const projects: Project[] = [
         author: members.ledgerowl,
         holdsToken: false,
         source: "community",
-        verification: v(16, 5, "2026-11-30T15:00:00.000Z"),
       },
       {
         id: "a-ama-dec",
@@ -374,7 +373,6 @@ export const projects: Project[] = [
         author: members.mara,
         holdsToken: false,
         source: "community",
-        verification: v(12, 5, "2026-12-03T15:00:00.000Z"),
       },
       {
         id: "a-ann-1",
@@ -466,7 +464,6 @@ export const projects: Project[] = [
         author: members.nodewatch,
         holdsToken: true,
         source: "community",
-        verification: v(9, 5, "2026-09-21T14:00:00.000Z"),
       },
       {
         id: "a-ms-mobile",
@@ -666,7 +663,7 @@ function quickProject(q: Quick): Project {
     },
   ];
   if (q.report) {
-    feed.push({ id: `${q.slug}-report`, type: "report", holdsToken: false, source: "community", verification: v(8, 5, q.report.date), ...q.report });
+    feed.push({ id: `${q.slug}-report`, type: "report", holdsToken: false, source: "community", ...q.report });
   }
   if (q.alert) {
     feed.push({

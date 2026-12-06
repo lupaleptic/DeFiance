@@ -1,6 +1,5 @@
 import type { PulseSummary, ReportItem } from "@/lib/types";
 import { shortDate } from "@/lib/format";
-import { VerificationBadge } from "../ui";
 
 const bands = ["8–10", "6–8", "4–6", "2–4", "0–2"];
 const bandColors = ["bg-up", "bg-up/60", "bg-warn", "bg-[#ff7a1f]", "bg-down"];
@@ -39,6 +38,11 @@ export function PulseReports({ pulse, reports, ticker }: { pulse: PulseSummary; 
           ))}
         </ul>
 
+        <p className="mt-6 text-xs leading-relaxed text-faint">
+          Reports are not reviewed before they go live. Flag one if it&apos;s abusive or misleading; the team removes it and
+          penalises or bans the author.
+        </p>
+
         <div className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-6 text-sm">
           <div>
             <div className="text-2xl font-light">{Math.round(pulse.holderShare * 100)}%</div>
@@ -69,7 +73,13 @@ export function PulseReports({ pulse, reports, ticker }: { pulse: PulseSummary; 
           >
             <div className="flex items-start justify-between gap-4">
               <span className={`text-6xl font-extralight leading-none tracking-tight ${scoreColor(r.score)}`}>{r.score.toFixed(1)}</span>
-              <VerificationBadge v={r.verification} />
+              <button
+                type="button"
+                className="rounded-full border border-line px-3 py-1 text-[11px] text-muted hover:border-down/50 hover:text-down"
+                title="Flag this report for abuse, spam or undisclosed conflicts. The team reviews flags and can remove it and penalise the author."
+              >
+                Report
+              </button>
             </div>
             <h3 className="mt-6 text-xl font-light uppercase leading-snug">{r.title}</h3>
             {r.body && <p className="mt-3 text-sm leading-relaxed text-ink/80">{r.body}</p>}

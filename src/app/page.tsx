@@ -73,11 +73,14 @@ function collect(projects: Project[]) {
   );
 
   const verifiedFeed = (types: string[]) =>
-    projects.reduce((n, p) => n + p.feed.filter((i) => types.includes(i.type) && i.verification.status === "verified").length, 0);
+    projects.reduce(
+      (n, p) => n + p.feed.filter((i) => i.type !== "report" && types.includes(i.type) && i.verification.status === "verified").length,
+      0,
+    );
   const allVerifications = projects.flatMap((p) => [
     ...p.contracts.map((c) => c.verification),
     ...p.accounts.map((a) => a.verification),
-    ...p.feed.map((i) => i.verification),
+    ...p.feed.flatMap((i) => (i.type === "report" ? [] : [i.verification])),
   ]);
 
   const stats = {
@@ -85,7 +88,7 @@ function collect(projects: Project[]) {
     accounts: projects.reduce((n, p) => n + p.accounts.filter((a) => a.verification.status === "verified").length, 0),
     events: verifiedFeed(["milestone", "unlock", "event", "announcement"]),
     alertsConfirmed: verifiedFeed(["alert"]),
-    reports: verifiedFeed(["report"]),
+    reports: projects.reduce((n, p) => n + p.pulse.reviews, 0),
     listings: projects.filter((p) => p.listing.status !== "validating").reduce((n, p) => n + p.listing.validators, 0),
     verified: addresses.filter((a) => a.status === "verified").length,
     pending: addresses.filter((a) => a.status !== "verified").length,
@@ -149,7 +152,7 @@ export default async function Home() {
           [String(stats.accounts), "Official accounts verified"],
           [String(stats.events), "Milestones, unlocks & events checked"],
           [String(stats.alertsConfirmed), "Alerts confirmed"],
-          [String(stats.reports), "Pulse Reports reviewed"],
+          [grouped(stats.reports), "Pulse Reports published"],
           [grouped(stats.listings), "Listing validations"],
           [grouped(stats.confirmations), "Independent confirmations in total"],
         ].map(([n, label]) => (

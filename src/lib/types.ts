@@ -168,8 +168,14 @@ export interface AlertItem extends FeedBase {
   severity: "low" | "medium" | "high";
 }
 
-export interface ReportItem extends FeedBase {
+/**
+ * Pulse Reports are not reviewed or verified. Anyone can flag one for abuse;
+ * the team removes it and penalises or bans the author when a flag holds up.
+ */
+export interface ReportItem extends Omit<FeedBase, "verification"> {
   type: "report";
+  /** Open abuse flags from members. */
+  flags?: number;
   score: number;
   author: Member;
   /** Author disclosed holding the token. */

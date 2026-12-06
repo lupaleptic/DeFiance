@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script */
 const { chromium } = require('playwright');
 const fs = require('fs');
 /**

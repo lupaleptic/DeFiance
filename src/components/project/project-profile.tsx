@@ -152,21 +152,6 @@ export function SupplyTile({ profile, className = "" }: { profile: ProjectProfil
               );
             })}
           </div>
-          <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-            {parts.map((d, i) => (
-              <li key={d.group} className="flex items-center justify-between gap-4 border-b border-line pb-2">
-                <span className="flex min-w-0 items-center gap-2.5 text-ink/85">
-                  <span
-                    className="h-3 w-3 shrink-0 rounded"
-                    style={{ backgroundImage: `linear-gradient(150deg, ${fill(i).from}, ${fill(i).to})` }}
-                    aria-hidden
-                  />
-                  <span className="truncate">{d.group}</span>
-                </span>
-                <span className="shrink-0 tabular-nums text-muted">{d.percent}%</span>
-              </li>
-            ))}
-          </ul>
         </Tile>
       )}
     </div>

@@ -278,6 +278,18 @@ function gradient(name: string): [string, string] {
   return [`hsl(${h} 70% 55%)`, `hsl(${(h + 50) % 360} 70% 35%)`];
 }
 
+/** CoinGecko sometimes lists a referral link as the website. Show the plain address instead. */
+function cleanLink(u: string): string {
+  try {
+    const url = new URL(u);
+    if (/affiliate|referral/i.test(url.pathname)) return `${url.origin}/`;
+    if ([...url.searchParams.keys()].some((k) => /^(ref|referral|aff|affiliate|utm_\w+)$/i.test(k))) url.search = "";
+    return url.toString();
+  } catch {
+    return u;
+  }
+}
+
 const unverified = (source: string): Verification => ({ status: "pending", confirmations: 0, required: 5, source });
 /** Collected and kept up to date by DeFiance from a named source. Members don't validate these. */
 const aggregated = (source: string): Verification => ({ status: "aggregated", confirmations: 0, required: 0, source });
@@ -314,7 +326,7 @@ function toProject(p: RawProject): Project {
     })),
     accounts: p.accounts
       .filter((a) => (seenKinds.has(a.kind) ? false : (seenKinds.add(a.kind), true)))
-      .map((a) => ({ ...a, verification: unverified(source) })),
+      .map((a) => ({ ...a, url: cleanLink(a.url), verification: unverified(source) })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
     feed: [...feedFor(p.slug), ...researchFeed(p.slug)],

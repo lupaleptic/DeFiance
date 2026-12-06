@@ -2,15 +2,17 @@
 
 Every address verified by real people. Every approval on the record.
 
-DeFiance is a community-verified DeFi and crypto aggregator. Contract addresses and official accounts are checked blind by independent members; Pulse Reports are weighted by each author's track record; listings and delistings go through Stewards and community validation.
+DeFiance is a community-verified DeFi and crypto aggregator. Contract addresses and official accounts are checked blind by independent members; Pulse Reports are weighted by each author's track record; listings and delistings go through Rank 3 DeFiants and community validation.
 
 ![Project page](docs/project-page-preview.png)
 
 ## Tiers
 
-1. **Securer** – verifies social channels and contract addresses (per chain).
-2. **Analyst** – writes Pulse Reports.
-3. **Steward** – lists projects (community validates in a time window) and rules on delisting requests.
+Everyone is a DeFiant, shown only by number (DeFiant #1, #2, …). DeFiants are ranked, not named:
+
+1. **Rank 1** – validates social accounts and contract addresses (per chain), blind.
+2. **Rank 2** – also writes Pulse Reports.
+3. **Rank 3** – also lists projects (community validates in a time window) and rules on delisting requests.
 
 ## Running locally
 

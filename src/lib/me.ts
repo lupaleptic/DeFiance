@@ -1,10 +1,10 @@
 /**
  * The signed-in DeFiant. Until member accounts exist, the preview is always
- * DeFiant #1, the founder, who holds every tier.
+ * DeFiant #1, the founder, at the top rank.
  */
 export const ME = {
   number: 1,
-  tiers: ["Securer", "Analyst", "Steward"] as const,
+  rank: 3 as const,
   joined: "2026-11-01",
 };
 

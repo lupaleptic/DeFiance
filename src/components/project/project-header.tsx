@@ -54,7 +54,7 @@ export function ProjectHeader({ project }: { project: Project }) {
         <p className="mt-3 text-sm text-muted">
           {listing.status === "validating" ? "Proposed" : "Listed"} by{" "}
           <span className="font-semibold text-ink">{listing.listedBy.handle}</span>
-          <span className="text-faint"> (Steward)</span> · {shortDate(listing.listedAt)} ·{" "}
+          <span className="text-faint"> (Rank {listing.listedBy.tier})</span> · {shortDate(listing.listedAt)} ·{" "}
           {listing.status === "validating" && listing.windowEndsAt ? (
             <>
               {listing.validators} validations so far, window closes {relativeDays(project.asOf, listing.windowEndsAt)}
@@ -145,7 +145,7 @@ export function ProjectHeader({ project }: { project: Project }) {
             <button
               type="button"
               className="rounded-md border border-line px-5 py-2 text-sm text-muted hover:border-down/50 hover:text-down"
-              title="Ask Stewards to review this listing. You'll need to give reasons and evidence."
+              title="Ask Rank 3 DeFiants to review this listing. You'll need to give reasons and evidence."
             >
               Request delisting
             </button>

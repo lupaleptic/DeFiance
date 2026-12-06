@@ -296,35 +296,87 @@ function BlindAddress({
   );
 }
 
+const PLATFORM: Record<string, string> = {
+  website: "website",
+  docs: "docs",
+  x: "X",
+  telegram: "Telegram",
+  discord: "Discord",
+  github: "GitHub",
+  youtube: "YouTube",
+};
+
+/**
+ * The account itself is the main link (GitHub opens GitHub). The official
+ * website is only the cross-check: it has to link to this same account.
+ */
 function AccountCheck({ item, onVerdict }: { item: Item; onVerdict: (v: "confirmed" | "rejected" | "unsure") => void }) {
-  const website = item.label === "Official website";
+  const platform = item.platform ?? "website";
+  const name = PLATFORM[platform] ?? platform;
+  const site = item.checkUrl && item.checkUrl !== item.value ? item.checkUrl : null;
+  const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const sameAsSite = platform === "docs" && item.checkUrl && bare(item.checkUrl) === bare(item.value);
+  const open = platform === "website" ? "Open the website" : platform === "docs" ? "Open the docs" : `Open on ${name}`;
+
   return (
     <div className="mt-5">
-      <a href={item.value} target="_blank" rel="noopener noreferrer" className="break-all text-2xl font-light hover:underline">
-        {item.detail || host(item.value)} ↗
+      <div className="break-all text-2xl font-light">{item.detail || host(item.value)}</div>
+      <div className="mt-1 break-all font-mono text-xs text-faint">{item.value}</div>
+      <a
+        href={item.value}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-5 inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-2.5 text-sm text-ink hover:border-ink"
+      >
+        {open} ↗
       </a>
-      <ol className="mt-6 max-w-2xl space-y-2 text-sm leading-relaxed text-ink/80">
-        {website ? (
+
+      <ol className="mt-7 max-w-2xl space-y-2 text-sm leading-relaxed text-ink/75">
+        {platform === "website" ? (
           <>
-            <li>1. Open the site and make sure it&apos;s the real project, not a copy.</li>
-            <li>2. Check it matches the project&apos;s X account and docs.</li>
+            <li>1. Open it and make sure it&apos;s the real project, not a copy with a similar address.</li>
+            <li>2. Check the project&apos;s X account and docs point to this same address.</li>
+          </>
+        ) : platform === "docs" ? (
+          <>
+            <li>1. Open the docs and make sure they belong to this project.</li>
+            <li>
+              2. Check the official website
+              {site && (
+                <>
+                  {" "}
+                  (
+                  <a href={site} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
+                    {host(site)} ↗
+                  </a>
+                  )
+                </>
+              )}{" "}
+              links to them.
+            </li>
+            {sameAsSite && <li className="text-warn">This is the same address as the website. Wrong if the project has separate docs.</li>}
           </>
         ) : (
           <>
+            <li>1. Open it and make sure it&apos;s the project&apos;s real {name} account, not a lookalike.</li>
             <li>
-              1.{" "}
-              {item.checkUrl ? (
-                <a href={item.checkUrl} target="_blank" rel="noopener noreferrer" className="text-[#d68cff] hover:underline">
-                  Open {host(item.checkUrl)} ↗
-                </a>
-              ) : (
-                "Open the official website"
+              2. On the official website
+              {site && (
+                <>
+                  {" "}
+                  (
+                  <a href={site} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
+                    {host(site)} ↗
+                  </a>
+                  )
+                </>
               )}
+              , find the link to {name}. It must go to exactly this account.
             </li>
-            <li>2. Find its link to this account. It must go to exactly the same handle.</li>
           </>
         )}
       </ol>
+
       <div className="mt-7 flex flex-wrap gap-2">
         <button type="button" onClick={() => onVerdict("confirmed")} className="rounded-md border border-up/40 px-5 py-2 text-sm text-up hover:bg-up/10">
           Confirm

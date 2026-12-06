@@ -54,7 +54,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
             <div className="text-xs text-muted">of authors hold {ticker}</div>
           </div>
           <div>
-            <div className="text-2xl font-light">Tier 2+</div>
+            <div className="text-2xl font-light">Rank 2+</div>
             <div className="text-xs text-muted">required to write</div>
           </div>
         </div>
@@ -69,7 +69,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
       {/* Reports */}
       <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-8">
         {sorted.length === 0 && (
-          <p className="border border-line bg-panel p-7 text-sm text-muted md:col-span-2">No Pulse Reports yet. Tier 2 members can write the first one.</p>
+          <p className="border border-line bg-panel p-7 text-sm text-muted md:col-span-2">No Pulse Reports yet. Rank 2 DeFiants can write the first one.</p>
         )}
         {sorted.map((r, i) => (
           <article
@@ -93,7 +93,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
                 <span>
                   <span className="font-semibold">{r.author.handle}</span>
                   <span className="ml-2 text-xs text-muted">
-                    Tier {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
+                    Rank {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
                   </span>
                 </span>
                 <span className="text-muted">{shortDate(r.date)}</span>

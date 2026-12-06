@@ -3,13 +3,14 @@
 /**
  * Dashboard state kept in this browser until member accounts go live:
  * your checks, your Pulse Report drafts, the member roster with tiers and
- * roles, and Steward decisions on listings.
+ * roles, and Rank 3 decisions on listings.
  *
  * Once accounts exist this moves to the server, where tiers and roles must be
  * enforced: a browser can't be trusted with permissions.
  */
 import { useSyncExternalStore } from "react";
 import { ME } from "@/lib/me";
+import { rankLabel } from "@/lib/ranks";
 
 export type Verdict = "confirmed" | "rejected" | "unsure" | "match" | "mismatch";
 
@@ -30,6 +31,7 @@ export interface Draft {
   savedAt: string;
 }
 
+/** A DeFiant's rank: 1 to start, 3 at the top. */
 export type TierLevel = 1 | 2 | 3;
 export type Role = "founder" | "admin" | "member";
 export type MemberStatus = "active" | "invited" | "suspended";
@@ -43,6 +45,7 @@ export interface HistoryEntry {
 
 export interface MemberRecord {
   number: number;
+  /** Rank 1–3. */
   tier: TierLevel;
   role: Role;
   status: MemberStatus;
@@ -66,7 +69,6 @@ interface State {
   listings: Record<string, ListingDecision>;
 }
 
-export const TIER_NAMES: Record<TierLevel, string> = { 1: "Securer", 2: "Analyst", 3: "Steward" };
 export const ROLE_NAMES: Record<Role, string> = { founder: "Founder", admin: "Admin", member: "Member" };
 
 const FOUNDER: MemberRecord = {
@@ -170,7 +172,7 @@ export function inviteMember(tier: TierLevel, role: Role): number {
       status: "invited",
       joined: new Date().toISOString().slice(0, 10),
       avatar: null,
-      history: [{ at: new Date().toISOString(), by: ME.number, text: `Invited as ${TIER_NAMES[tier]}${role === "admin" ? ", admin" : ""}` }],
+      history: [{ at: new Date().toISOString(), by: ME.number, text: `Invited at ${rankLabel(tier)}${role === "admin" ? ", admin" : ""}` }],
     };
     return { ...s, members: [...s.members, record] };
   });

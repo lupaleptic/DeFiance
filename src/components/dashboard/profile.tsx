@@ -4,7 +4,8 @@ import { CopyButton } from "@/components/project/copy-button";
 import { defiantName } from "@/lib/me";
 import { Avatar, TIER_COLOR, useAvatars } from "./avatar";
 import { useReferralLink } from "./overview";
-import { changeMember, ROLE_NAMES, TIER_NAMES, useMe, type TierLevel } from "./store";
+import { rankLabel } from "@/lib/ranks";
+import { changeMember, ROLE_NAMES, useMe, type TierLevel } from "./store";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -21,7 +22,7 @@ export function Profile() {
         <Avatar id={me.avatar} tier={me.tier} size={128} label={`#${me.number}`} />
         <div className="mt-6 text-2xl font-light uppercase tracking-wide">{defiantName(me.number)}</div>
         <div className="mt-1 text-sm text-muted">
-          {TIER_NAMES[me.tier]} · {ROLE_NAMES[me.role]}
+          {rankLabel(me.tier)} DeFiant · {ROLE_NAMES[me.role]}
         </div>
         <div className="mt-1 text-xs text-faint">{chosen ? `Character: ${chosen.name}` : "No character picked yet"}</div>
         <dl className="mt-8 w-full divide-y divide-line border-t border-line text-left text-sm">
@@ -56,7 +57,7 @@ export function Profile() {
             </button>
           )}
         </div>
-        <p className="mt-2 text-sm text-muted">Each tier has its own characters. You can use any from your tier or below.</p>
+        <p className="mt-2 text-sm text-muted">Each rank has its own characters. You can use any from your rank or below.</p>
 
         <div className="mt-8 space-y-10">
           {([1, 2, 3] as TierLevel[]).map((tier) => {
@@ -67,9 +68,9 @@ export function Profile() {
                 <div className="mb-4 flex items-center gap-3">
                   <span className="h-2 w-2 rounded-full" style={{ background: TIER_COLOR[tier] }} />
                   <h3 className="text-sm uppercase tracking-wider">
-                    Tier {tier} · {TIER_NAMES[tier]}
+                    {rankLabel(tier)}
                   </h3>
-                  {locked && <span className="text-xs text-faint">Unlocks when you reach {TIER_NAMES[tier]}</span>}
+                  {locked && <span className="text-xs text-faint">Unlocks at {rankLabel(tier)}</span>}
                 </div>
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {list.map((o) => {

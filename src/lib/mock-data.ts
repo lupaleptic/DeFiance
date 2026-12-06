@@ -797,9 +797,9 @@ projects.push(
     pulse: [3.8, 41], listing: { status: "delisting-requested", listedBy: members.defiant01, listedAt: "2026-03-11T10:00:00.000Z", validators: 31 },
     contracts: [["ethereum", "Token", 33], ["arbitrum", "Bridge", 14], ["base", "Bridge", 9]], social: [-14, 88_210, "HIGH"], holders: 18_770,
     announcement: { title: "Post-mortem coming this week.", body: "The team says user funds lost in the Base route exploit will be covered from the treasury.", source: "x", date: "2026-12-04T20:00:00.000Z" },
-    topic: { id: "t4", category: "Security", title: "Bridges keep breaking: what should a listing require?", summary: "After the Lumen pause, Stewards debate minimum audit, pause-key and insurance rules for bridge listings.", listedBy: "DeFiant #7", date: "2026-12-01T00:00:00.000Z", views: 3_377, likes: 64, shares: 29 },
+    topic: { id: "t4", category: "Security", title: "Bridges keep breaking: what should a listing require?", summary: "After the Lumen pause, Rank 3 DeFiants debate minimum audit, pause-key and insurance rules for bridge listings.", listedBy: "DeFiant #7", date: "2026-12-01T00:00:00.000Z", views: 3_377, likes: 64, shares: 29 },
     report: { title: "Paused bridge, silent team", body: "The bridge has been paused for six days after an exploit on the Base route. No post-mortem yet and the team has posted twice.", score: 2.9, author: members.nodewatch, date: "2026-12-05T08:00:00.000Z" },
-    alert: { title: "Bridge paused after exploit on Base route", body: "Roughly $3.4M drained before the pause. Delisting requested by 23 members; Stewards are reviewing.", severity: "high", date: "2026-11-29T22:00:00.000Z", confirmations: 23 },
+    alert: { title: "Bridge paused after exploit on Base route", body: "Roughly $3.4M drained before the pause. Delisting requested by 23 members; Rank 3 DeFiants are reviewing.", severity: "high", date: "2026-11-29T22:00:00.000Z", confirmations: 23 },
   }),
   quickProject({
     slug: "vela-yield", name: "Vela Yield", ticker: "VEL", category: "DeFi · Yield",

@@ -16,6 +16,8 @@ export interface QueueItem {
   /** The collected value. For contracts it stays hidden until you submit (blind check). */
   value: string;
   detail?: string;
+  /** For accounts: website, docs, x, telegram, discord, github or youtube. */
+  platform?: string;
   /** Where the information came from. */
   sourceName?: string;
   /** Where to check it: the official website, docs or the account itself. */
@@ -59,6 +61,7 @@ export function buildQueue(projects: Project[]): QueueProject[] {
           label: ACCOUNT_NAMES[a.kind] ?? a.kind,
           value: a.url,
           detail: a.handle,
+          platform: a.kind,
           sourceName: a.verification.source,
           checkUrl: a.kind === "website" ? a.url : site ?? a.url,
         });

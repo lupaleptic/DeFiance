@@ -9,7 +9,7 @@ export default function MembersPage() {
   return (
     <GodModeGate>
       <PageHeader eyebrow="God mode" title="DeFiants">
-        Everyone on DeFiance by number, with their tier and role. Promote or move people down, appoint admins and suspend accounts.
+        Every DeFiant by number, with their rank and role. Promote or move people down a rank, appoint admins and suspend accounts.
         Every change is kept on the record.
       </PageHeader>
       <Members />

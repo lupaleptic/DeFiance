@@ -12,7 +12,7 @@ interface Option {
 
 const BLANK = { project: "", score: 5, title: "", body: "", holdsToken: false };
 
-/** Analysts write Pulse Reports here. Drafts stay in this browser until accounts go live. */
+/** Rank 2+ DeFiants write Pulse Reports here. Drafts stay in this browser until accounts go live. */
 export function ReportComposer({ projects }: { projects: Option[] }) {
   const { drafts } = useDashboard();
   const [form, setForm] = useState({ ...BLANK, project: projects[0]?.slug ?? "" });

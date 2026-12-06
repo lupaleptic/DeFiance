@@ -19,7 +19,7 @@ export default async function ListingsPage() {
     }));
   return (
     <GodModeGate>
-      <PageHeader eyebrow="God mode · Steward" title="Listings">
+      <PageHeader eyebrow="God mode" title="Listings">
         Every project on DeFiance. Delist one with a reason, or restore it. Members will be able to request a delisting, and those
         requests land here.
       </PageHeader>

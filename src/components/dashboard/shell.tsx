@@ -8,7 +8,8 @@ import type { QueueProject } from "@/lib/dashboard";
 import { defiantName } from "@/lib/me";
 import { Avatar, AvatarProvider } from "./avatar";
 import { QueueProvider, useQueue } from "./queue-context";
-import { canUseGodMode, ROLE_NAMES, TIER_NAMES, useDashboard, useMe } from "./store";
+import { rankLabel } from "@/lib/ranks";
+import { canUseGodMode, ROLE_NAMES, useDashboard, useMe } from "./store";
 
 interface NavItem {
   href: string;
@@ -77,7 +78,7 @@ function Sidebar() {
         <span className="min-w-0">
           <span className="block truncate text-sm">{defiantName(me.number)}</span>
           <span className="block text-xs text-muted">
-            {TIER_NAMES[me.tier]} · {ROLE_NAMES[me.role]}
+            {rankLabel(me.tier)} · {ROLE_NAMES[me.role]}
           </span>
         </span>
       </Link>

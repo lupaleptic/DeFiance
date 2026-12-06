@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "About" };
 
-const tiers = [
+const ranks = [
   {
     n: "01",
-    name: "Securer",
+    name: "Rank 1",
     body: "Verifies project information: official social channels and contract addresses on every chain. Submissions are blind and independent; an item goes live once enough people match.",
   },
   {
     n: "02",
-    name: "Analyst",
-    body: "Writes Pulse Reports. Reports are weighted by the author's track record, not by likes, and authors disclose whether they hold the token.",
+    name: "Rank 2",
+    body: "Also writes Pulse Reports. Reports are weighted by the author's track record, not by likes, and authors disclose whether they hold the token.",
   },
   {
     n: "03",
-    name: "Steward",
-    body: "Lists projects, which the community then validates within a time window. Reviews delisting requests and decides to keep or delist. Approving a project that later turns out to be a scam costs reputation.",
+    name: "Rank 3",
+    body: "Also lists projects, which the community then validates within a time window. Reviews delisting requests and decides to keep or delist. Approving a project that later turns out to be a scam costs reputation.",
   },
 ];
 
@@ -29,9 +29,13 @@ export default function About() {
           Software does the checking, people confirm it, and every approval is on the record. Nobody gains power
           without a track record, and anybody who approves a scam loses some.
         </p>
+        <p className="mt-4 max-w-3xl text-lg font-light leading-relaxed text-muted">
+          Everyone here is a DeFiant, shown only by number. No names. DeFiants are ranked: everyone starts at Rank 1 and moves up
+          with a track record.
+        </p>
       </section>
       <section className="mt-16 grid gap-6 lg:grid-cols-3">
-        {tiers.map((t) => (
+        {ranks.map((t) => (
           <div key={t.n} className="border border-line bg-panel p-6">
             <div className="text-6xl font-extralight text-faint">{t.n}</div>
             <h2 className="mt-6 text-2xl font-light uppercase tracking-wide">{t.name}</h2>

@@ -90,11 +90,11 @@ export function ContractAddresses({
           {collected ? (
             <>
               Collected automatically from <span className="text-ink">{collected}</span>. Each address goes live as verified once{" "}
-              <span className="text-ink">5 Securers confirm it blind</span>. Until then, check it on the explorer before you use it.
+              <span className="text-ink">5 DeFiants confirm it blind</span>. Until then, check it on the explorer before you use it.
             </>
           ) : (
             <>
-              Each address is submitted blind by independent Securers and goes live once{" "}
+              Each address is submitted blind by independent DeFiants and goes live once{" "}
               <span className="text-ink">5 matching confirmations</span> are in. Always copy from here, never from DMs.
             </>
           )}

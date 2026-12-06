@@ -85,6 +85,18 @@ const looksLikeAsset = (c) => {
   return false;
 };
 
+/** CoinGecko sometimes lists a referral link as the homepage; keep the plain address. */
+function plainLink(u) {
+  try {
+    const url = new URL(u);
+    if (/affiliate|referral/i.test(url.pathname)) return `${url.origin}/`;
+    if ([...url.searchParams.keys()].some((k) => /^(ref|referral|aff|affiliate|utm_\w+)$/i.test(k))) url.search = "";
+    return url.toString();
+  } catch {
+    return u;
+  }
+}
+
 const isProject = (detail) => !detail.categories?.some((cat) => NOT_A_PROJECT.includes(cat));
 const isDefi = (detail) =>
   detail.categories?.some((cat) =>
@@ -196,7 +208,7 @@ async function llamaTvl() {
 function accountsFromCg(links) {
   const out = [];
   const home = links.homepage?.find(Boolean);
-  if (home) out.push({ kind: "website", url: home, handle: new URL(home).hostname.replace(/^www\./, "") });
+  if (home) out.push({ kind: "website", url: plainLink(home), handle: new URL(home).hostname.replace(/^www\./, "") });
   if (links.twitter_screen_name)
     out.push({ kind: "x", url: `https://x.com/${links.twitter_screen_name}`, handle: `@${links.twitter_screen_name}` });
   if (links.telegram_channel_identifier)

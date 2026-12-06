@@ -17,7 +17,7 @@ export interface Member {
 
 /**
  * Community verification of a single piece of information.
- * Securers submit blind; once `confirmations` reaches `required`
+ * DeFiants submit blind; once `confirmations` reaches `required`
  * the item goes live as verified.
  */
 export interface Verification {

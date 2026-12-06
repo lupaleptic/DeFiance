@@ -12,7 +12,7 @@ export function PulseScoreCard({ pulse }: { pulse?: PulseSummary }) {
           <Label>Reviews</Label>
           <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{pulse?.reviews ?? 0}</div>
           <p className="mt-3 max-w-[14rem] text-xs text-muted">
-            {pulse ? "Weighted by each author\u2019s accuracy record, not by likes." : "No Pulse Reports yet. Tier 2 Analysts can publish the first one."}
+            {pulse ? "Weighted by each author\u2019s accuracy record, not by likes." : "No Pulse Reports yet. Rank 2 DeFiants can publish the first one."}
           </p>
         </div>
         <div

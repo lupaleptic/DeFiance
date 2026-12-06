@@ -3,13 +3,13 @@
 import { Fragment, useMemo, useState } from "react";
 import { CopyButton } from "@/components/project/copy-button";
 import { defiantName, ME } from "@/lib/me";
+import { rankLabel } from "@/lib/ranks";
 import { Avatar, TIER_COLOR } from "../avatar";
 import {
   changeMember,
   inviteMember,
   removeInvite,
   ROLE_NAMES,
-  TIER_NAMES,
   useDashboard,
   useMe,
   type MemberRecord,
@@ -64,9 +64,9 @@ export function Members() {
       <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 xl:grid-cols-6">
         {[
           { label: "DeFiants", value: counts.total, note: `${counts.active} active` },
-          { label: "Securers", value: counts.tiers[0], note: "Tier 1", color: TIER_COLOR[1] },
-          { label: "Analysts", value: counts.tiers[1], note: "Tier 2", color: TIER_COLOR[2] },
-          { label: "Stewards", value: counts.tiers[2], note: "Tier 3", color: TIER_COLOR[3] },
+          { label: "Rank 1", value: counts.tiers[0], note: "DeFiants", color: TIER_COLOR[1] },
+          { label: "Rank 2", value: counts.tiers[1], note: "DeFiants", color: TIER_COLOR[2] },
+          { label: "Rank 3", value: counts.tiers[2], note: "DeFiants", color: TIER_COLOR[3] },
           { label: "Admins", value: counts.admins, note: "Including the founder" },
           { label: "Invited", value: members.filter((m) => m.status === "invited").length, note: "Not signed up yet" },
         ].map((s) => (
@@ -93,13 +93,13 @@ export function Members() {
         <select
           value={tier}
           onChange={(e) => setTier(e.target.value === "all" ? "all" : (Number(e.target.value) as TierLevel))}
-          aria-label="Tier"
+          aria-label="Rank"
           className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none"
         >
-          <option value="all">All tiers</option>
+          <option value="all">All ranks</option>
           {([1, 2, 3] as TierLevel[]).map((t) => (
             <option key={t} value={t}>
-              {TIER_NAMES[t]}
+              {rankLabel(t)}
             </option>
           ))}
         </select>
@@ -132,7 +132,7 @@ export function Members() {
             <thead>
               <tr className="border-b border-line text-left text-[11px] uppercase tracking-wider text-faint">
                 <th className="px-5 py-3 font-normal">DeFiant</th>
-                <th className="px-3 py-3 font-normal">Tier</th>
+                <th className="px-3 py-3 font-normal">Rank</th>
                 <th className="px-3 py-3 font-normal">Role</th>
                 <th className="px-3 py-3 font-normal">Status</th>
                 <th className="px-3 py-3 font-normal">Joined</th>
@@ -160,13 +160,13 @@ export function Members() {
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2">
                           <span className="h-1.5 w-1.5 rounded-full" style={{ background: TIER_COLOR[m.tier] }} />
-                          <span className="w-16">{TIER_NAMES[m.tier]}</span>
+                          <span className="w-14">{rankLabel(m.tier)}</span>
                           {can.tier && (
                             <span className="flex gap-1">
                               <button
                                 type="button"
                                 disabled={m.tier === 3}
-                                onClick={() => changeMember(m.number, { tier: (m.tier + 1) as TierLevel }, `Promoted to ${TIER_NAMES[(m.tier + 1) as TierLevel]}`)}
+                                onClick={() => changeMember(m.number, { tier: (m.tier + 1) as TierLevel }, `Promoted to ${rankLabel(m.tier + 1)}`)}
                                 className="rounded bg-chip px-2 py-0.5 text-xs text-up hover:bg-line disabled:opacity-30"
                                 title="Promote"
                                 aria-label={`Promote ${defiantName(m.number)}`}
@@ -176,7 +176,7 @@ export function Members() {
                               <button
                                 type="button"
                                 disabled={m.tier === 1}
-                                onClick={() => changeMember(m.number, { tier: (m.tier - 1) as TierLevel }, `Moved down to ${TIER_NAMES[(m.tier - 1) as TierLevel]}`)}
+                                onClick={() => changeMember(m.number, { tier: (m.tier - 1) as TierLevel }, `Moved down to ${rankLabel(m.tier - 1)}`)}
                                 className="rounded bg-chip px-2 py-0.5 text-xs text-down hover:bg-line disabled:opacity-30"
                                 title="Demote"
                                 aria-label={`Demote ${defiantName(m.number)}`}
@@ -270,10 +270,10 @@ function InviteForm({ founder }: { founder: boolean }) {
   return (
     <div className="border border-line bg-panel p-5 sm:p-6">
       <h3 className="text-lg font-light uppercase tracking-wide">Invite a DeFiant</h3>
-      <p className="mt-1 text-sm text-muted">Give someone their number and starting tier before they join, e.g. a teammate.</p>
+      <p className="mt-1 text-sm text-muted">Give someone their number and starting rank before they join, e.g. a teammate.</p>
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end">
         <label className="grid gap-2 text-xs text-muted">
-          Starting tier
+          Starting rank
           <select
             value={tier}
             onChange={(e) => setTier(Number(e.target.value) as TierLevel)}
@@ -281,7 +281,7 @@ function InviteForm({ founder }: { founder: boolean }) {
           >
             {([1, 2, 3] as TierLevel[]).map((t) => (
               <option key={t} value={t}>
-                Tier {t} · {TIER_NAMES[t]}
+                {rankLabel(t)}
               </option>
             ))}
           </select>
@@ -303,7 +303,7 @@ function InviteForm({ founder }: { founder: boolean }) {
       {made !== null && (
         <div className="mt-5 rounded-md bg-chip p-4 text-sm">
           <div>
-            {defiantName(made)} is reserved as {TIER_NAMES[tier]}
+            {defiantName(made)} is reserved at {rankLabel(tier)}
             {admin ? ", admin" : ""}.
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-3">

@@ -487,9 +487,9 @@ export default async function Home() {
           </div>
           <ul className="divide-y divide-line border-t border-line lg:col-span-5 lg:border-l lg:border-t-0">
             {[
-              ["Tier 1 · Securer", "Confirm contract addresses and official accounts, blind and independently."],
-              ["Tier 2 · Analyst", "Write Pulse Reports. Anyone can flag abuse; the team removes it and penalises the author."],
-              ["Tier 3 · Steward", "List new projects for community validation and rule on delisting requests."],
+              ["Rank 1 DeFiant", "Confirm contract addresses and official accounts, blind and independently."],
+              ["Rank 2 DeFiant", "Also write Pulse Reports. Anyone can flag abuse; the team removes it and penalises the author."],
+              ["Rank 3 DeFiant", "Also list new projects for community validation and rule on delisting requests."],
             ].map(([t, d]) => (
               <li key={t} className="p-6 sm:p-8">
                 <div className="text-xs text-muted">{t}</div>

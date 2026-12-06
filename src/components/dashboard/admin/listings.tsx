@@ -18,7 +18,7 @@ export interface ListingRow {
 const COHORT = { top: "Top", mid: "Mid", early: "Early stage" } as const;
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
 
-/** Steward decisions: keep or delist each project, with a reason on the record. */
+/** Rank 3 decisions: keep or delist each project, with a reason on the record. */
 export function Listings({ rows }: { rows: ListingRow[] }) {
   const queue = useQueue();
   const { listings, checks } = useDashboard();

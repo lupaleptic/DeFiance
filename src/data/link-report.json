@@ -1,51 +1,47 @@
 {
-  "checkedAt": "2026-12-06T15:30:44.096Z",
-  "total": 957,
+  "checkedAt": "2026-12-06T16:15:29.380Z",
+  "total": 211,
   "count": {
-    "ok": 629,
-    "broken": 120,
-    "blocked": 204,
-    "error": 4
+    "ok": 126,
+    "broken": 7,
+    "blocked": 78,
+    "error": 0
   },
   "problems": [
     {
-      "url": "https://cryptonews.net/news/market/33406523/",
-      "status": 404,
+      "url": "https://moonriver.moonscan.io/address/0x8b12ac23bfe11cab03a634c1f117d64a7f2cfd3e",
+      "status": 0,
       "result": "broken",
+      "reason": "ENOTFOUND",
       "where": [
-        "research-snapshot.json › raydium"
+        "explorer › chainlink › moonriver"
       ]
     },
     {
-      "url": "https://dev.to/mrnasdog/cc-inflation-analysis-june-2026-mint-still-ahead-of-the-burn-cd5",
-      "status": 404,
+      "url": "https://moonscan.io/address/0x012414a392f9fa442a3109f1320c439c45518ac3",
+      "status": 0,
       "result": "broken",
+      "reason": "ENOTFOUND",
       "where": [
-        "pulse-reports.json › canton"
+        "explorer › chainlink › moonbeam"
       ]
     },
     {
-      "url": "https://explorer.aptoslabs.com/coin/$",
-      "status": 404,
+      "url": "https://opbnb.bscscan.com/address/0x2779106e4f4a8a28d77a24c18283651a2ae22d1c",
+      "status": 0,
       "result": "broken",
+      "reason": "ENOTFOUND",
       "where": [
-        "code"
+        "explorer › pancakeswap › opbnb"
       ]
     },
     {
-      "url": "https://near.org/papers/the-official-near-white-paper/",
-      "status": 404,
+      "url": "https://opbnb.bscscan.com/address/0x99f0d88b81b758ab07e22c7aba00e0121a882dea",
+      "status": 0,
       "result": "broken",
+      "reason": "ENOTFOUND",
       "where": [
-        "market-snapshot.json › near-protocol"
-      ]
-    },
-    {
-      "url": "https://news.bitcoin.com/fi/bitcoin-com-tukee-toukokuun-2026-bitcoin-cash-paivitysta/",
-      "status": 410,
-      "result": "broken",
-      "where": [
-        "pulse-reports.json › bitcoin-cash"
+        "explorer › chainlink › opbnb"
       ]
     },
     {
@@ -53,962 +49,33 @@
       "status": 404,
       "result": "broken",
       "where": [
-        "market-snapshot.json › quantum-inu"
+        "account › quantum-inu › website"
       ]
     },
     {
-      "url": "https://pyth.network/whitepaper_v2.pdf",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "market-snapshot.json › pyth-network"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/590457780",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › whitebit-coin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/594966705",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sun-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/598471018",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sun-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/629742292",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sun-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/630494525",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › falcon-finance"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/632219239",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ether-fi"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/646236944",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sun-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/646974050",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › leo-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/650508235",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ether-fi"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/653444336",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › falcon-finance"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/655395207",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ether-fi"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/656998620",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitway"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/657430623",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › whitebit-coin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/658624155",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › tacit-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/658682626",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › tacit-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/658843529",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ether-fi"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/659088978",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › tacit-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/659102423",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › tacit-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/660555665",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › leo-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/664247627",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › raydium"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/664362872",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › raydium"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/665825517",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pancakeswap"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666023200",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › raydium"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666026067",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › raydium"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666156539",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stonk"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666198130",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › derive"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666256262",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › derive"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666804532",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › veil-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/666973460",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stonk"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/667303423",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitway"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/667623083",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › veil-token"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/667737276",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sei"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/667849253",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sei"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668510259",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stonk"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668626834",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › olympus"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668746095",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › claudia"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668763653",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › claudia"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668809992",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › olympus"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668816193",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › olympus"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/668840612",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › olympus"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/669691032",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › fiona-the-hippo"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/669970943",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pyth-network"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670016404",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pancakeswap"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670215825",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pyth-network"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670230394",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › tron"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670249896",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sei"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670253422",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › sei"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670321877",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pyth-network"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670340775",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › canton"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670363821",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › monero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670367657",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › canton"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670450201",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pancakeswap"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670582382",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › pyth-network"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670620378",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stonk"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670678119",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › monero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670756293",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › aero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670889446",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › canton"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670895549",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › aero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670899035",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › derive"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670902565",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin-cash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670905937",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670909077",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › near-protocol"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670913670",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › chainlink"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670915442",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › near-protocol"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670915911",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › chainlink"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670917638",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › canton"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670918066",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin-cash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670920195",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › near-protocol"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670920298",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › aero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670924437",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › chainlink"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670926348",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670926356",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › cardano"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670926658",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670926804",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670926952",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › near-protocol"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670927248",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › aero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670927531",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › monero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670928860",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › litecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670929292",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › litecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670930610",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › monero"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670930756",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › zcash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670931448",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bnb"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670931626",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › litecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670932722",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stellar"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670932754",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin-cash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670933189",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › cardano"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670934023",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › zcash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670934234",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stellar"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670934358",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › dogecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670934661",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › zcash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670935572",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › dogecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670935590",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › cardano"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670935638",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › stellar"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670935658",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670936519",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › dogecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670937418",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670937661",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › litecoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670937972",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670938791",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › zcash"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939081",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › xrp"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939096",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › xrp"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939285",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ethereum"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939385",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ethereum"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939390",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ethereum"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939532",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › ethereum",
-        "sentiment-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939574",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › chainlink"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939624",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939625",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939638",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › cardano"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939656",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://stocktwits.com/message/670939674",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "sentiment-snapshot.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://tonviewer.com/$",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://www.derive.xyz/files/v2-whitepaper.pdf",
-      "status": 404,
-      "result": "broken",
-      "where": [
-        "market-snapshot.json › derive"
-      ]
-    },
-    {
-      "url": "https://blockchair.com/bitcoin-cash/address/$",
-      "status": 400,
-      "result": "error",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://blockchair.com/dogecoin/address/$",
-      "status": 400,
-      "result": "error",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-ledger-lending-amendments-face-143419939.html",
+      "url": "https://zkevm.polygonscan.com/address/0x0d1e753a25ebda689453309112904807625befbe",
       "status": 0,
-      "result": "error",
-      "reason": "UND_ERR_HEADERS_OVERFLOW",
+      "result": "broken",
+      "reason": "ENOTFOUND",
       "where": [
-        "research-snapshot.json › xrp"
+        "explorer › pancakeswap › polygon-zkevm"
       ]
     },
     {
-      "url": "https://finance.yahoo.com/news/dogecoin-foundation-backed-21shares-doge-143102878.html",
+      "url": "https://zkevm.polygonscan.com/address/0xdb7a504cf869484dd6ac5faf925c8386cbf7573d",
       "status": 0,
-      "result": "error",
-      "reason": "UND_ERR_HEADERS_OVERFLOW",
+      "result": "broken",
+      "reason": "ENOTFOUND",
       "where": [
-        "pulse-reports.json › dogecoin"
+        "explorer › chainlink › polygon-zkevm"
       ]
     },
     {
-      "url": "https://arbiscan.io/address/$",
+      "url": "https://apescan.io/address/0xf575731b78981b86d34321d875a3d25a48479be6",
       "status": 403,
       "result": "blocked",
       "where": [
-        "code"
+        "explorer › chainlink › apechain"
       ]
     },
     {
@@ -1049,14 +116,6 @@
       "result": "blocked",
       "where": [
         "explorer › chainlink › arbitrum"
-      ]
-    },
-    {
-      "url": "https://basescan.org/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
       ]
     },
     {
@@ -1116,30 +175,6 @@
       ]
     },
     {
-      "url": "https://beincrypto.com/chainlink-token-unlock-sell-off-concerns",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › chainlink"
-      ]
-    },
-    {
-      "url": "https://beincrypto.com/tron-quantum-resistant-mainnet-2026/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › tron"
-      ]
-    },
-    {
-      "url": "https://berascan.com/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
       "url": "https://berascan.com/address/0x18878df23e2a36f81e820e4b47b4a40576d3159c",
       "status": 403,
       "result": "blocked",
@@ -1160,15 +195,7 @@
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › bitway"
-      ]
-    },
-    {
-      "url": "https://blastscan.io/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
+        "account › bitway › website"
       ]
     },
     {
@@ -1177,46 +204,6 @@
       "result": "blocked",
       "where": [
         "explorer › chainlink › blast"
-      ]
-    },
-    {
-      "url": "https://blockchair.com/bitcoin-cash/transaction/",
-      "status": 401,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://blockchair.com/dogecoin/transaction/",
-      "status": 401,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://blockchair.com/litecoin/transaction/",
-      "status": 401,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://blockchair.com/zcash/transaction/",
-      "status": 401,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://bscscan.com/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
       ]
     },
     {
@@ -1252,185 +239,11 @@
       ]
     },
     {
-      "url": "https://cardanofoundation.org/blog/voting-decisions-2026-intersect-budget-process",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › cardano"
-      ]
-    },
-    {
-      "url": "https://cardanoscan.io/address/$",
+      "url": "https://celoscan.io/address/0xd07294e6e917e07dfdcee882dd1e2565085c2ae0",
       "status": 403,
       "result": "blocked",
       "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://coingecko.com/coins/tacit-token",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › tacit-token"
-      ]
-    },
-    {
-      "url": "https://cryptobriefing.com/bnb-chain-post-quantum-testnet-rollout",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › bnb"
-      ]
-    },
-    {
-      "url": "https://cryptonews.com/news/ether-fi-thwarts-domain-takeover-attempt-user-funds-remain-safe/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › ether-fi"
-      ]
-    },
-    {
-      "url": "https://cryptoslate.com/guides/who-owns-the-most-bitcoin/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "activity-snapshot.json › bitcoin",
-        "research-snapshot.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://cryptoslate.com/press-releases/bnb-chain-completes-35th-quarterly-token-burn-marks-second-burn-of-2026/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › bnb"
-      ]
-    },
-    {
-      "url": "https://cryptoslate.com/press-releases/bnb-chain-completes-36th-quarterly-token-burn-marks-third-burn-of-2026/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › bnb",
-        "research-snapshot.json › bnb"
-      ]
-    },
-    {
-      "url": "https://defillama.com/hacks",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "activity-snapshot.json › ether-fi",
-        "activity-snapshot.json › litecoin",
-        "activity-snapshot.json › near-protocol",
-        "activity-snapshot.json › raydium"
-      ]
-    },
-    {
-      "url": "https://defillama.com/protocol/Derive",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › derive"
-      ]
-    },
-    {
-      "url": "https://defillama.com/protocol/raydium",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › raydium",
-        "research-snapshot.json › raydium"
-      ]
-    },
-    {
-      "url": "https://defillama.com/protocol/stonkfun",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › stonk"
-      ]
-    },
-    {
-      "url": "https://defillama.com/protocol/unlocks/ether.fi",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › ether-fi"
-      ]
-    },
-    {
-      "url": "https://defillama.com/token/BTW",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › bitway"
-      ]
-    },
-    {
-      "url": "https://defillama.com/token/Tacit%20Token",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › tacit-token"
-      ]
-    },
-    {
-      "url": "https://defillama.com/unlocks/chainlink",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › chainlink"
-      ]
-    },
-    {
-      "url": "https://defillama.com/unlocks/falcon-finance",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › falcon-finance"
-      ]
-    },
-    {
-      "url": "https://defillama.com/unlocks/hyperliquid",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://defillama.com/unlocks/solana",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › solana"
-      ]
-    },
-    {
-      "url": "https://defillama.com/unlocks/whitebit",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › whitebit-coin"
-      ]
-    },
-    {
-      "url": "https://docs.bitway.com/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "market-snapshot.json › bitway"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
+        "explorer › chainlink › celo"
       ]
     },
     {
@@ -1463,24 +276,6 @@
       "result": "blocked",
       "where": [
         "explorer › chainlink › ethereum"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/0x5ab26169051d0d96217949adb91e86e51a5fda74",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "activity-snapshot.json › tron",
-        "research-snapshot.json › tron"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/0x5ed8cee6b63b1c6afce3ad7c92f4fd7e1b8fad9f",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "activity-snapshot.json › ethereum",
-        "research-snapshot.json › ethereum"
       ]
     },
     {
@@ -1540,22 +335,6 @@
       ]
     },
     {
-      "url": "https://invezz.com/news/2026/08/24/wbts-new-record-puts-its-tokenomics-under-the-spotlight/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › whitebit-coin"
-      ]
-    },
-    {
-      "url": "https://lineascan.build/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
       "url": "https://lineascan.build/address/0x0d1e753a25ebda689453309112904807625befbe",
       "status": 403,
       "result": "blocked",
@@ -1572,43 +351,11 @@
       ]
     },
     {
-      "url": "https://messari.io/report/zcash-token-holder-report-q3-2026",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › zcash"
-      ]
-    },
-    {
-      "url": "https://monadscan.com/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
       "url": "https://monadscan.com/address/0x76f257b1dda5cc71bee4ef637fbdde4c801310a9",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › chainlink › monad"
-      ]
-    },
-    {
-      "url": "https://nearblocks.io/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://optimistic.etherscan.io/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
       ]
     },
     {
@@ -1636,14 +383,6 @@
       ]
     },
     {
-      "url": "https://polygonscan.com/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
       "url": "https://polygonscan.com/address/0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39",
       "status": 403,
       "result": "blocked",
@@ -1656,64 +395,7 @@
       "status": 429,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solana.com/news/solana-changelog-december-3-2026",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solana.com/solana-whitepaper.pdf",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "market-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solana.com/upgrades/agave-4-2-release-overview",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solana.com/upgrades/alpenglow",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › solana",
-        "research-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solanacompass.com/news/anza-tells-solana-mainnet-validators-to-upgrade-to-agave-v440-three-days-ahead-of-schedule",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solanacompass.com/projects/firedancer",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › solana"
-      ]
-    },
-    {
-      "url": "https://solscan.io/account/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
+        "account › solana › website"
       ]
     },
     {
@@ -1821,30 +503,6 @@
       ]
     },
     {
-      "url": "https://solscan.io/tx/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://theblock.co/news/defi/2026-10-21-aerodrome-velodrome-merge-aero-421514",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › aero"
-      ]
-    },
-    {
-      "url": "https://tronscan.org/#/address/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
       "url": "https://tronscan.org/#/address/TFptbWaARrWTX5Yvy3gNG5Lm8BmhPx82Bt",
       "status": 403,
       "result": "blocked",
@@ -1861,626 +519,19 @@
       ]
     },
     {
-      "url": "https://tronscan.org/#/transaction/$",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
       "url": "https://whitebit.com/wbt",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › whitebit-coin"
+        "account › whitebit-coin › website"
       ]
     },
     {
-      "url": "https://www.ark-invest.com/articles/analyst-research/bitcoins-post-quantum-solutions",
+      "url": "https://worldscan.org/address/0x915b648e994d5f31059b38223b9fbe98ae185473",
       "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://www.coindesk.com/markets/2026/04/26/litecoin-says-its-13-block-reorg-was-not-a-zero-day-but-github-commit-history-shows-otherwise",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › litecoin"
-      ]
-    },
-    {
-      "url": "https://www.coindesk.com/tech/2026/04/23/input-output-seeks-usd46-8-million-to-bring-bitcoin-defi-scaling-upgrade-to-cardano",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › cardano"
-      ]
-    },
-    {
-      "url": "https://www.coindesk.com/tech/2026/08/01/xrp-ledger-upgrade-brings-back-features-once-pulled-over-critical-bugs",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › xrp",
-        "research-snapshot.json › xrp"
-      ]
-    },
-    {
-      "url": "https://www.coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › ethereum",
-        "research-snapshot.json › ethereum"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/coins/quantus",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › quantus"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/coins/veil-token",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › veil-token"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=$",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "code"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x008484148dcf23d1b48908393e7a00d5fdc3bf81029a73eeca62a15ebfb1205a",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › sora"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x009e199267a6a2c8ae075bb8d4c40ee8d05c1b769085ee59ce98e50c2b2d8756",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › leo-token › sora"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x012414a392f9fa442a3109f1320c439c45518ac3",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › moonbeam"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x0575dd4afd93b7522fee4e0179f243eca3856137",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › pyth-network › neon-evm"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x060f47b96b525c1014fed595e87e98edc3ce0731627a0670e1804ee1a3ca0ee9",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › starknet"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x0896dbb30344c65b8727f41c3fe9ef62",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › derive › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x0d01dc56dcaaca66ad901c959b4011ec",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › hyperliquid › hyperliquid"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x0d1e753a25ebda689453309112904807625befbe",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › pancakeswap › polygon-zkevm"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x15c03488b29e27d62baf10e30b0c474bf60e0264",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › tempo"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x183e3691eff3524b2315d3703d94f922cbe51f54",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › mode"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x218532a12a389a4a92fc0c5fb22901d1c19198aa",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › harmony-shard-0"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x2779106e4f4a8a28d77a24c18283651a2ae22d1c",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › pancakeswap › opbnb"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x2ea38d6cdb6774992d4a62fe622f4405663729dd",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › abstract"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x30e85a5c9525ad9a7a0fa5c74df4baf0b01ad241",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › botanix"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x31efb841d5e0b4082f7e1267dab8de1b853f2a9d",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › astar"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x32d8f819c8080ae44375f8d383ffd39fc642f3ec",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › soneium"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x3662b6f73c5560229d1a98af6e59e6649d568374",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › zora-network"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x3902228d6a3d2dc44731fd9d45fee6a61c722d0b",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › core",
-        "explorer › chainlink › ronin"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x41ccf59e3f30eb624ef8e5ea34b2da96bee472d9",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › superseed"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x492641f648a4986844848e0befe66d14817bce34",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › robinhood"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x51e2a24742db77604b881d6781ee16b5b8fcbe29",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › pharos"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x56b275c0ec034a229a1ded8db17089544bc276d9",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › bitlayer"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x587d19ddf735d6b536aadb1a2a92938eb23b8d5c",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › metal-l2"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x5ab885cda7216b163fb6f813dec1e1532516c833",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › bob-network"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x61170ca9fb9cf98d4c7d684e07be6d969d59667e",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › cronos-zkevm"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x63dbe12a6381d64ade47bc3d92abf4393dff4bc8",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › hemi"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x68ca48ca2626c415a89756471d4ade2cc9034008",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › energi"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x6e970e8d6758164798290c8db1d79a527ca6e1b2",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › lens"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x709229d9587886a1edfee6b5ce636e1d70d1ce39",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › bsquared-network"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x71052bae71c25c78e37fd12e5ff1101a71d9018f",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › hashkey-chain",
-        "explorer › chainlink › ink",
-        "explorer › chainlink › lisk",
-        "explorer › chainlink › merlin-chain",
-        "explorer › chainlink › mint",
-        "explorer › chainlink › shibarium"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x7311ded199cc28d80e58e81e8589aa160199fcd2",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › corn",
-        "explorer › chainlink › klay-token"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x76a443768a5e3b8d1aed0105fc250877841deb40",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › adi-chain",
-        "explorer › chainlink › arc",
-        "explorer › chainlink › henesys",
-        "explorer › chainlink › morph-l2",
-        "explorer › chainlink › plasma"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x7ce6bb2cc2d3fd45a974da6a0f29236cb9513a98",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › hedera"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x80f1fcdc96b55e459bf52b998abbe2c364935d69",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › wemix-network"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x8af9711b44695a5a081f25ab9903ddb73acf8fa9",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › x-layer"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x8b12ac23bfe11cab03a634c1f117d64a7f2cfd3e",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › moonriver"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x8c80a01f461f297df7f9da3a4f740d7297c8ac85",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › cronos"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x8ce7618e8f8e514d13889283f58ff03b794e6cc3",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › etherlink"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x90e95735378a31bfad2dcd87128fbb80ffeb6917",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › pyth-network › manta-pacific"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x915b648e994d5f31059b38223b9fbe98ae185473",
-      "status": 429,
       "result": "blocked",
       "where": [
         "explorer › chainlink › world-chain"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x917a3964c37993e99a47c779beb5db1e9d13804d",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › taiko"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x938d84942f5d924070a6bb82f8e56a5e2b3098a4",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › rootstock"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x985fb0821eef0056ec26dd8b33dc61b9415b7f4b",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › stable"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x99f0d88b81b758ab07e22c7aba00e0121a882dea",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › opbnb"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0x9e004545c59d359f6b7bfb06a26390b087717b42",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › huobi-token"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xb25de57d73ab177fc091327bcb725154dfbb5bfb",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › neo"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xb3654dc3d10ea7645f8319668e8f54d2574fbdc8",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › fantom"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xb549b375da0c76f8b3877b9adfdd28378f087a64",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › plume-network"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xc1f6f7622ad37c3f46cdf6f8aa0344ade80bf450",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › kroma"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xc2be2f77562a6676098e8d363b9d8a33ea009d4e",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › tac"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xc2c447b04e0ed3476ddbdae8e9e39be7159d27b6",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › katana"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xd07294e6e917e07dfdcee882dd1e2565085c2ae0",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › celo"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xd2fe54d1e5f568eb710ba9d898bf4bd02c7c0353",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › metis-andromeda"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xd6a6ba37faac229b9665e86739ca501401f5a940",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › fraxtal"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xdb7a504cf869484dd6ac5faf925c8386cbf7573d",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › polygon-zkevm"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xdee94506570ca186bc1e3516fcf4fd719c312ccd",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › zircuit"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xe27dd9bf01b55ce6803c0d81386a04212c718b95",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › xdc-network"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xee85aefb15b9489563a6a29891ebe0750aa1a7ae",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › megaeth"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xf09afe78d3c7d359b334d7cb88995751f7ec5e13",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › bittensor",
-        "explorer › chainlink › bittensor-evm"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xf390830df829cf22c53c8840554b98eafc5dcbc2",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › milkomeda-cardano"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=0xf575731b78981b86d34321d875a3d25a48479be6",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › apechain"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=514910771af9ca656af840dff83e8264ecf986ca.factory.bridge.near",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › near-protocol"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=asset_registry%252F1000794",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › hydration"
-      ]
-    },
-    {
-      "url": "https://www.coingecko.com/en/search?query=ibc%2FD3327A763C23F01EC43D1F0DB3CEFEC390C362569B6FD191F40A5192F8960049",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › osmosis"
-      ]
-    },
-    {
-      "url": "https://www.cryptotimes.io/2026/10/29/tether-freezes-27m-usdt-across-35-tron-wallets-in-coordinated-blacklist/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › tron",
-        "research-snapshot.json › tron"
-      ]
-    },
-    {
-      "url": "https://www.einnews.com/pr_news/960168478/solana-foundation-joins-the-tsf-ecosystem-to-advance-market-participation-digital-capital-market-connectivity",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "research-snapshot.json › solana"
       ]
     },
     {
@@ -2488,166 +539,143 @@
       "status": 429,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › ether-fi"
+        "account › ether-fi › website"
       ]
     },
     {
-      "url": "https://www.fxstreet.com/amp/cryptocurrencies/news/monero-suffers-deepest-ever-blockchain-reorganization-invalidating-118-transactions-202509151314",
+      "url": "https://www.reddit.com/r/binance",
       "status": 403,
       "result": "blocked",
       "where": [
-        "pulse-reports.json › monero"
+        "account › bnb › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/base/pools/0x0b09f2f7b096016b797943807558fa38119edc8c",
+      "url": "https://www.reddit.com/r/Bitcoin/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › veil-token"
+        "account › bitcoin › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/eth/pools/0x213bc9633cb834926ae1728bf427b1c69ca9bc4c",
+      "url": "https://www.reddit.com/r/bitfinex/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › tacit-token"
+        "account › leo-token › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+      "url": "https://www.reddit.com/r/btc",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › super-inu",
-        "pulse-reports.json › super-inu"
+        "account › bitcoin-cash › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+      "url": "https://www.reddit.com/r/cardano",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › quantum-inu",
-        "pulse-reports.json › quantum-inu"
+        "account › cardano › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB",
+      "url": "https://www.reddit.com/r/Chainlink/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › fiona-the-hippo",
-        "pulse-reports.json › fiona-the-hippo"
+        "account › chainlink › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/EQp1nZgMJPkbvoYeCkrFpAUdhfzM65TvxtXdBc2BjGN5",
+      "url": "https://www.reddit.com/r/dogecoin/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › quantus"
+        "account › dogecoin › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "url": "https://www.reddit.com/r/ethereum",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › claudia",
-        "pulse-reports.json › claudia"
+        "account › ethereum › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "url": "https://www.reddit.com/r/litecoin/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › dogwifjob",
-        "pulse-reports.json › dogwifjob"
+        "account › litecoin › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+      "url": "https://www.reddit.com/r/monero",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › ni-hao-cat",
-        "pulse-reports.json › ni-hao-cat"
+        "account › monero › reddit"
       ]
     },
     {
-      "url": "https://www.geckoterminal.com/solana/pools/zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+      "url": "https://www.reddit.com/r/olympusdao/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › stonk"
+        "account › olympus › reddit"
       ]
     },
     {
-      "url": "https://www.itechguides.com/arkham-ceo-on-1-billion-of-u-s-government-bitcoin-moved-to-unknown-wallet/",
+      "url": "https://www.reddit.com/r/pancakeswap",
       "status": 403,
       "result": "blocked",
       "where": [
-        "research-snapshot.json › bitcoin"
+        "account › pancakeswap › reddit"
       ]
     },
     {
-      "url": "https://www.theblock.co/news/defi/2026-09-06-stonk-surges-250-to-140-million-market-cap-as-stonkfun-pulls-volume-to-raydium-and-jupiter-413621",
+      "url": "https://www.reddit.com/r/ripple",
       "status": 403,
       "result": "blocked",
       "where": [
-        "pulse-reports.json › stonk"
+        "account › xrp › reddit"
       ]
     },
     {
-      "url": "https://www.theblock.co/news/ecosystems/2026-04-25-litecoin-rewrites-three-hours-of-history-to-undo-its-first-major-privacy-layer-exploit-398892",
+      "url": "https://www.reddit.com/r/Sei_Network/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "pulse-reports.json › litecoin"
+        "account › sei › reddit"
       ]
     },
     {
-      "url": "https://www.theblock.co/news/ecosystems/2026-10-01-near-intents-halts-services-after-3-8-million-exploit-417404",
+      "url": "https://www.reddit.com/r/solana",
       "status": 403,
       "result": "blocked",
       "where": [
-        "pulse-reports.json › near-protocol"
+        "account › solana › reddit"
       ]
     },
     {
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707",
+      "url": "https://www.reddit.com/r/stellar",
       "status": 403,
       "result": "blocked",
       "where": [
-        "research-snapshot.json › solana"
+        "account › stellar › reddit"
       ]
     },
     {
-      "url": "https://www.theblock.co/news/markets/2026-02-25-leo-premium-may-hint-at-movement-on-hacked-bitfinex-btc-tied-to-30-of-us-strategic-bitcoin-reserve-analyst-says-391246",
+      "url": "https://www.reddit.com/r/Tronix",
       "status": 403,
       "result": "blocked",
       "where": [
-        "pulse-reports.json › bitcoin"
-      ]
-    },
-    {
-      "url": "https://www.theblock.co/news/regulation/2026-01-23-dogecoin-another-etf-wall-street-memecoin-appetite-remains-muted-386770",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › dogecoin"
-      ]
-    },
-    {
-      "url": "https://www.theblock.co/trackers/bitcoin-halving",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "pulse-reports.json › bitcoin",
-        "research-snapshot.json › bitcoin"
+        "account › tron › reddit"
       ]
     },
     {
@@ -2655,7 +683,7 @@
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › falcon-finance"
+        "account › falcon-finance › x"
       ]
     },
     {
@@ -2663,7 +691,7 @@
       "status": 403,
       "result": "blocked",
       "where": [
-        "market-snapshot.json › pancakeswap"
+        "account › pancakeswap › x"
       ]
     }
   ]

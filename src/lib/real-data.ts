@@ -154,7 +154,16 @@ function chainFor(slug: string): OnchainView | null {
   if (!a) return null;
   const note = a.note?.replace(/^Wallet-level data for (.+) isn't available from a free source yet\.$/, "On-chain data for $1 is coming soon.");
   if (!a.onchain) return note ? { ...emptyChain(note) } : null;
-  return { ...a.onchain, note };
+  // Guard against impossible shares in data collected before the collector checked them.
+  const valid = a.onchain.top10Share != null && a.onchain.top10Share > 0 && a.onchain.top10Share <= 1;
+  if (valid) return { ...a.onchain, note };
+  return {
+    ...a.onchain,
+    top10Share: null,
+    top10Basis: null,
+    alerts: a.onchain.alerts.filter((x) => !x.id.endsWith("-top10")),
+    note,
+  };
 }
 
 const emptyChain = (note: string): OnchainView => ({

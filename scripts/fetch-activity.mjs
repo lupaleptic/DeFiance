@@ -163,7 +163,11 @@ async function geckoterminal(p, token) {
     pool: pool ?? null,
     liquidityUsd: pools?.data ? pools.data.reduce((n, d) => n + (+d.attributes.reserve_in_usd || 0), 0) : null,
     holders: a?.holders?.count ?? null,
-    top10Share: a?.holders?.distribution_percentage?.top_10 ? +a.holders.distribution_percentage.top_10 / 100 : null,
+    // GeckoTerminal sometimes measures against the wrong supply (e.g. 1566%); an impossible share is dropped, not shown.
+    top10Share: (() => {
+      const v = a?.holders?.distribution_percentage?.top_10 ? +a.holders.distribution_percentage.top_10 / 100 : null;
+      return v != null && v > 0 && v <= 1 ? v : null;
+    })(),
     mintAuthority: a?.mint_authority ?? null,
     freezeAuthority: a?.freeze_authority ?? null,
     honeypot: a?.is_honeypot ?? null,
@@ -225,7 +229,8 @@ async function blockscout(base, address, priceUsd, cohort) {
     };
   });
   const people = holders.filter((h) => !h.isContract && h.label.kind !== "exchange");
-  const top10Share = supply ? people.slice(0, 10).reduce((n, h) => n + h.balance, 0) / supply : null;
+  const share = supply ? people.slice(0, 10).reduce((n, h) => n + h.balance, 0) / supply : null;
+  const top10Share = share != null && share > 0 && share <= 1 ? share : null;
 
   // Recent transfers: up to 20 pages (1,000 transfers) or 7 days, whichever comes first.
   const transfers = [];

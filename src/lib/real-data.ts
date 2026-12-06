@@ -170,6 +170,7 @@ interface RawResearch {
   roadmapNote: string;
   milestones: { title: string; promisedFor: string; status: MilestoneItem["status"]; deliveredOn: string; delays: number; note: string; source: string }[];
   alerts: { date: string; severity: "low" | "medium" | "high"; title: string; detail: string; source: string }[];
+  announcements?: { date: string; title: string; detail: string; channel: "x" | "project" | "telegram" | "github"; source: string }[];
 }
 const research = rawResearch as unknown as { projects: Record<string, RawResearch> };
 
@@ -236,7 +237,22 @@ function researchFeed(slug: string): FeedItem[] {
     auto: true,
     verification: unverified(host(a.source)),
   }));
-  return [...unlocks, ...events, ...milestones, ...alerts];
+  // Official announcements found by research, unless the collector already has the same post.
+  const known = new Set((activity.projects[slug]?.announcements ?? []).map((a) => a.sourceUrl));
+  const announcements: AnnouncementItem[] = (r.announcements ?? [])
+    .filter((a) => !known.has(a.source))
+    .map((a, i) => ({
+      type: "announcement",
+      id: `${slug}-rann-${i}`,
+      date: a.date,
+      title: a.title,
+      body: a.detail || undefined,
+      source: a.channel,
+      sourceUrl: a.source,
+      auto: true,
+      verification: unverified(host(a.source)),
+    }));
+  return [...unlocks, ...events, ...milestones, ...alerts, ...announcements];
 }
 
 function notesFor(slug: string): HappeningNotes | undefined {

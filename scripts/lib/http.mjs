@@ -14,7 +14,7 @@ const last = new Map();
  * @param {{ json?: boolean, gap?: number, tries?: number, headers?: Record<string,string> }} [opts]
  *   gap: minimum milliseconds between two calls to the same host.
  */
-export async function get(url, { json = true, gap = 0, tries = 4, headers = {} } = {}) {
+export async function get(url, { json = true, gap = 0, tries = 4, headers = {}, body = null, quiet = false } = {}) {
   const host = new URL(url).host;
   if (unreachable.has(host)) return null;
   for (let i = 0; i < tries; i++) {
@@ -24,7 +24,14 @@ export async function get(url, { json = true, gap = 0, tries = 4, headers = {} }
     let res;
     try {
       res = await fetch(url, {
-        headers: { "user-agent": UA, accept: json ? "application/json" : "text/html,application/xml", ...headers },
+        method: body ? "POST" : "GET",
+        headers: {
+          "user-agent": UA,
+          accept: json ? "application/json" : "text/html,application/xml",
+          ...(body ? { "content-type": "application/json" } : {}),
+          ...headers,
+        },
+        body: body ? JSON.stringify(body) : undefined,
         signal: AbortSignal.timeout(30_000),
       });
     } catch {
@@ -46,6 +53,7 @@ export async function get(url, { json = true, gap = 0, tries = 4, headers = {} }
       await sleep(10_000 * (i + 1));
       continue;
     }
+    if (!quiet) console.warn(`  ${host} answered ${res.status} for ${new URL(url).pathname.slice(0, 60)}`);
     return null;
   }
   return null;

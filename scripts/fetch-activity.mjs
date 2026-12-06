@@ -23,6 +23,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { decode, get, stripHtml, unreachable } from "./lib/http.mjs";
 
 const MARKET = new URL("../src/data/market-snapshot.json", import.meta.url);
+const RESEARCH = new URL("../src/data/research-snapshot.json", import.meta.url);
 const OUT = new URL("../src/data/activity-snapshot.json", import.meta.url);
 const HISTORY = new URL("../src/data/activity-history.json", import.meta.url);
 const GT = "https://api.geckoterminal.com/api/v2";
@@ -293,6 +294,82 @@ async function blockchair({ chain, decimals }, priceUsd) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Balances of publicly attributed wallets (from research)             */
+/* ------------------------------------------------------------------ */
+
+const rpc = (url, method, params) => get(url, { body: { jsonrpc: "2.0", id: 1, method, params }, gap: 400 });
+
+/** Balance in whole coins, or null. `token` is the project's contract on that chain, for token holdings. */
+async function balanceOf(chain, address, token) {
+  try {
+    switch (chain) {
+      case "bitcoin":
+      case "litecoin": {
+        const base = chain === "bitcoin" ? "https://mempool.space/api" : "https://litecoinspace.org/api";
+        const d = await get(`${base}/address/${address}`, { gap: 400 });
+        return d ? (d.chain_stats.funded_txo_sum - d.chain_stats.spent_txo_sum) / 1e8 : null;
+      }
+      case "dogecoin":
+      case "bitcoin-cash": {
+        const d = await get(`https://api.blockchair.com/${chain}/dashboards/address/${address}`, { gap: 2500 });
+        const a = d?.data?.[address]?.address ?? Object.values(d?.data ?? {})[0]?.address;
+        return a ? a.balance / 1e8 : null;
+      }
+      case "ethereum":
+      case "base":
+      case "arbitrum": {
+        const net = { ethereum: "eth", base: "base", arbitrum: "arbitrum" }[chain];
+        const bs = BLOCKSCOUT[net];
+        if (token) {
+          const list = await get(`${bs}/api/v2/addresses/${address}/token-balances`, { gap: 400 });
+          const hit = (list ?? []).find((x) => x.token?.address_hash?.toLowerCase() === token.toLowerCase() || x.token?.address?.toLowerCase() === token.toLowerCase());
+          return hit ? +hit.value / 10 ** (+hit.token.decimals || 18) : 0;
+        }
+        const a = await get(`${bs}/api/v2/addresses/${address}`, { gap: 400 });
+        return a?.coin_balance != null ? +a.coin_balance / 1e18 : null;
+      }
+      case "solana": {
+        if (token) {
+          const d = await rpc("https://api.mainnet-beta.solana.com", "getTokenAccountsByOwner", [address, { mint: token }, { encoding: "jsonParsed" }]);
+          return d?.result ? d.result.value.reduce((n, v) => n + (v.account.data.parsed.info.tokenAmount.uiAmount ?? 0), 0) : null;
+        }
+        const d = await rpc("https://api.mainnet-beta.solana.com", "getBalance", [address]);
+        return d?.result ? d.result.value / 1e9 : null;
+      }
+      case "xrp": {
+        const d = await get("https://xrplcluster.com/", { body: { method: "account_info", params: [{ account: address, ledger_index: "validated" }] }, gap: 400 });
+        return d?.result?.account_data ? +d.result.account_data.Balance / 1e6 : null;
+      }
+      case "tron": {
+        const d = await get(`https://api.trongrid.io/v1/accounts/${address}`, { gap: 400 });
+        const a = d?.data?.[0];
+        if (!a) return null;
+        if (token) return +(a.trc20?.find((t) => t[token])?.[token] ?? 0) / 1e18;
+        return a.balance / 1e6;
+      }
+      case "stellar": {
+        const d = await get(`https://horizon.stellar.org/accounts/${address}`, { gap: 400 });
+        const b = d?.balances?.find((x) => x.asset_type === "native");
+        return b ? +b.balance : null;
+      }
+      case "near": {
+        const d = await rpc("https://rpc.mainnet.near.org", "query", { request_type: "view_account", finality: "final", account_id: address });
+        return d?.result ? Number(BigInt(d.result.amount) / 10n ** 18n) / 1e6 : null;
+      }
+      case "cardano": {
+        const d = await get("https://api.koios.rest/api/v1/address_info", { body: { _addresses: [address] }, gap: 400 });
+        return d?.[0] ? +d[0].balance / 1e6 : null;
+      }
+      default:
+        return null;
+    }
+  } catch (error) {
+    console.warn(`  balance ${chain} ${short(address)} failed: ${error.message}`);
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Project updates: Telegram channel posts and GitHub releases          */
 /* ------------------------------------------------------------------ */
 
@@ -453,6 +530,7 @@ async function main() {
   const market = JSON.parse(await readFile(MARKET, "utf8"));
   const previous = JSON.parse(await readFile(OUT, "utf8").catch(() => '{"projects":{}}'));
   const history = JSON.parse(await readFile(HISTORY, "utf8").catch(() => "{}"));
+  const research = JSON.parse(await readFile(RESEARCH, "utf8").catch(() => '{"projects":{}}'));
   const now = new Date().toISOString();
   const today = now.slice(0, 10);
   const projects = {};
@@ -491,6 +569,18 @@ async function main() {
         balance: gt.developer.holdingPct != null && supply ? (gt.developer.holdingPct / 100) * supply : 0,
       });
     }
+    // Wallets publicly attributed by research: live balance from the chain itself.
+    if (use("wallets")) {
+      for (const w of research.projects?.[p.slug]?.wallets ?? []) {
+        if (wallets.some((x) => x.address.toLowerCase() === w.address.toLowerCase())) continue;
+        const contract = p.contracts.find((c) => c.chain === w.chain || (w.chain === "bnb" && c.chain === "bnb"))?.address ?? null;
+        const balance = await balanceOf(w.chain, w.address, contract);
+        if (balance === null) continue;
+        wallets.push({ label: { name: w.label, kind: w.kind }, address: w.address, chain: w.chain, balance, source: w.source });
+      }
+      wallets.sort((a, b) => (["team", "treasury", "vesting"].includes(b.label.kind) ? 1 : 0) - (["team", "treasury", "vesting"].includes(a.label.kind) ? 1 : 0));
+      wallets.splice(8);
+    }
     const hist = (history[p.slug] ??= {});
     hist[today] = Object.fromEntries(wallets.map((w) => [w.address, w.balance]));
     for (const d of Object.keys(hist)) if (Date.parse(today) - Date.parse(d) > 30 * DAY) delete hist[d];
@@ -515,7 +605,7 @@ async function main() {
 
     const holders = bs?.holders ?? gt?.holders ?? bc?.holders ?? null;
     const prevHolders = prev.onchain?.holders ?? null;
-    const hasChain = Boolean(gt || bs || bc);
+    const hasChain = Boolean(gt || bs || bc || tracked.length);
     const onchain = hasChain
       ? {
           asOf: now,

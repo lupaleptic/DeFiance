@@ -25,7 +25,7 @@ const SOURCE = { type: "string", description: "URL of the page this comes from" 
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["unlockStatus", "unlockNote", "unlocks", "events", "eventsNote", "roadmapNote", "milestones", "alerts"],
+  required: ["unlockStatus", "unlockNote", "unlocks", "events", "eventsNote", "roadmapNote", "milestones", "alerts", "announcements", "wallets"],
   properties: {
     unlockStatus: {
       type: "string",
@@ -85,6 +85,38 @@ const SCHEMA = {
         },
       },
     },
+    announcements: {
+      type: "array",
+      description: "Official announcements from the project itself in the last 60 days (blog, X account, governance forum, docs changelog). At most 5, newest first.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["date", "title", "detail", "channel", "source"],
+        properties: {
+          date: { type: "string", description: "YYYY-MM-DD" },
+          title: { type: "string", description: "The announcement in one plain sentence, under 120 characters" },
+          detail: { type: "string", description: "One more sentence of detail, or empty" },
+          channel: { type: "string", enum: ["x", "project", "telegram", "github"], description: "x = the project's X account, project = its website, blog or forum" },
+          source: SOURCE,
+        },
+      },
+    },
+    wallets: {
+      type: "array",
+      description: "Wallet addresses publicly attributed to this project or to major holders of its coin: team, foundation, treasury, vesting contracts, exchange cold wallets, government seizures. Only addresses written out in full on a page you found. At most 6.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["label", "kind", "chain", "address", "source"],
+        properties: {
+          label: { type: "string", description: "Who owns it, e.g. 'Ethereum Foundation', 'Binance cold wallet'" },
+          kind: { type: "string", enum: ["team", "treasury", "vesting", "exchange", "whale"] },
+          chain: { type: "string", enum: ["bitcoin", "ethereum", "solana", "xrp", "tron", "stellar", "near", "cardano", "litecoin", "dogecoin", "bitcoin-cash", "bnb", "base", "arbitrum", "other"] },
+          address: { type: "string", description: "The full address, exactly as published" },
+          source: SOURCE,
+        },
+      },
+    },
     alerts: {
       type: "array",
       description: "Warning signs from the last 90 days: exploits, outages, delistings, lawsuits or regulatory action, team departures, broken promises, large disputed transfers. At most 4. Empty if none.",
@@ -123,11 +155,11 @@ async function research(p, today) {
   const messages = [
     {
       role: "user",
-      content: `Today is ${today}.\n\nProject: ${p.name} (${p.ticker})\nCoinGecko id: ${p.coingeckoId ?? "none"}\nCategory: ${p.categories.slice(0, 3).join(", ")}\nDescription: ${p.description.slice(0, 400)}\nOfficial links:\n${links || "none"}\n${contracts ? `Contracts:\n${contracts}\n` : ""}\nFind its token unlock schedule, upcoming events, roadmap commitments and their outcome, and any warning signs from the last 90 days.`,
+      content: `Today is ${today}.\n\nProject: ${p.name} (${p.ticker})\nCoinGecko id: ${p.coingeckoId ?? "none"}\nCategory: ${p.categories.slice(0, 3).join(", ")}\nDescription: ${p.description.slice(0, 400)}\nOfficial links:\n${links || "none"}\n${contracts ? `Contracts:\n${contracts}\n` : ""}\nFind its token unlock schedule, upcoming events, roadmap commitments and their outcome, warning signs from the last 90 days, the project's own recent announcements, and publicly attributed wallet addresses.`,
     },
   ];
   const tools = [
-    { type: "web_search_20260318", name: "web_search", max_uses: 8 },
+    { type: "web_search_20260318", name: "web_search", max_uses: 10 },
     { name: "save_research", description: "Save the research findings for this project.", strict: true, input_schema: SCHEMA },
   ];
   let searches = 0;
@@ -173,6 +205,8 @@ function clean(d, today) {
     roadmapNote: d.roadmapNote ?? "",
     milestones: (d.milestones ?? []).filter((m) => isDate(m.promisedFor) && url(m.source)),
     alerts: (d.alerts ?? []).filter((a) => isDate(a.date) && t - Date.parse(a.date) <= 100 * 86_400_000 && url(a.source)),
+    announcements: (d.announcements ?? []).filter((a) => isDate(a.date) && t - Date.parse(a.date) <= 70 * 86_400_000 && url(a.source)),
+    wallets: (d.wallets ?? []).filter((w) => url(w.source) && w.chain !== "other" && /^[A-Za-z0-9:._-]{20,}$/.test(w.address)),
   };
 }
 
@@ -196,7 +230,7 @@ async function main() {
       total += searches;
       const r = out.projects[p.slug];
       console.log(
-        `  ${p.slug}: ${r.unlocks.length} unlocks (${r.unlockStatus}), ${r.events.length} events, ${r.milestones.length} milestones, ${r.alerts.length} alerts · ${searches} searches, ${usage?.input_tokens ?? "?"} in / ${usage?.output_tokens ?? "?"} out`,
+        `  ${p.slug}: ${r.unlocks.length} unlocks (${r.unlockStatus}), ${r.events.length} events, ${r.milestones.length} milestones, ${r.alerts.length} alerts, ${r.announcements.length} updates, ${r.wallets.length} wallets · ${searches} searches, ${usage?.input_tokens ?? "?"} in / ${usage?.output_tokens ?? "?"} out`,
       );
     } catch (error) {
       if (error instanceof Anthropic.AuthenticationError) throw error;

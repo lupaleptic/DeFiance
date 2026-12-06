@@ -4,6 +4,8 @@ Every address verified by real people. Every approval on the record.
 
 DeFiance is a community-verified DeFi and crypto aggregator. Contract addresses and official accounts are checked blind by independent members; Pulse Reports are weighted by each author's track record; listings and delistings go through Stewards and community validation.
 
+![Project page](docs/project-page-preview.png)
+
 ## Tiers
 
 1. **Securer** – verifies social channels and contract addresses (per chain).

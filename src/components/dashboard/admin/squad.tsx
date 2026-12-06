@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { defiantName } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
 import { Avatar, TIER_COLOR } from "../avatar";
+import { TeamEmblem } from "@/components/team-emblem";
 import { inviteMembers, lastActivity, outOfRange, renumberSquad, setSquad, SQUAD_RANGE, useDashboard, useMe, type Role, type TierLevel } from "../store";
 import { RankControl, RoleControl, STATUS_NAME, STATUS_STYLE, StatusAction, useMay } from "./controls";
 
@@ -191,7 +192,10 @@ export function SpecialSquad() {
                       <Link href={`/dashboard/admin/member?n=${m.number}`} className="flex items-center gap-3 hover:text-ink">
                         <Avatar id={m.avatar} tier={m.tier} size={32} label={`#${m.number}`} />
                         <span>
-                          <span className="block">{defiantName(m.number)}</span>
+                          <span className="block">
+                            {defiantName(m.number)}
+                            <TeamEmblem className="ml-1.5" />
+                          </span>
                           <span className="block text-[11px] text-faint">Profile & activity</span>
                         </span>
                       </Link>

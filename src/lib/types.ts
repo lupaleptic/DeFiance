@@ -13,6 +13,8 @@ export interface Member {
   handle: string;
   tier: Tier;
   reputation: number;
+  /** Belongs to the DeFiance team (Special Squad): shown with the team emblem. */
+  team?: boolean;
 }
 
 /**

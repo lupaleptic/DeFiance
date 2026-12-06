@@ -1,4 +1,5 @@
 import type { PulseSummary, ReportItem } from "@/lib/types";
+import { TeamEmblem } from "../team-emblem";
 import { shortDate } from "@/lib/format";
 
 const bands = ["8–10", "6–8", "4–6", "2–4", "0–2"];
@@ -92,6 +93,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-sm">
                 <span>
                   <span className="font-semibold">{r.author.handle}</span>
+                  {r.author.team && <TeamEmblem className="ml-1.5" />}
                   <span className="ml-2 text-xs text-muted">
                     Rank {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
                   </span>

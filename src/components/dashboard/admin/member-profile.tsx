@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { defiantName } from "@/lib/me";
 import { rankedTitle } from "@/lib/ranks";
 import { Avatar, useAvatars } from "../avatar";
+import { TeamEmblem } from "@/components/team-emblem";
 import { ROLE_NAMES, setSquad, useDashboard, type HistoryEntry } from "../store";
 import { RankControl, RoleControl, STATUS_NAME, STATUS_STYLE, StatusAction, useMay } from "./controls";
 
@@ -44,11 +45,18 @@ export function MemberProfile() {
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
       <div className="flex min-w-0 flex-col items-center border border-line bg-panel p-8 text-center xl:col-span-4">
         <Avatar id={m.avatar} tier={m.tier} size={128} label={`#${m.number}`} />
-        <div className="mt-6 text-2xl font-light uppercase tracking-wide">{defiantName(m.number)}</div>
+        <div className="mt-6 text-2xl font-light uppercase tracking-wide">
+          {defiantName(m.number)}
+          {m.squad && <TeamEmblem className="ml-2" />}
+        </div>
         <div className="mt-1 text-sm text-muted">
           {rankedTitle(m.tier)} · {ROLE_NAMES[m.role]}
         </div>
-        {m.squad && <div className="mt-3 rounded-full bg-[#c056ff]/15 px-3 py-1 text-xs text-[#d68cff]">Special Squad</div>}
+        {m.squad && (
+          <p className="mt-3 text-xs text-muted">
+            <TeamEmblem className="mr-1" /> Special Squad · belongs to the DeFiance team
+          </p>
+        )}
         <dl className="mt-8 w-full divide-y divide-line border-t border-line text-left text-sm">
           <Row label="Status">
             <span className={STATUS_STYLE[m.status]}>{STATUS_NAME[m.status]}</span>

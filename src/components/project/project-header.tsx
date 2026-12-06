@@ -1,4 +1,5 @@
 import type { Project } from "@/lib/types";
+import { TeamEmblem } from "../team-emblem";
 import { longDate, relativeDays, shortDate } from "@/lib/format";
 import { AccountIcon, accountNames } from "../icons";
 import { Chip } from "../ui";
@@ -54,6 +55,7 @@ export function ProjectHeader({ project }: { project: Project }) {
         <p className="mt-3 text-sm text-muted">
           {listing.status === "validating" ? "Proposed" : "Listed"} by{" "}
           <span className="font-semibold text-ink">{listing.listedBy.handle}</span>
+          {listing.listedBy.team && <TeamEmblem className="ml-1" />}
           <span className="text-faint"> (Rank {listing.listedBy.tier})</span> · {shortDate(listing.listedAt)} ·{" "}
           {listing.status === "validating" && listing.windowEndsAt ? (
             <>

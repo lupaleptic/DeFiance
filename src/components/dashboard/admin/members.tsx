@@ -6,6 +6,7 @@ import { CopyButton } from "@/components/project/copy-button";
 import { defiantName, ME } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
 import { Avatar, TIER_COLOR } from "../avatar";
+import { TeamEmblem } from "@/components/team-emblem";
 import {
   changeMember,
   inviteMember,
@@ -153,7 +154,10 @@ export function Members() {
                         <button type="button" onClick={() => setOpen(open === m.number ? null : m.number)} className="flex items-center gap-3 text-left">
                           <Avatar id={m.avatar} tier={m.tier} size={32} label={`#${m.number}`} />
                           <span>
-                            <span className="block">{defiantName(m.number)}</span>
+                            <span className="block">
+                              {defiantName(m.number)}
+                              {m.squad && <TeamEmblem className="ml-1.5" />}
+                            </span>
                             <span className="block text-[11px] text-faint">{self ? "You" : open === m.number ? "Hide history" : "History"}</span>
                           </span>
                         </button>
@@ -161,7 +165,7 @@ export function Members() {
                           <Link href={`/dashboard/admin/member?n=${m.number}`} className="text-muted hover:text-ink">
                             Profile
                           </Link>
-                          {m.squad && <span className="rounded-full bg-[#c056ff]/15 px-2 py-0.5 text-[#d68cff]">Special Squad</span>}
+                          {m.squad && <span className="text-[#d6b25e]">Special Squad</span>}
                         </div>
                       </td>
                       <td className="px-3 py-3">

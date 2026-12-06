@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TeamEmblem } from "@/components/team-emblem";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -32,6 +33,10 @@ export default function About() {
         <p className="mt-4 max-w-3xl text-lg font-light leading-relaxed text-muted">
           Everyone here is a DeFiant, shown only by number. No names. DeFiants are ranked: everyone starts at Rank 1 and moves up
           with a track record.
+        </p>
+        <p className="mt-4 max-w-3xl text-lg font-light leading-relaxed text-muted">
+          DeFiants who belong to the DeFiance team carry the team emblem <TeamEmblem /> next to their number, on everything they verify
+          or write.
         </p>
       </section>
       <section className="mt-16 grid gap-6 lg:grid-cols-3">

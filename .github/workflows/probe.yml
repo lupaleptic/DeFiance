@@ -3,6 +3,10 @@ name: Probe chain sources
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - scripts/probe-chains.mjs
+      - .github/workflows/probe.yml
 
 permissions:
   contents: read

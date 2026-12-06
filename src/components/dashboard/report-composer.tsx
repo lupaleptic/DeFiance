@@ -10,6 +10,9 @@ interface Option {
   ticker: string;
 }
 
+/** A report has to explain itself: one-line comments are not reports. */
+const MIN_BODY = 150;
+
 const BLANK = { project: "", score: 5, title: "", body: "", holdsToken: false };
 
 /** Rank 2+ DeFiants write Pulse Reports here. Drafts stay in this browser until accounts go live. */
@@ -18,7 +21,7 @@ export function ReportComposer({ projects }: { projects: Option[] }) {
   const [form, setForm] = useState({ ...BLANK, project: projects[0]?.slug ?? "" });
   const [editing, setEditing] = useState<string | null>(null);
   const name = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
-  const ready = form.project && form.title.trim().length >= 6 && form.body.trim().length >= 40;
+  const ready = form.project && form.title.trim().length >= 6 && form.body.trim().length >= MIN_BODY;
 
   const save = () => {
     if (!ready) return;
@@ -89,10 +92,10 @@ export function ReportComposer({ projects }: { projects: Option[] }) {
             value={form.body}
             onChange={(e) => setForm({ ...form, body: e.target.value })}
             rows={8}
-            placeholder="What you checked, what you found and where. Link your sources."
+            placeholder="A report, not a comment: what you looked at, what you found, and why it matters for the score you gave."
             className="resize-y rounded-md border border-line bg-bg px-3 py-2 text-sm leading-relaxed text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
           />
-          <span className="text-right text-[11px] text-faint">{form.body.trim().length < 40 ? `${40 - form.body.trim().length} more characters` : "Ready"}</span>
+          <span className="text-right text-[11px] text-faint">{form.body.trim().length < MIN_BODY ? `${MIN_BODY - form.body.trim().length} more characters` : "Ready"}</span>
         </label>
 
         <label className="mt-2 flex items-center gap-2 text-sm text-ink/80">

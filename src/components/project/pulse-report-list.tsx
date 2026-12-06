@@ -63,7 +63,7 @@ function Box({
 }) {
   return (
     <article
-      className={`flex min-w-0 flex-col border bg-panel p-5 sm:p-7 ${choice ? "border-[#e9c96f]/40" : "border-line"}`}
+      className={`flex w-full min-w-0 flex-col border bg-panel p-5 sm:p-7 ${choice ? "border-[#e9c96f]/40" : "border-line"}`}
     >
       <div
         className={`mb-5 inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-[11px] uppercase tracking-wide ${
@@ -104,7 +104,7 @@ function Box({
 
 function CommunityPick() {
   return (
-    <div className="flex min-w-0 flex-col border border-dashed border-line-strong bg-panel/60 p-5 sm:p-7">
+    <div className="flex w-full min-w-0 flex-col border border-dashed border-line-strong bg-panel/60 p-5 sm:p-7">
       <div className="mb-5 inline-flex items-center gap-1.5 self-start rounded-full bg-chip px-3 py-1 text-[11px] uppercase tracking-wide text-ink/80">
         Community pick
       </div>
@@ -186,15 +186,19 @@ export function PulseReportList({
   const shown = rest.slice(0, rows);
   const left = rest.length - shown.length;
 
+  // Rendered inside the Pulse grid: the two picks sit beside the summary box
+  // at the same height, and the full list spans the whole width below.
   return (
-    <div className="min-w-0 lg:col-span-8">
-      <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
+    <>
+      <div className="flex min-w-0 lg:col-span-4">
         <Box r={choice} ticker={ticker} label="DeFiance Choice" choice />
+      </div>
+      <div className="flex min-w-0 lg:col-span-4">
         <CommunityPick />
       </div>
 
       {rest.length > 0 && (
-        <div className="mt-6">
+        <div className="min-w-0 lg:col-span-12">
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -245,6 +249,6 @@ export function PulseReportList({
           )}
         </div>
       )}
-    </div>
+    </>
   );
 }

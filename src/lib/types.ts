@@ -203,9 +203,12 @@ export interface Topic {
   summary: string;
   listedBy: string;
   date: string;
-  views: number;
-  likes: number;
-  shares: number;
+  /** Engagement on DeFiance; missing for articles collected automatically. */
+  views?: number;
+  likes?: number;
+  shares?: number;
+  /** Link to the original article, for collected news. */
+  url?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -260,6 +263,31 @@ export interface OnchainActivity {
   alerts: OnchainAlert[];
   transfers: LargeTransfer[];
   wallets: TrackedWallet[];
+}
+
+/**
+ * On-chain section as shown on the page. Built from the demo's OnchainActivity
+ * or from the activity collector, where some numbers may be unknown (null).
+ */
+export interface OnchainView {
+  asOf: string;
+  /** "exchange": deposits to / withdrawals from labelled exchange wallets. "dex": tokens sold into / bought from DEX pools. */
+  flow: { kind: "exchange" | "dex"; inflow: number; outflow: number; days?: number | null; hours?: number | null } | null;
+  holders: number | null;
+  holdersChange7d: number | null;
+  top10Share: number | null;
+  top10Basis: string | null;
+  liquidityUsd: number | null;
+  liquidityChange7d: number | null;
+  alerts: OnchainAlert[];
+  transfers: LargeTransfer[];
+  transferKind: "transfers" | "trades" | null;
+  /** Minimum USD value of a transfer or trade to be listed. */
+  threshold: number | null;
+  wallets: (TrackedWallet & { since?: string | null })[];
+  sources: string[];
+  /** Why wallet-level data is missing, when it is. */
+  note?: string | null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -362,6 +390,8 @@ export interface SentimentInfo {
     news?: RatedText | null;
   };
   collectedAt: string;
+  /** Score from the previous collection day, to show the trend. */
+  previousScore?: number | null;
   /** Sources that could not be reached during this run. */
   unreachable: string[];
 }
@@ -395,6 +425,10 @@ export interface Project {
   feed: FeedItem[];
   /** Missing until on-chain monitors cover the project. */
   onchain?: OnchainActivity;
+  /** Collected on-chain data for real projects. */
+  chain?: OnchainView | null;
+  /** DEXTools chart for the main pool (small projects and new tokens). */
+  dextools?: string | null;
   topics: Topic[];
 
   /* Real-data fields */

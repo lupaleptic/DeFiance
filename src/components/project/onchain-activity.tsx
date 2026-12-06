@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { DexInfo, OnchainActivity, WalletLabel } from "@/lib/types";
+import type { OnchainActivity, OnchainView, WalletLabel } from "@/lib/types";
 import { chainInfo, compact, grouped, shortAddress, shortDate, timeUTC } from "@/lib/format";
 
 /* Everything here comes from chain data, not from people. */
@@ -44,38 +44,54 @@ const severityCls = { high: "text-down", medium: "text-down", low: "text-warn" }
 
 const Dash = () => <span className="text-line-strong">–</span>;
 
-/**
- * Same tiles for every project. Without on-chain monitoring, holders, top-10
- * share and liquidity come from DEX data when we have it; the rest shows a dash.
- */
-export function OnchainActivitySection({
-  data,
-  dex,
-  ticker,
-}: {
-  data?: OnchainActivity | null;
-  dex?: DexInfo | null;
-  ticker: string;
-}) {
-  const monitored = Boolean(data);
-  const inflow = data?.exchangeInflow7d ?? 0;
-  const outflow = data?.exchangeOutflow7d ?? 0;
-  const net = inflow - outflow;
-  const flowMax = Math.max(inflow, outflow, 1);
-  const holders = data?.holders ?? dex?.holders ?? null;
-  const top10 = data?.top10Share ?? dex?.top10Share ?? null;
-  const liquidity = data?.liquidityUsd ?? dex?.liquidityUsd ?? null;
+/** The demo project's data in the shape the section shows. */
+export function demoView(d: OnchainActivity): OnchainView {
+  return {
+    asOf: d.asOf,
+    flow: { kind: "exchange", inflow: d.exchangeInflow7d, outflow: d.exchangeOutflow7d, days: 7 },
+    holders: d.holders,
+    holdersChange7d: d.holdersChange7d,
+    top10Share: d.top10Share,
+    top10Basis: "excluding contracts",
+    liquidityUsd: d.liquidityUsd,
+    liquidityChange7d: d.liquidityChange7d,
+    alerts: d.alerts,
+    transfers: d.transfers,
+    transferKind: "transfers",
+    threshold: 500_000,
+    wallets: d.wallets,
+    sources: [],
+  };
+}
+
+const notYet = "On-chain monitors don’t cover this token yet.";
+
+/** Same tiles for every project; unknown numbers show a dash. */
+export function OnchainActivitySection({ data, ticker }: { data?: OnchainView | null; ticker: string }) {
+  const flow = data?.flow ?? null;
+  const net = flow ? flow.inflow - flow.outflow : 0;
+  const flowMax = flow ? Math.max(flow.inflow, flow.outflow, 1) : 1;
+  const dexFlow = flow?.kind === "dex";
+  const window = !flow
+    ? "Last 7 days"
+    : dexFlow
+      ? `DEX trades · last ${flow.hours ?? 24}h`
+      : flow.days && flow.days < 6.5
+        ? `Last ${Math.max(1, Math.round((flow.days ?? 0) * 24))}h`
+        : "Last 7 days";
   const alerts = data?.alerts ?? [];
   const transfers = data?.transfers ?? [];
   const wallets = data?.wallets ?? [];
-  const notYet = "On-chain monitors don\u2019t cover this token yet.";
+  const monitored = Boolean(data && (data.holders !== null || data.flow || data.transfers.length || data.wallets.length));
+  const empty = data?.note ?? notYet;
+  const trades = data?.transferKind === "trades";
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Exchange flows */}
-      <Tile title="Exchange flows" meta="Last 7 days" className="lg:col-span-4">
-        <div className={`text-[clamp(2.75rem,4.6vw,4rem)] font-light leading-none tracking-tight ${!monitored ? "" : net > 0 ? "text-down" : "text-up"}`}>
-          {monitored ? (
+      <Tile title="Exchange flows" meta={window} className="lg:col-span-4">
+        <div className={`text-[clamp(2.75rem,4.6vw,4rem)] font-light leading-none tracking-tight ${!flow ? "" : net > 0 ? "text-down" : "text-up"}`}>
+          {flow ? (
             <>
               {net > 0 ? "+" : "−"}
               {compact(Math.abs(net))}
@@ -86,23 +102,29 @@ export function OnchainActivitySection({
           <span className="ml-2 text-xl text-ink">{ticker}</span>
         </div>
         <p className="mt-2 text-sm text-muted">
-          {!monitored
-            ? notYet
-            : net > 0
-              ? "Net into exchanges: more tokens available to sell."
-              : "Net out of exchanges: tokens moving to self-custody."}
+          {!flow
+            ? data?.note ?? "Exchange wallets for this token aren’t labelled yet."
+            : dexFlow
+              ? net > 0
+                ? "Net selling into DEX pools."
+                : "Net buying from DEX pools."
+              : net > 0
+                ? "Net into exchanges: more tokens available to sell."
+                : "Net out of exchanges: tokens moving to self-custody."}
         </p>
         <div className="mt-8 space-y-3 text-xs">
-          {[
-            ["Into exchanges", inflow, "bg-down"],
-            ["Out of exchanges", outflow, "bg-up"],
-          ].map(([label, n, cls]) => (
-            <div key={label as string} className="grid grid-cols-[110px_minmax(0,1fr)_48px] items-center gap-3">
+          {(
+            [
+              [dexFlow ? "Sold into pools" : "Into exchanges", flow?.inflow ?? 0, "bg-down"],
+              [dexFlow ? "Bought from pools" : "Out of exchanges", flow?.outflow ?? 0, "bg-up"],
+            ] as const
+          ).map(([label, n, cls]) => (
+            <div key={label} className="grid grid-cols-[110px_minmax(0,1fr)_48px] items-center gap-3">
               <span className="text-muted">{label}</span>
               <span className="h-1.5 bg-line">
-                <span className={`block h-full ${cls}`} style={{ width: `${((n as number) / flowMax) * 100}%` }} />
+                <span className={`block h-full ${cls}`} style={{ width: `${(n / flowMax) * 100}%` }} />
               </span>
-              <span className="text-right">{monitored ? compact(n as number) : "–"}</span>
+              <span className="text-right">{flow ? compact(n) : "–"}</span>
             </div>
           ))}
         </div>
@@ -111,36 +133,34 @@ export function OnchainActivitySection({
       {/* Key numbers */}
       <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-8">
         <Tile title="Holders">
-          <div className="text-[clamp(2.25rem,3.6vw,3rem)] font-light leading-none">{holders !== null ? grouped(holders) : <Dash />}</div>
+          <div className="text-[clamp(2.25rem,3.6vw,3rem)] font-light leading-none">{data?.holders != null ? grouped(data.holders) : <Dash />}</div>
           <div className="mt-2 text-sm">
-            {data ? (
+            {data?.holdersChange7d != null ? (
               <>
                 <Pct n={data.holdersChange7d} /> <span className="text-muted">7d</span>
               </>
             ) : (
-              <span className="text-muted">{holders !== null ? "from GeckoTerminal" : "not tracked yet"}</span>
+              <span className="text-muted">{data?.holders != null ? "change shown after a week of tracking" : "not tracked yet"}</span>
             )}
           </div>
         </Tile>
         <Tile title="Top 10 wallets">
-          <div className={`text-[clamp(2.25rem,3.6vw,3rem)] font-light leading-none ${top10 !== null && top10 > 0.5 ? "text-warn" : ""}`}>
-            {top10 !== null ? `${Math.round(top10 * 100)}%` : <Dash />}
+          <div className={`text-[clamp(2.25rem,3.6vw,3rem)] font-light leading-none ${data?.top10Share != null && data.top10Share > 0.5 ? "text-warn" : ""}`}>
+            {data?.top10Share != null ? `${Math.round(data.top10Share * 100)}%` : <Dash />}
           </div>
-          <div className="mt-2 text-sm text-muted">
-            {data ? "of supply, excluding contracts" : top10 !== null ? "of supply, pools and contracts included" : "not tracked yet"}
-          </div>
+          <div className="mt-2 text-sm text-muted">{data?.top10Share != null ? `of supply, ${data.top10Basis ?? "excluding contracts"}` : "not tracked yet"}</div>
         </Tile>
         <Tile title="DEX liquidity">
           <div className="text-[clamp(2.25rem,3.6vw,3rem)] font-light leading-none">
-            {liquidity !== null ? `$${compact(liquidity)}` : <Dash />}
+            {data?.liquidityUsd != null ? `$${compact(data.liquidityUsd)}` : <Dash />}
           </div>
           <div className="mt-2 text-sm">
-            {data ? (
+            {data?.liquidityChange7d != null ? (
               <>
-                <Pct n={data.liquidityChange7d} /> <span className="text-muted">7d</span>
+                <Pct n={data.liquidityChange7d} /> <span className="text-muted">since last check</span>
               </>
             ) : (
-              <span className="text-muted">{liquidity !== null ? "main pool, from GeckoTerminal" : "not tracked yet"}</span>
+              <span className="text-muted">{data?.liquidityUsd != null ? "across all pools" : "no DEX pools tracked"}</span>
             )}
           </div>
         </Tile>
@@ -152,7 +172,7 @@ export function OnchainActivitySection({
             !monitored ? (
               <span>Not monitored yet</span>
             ) : alerts.length ? (
-              <span className="text-down">{alerts.length} this week</span>
+              <span className="text-down">{alerts.length} active</span>
             ) : (
               <span className="text-up">All clear</span>
             )
@@ -160,7 +180,7 @@ export function OnchainActivitySection({
           className="sm:col-span-3"
         >
           {alerts.length === 0 ? (
-            <p className="text-sm text-muted">{monitored ? "No unusual wallet, liquidity or contract activity detected." : notYet}</p>
+            <p className="text-sm text-muted">{monitored ? "No unusual wallet, liquidity or contract activity detected." : empty}</p>
           ) : (
             <ul className="grid gap-6 md:grid-cols-3">
               {alerts.map((a) => (
@@ -181,9 +201,13 @@ export function OnchainActivitySection({
       </div>
 
       {/* Large transfers */}
-      <Tile title="Large transfers" meta={monitored ? `Over $500K · ${transfers.length} this week` : "Over $500K"} className="lg:col-span-8">
+      <Tile
+        title={trades ? "Large trades" : "Large transfers"}
+        meta={data?.threshold ? `Over $${compact(data.threshold)} · ${transfers.length} this week` : transfers.length ? `${transfers.length} this week` : undefined}
+        className="lg:col-span-8"
+      >
         {transfers.length === 0 ? (
-          <p className="text-sm text-muted">{monitored ? "No large transfers this week." : notYet}</p>
+          <p className="text-sm text-muted">{monitored ? "No large transfers this week." : empty}</p>
         ) : (
           <ul className="divide-y divide-line">
             {transfers.map((t) => (
@@ -203,7 +227,7 @@ export function OnchainActivitySection({
                   {compact(t.amount)} <span className="text-muted">· ${compact(t.usd)}</span>
                 </span>
                 <a
-                  href={`${chainInfo(t.chain).explorer(t.txHash).replace(/\/(address|account)\//, "/tx/")}`}
+                  href={txUrl(t.chain, t.txHash)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="row-start-1 whitespace-nowrap text-right font-mono text-xs text-faint hover:text-ink md:row-auto"
@@ -217,9 +241,9 @@ export function OnchainActivitySection({
       </Tile>
 
       {/* Tracked wallets */}
-      <Tile title="Tracked wallets" meta="Team, treasury & vesting" className="lg:col-span-4">
+      <Tile title="Tracked wallets" meta="Team, treasury, exchanges & whales" className="lg:col-span-4">
         {wallets.length === 0 ? (
-          <p className="text-sm text-muted">No team or treasury wallets identified yet.</p>
+          <p className="text-sm text-muted">{monitored ? "No team or treasury wallets identified yet." : empty}</p>
         ) : (
           <ul className="space-y-5">
             {wallets.map((w) => (
@@ -228,17 +252,28 @@ export function OnchainActivitySection({
                   <div className="text-sm">
                     <Wallet w={w.label} />
                   </div>
-                  <div className="font-mono text-xs text-faint">
+                  <a
+                    href={chainInfo(w.chain).explorer(w.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-faint hover:text-ink"
+                  >
                     {chainInfo(w.chain).name} · {shortAddress(w.address)}
-                  </div>
+                  </a>
                 </div>
                 <div className="shrink-0 text-right text-sm">
                   <div>
                     {compact(w.balance)} <span className="text-muted">{ticker}</span>
                   </div>
                   <div className="text-xs text-muted">
-                    {w.change7d > 0 ? "+" : ""}
-                    {w.change7d.toFixed(1)}% 7d
+                    {w.since === null ? (
+                      "tracking from today"
+                    ) : (
+                      <>
+                        {w.change7d > 0 ? "+" : ""}
+                        {w.change7d.toFixed(1)}% 7d
+                      </>
+                    )}
                   </div>
                 </div>
               </li>
@@ -248,4 +283,19 @@ export function OnchainActivitySection({
       </Tile>
     </div>
   );
+}
+
+/** Transaction link on the chain's explorer (Bitcoin-style coins included). */
+function txUrl(chain: string, hash: string) {
+  const utxo: Record<string, string> = {
+    bitcoin: "https://mempool.space/tx/",
+    litecoin: "https://blockchair.com/litecoin/transaction/",
+    "bitcoin-cash": "https://blockchair.com/bitcoin-cash/transaction/",
+    dogecoin: "https://blockchair.com/dogecoin/transaction/",
+    zcash: "https://blockchair.com/zcash/transaction/",
+  };
+  if (utxo[chain]) return utxo[chain] + hash;
+  if (chain === "solana") return `https://solscan.io/tx/${hash}`;
+  if (chain === "tron") return `https://tronscan.org/#/transaction/${hash}`;
+  return chainInfo(chain).explorer(hash).replace(/\/(address|account|token)\//, "/tx/");
 }

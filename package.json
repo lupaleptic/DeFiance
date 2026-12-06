@@ -9,7 +9,8 @@
     "data:fetch": "node scripts/fetch-market-data.mjs",
     "data:sentiment": "node scripts/fetch-sentiment.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "data:activity": "node scripts/fetch-activity.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

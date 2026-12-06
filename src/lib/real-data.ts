@@ -3,14 +3,22 @@
  *
  * Everything here comes from public market data. Contract addresses and
  * official accounts are marked unverified (0 confirmations, with their
- * source) until DeFiance members confirm them. No reviews, alerts or
- * announcements are invented for real projects: those sections stay empty
- * until members or the collectors fill them.
+ * source) until DeFiance members confirm them. Announcements, incidents,
+ * news and on-chain data come from scripts/fetch-activity.mjs and are marked
+ * as collected automatically. Nothing is invented: Pulse Reports and
+ * roadmaps come from members only.
  */
 import raw from "@/data/market-snapshot.json";
 import rawSentiment from "@/data/sentiment-snapshot.json";
+import rawActivity from "@/data/activity-snapshot.json";
+import rawSentimentHistory from "@/data/sentiment-history.json";
 import type {
   AccountKind,
+  AlertItem,
+  AnnouncementItem,
+  FeedItem,
+  OnchainView,
+  Topic,
   AllTimeHigh,
   Cohort,
   DexInfo,
@@ -56,10 +64,96 @@ const sentimentSnapshot = rawSentiment as unknown as {
   projects: Record<string, Omit<SentimentInfo, "unreachable">>;
 };
 
+const sentimentHistory = rawSentimentHistory as unknown as Record<string, { date: string; score: number | null }[]>;
+
 function sentimentFor(slug: string): SentimentInfo | null {
   const s = sentimentSnapshot.projects[slug];
-  return s ? { ...s, unreachable: sentimentSnapshot.unreachable } : null;
+  if (!s) return null;
+  const day = sentimentSnapshot.collectedAt.slice(0, 10);
+  const previous = (sentimentHistory[slug] ?? []).filter((r) => r.date < day && r.score !== null).pop();
+  return { ...s, previousScore: previous?.score ?? null, unreachable: sentimentSnapshot.unreachable };
 }
+
+interface RawActivity {
+  onchain: Omit<OnchainView, "note"> | null;
+  note: string | null;
+  announcements: { id: string; date: string; title: string; body: string; source: "telegram" | "github"; sourceUrl: string }[];
+  topics: { title: string; source: string; url: string; date: string }[];
+  hacks: { date: string; name: string; amount: number | null; technique: string; returned: number | null; url: string }[];
+  dextools: string | null;
+}
+const activity = rawActivity as unknown as { collectedAt: string; projects: Record<string, RawActivity> };
+export const activityMeta = { collectedAt: activity.collectedAt };
+
+const usd = (n: number) =>
+  n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+
+/** Announcements, security incidents: collected automatically, not yet confirmed by members. */
+function feedFor(slug: string): FeedItem[] {
+  const a = activity.projects[slug];
+  if (!a) return [];
+  const announcements: AnnouncementItem[] = a.announcements.map((x) => ({
+    type: "announcement",
+    id: x.id,
+    date: x.date,
+    title: x.title,
+    body: x.body || undefined,
+    source: x.source,
+    sourceUrl: x.sourceUrl,
+    auto: true,
+    verification: unverified(x.source === "github" ? "GitHub" : "the official Telegram channel"),
+  }));
+  const hacks: AlertItem[] = a.hacks.map((h, i) => ({
+    type: "alert",
+    id: `${slug}-hack-${i}`,
+    date: h.date,
+    title: `${h.name}: ${h.amount ? `${usd(h.amount)} lost to an exploit` : "security incident"}`,
+    body: `${h.technique}.${h.returned ? ` ${usd(h.returned)} returned.` : ""} Recorded by DefiLlama.`,
+    severity: Date.now() - Date.parse(h.date) < 365 * 86_400_000 ? "high" : "medium",
+    source: "defiance",
+    sourceUrl: h.url,
+    auto: true,
+    verification: unverified("DefiLlama"),
+  }));
+  return [...announcements, ...hacks];
+}
+
+function topicsFor(slug: string): Topic[] {
+  return (activity.projects[slug]?.topics ?? []).map((t, i) => ({
+    id: `${slug}-news-${i}`,
+    category: t.source,
+    title: t.title,
+    summary: "",
+    listedBy: "Google News",
+    date: t.date,
+    url: t.url,
+  }));
+}
+
+function chainFor(slug: string): OnchainView | null {
+  const a = activity.projects[slug];
+  if (!a) return null;
+  if (!a.onchain) return a.note ? { ...emptyChain(a.note) } : null;
+  return { ...a.onchain, note: a.note };
+}
+
+const emptyChain = (note: string): OnchainView => ({
+  asOf: activity.collectedAt,
+  flow: null,
+  holders: null,
+  holdersChange7d: null,
+  top10Share: null,
+  top10Basis: null,
+  liquidityUsd: null,
+  liquidityChange7d: null,
+  alerts: [],
+  transfers: [],
+  transferKind: null,
+  threshold: null,
+  wallets: [],
+  sources: [],
+  note,
+});
 
 export const sentimentMeta = { collectedAt: sentimentSnapshot.collectedAt, unreachable: sentimentSnapshot.unreachable };
 
@@ -109,8 +203,10 @@ function toProject(p: RawProject): Project {
       .map((a) => ({ ...a, verification: unverified(source) })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
-    feed: [],
-    topics: [],
+    feed: feedFor(p.slug),
+    topics: topicsFor(p.slug),
+    chain: chainFor(p.slug),
+    dextools: activity.projects[p.slug]?.dextools ?? null,
     cohort: p.cohort,
     rank: p.rank,
     categories: p.categories,

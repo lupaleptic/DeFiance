@@ -8,7 +8,7 @@ import { MarketCard, PulseScoreCard, SocialPresenceCard } from "@/components/pro
 import { PriceChart } from "@/components/project/price-chart";
 import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
-import { OnchainActivitySection } from "@/components/project/onchain-activity";
+import { OnchainActivitySection, demoView } from "@/components/project/onchain-activity";
 import { Announcements } from "@/components/project/announcements";
 import { MarketStructure } from "@/components/project/market-structure";
 import { SentimentCard } from "@/components/project/sentiment-card";
@@ -86,7 +86,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </section>
 
       <section className="mt-20">
-        <SectionTitle>Price performance</SectionTitle>
+        <SectionTitle
+          action={
+            project.dextools ? (
+              <a href={project.dextools} target="_blank" rel="noopener noreferrer" className={buttonCls}>
+                DEXTools chart ↗
+              </a>
+            ) : undefined
+          }
+        >
+          Price performance
+        </SectionTitle>
         <PriceChart prices={project.prices} asOf={project.asOf} />
       </section>
 
@@ -102,7 +112,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <section className="mt-20">
         <SectionTitle id="onchain">On-chain activity</SectionTitle>
-        <OnchainActivitySection data={project.onchain} dex={project.dex} ticker={project.ticker} />
+        <OnchainActivitySection data={project.chain ?? (project.onchain ? demoView(project.onchain) : null)} ticker={project.ticker} />
       </section>
 
       <section className="mt-20">

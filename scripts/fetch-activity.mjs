@@ -1,0 +1,570 @@
+#!/usr/bin/env node
+/**
+ * Project activity for every listed project: on-chain data, tracked wallets,
+ * project updates, security incidents and news.
+ *
+ *   npm run data:activity
+ *
+ * Sources (each optional; anything unreachable is skipped and reported):
+ *   GeckoTerminal – main DEX pool, holders, top-10 share, developer wallet,
+ *                   mint / freeze authority, honeypot flag, large trades
+ *   Blockscout    – EVM tokens (Ethereum, Base, Arbitrum, Optimism): named
+ *                   top holders, verified contract, transfers, exchange flows
+ *   Blockchair    – Bitcoin-style coins: holders and the largest transfers
+ *   Telegram      – posts in the project's official channel (announcements)
+ *   GitHub        – releases of the project's most active repositories
+ *   DefiLlama     – recorded hacks and exploits
+ *   Google News   – recent articles about the project (linked topics)
+ *
+ * Writes src/data/activity-snapshot.json and keeps wallet balances per day in
+ * src/data/activity-history.json to measure 7-day changes.
+ */
+import { readFile, writeFile } from "node:fs/promises";
+import { decode, get, stripHtml, unreachable } from "./lib/http.mjs";
+
+const MARKET = new URL("../src/data/market-snapshot.json", import.meta.url);
+const OUT = new URL("../src/data/activity-snapshot.json", import.meta.url);
+const HISTORY = new URL("../src/data/activity-history.json", import.meta.url);
+const GT = "https://api.geckoterminal.com/api/v2";
+const GT_GAP = 2200; // free plan: 30 calls a minute
+const DAY = 86_400_000;
+const ONLY = process.env.ONLY?.split(",") ?? null; // e.g. ONLY=geckoterminal,hacks
+
+const use = (source) => !ONLY || ONLY.includes(source);
+
+/* ------------------------------------------------------------------ */
+/* Chains                                                              */
+/* ------------------------------------------------------------------ */
+
+/** Our chain keys (from CoinGecko) → GeckoTerminal networks. */
+const GT_NET = {
+  ethereum: "eth",
+  bnb: "bsc",
+  "binance-smart-chain": "bsc",
+  base: "base",
+  arbitrum: "arbitrum",
+  "arbitrum-one": "arbitrum",
+  optimism: "optimism",
+  "optimistic-ethereum": "optimism",
+  solana: "solana",
+  tron: "tron",
+  "polygon-pos": "polygon_pos",
+  avalanche: "avax",
+  hyperliquid: "hyperevm",
+  hyperevm: "hyperevm",
+  sui: "sui-network",
+  ton: "ton",
+  berachain: "berachain",
+};
+/** GeckoTerminal network → DEXTools chain slug. */
+const DEXTOOLS = {
+  eth: "ether",
+  bsc: "bnb",
+  base: "base",
+  arbitrum: "arbitrum",
+  optimism: "optimism",
+  solana: "solana",
+  tron: "tron",
+  polygon_pos: "polygon",
+  avax: "avalanche",
+  ton: "ton",
+  "sui-network": "sui",
+  berachain: "berachain",
+  hyperevm: "hyperevm",
+};
+/** GeckoTerminal network → Blockscout instance. */
+const BLOCKSCOUT = {
+  eth: "https://eth.blockscout.com",
+  base: "https://base.blockscout.com",
+  arbitrum: "https://arbitrum.blockscout.com",
+  optimism: "https://optimism.blockscout.com",
+};
+/** Native coins Blockchair covers. */
+const BLOCKCHAIR = {
+  bitcoin: { chain: "bitcoin", decimals: 8 },
+  litecoin: { chain: "litecoin", decimals: 8 },
+  "bitcoin-cash": { chain: "bitcoin-cash", decimals: 8 },
+  dogecoin: { chain: "dogecoin", decimals: 8 },
+  zcash: { chain: "zcash", decimals: 8 },
+};
+/** Coins whose listed contract is a legacy or bridged copy, not the coin itself. */
+const NO_TOKEN = new Set(["bnb"]);
+/** Chains where wallet-level data is not available by design or from free sources. */
+const NATIVE_NOTE = {
+  monero: "Monero hides balances and transfers by design, so there is no wallet data to track.",
+};
+
+/* ------------------------------------------------------------------ */
+/* Wallet labels                                                       */
+/* ------------------------------------------------------------------ */
+
+const EXCHANGE = /binance|coinbase|kraken|okx|okex|bybit|bitfinex|kucoin|gate\.io|gateio|\bgate\b|htx|huobi|crypto\.com|upbit|bitget|mexc|gemini|robinhood|bitstamp|bithumb|poloniex|whitebit|bitvavo|bingx|lbank|deribit/i;
+const DEX = /uniswap|pancake|sushi|curve|balancer|aerodrome|velodrome|raydium|orca|meteora|pool|pair|router|1inch|0x: exchange|camelot|trader joe|maverick|fluid|aggregat/i;
+const TREASURY = /treasury|multisig|gnosis safe|\bsafe\b|\bdao\b|reserve/i;
+const VESTING = /vesting|vest\b|lock|timelock|unlock/i;
+const TEAM = /team|foundation|deployer|founder|labs|developer|ecosystem fund/i;
+
+function labelOf(name, isContract) {
+  if (name) {
+    if (EXCHANGE.test(name)) return { name, kind: "exchange" };
+    if (VESTING.test(name)) return { name, kind: "vesting" };
+    if (TREASURY.test(name)) return { name, kind: "treasury" };
+    if (TEAM.test(name)) return { name, kind: "team" };
+    if (DEX.test(name)) return { name, kind: "dex" };
+    return { name, kind: isContract ? "unknown" : "whale" };
+  }
+  return null;
+}
+const short = (a) => (a.length > 12 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a);
+
+/* ------------------------------------------------------------------ */
+/* GeckoTerminal: DEX pool, holders, developer wallet, large trades    */
+/* ------------------------------------------------------------------ */
+
+function mainToken(p) {
+  if (p.dex) {
+    const network = GT_NET[p.dex.network] ?? p.dex.network;
+    const c = p.contracts.find((x) => GT_NET[x.chain] === network) ?? p.contracts[0];
+    return c ? { network, address: c.address, chain: c.chain } : null;
+  }
+  for (const c of p.contracts) if (GT_NET[c.chain]) return { network: GT_NET[c.chain], address: c.address, chain: c.chain };
+  return null;
+}
+
+async function geckoterminal(p, token) {
+  const [pools, info] = [
+    await get(`${GT}/networks/${token.network}/tokens/${token.address}/pools?page=1`, { gap: GT_GAP }),
+    await get(`${GT}/networks/${token.network}/tokens/${token.address}/info`, { gap: GT_GAP }),
+  ];
+  const pool = pools?.data
+    ?.map((d) => ({
+      address: d.attributes.address,
+      name: d.attributes.name,
+      dex: d.relationships?.dex?.data?.id ?? null,
+      liquidity: +d.attributes.reserve_in_usd || 0,
+      volume24h: +d.attributes.volume_usd?.h24 || 0,
+      buys: d.attributes.transactions?.h24?.buys ?? 0,
+      sells: d.attributes.transactions?.h24?.sells ?? 0,
+    }))
+    .sort((a, b) => b.liquidity - a.liquidity)[0];
+  const a = info?.data?.attributes;
+  const out = {
+    pool: pool ?? null,
+    liquidityUsd: pools?.data ? pools.data.reduce((n, d) => n + (+d.attributes.reserve_in_usd || 0), 0) : null,
+    holders: a?.holders?.count ?? null,
+    top10Share: a?.holders?.distribution_percentage?.top_10 ? +a.holders.distribution_percentage.top_10 / 100 : null,
+    mintAuthority: a?.mint_authority ?? null,
+    freezeAuthority: a?.freeze_authority ?? null,
+    honeypot: a?.is_honeypot ?? null,
+    developer: a?.developer_address
+      ? { address: a.developer_address, holdingPct: a.developer_holding_percentage != null ? +a.developer_holding_percentage : null }
+      : null,
+    trades: [],
+    tradeWindowHours: null,
+  };
+  if (!pool) return out;
+
+  // Large trades in the main pool: the threshold scales with the pool so small tokens show something.
+  const threshold = p.cohort === "top" ? 100_000 : p.cohort === "mid" ? 10_000 : Math.max(2_000, Math.min(25_000, pool.liquidity * 0.01));
+  const all = await get(`${GT}/networks/${token.network}/pools/${pool.address}/trades`, { gap: GT_GAP });
+  const trades = (all?.data ?? []).map((t) => t.attributes);
+  const big = await get(`${GT}/networks/${token.network}/pools/${pool.address}/trades?trade_volume_in_usd_greater_than=${Math.round(threshold)}`, { gap: GT_GAP });
+  const bigTrades = (big?.data ?? []).map((t) => t.attributes).filter((t) => Date.now() - Date.parse(t.block_timestamp) <= 7 * DAY);
+  if (trades.length) {
+    const times = trades.map((t) => Date.parse(t.block_timestamp));
+    out.tradeWindowHours = Math.max(1, Math.round((Math.max(...times) - Math.min(...times)) / 3_600_000));
+    out.buyUsd = trades.filter((t) => t.kind === "buy").reduce((n, t) => n + (+t.volume_in_usd || 0), 0);
+    out.sellUsd = trades.filter((t) => t.kind === "sell").reduce((n, t) => n + (+t.volume_in_usd || 0), 0);
+  }
+  out.threshold = threshold;
+  out.trades = bigTrades
+    .sort((x, y) => +y.volume_in_usd - +x.volume_in_usd)
+    .slice(0, 8)
+    .map((t) => ({
+      date: t.block_timestamp,
+      kind: t.kind,
+      usd: +t.volume_in_usd,
+      amount: t.kind === "buy" ? +t.to_token_amount : +t.from_token_amount,
+      trader: t.tx_from_address,
+      txHash: t.tx_hash,
+    }));
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Blockscout: named holders, transfers, exchange flows                */
+/* ------------------------------------------------------------------ */
+
+async function blockscout(base, address, priceUsd, cohort) {
+  const token = await get(`${base}/api/v2/tokens/${address}`, { gap: 400 });
+  if (!token) return null;
+  const decimals = +token.decimals || 18;
+  const supply = token.total_supply ? +token.total_supply / 10 ** decimals : null;
+  const contract = await get(`${base}/api/v2/addresses/${address}`, { gap: 400 });
+  const holdersPage = await get(`${base}/api/v2/tokens/${address}/holders`, { gap: 400 });
+
+  const nameOf = (a) => a?.name || a?.metadata?.tags?.find((t) => t.name)?.name || a?.public_tags?.[0]?.display_name || null;
+  const holders = (holdersPage?.items ?? []).map((h) => {
+    const name = nameOf(h.address);
+    return {
+      address: h.address.hash,
+      balance: +h.value / 10 ** decimals,
+      isContract: Boolean(h.address.is_contract),
+      label: labelOf(name, h.address.is_contract) ?? (h.address.is_contract ? { name: `Contract ${short(h.address.hash)}`, kind: "unknown" } : { name: `Whale ${short(h.address.hash)}`, kind: "whale" }),
+    };
+  });
+  const people = holders.filter((h) => !h.isContract && h.label.kind !== "exchange");
+  const top10Share = supply ? people.slice(0, 10).reduce((n, h) => n + h.balance, 0) / supply : null;
+
+  // Recent transfers: up to 20 pages (1,000 transfers) or 7 days, whichever comes first.
+  const transfers = [];
+  let params = "";
+  for (let page = 0; page < 20; page++) {
+    const d = await get(`${base}/api/v2/tokens/${address}/transfers${params}`, { gap: 400 });
+    if (!d?.items?.length) break;
+    for (const t of d.items) {
+      const value = +(t.total?.value ?? 0) / 10 ** (+t.total?.decimals || decimals);
+      transfers.push({
+        date: t.timestamp,
+        txHash: t.transaction_hash ?? t.tx_hash,
+        amount: value,
+        from: { address: t.from?.hash, name: nameOf(t.from), isContract: t.from?.is_contract },
+        to: { address: t.to?.hash, name: nameOf(t.to), isContract: t.to?.is_contract },
+      });
+    }
+    const oldest = Date.parse(d.items[d.items.length - 1].timestamp);
+    if (Date.now() - oldest > 7 * DAY || !d.next_page_params) break;
+    params = `?${new URLSearchParams(d.next_page_params)}`;
+  }
+  const recent = transfers.filter((t) => Date.now() - Date.parse(t.date) <= 7 * DAY);
+  const isEx = (s) => Boolean(s.name && EXCHANGE.test(s.name));
+  const inflow = recent.filter((t) => isEx(t.to) && !isEx(t.from)).reduce((n, t) => n + t.amount, 0);
+  const outflow = recent.filter((t) => isEx(t.from) && !isEx(t.to)).reduce((n, t) => n + t.amount, 0);
+  const span = recent.length ? (Date.now() - Math.min(...recent.map((t) => Date.parse(t.date)))) / DAY : 0;
+
+  const threshold = cohort === "top" ? 500_000 : cohort === "mid" ? 100_000 : 10_000;
+  const toLabel = (s) =>
+    labelOf(s.name, s.isContract) ?? (s.isContract ? { name: `Contract ${short(s.address ?? "")}`, kind: "unknown" } : { name: short(s.address ?? ""), kind: "unknown" });
+  const large = priceUsd
+    ? recent
+        .filter((t) => t.amount * priceUsd >= threshold)
+        .sort((a, b) => b.amount - a.amount)
+        .slice(0, 8)
+        .map((t) => ({ date: t.date, txHash: t.txHash, amount: t.amount, usd: t.amount * priceUsd, from: toLabel(t.from), to: toLabel(t.to) }))
+    : [];
+
+  return {
+    holders: token.holders_count ? +token.holders_count : (token.holders ? +token.holders : null),
+    top10Share,
+    verified: contract ? Boolean(contract.is_verified) : null,
+    topHolders: holders.slice(0, 25),
+    exchangeInflow: inflow,
+    exchangeOutflow: outflow,
+    flowDays: Math.min(7, Math.max(span, 0)),
+    transfersRead: recent.length,
+    large,
+    threshold,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Blockchair: Bitcoin-style coins                                      */
+/* ------------------------------------------------------------------ */
+
+async function blockchair({ chain, decimals }, priceUsd) {
+  const stats = await get(`https://api.blockchair.com/${chain}/stats`, { gap: 2500 });
+  const since = new Date(Date.now() - 7 * DAY).toISOString().slice(0, 10);
+  const txs = await get(
+    `https://api.blockchair.com/${chain}/transactions?s=output_total_usd(desc)&limit=8&q=time(${since}..),is_coinbase(false)`,
+    { gap: 2500 },
+  );
+  if (!stats && !txs) return null;
+  return {
+    holders: stats?.data?.hodling_addresses ?? null,
+    large: (txs?.data ?? []).map((t) => ({
+      date: new Date(`${t.time.replace(" ", "T")}Z`).toISOString(),
+      txHash: t.hash,
+      amount: +t.output_total / 10 ** decimals,
+      usd: +t.output_total_usd || (priceUsd ? (+t.output_total / 10 ** decimals) * priceUsd : 0),
+      from: { name: "Unlabelled wallet", kind: "unknown" },
+      to: { name: "Unlabelled wallet", kind: "unknown" },
+    })),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Project updates: Telegram channel posts and GitHub releases          */
+/* ------------------------------------------------------------------ */
+
+async function telegramPosts(handle) {
+  const html = await get(`https://t.me/s/${handle}`, { json: false, gap: 1500 });
+  if (!html || !html.includes("tgme_widget_message_wrap")) return [];
+  return html
+    .split('class="tgme_widget_message_wrap')
+    .slice(1)
+    .map((b) => {
+      const post = b.match(/data-post="([^"]+)"/)?.[1];
+      const date = b.match(/<time[^>]*datetime="([^"]+)"/)?.[1];
+      const raw = b.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+      if (!post || !date || !raw) return null;
+      const text = stripHtml(raw);
+      if (text.length < 30) return null;
+      return { id: `tg-${post.replace("/", "-")}`, date: new Date(date).toISOString(), text, url: `https://t.me/${post}`, source: "telegram" };
+    })
+    .filter(Boolean)
+    .reverse()
+    .slice(0, 8);
+}
+
+async function githubReleases(url) {
+  const owner = url.match(/github\.com\/([^/?#]+)/)?.[1];
+  if (!owner) return [];
+  const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+  const repo = url.match(/github\.com\/[^/?#]+\/([^/?#]+)/)?.[1];
+  const repos = repo
+    ? [{ name: repo }]
+    : ((await get(`https://api.github.com/users/${owner}/repos?sort=pushed&per_page=6`, { headers, gap: 300 })) ?? [])
+        .filter((r) => !r.fork && !r.archived)
+        .slice(0, 4);
+  const out = [];
+  for (const r of repos) {
+    const rel = (await get(`https://api.github.com/repos/${owner}/${r.name}/releases?per_page=3`, { headers, gap: 300 })) ?? [];
+    for (const x of rel) {
+      if (x.draft || !x.published_at) continue;
+      if (Date.now() - Date.parse(x.published_at) > 120 * DAY) continue;
+      const notes = (x.body ?? "")
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/[#*_`>]/g, "")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .split("\n")
+        .map((l) => l.replace(/^[-\s]+/, "").trim())
+        .filter((l) => l.length > 15 && !/^what'?s changed|full changelog|^https?:/i.test(l))
+        .slice(0, 2)
+        .join(". ");
+      out.push({
+        id: `gh-${owner}-${r.name}-${x.id}`,
+        date: x.published_at,
+        text: `${r.name} ${x.name && x.name !== x.tag_name ? `${x.tag_name}: ${x.name}` : x.tag_name} released.${notes ? ` ${notes.slice(0, 220)}` : ""}`,
+        url: x.html_url,
+        source: "github",
+      });
+    }
+  }
+  return out.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 6);
+}
+
+/** Turn a post into an announcement: first sentence is the headline, one more sentence of body. */
+function toAnnouncement(post) {
+  const clean = post.text.replace(/\s+/g, " ").trim();
+  const parts = clean.match(/[^.!?\n]+[.!?]+(\s|$)/g) ?? [clean];
+  let title = parts[0].trim();
+  if (title.length > 140) title = `${title.slice(0, 137).replace(/\s+\S*$/, "")}…`;
+  const body = parts.slice(1, 2).join("").trim();
+  return { id: post.id, date: post.date, title, body: body.length > 220 ? `${body.slice(0, 217)}…` : body, source: post.source, sourceUrl: post.url };
+}
+
+/* ------------------------------------------------------------------ */
+/* News (linked topics) and hacks                                      */
+/* ------------------------------------------------------------------ */
+
+async function news(name, ticker) {
+  const q = `"${name}" (${ticker} OR crypto OR token) when:14d`;
+  const xml = await get(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`, { json: false, gap: 1500 });
+  if (!xml) return [];
+  const want = name.toLowerCase();
+  const oneWord = !name.includes(" ");
+  const seen = new Set();
+  return xml
+    .split("<item>")
+    .slice(1)
+    .map((it) => {
+      const tag = (t) => it.match(new RegExp(`<${t}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${t}>`))?.[1]?.trim() ?? "";
+      const full = decode(tag("title"));
+      const source = decode(tag("source")) || full.split(" - ").pop();
+      const title = full.replace(new RegExp(`\\s+-\\s+${source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");
+      return { title, source, url: tag("link"), date: tag("pubDate") ? new Date(tag("pubDate")).toISOString() : null };
+    })
+    .filter((n) => n.title && n.url && n.date && n.title.toLowerCase().includes(want))
+    .filter((n) => !oneWord || new RegExp(`\\b${ticker}\\b|crypto|token|coin|defi|blockchain|price|protocol|etf|staking|airdrop`, "i").test(n.title))
+    .filter((n) => {
+      const k = n.title.toLowerCase().slice(0, 60);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 6);
+}
+
+const PRODUCT = /^(amm|clmm|v\d|liquid|intents|protocol|finance|exchange|dex|bridge|perps?|lending|swap|staking|vaults?|launchpad|farm|pools?)$/i;
+let hackList = null;
+async function hacksFor(name) {
+  hackList ??= (await get("https://api.llama.fi/hacks")) ?? [];
+  const first = name.toLowerCase().split(/\s+/)[0];
+  const exact = name.toLowerCase();
+  return hackList
+    .filter((h) => {
+      const n = (h.name ?? "").toLowerCase();
+      if (n === exact || n === first) return true;
+      // "Raydium AMM", "ether.fi Liquid", "NEAR Intents": the project's own product, not "Bitcoin Mission".
+      const rest = n.startsWith(`${exact} `) ? n.slice(exact.length + 1) : n.startsWith(`${first} `) ? n.slice(first.length + 1) : null;
+      return rest !== null && PRODUCT.test(rest);
+    })
+    .filter((h) => Date.now() - h.date * 1000 < 3 * 365 * DAY)
+    .sort((a, b) => b.date - a.date)
+    .slice(0, 3)
+    .map((h) => ({
+      date: new Date(h.date * 1000).toISOString(),
+      name: h.name,
+      amount: h.amount ?? null,
+      technique: h.technique ?? h.classification ?? "Exploit",
+      returned: h.returnedFunds ?? null,
+      url: h.source || "https://defillama.com/hacks",
+    }));
+}
+
+/* ------------------------------------------------------------------ */
+/* Alerts: automatic rules over the collected data                     */
+/* ------------------------------------------------------------------ */
+
+function alertsFor(p, gt, bs, now) {
+  const out = [];
+  const add = (id, severity, title, detail, rule) => out.push({ id: `${p.slug}-${id}`, date: now, severity, title, detail, rule });
+  const top10 = bs?.top10Share ?? gt?.top10Share;
+  if (top10 != null && top10 > 0.5)
+    add("top10", top10 > 0.7 ? "high" : "medium", `Top 10 wallets hold ${Math.round(top10 * 100)}% of supply`, "A few wallets can move the price a lot by selling.", "Top-10 share > 50%");
+  if (gt?.mintAuthority === "yes") add("mint", "high", "Mint authority is still enabled", "The creator can create new tokens at any time.", "Solana mint authority not revoked");
+  if (gt?.freezeAuthority === "yes") add("freeze", "high", "Freeze authority is still enabled", "The creator can freeze holders' tokens.", "Solana freeze authority not revoked");
+  if (gt?.honeypot === "yes") add("honeypot", "high", "Flagged as a possible honeypot", "Buying may work while selling does not.", "GeckoTerminal honeypot check");
+  if (gt?.developer?.holdingPct != null && gt.developer.holdingPct > 5)
+    add("dev", gt.developer.holdingPct > 15 ? "high" : "medium", `Developer wallet holds ${gt.developer.holdingPct.toFixed(1)}%`, `Wallet ${short(gt.developer.address)} created the token.`, "Developer holding > 5%");
+  if (bs?.verified === false) add("unverified", "medium", "Token contract source is not verified", "The code can't be read on the block explorer.", "Unverified contract");
+  const liq = gt?.liquidityUsd;
+  if (liq != null && p.market.marketCap > 0 && p.cohort !== "top" && liq / p.market.marketCap < 0.01)
+    add("liquidity", "medium", "Thin DEX liquidity", `$${Math.round(liq).toLocaleString("en-US")} in pools against a $${Math.round(p.market.marketCap).toLocaleString("en-US")} market cap.`, "Liquidity < 1% of market cap");
+  if (p.market.change24h <= -20) add("drop", "medium", `Price fell ${Math.abs(p.market.change24h).toFixed(0)}% in 24 hours`, "Check for news or large sells before acting.", "24h change below -20%");
+  if (bs && bs.exchangeInflow > 0 && bs.exchangeInflow > bs.exchangeOutflow * 2 && bs.exchangeInflow * p.market.price > 1_000_000)
+    add("inflow", "low", "More tokens moving onto exchanges", "Exchange deposits are more than twice the withdrawals this week.", "Exchange inflow > 2× outflow");
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+
+async function main() {
+  const market = JSON.parse(await readFile(MARKET, "utf8"));
+  const previous = JSON.parse(await readFile(OUT, "utf8").catch(() => '{"projects":{}}'));
+  const history = JSON.parse(await readFile(HISTORY, "utf8").catch(() => "{}"));
+  const now = new Date().toISOString();
+  const today = now.slice(0, 10);
+  const projects = {};
+
+  for (const p of market.projects) {
+    const prev = previous.projects?.[p.slug] ?? {};
+    const token = NO_TOKEN.has(p.slug) ? null : mainToken(p);
+    const gt = token && use("geckoterminal") ? await geckoterminal(p, token) : prev.raw?.gt ?? null;
+    const bsBase = token && BLOCKSCOUT[token.network];
+    const bs = bsBase && use("blockscout") ? await blockscout(bsBase, token.address, p.market.price, p.cohort) : prev.raw?.bs ?? null;
+    const bc = BLOCKCHAIR[p.slug] && use("blockchair") ? await blockchair(BLOCKCHAIR[p.slug], p.market.price) : prev.raw?.bc ?? null;
+
+    const tgHandle = p.accounts.find((a) => a.kind === "telegram")?.url.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0];
+    const ghUrl = p.accounts.find((a) => a.kind === "github")?.url;
+    const posts = use("updates")
+      ? [...(tgHandle ? await telegramPosts(tgHandle) : []), ...(ghUrl ? await githubReleases(ghUrl) : [])]
+      : null;
+    const announcements = posts ? posts.map(toAnnouncement).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 8) : prev.announcements ?? [];
+    const articles = use("news") ? await news(p.name, p.ticker) : prev.topics ?? [];
+    const hacks = use("hacks") ? await hacksFor(p.name) : prev.hacks ?? [];
+
+    /* Tracked wallets: labelled top holders, the developer wallet, then the largest holders. */
+    const wallets = [];
+    if (bs?.topHolders?.length) {
+      const chain = token.chain;
+      const interesting = bs.topHolders.filter((h) => ["team", "treasury", "vesting", "exchange"].includes(h.label.kind));
+      const whales = bs.topHolders.filter((h) => h.label.kind === "whale");
+      for (const h of [...interesting.slice(0, 4), ...whales].slice(0, 6)) wallets.push({ label: h.label, address: h.address, chain, balance: h.balance });
+    }
+    if (gt?.developer && !wallets.some((w) => w.address === gt.developer.address)) {
+      const supply = p.supply?.total ?? p.supply?.circulating ?? null;
+      wallets.unshift({
+        label: { name: "Token creator", kind: "team" },
+        address: gt.developer.address,
+        chain: token.chain,
+        balance: gt.developer.holdingPct != null && supply ? (gt.developer.holdingPct / 100) * supply : 0,
+      });
+    }
+    const hist = (history[p.slug] ??= {});
+    hist[today] = Object.fromEntries(wallets.map((w) => [w.address, w.balance]));
+    for (const d of Object.keys(hist)) if (Date.parse(today) - Date.parse(d) > 30 * DAY) delete hist[d];
+    const weekAgo = Object.keys(hist).filter((d) => Date.parse(today) - Date.parse(d) >= 7 * DAY).sort().pop() ?? Object.keys(hist).sort()[0];
+    const then = hist[weekAgo] ?? {};
+    const tracked = wallets.map((w) => ({
+      ...w,
+      change7d: then[w.address] && weekAgo !== today ? ((w.balance - then[w.address]) / then[w.address]) * 100 : 0,
+      since: weekAgo !== today ? weekAgo : null,
+    }));
+
+    /* Transfers: on-chain transfers where we can read them, otherwise large DEX trades. */
+    const poolLabel = { name: gt?.pool?.name ? `${gt.pool.name} pool` : "DEX pool", kind: "dex" };
+    const transfers = (bs?.large?.length ? bs.large : bc?.large?.length ? bc.large : (gt?.trades ?? []).map((t) => ({
+      date: t.date,
+      txHash: t.txHash,
+      amount: t.amount,
+      usd: t.usd,
+      from: t.kind === "buy" ? poolLabel : { name: `Wallet ${short(t.trader)}`, kind: "whale" },
+      to: t.kind === "buy" ? { name: `Wallet ${short(t.trader)}`, kind: "whale" } : poolLabel,
+    }))).map((t, i) => ({ id: `${p.slug}-t${i}`, chain: token?.chain ?? p.slug, ...t }));
+
+    const holders = bs?.holders ?? gt?.holders ?? bc?.holders ?? null;
+    const prevHolders = prev.onchain?.holders ?? null;
+    const hasChain = Boolean(gt || bs || bc);
+    const onchain = hasChain
+      ? {
+          asOf: now,
+          flow: bs
+            ? { kind: "exchange", inflow: bs.exchangeInflow, outflow: bs.exchangeOutflow, days: bs.flowDays }
+            : gt?.buyUsd != null
+              ? { kind: "dex", inflow: gt.sellUsd / (p.market.price || 1), outflow: gt.buyUsd / (p.market.price || 1), hours: gt.tradeWindowHours }
+              : null,
+          holders,
+          holdersChange7d: prevHolders && holders ? ((holders - prevHolders) / prevHolders) * 100 : null,
+          top10Share: bs?.top10Share ?? gt?.top10Share ?? null,
+          top10Basis: bs?.top10Share != null ? "excluding contracts and exchanges" : gt?.top10Share != null ? "pools and contracts included" : null,
+          liquidityUsd: gt?.liquidityUsd ?? null,
+          liquidityChange7d: prev.onchain?.liquidityUsd && gt?.liquidityUsd ? ((gt.liquidityUsd - prev.onchain.liquidityUsd) / prev.onchain.liquidityUsd) * 100 : null,
+          alerts: alertsFor(p, gt, bs, now),
+          transfers,
+          transferKind: bs?.large?.length || bc?.large?.length ? "transfers" : gt?.trades?.length ? "trades" : null,
+          threshold: bs?.threshold ?? gt?.threshold ?? (bc ? null : null),
+          wallets: tracked,
+          sources: [gt && "GeckoTerminal", bs && "Blockscout", bc && "Blockchair"].filter(Boolean),
+        }
+      : null;
+
+    const dextools =
+      p.cohort !== "top" && gt?.pool && DEXTOOLS[token.network]
+        ? `https://www.dextools.io/app/en/${DEXTOOLS[token.network]}/pair-explorer/${gt.pool.address}`
+        : null;
+
+    projects[p.slug] = {
+      onchain,
+      note: NATIVE_NOTE[p.slug] ?? (!hasChain ? `Wallet-level data for ${p.name} isn't available from a free source yet.` : null),
+      announcements,
+      topics: articles,
+      hacks,
+      dextools,
+      pool: gt?.pool ? { network: token.network, address: gt.pool.address, name: gt.pool.name } : null,
+      raw: { gt, bs, bc },
+    };
+    console.log(
+      `  ${p.slug}: holders ${holders ?? "–"}, wallets ${tracked.length}, transfers ${transfers.length}, alerts ${onchain?.alerts.length ?? 0}, updates ${announcements.length}, news ${articles.length}, hacks ${hacks.length}${dextools ? ", dextools" : ""}`,
+    );
+  }
+
+  await writeFile(OUT, JSON.stringify({ collectedAt: now, unreachable: [...unreachable], projects }));
+  await writeFile(HISTORY, JSON.stringify(history));
+  console.log(`Wrote activity for ${Object.keys(projects).length} projects.${unreachable.size ? ` Unreachable: ${[...unreachable].join(", ")}` : ""}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

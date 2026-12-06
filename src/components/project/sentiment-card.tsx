@@ -28,6 +28,8 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
   const s = sentiment;
   const mood = s?.score !== null && s?.score !== undefined ? moodOf(s.score) : null;
   const lines = s ? sourceLines(s.sources) : [];
+  const NAMES: Record<string, string> = { "t.me": "Telegram", "discord.com": "Discord", "www.reddit.com": "Reddit" };
+  const waiting = (s?.unreachable ?? []).map((h) => NAMES[h] ?? h);
 
   return (
     <Card className="flex h-full min-w-0 flex-col">
@@ -53,7 +55,7 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
           {s?.score ?? "–"}
         </div>
         <div className={`pb-1 text-right text-[clamp(1.6rem,2.6vw,2.6rem)] font-light leading-none tracking-tight ${mood?.cls ?? "text-muted"}`}>
-          {mood?.word ?? "NOT ENOUGH DATA"}
+          {mood?.word ?? (waiting.length ? "WAITING FOR SOURCES" : "NOT ENOUGH DATA")}
         </div>
       </div>
 
@@ -78,7 +80,9 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
         {lines.length > 0 && <div className="text-muted">{lines.join(" · ")}</div>}
         <div className="mt-1">
           {s?.confidence === "insufficient"
-            ? "We show a score once at least two sources have enough data."
+            ? waiting.length
+              ? `Not connected yet: ${waiting.join(", ")}. A score needs at least two sources; only CoinGecko was available on this run.`
+              : "We show a score once at least two sources have enough data."
             : s?.confidence === "low"
               ? "Low confidence: based on two sources."
               : s

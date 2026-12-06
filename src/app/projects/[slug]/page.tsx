@@ -18,6 +18,7 @@ import type { AnnouncementItem, ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
 import { ProfileNote, RisksAndAudits, SupplyTile, TeamAndToken } from "@/components/project/project-profile";
 import { SectionTitle } from "@/components/ui";
+import { PulseCover } from "@/components/project/pulse-cover";
 import { compact, longDate, timeUTC } from "@/lib/format";
 
 export async function generateStaticParams() {
@@ -136,13 +137,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </section>
 
       <section className="mt-20">
-        <SectionTitle id="pulse">Pulse</SectionTitle>
-        {project.profile && (
-          <div className="mb-6">
-            <RisksAndAudits profile={project.profile} />
-          </div>
-        )}
-        <PulseReports pulse={project.pulse} reports={reports} ticker={project.ticker} />
+        <PulseCover id="pulse" title="Pulse">
+          {project.profile && (
+            <div className="mb-6">
+              <RisksAndAudits profile={project.profile} />
+            </div>
+          )}
+          <PulseReports pulse={project.pulse} reports={reports} ticker={project.ticker} />
+        </PulseCover>
       </section>
 
       <section className="mt-20">

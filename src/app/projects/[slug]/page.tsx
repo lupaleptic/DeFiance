@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, getProjects } from "@/lib/projects";
+import { getAllSlugs, getProject } from "@/lib/projects";
 import { ProjectHeader } from "@/components/project/project-header";
 import { ContractAddresses } from "@/components/project/contract-addresses";
 import { MarketCard, PulseScoreCard, SocialPresenceCard } from "@/components/project/stat-cards";
@@ -10,21 +10,23 @@ import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
 import { OnchainActivitySection } from "@/components/project/onchain-activity";
 import { Announcements } from "@/components/project/announcements";
+import { CommunityPending, MarketStructure, NoPulseCard, SupplyOrLiquidityCard } from "@/components/project/market-structure";
 import type { AnnouncementItem, ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
 import { SectionTitle } from "@/components/ui";
+import { compact, longDate, timeUTC } from "@/lib/format";
 
 export async function generateStaticParams() {
-  const projects = await getProjects();
-  return projects.map((p) => ({ slug: p.slug }));
+  return (await getAllSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  const verified = project.contracts.filter((c) => c.verification.status === "verified").length;
-  const description = `${project.name} (${project.ticker}): ${verified} community-verified contract addresses, Pulse score ${project.pulse.score}/10 from ${project.pulse.reviews} reviews, live project feed.`;
+  const description = project.demo
+    ? `${project.name}: a fictional example of a fully verified DeFiance project page.`
+    : `${project.name} (${project.ticker}): price, market cap $${compact(project.market.marketCap)}, contract addresses and official accounts, verified by the DeFiance community.`;
   return {
     title: `${project.name} (${project.ticker})`,
     description,
@@ -40,20 +42,30 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const project = await getProject(slug);
   if (!project) notFound();
 
+  const announcements = project.feed.filter((i): i is AnnouncementItem => i.type === "announcement");
+  const reports = project.feed.filter((i): i is ReportItem => i.type === "report");
+  const hasCommunity = project.feed.length > 0;
+
   return (
     <main className="mx-auto w-full max-w-[1720px] px-5 pb-16 sm:px-10">
+      {project.demo && (
+        <div className="mt-6 border border-[#c056ff]/40 bg-[#c056ff]/10 px-5 py-3 text-sm text-[#d68cff]">
+          Demo project. Everything on this page is fictional and shows how a fully verified project looks on DeFiance.
+        </div>
+      )}
+
       <ProjectHeader project={project} />
 
       <section className="mt-20" aria-labelledby="contracts">
         <SectionTitle id="contracts">Contract addresses</SectionTitle>
-        <ContractAddresses contracts={project.contracts} />
+        <ContractAddresses contracts={project.contracts} native={project.native} name={project.name} ticker={project.ticker} />
       </section>
 
       <section className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col">
           <SectionTitle
             action={
-              <a href="#pulse" className={buttonCls}>
+              <a href={project.pulse ? "#pulse" : "#happening"} className={buttonCls}>
                 Visit Pulse
               </a>
             }
@@ -61,13 +73,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             Pulse score
           </SectionTitle>
           <div className="flex-1">
-            <PulseScoreCard pulse={project.pulse} />
+            {project.pulse ? <PulseScoreCard pulse={project.pulse} /> : <NoPulseCard ticker={project.ticker} />}
           </div>
         </div>
         <div className="flex min-w-0 flex-col lg:col-span-2">
-          <SectionTitle>Social presence</SectionTitle>
+          <SectionTitle>{project.social ? "Social presence" : project.dex ? "Trading" : "Supply & market"}</SectionTitle>
           <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
-            <SocialPresenceCard social={project.social} />
+            {project.social ? <SocialPresenceCard social={project.social} /> : <SupplyOrLiquidityCard project={project} />}
             <MarketCard market={project.market} />
           </div>
         </div>
@@ -78,42 +90,70 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <PriceChart prices={project.prices} asOf={project.asOf} />
       </section>
 
-      <section className="mt-20">
-        <SectionTitle id="happening">What&apos;s happening</SectionTitle>
-        <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
-      </section>
+      {!project.demo && (
+        <section className="mt-20">
+          <SectionTitle id="market">Market structure</SectionTitle>
+          <MarketStructure project={project} />
+        </section>
+      )}
 
-      <section className="mt-20">
-        <SectionTitle id="announcements">Announcements</SectionTitle>
-        <Announcements items={project.feed.filter((i): i is AnnouncementItem => i.type === "announcement")} />
-      </section>
+      {hasCommunity ? (
+        <>
+          <section className="mt-20">
+            <SectionTitle id="happening">What&apos;s happening</SectionTitle>
+            <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
+          </section>
 
-      <section className="mt-20">
-        <SectionTitle id="onchain">On-chain activity</SectionTitle>
-        <OnchainActivitySection data={project.onchain} ticker={project.ticker} />
-      </section>
+          {announcements.length > 0 && (
+            <section className="mt-20">
+              <SectionTitle id="announcements">Announcements</SectionTitle>
+              <Announcements items={announcements} />
+            </section>
+          )}
+        </>
+      ) : (
+        <section className="mt-20">
+          <SectionTitle id="happening">What&apos;s happening</SectionTitle>
+          <CommunityPending ticker={project.ticker} />
+        </section>
+      )}
 
-      <section className="mt-20">
-        <SectionTitle id="pulse">Pulse reports</SectionTitle>
-        <PulseReports
-          pulse={project.pulse}
-          reports={project.feed.filter((i): i is ReportItem => i.type === "report")}
-          ticker={project.ticker}
-        />
-      </section>
+      {project.onchain && (
+        <section className="mt-20">
+          <SectionTitle id="onchain">On-chain activity</SectionTitle>
+          <OnchainActivitySection data={project.onchain} ticker={project.ticker} />
+        </section>
+      )}
 
-      <section className="mt-20">
-        <SectionTitle
-          action={
-            <Link href="/" className={buttonCls}>
-              View all
-            </Link>
-          }
-        >
-          Linked topics
-        </SectionTitle>
-        <LinkedTopics topics={project.topics} />
-      </section>
+      {project.pulse && (
+        <section className="mt-20">
+          <SectionTitle id="pulse">Pulse reports</SectionTitle>
+          <PulseReports pulse={project.pulse} reports={reports} ticker={project.ticker} />
+        </section>
+      )}
+
+      {project.topics.length > 0 && (
+        <section className="mt-20">
+          <SectionTitle
+            action={
+              <Link href="/" className={buttonCls}>
+                View all
+              </Link>
+            }
+          >
+            Linked topics
+          </SectionTitle>
+          <LinkedTopics topics={project.topics} />
+        </section>
+      )}
+
+      {project.source && (
+        <p className="mt-16 px-1 text-[11px] text-faint sm:px-6">
+          Market data from {project.source.names.join(", ")}, collected {longDate(project.source.fetchedAt)} at{" "}
+          {timeUTC(project.source.fetchedAt)}. Addresses and accounts are collected automatically and are not verified until members
+          confirm them.
+        </p>
+      )}
     </main>
   );
 }

@@ -1,30 +1,112 @@
 import Link from "next/link";
-import { getProjects, topValidators } from "@/lib/projects";
-import type { AlertItem, AnnouncementItem, EventItem, Project, ReportItem, Topic, UnlockItem } from "@/lib/types";
-import { compact, grouped, relativeDays, shortDate } from "@/lib/format";
+import type { ReactNode } from "react";
+import { demoSlug, getProjects, marketSnapshot } from "@/lib/projects";
+import type { Project } from "@/lib/types";
+import { chainInfo, compact, daysBetween, grouped, longDate, price, timeUTC } from "@/lib/format";
 import { SectionTitle } from "@/components/ui";
 import { AddressCheck, type AddressEntry, type ProjectEntry } from "@/components/home/address-check";
-import { ProjectsTable, type ProjectRow } from "@/components/home/projects-table";
-import { Announcements, type AnnouncementWithProject } from "@/components/project/announcements";
+import { Logo, ProjectsTable, type ProjectRow } from "@/components/home/projects-table";
 
-/* Reference "now" for the sample data. */
-const AS_OF = "2026-12-05T18:00:00.000Z";
+/* ------------------------------------------------------------------ */
+/* Everything on this page is computed from the collected market data. */
+/* ------------------------------------------------------------------ */
 
-/* Members verifying right now and checks completed in the last hour (sample). */
-const LIVE = { validators: 128, checksLastHour: 342 };
+type Severity = "high" | "medium" | "low";
+interface Signal {
+  id: string;
+  severity: Severity;
+  kind: string;
+  text: string;
+  weight: number;
+  project: Project;
+}
 
-type Tagged<T> = T & { project: Project };
+/** Automatic risk signals from market data. Not community alerts. */
+function signals(projects: Project[]): Signal[] {
+  const out: Signal[] = [];
+  for (const p of projects) {
+    const { market, dex, ath } = p;
+    if (dex) {
+      const liqShare = dex.liquidityUsd / (market.fdv || 1);
+      if (liqShare < 0.04)
+        out.push({
+          id: `${p.slug}-liq`,
+          severity: liqShare < 0.02 ? "high" : "medium",
+          kind: "Liquidity",
+          text: `$${compact(dex.liquidityUsd)} of liquidity behind a $${compact(market.fdv)} valuation`,
+          weight: 1 - liqShare,
+          project: p,
+        });
+      if (dex.top10Share !== null && dex.top10Share > 0.4)
+        out.push({
+          id: `${p.slug}-top10`,
+          severity: dex.top10Share > 0.6 ? "high" : "medium",
+          kind: "Concentration",
+          text: `Top 10 addresses hold ${Math.round(dex.top10Share * 100)}% of supply (pools and contracts included)`,
+          weight: dex.top10Share,
+          project: p,
+        });
+      if (dex.sells24h > dex.buys24h * 1.2 && dex.sells24h + dex.buys24h > 300)
+        out.push({
+          id: `${p.slug}-sells`,
+          severity: "medium",
+          kind: "Sell pressure",
+          text: `${grouped(dex.sells24h)} sells vs ${grouped(dex.buys24h)} buys in 24 hours`,
+          weight: dex.sells24h / (dex.buys24h || 1) - 1,
+          project: p,
+        });
+    }
+    if (Math.abs(market.change24h) >= 15)
+      out.push({
+        id: `${p.slug}-move`,
+        severity: Math.abs(market.change24h) >= 40 ? "medium" : "low",
+        kind: "Volatility",
+        text: `${market.change24h > 0 ? "Up" : "Down"} ${Math.abs(market.change24h).toFixed(0)}% in 24 hours`,
+        weight: Math.abs(market.change24h) / 100,
+        project: p,
+      });
+    const gap = market.marketCap ? market.fdv / market.marketCap : 1;
+    if (!dex && gap >= 2.5)
+      out.push({
+        id: `${p.slug}-gap`,
+        severity: gap >= 5 ? "medium" : "low",
+        kind: "Unlock overhang",
+        text: `Only ${Math.round(100 / gap)}% of supply circulates; $${compact(market.fdv - market.marketCap)} still to come`,
+        weight: gap / 10,
+        project: p,
+      });
+    if (ath?.changePct !== null && ath?.changePct !== undefined && ath.changePct <= -85 && ath.changePct > -99.5)
+      out.push({
+        id: `${p.slug}-ath`,
+        severity: "low",
+        kind: "Drawdown",
+        text: `${Math.abs(ath.changePct).toFixed(0)}% below its all-time high`,
+        weight: -ath.changePct / 100,
+        project: p,
+      });
+  }
+  const rank = { high: 0, medium: 1, low: 2 };
+  return out.sort((a, b) => rank[a.severity] - rank[b.severity] || b.weight - a.weight);
+}
+
+function sparkline(p: Project) {
+  const from = Date.parse(p.asOf) - 7 * 86_400_000;
+  const week = p.prices.filter((x) => Date.parse(x.t) >= from).map((x) => x.p);
+  const step = Math.max(1, Math.floor(week.length / 28));
+  return week.filter((_, i) => i % step === 0 || i === week.length - 1);
+}
 
 function collect(projects: Project[]) {
   const addresses: AddressEntry[] = projects.flatMap((p) =>
     p.contracts.map((c) => ({
       address: c.address,
-      chain: c.chain.charAt(0).toUpperCase() + c.chain.slice(1),
+      chain: chainInfo(c.chain).name,
       label: c.label,
       status: c.verification.status,
       confirmations: c.verification.confirmations,
       required: c.verification.required,
       by: c.verification.by,
+      source: c.verification.source,
       project: { slug: p.slug, name: p.name, ticker: p.ticker },
     })),
   );
@@ -34,96 +116,93 @@ function collect(projects: Project[]) {
     name: p.name,
     ticker: p.ticker,
     category: p.category,
+    cohort: p.cohort ?? "top",
+    rank: p.rank ?? null,
+    image: p.image ?? null,
     gradient: p.logoGradient,
     price: p.market.price,
     change24h: p.market.change24h,
+    change7d: p.market.change7d ?? null,
     marketCap: p.market.marketCap,
-    pulse: p.pulse.score,
-    reviews: p.pulse.reviews,
+    volume24h: p.market.volume24h,
+    spark: sparkline(p),
     verified: p.contracts.filter((c) => c.verification.status === "verified").length,
     contracts: p.contracts.length,
-    status: p.listing.status,
+    native: !!p.native,
   }));
 
-  const now = Date.parse(AS_OF);
-  const weekAgo = now - 7 * 86_400_000;
-
-  const radar = projects
-    .flatMap((p) => [
-      ...p.feed
-        .filter((i): i is AlertItem => i.type === "alert")
-        .map((a) => ({ id: a.id, date: a.date, title: a.title, severity: a.severity, kind: "Community", confirmed: a.verification.status === "verified", project: p })),
-      ...p.onchain.alerts.map((a) => ({ id: a.id, date: a.date, title: a.title, severity: a.severity, kind: "On-chain", confirmed: true, project: p })),
-    ])
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-
-  const upcoming = projects
-    .flatMap((p) =>
-      p.feed
-        .filter((i): i is EventItem | UnlockItem => (i.type === "event" || i.type === "unlock") && Date.parse(i.date) > now)
-        .map((i) => ({ ...i, project: p }) as Tagged<EventItem | UnlockItem>),
-    )
-    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-
-  const reports = projects
-    .flatMap((p) => p.feed.filter((i): i is ReportItem => i.type === "report").map((r) => ({ ...r, project: p }) as Tagged<ReportItem>))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-
-  const topics = Array.from(new Map(projects.flatMap((p) => p.topics).map((t) => [t.id, t])).values()).sort(
-    (a, b) => Date.parse(b.date) - Date.parse(a.date),
-  );
-
-  const verifiedFeed = (types: string[]) =>
-    projects.reduce(
-      (n, p) => n + p.feed.filter((i) => i.type !== "report" && types.includes(i.type) && i.verification.status === "verified").length,
-      0,
-    );
-  const allVerifications = projects.flatMap((p) => [
-    ...p.contracts.map((c) => c.verification),
-    ...p.accounts.map((a) => a.verification),
-    ...p.feed.flatMap((i) => (i.type === "report" ? [] : [i.verification])),
-  ]);
-
+  const listed = projects.filter((p) => p.cohort !== "early");
+  const chainsCovered = new Set(projects.flatMap((p) => p.contracts.map((c) => c.chain)));
   const stats = {
-    projects: projects.filter((p) => p.listing.status !== "delisted").length,
-    accounts: projects.reduce((n, p) => n + p.accounts.filter((a) => a.verification.status === "verified").length, 0),
-    events: verifiedFeed(["milestone", "unlock", "event", "announcement"]),
-    alertsConfirmed: verifiedFeed(["alert"]),
-    reports: projects.reduce((n, p) => n + p.pulse.reviews, 0),
-    listings: projects.filter((p) => p.listing.status !== "validating").reduce((n, p) => n + p.listing.validators, 0),
+    projects: projects.length,
+    marketCap: listed.reduce((n, p) => n + p.market.marketCap, 0),
+    volume: projects.reduce((n, p) => n + p.market.volume24h, 0),
+    tvl: projects.reduce((n, p) => n + (p.tvl?.usd ?? 0), 0),
+    tvlCount: projects.filter((p) => p.tvl).length,
+    addresses: addresses.length,
     verified: addresses.filter((a) => a.status === "verified").length,
-    pending: addresses.filter((a) => a.status !== "verified").length,
-    confirmations: allVerifications.reduce((n, v) => n + (v.by === "team" ? 0 : v.confirmations), 0),
-    alertsWeek: radar.filter((a) => Date.parse(a.date) >= weekAgo).length,
+    accounts: projects.reduce((n, p) => n + p.accounts.length, 0),
+    chains: chainsCovered.size,
+    early: projects.filter((p) => p.cohort === "early").length,
   };
 
-  const announcements: AnnouncementWithProject[] = projects
-    .flatMap((p) =>
-      p.feed
-        .filter((i): i is AnnouncementItem => i.type === "announcement")
-        .map((i) => ({ ...i, project: { slug: p.slug, name: p.name } })),
-    )
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const byChange = [...projects].sort((a, b) => b.market.change24h - a.market.change24h);
+  const gainers = byChange.filter((p) => p.market.change24h > 0).slice(0, 5);
+  const losers = byChange.filter((p) => p.market.change24h < 0).reverse().slice(0, 5);
+  const turnover = [...listed]
+    .map((p) => ({ p, t: p.market.marketCap ? (p.market.volume24h / p.market.marketCap) * 100 : 0 }))
+    .sort((a, b) => b.t - a.t)
+    .slice(0, 5);
 
-  const listed = projects.filter((p) => p.listing.status !== "validating");
-  const movers = [...listed].sort((a, b) => Math.abs(b.market.change24h) - Math.abs(a.market.change24h)).slice(0, 5);
-  const talked = [...projects].sort((a, b) => b.social.mentions - a.social.mentions).slice(0, 5);
+  const early = projects.filter((p) => p.cohort === "early" && p.dex).sort((a, b) => b.market.volume24h - a.market.volume24h);
+  const tvlLeaders = projects.filter((p) => p.tvl).sort((a, b) => (b.tvl?.usd ?? 0) - (a.tvl?.usd ?? 0)).slice(0, 6);
+  const withAth = listed.filter((p) => typeof p.ath?.changePct === "number" && p.ath.changePct > -99.5);
+  const nearHigh = [...withAth].sort((a, b) => (b.ath!.changePct ?? 0) - (a.ath!.changePct ?? 0)).slice(0, 3);
+  const farHigh = [...withAth].sort((a, b) => (a.ath!.changePct ?? 0) - (b.ath!.changePct ?? 0)).slice(0, 3);
 
-  return { addresses, projectEntries, rows, radar, upcoming, reports, topics, stats, announcements, movers, talked };
+  return { addresses, projectEntries, rows, stats, gainers, losers, turnover, early, tvlLeaders, nearHigh, farHigh, radar: signals(projects) };
 }
 
-const sevDot = { high: "bg-down", medium: "bg-down", low: "bg-warn" } as const;
-const sevText = { high: "text-down", medium: "text-down", low: "text-warn" } as const;
+const sevDot = { high: "bg-down", medium: "bg-warn", low: "bg-muted" } as const;
+const sevText = { high: "text-down", medium: "text-warn", low: "text-muted" } as const;
 
-function scoreColor(n: number) {
-  return n >= 7 ? "text-up" : n >= 5 ? "text-warn" : "text-down";
+function Tile({ title, meta, children, className = "" }: { title: string; meta?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <div className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${className}`}>
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-lg font-light uppercase tracking-wide">{title}</h3>
+        {meta && <span className="text-xs text-muted">{meta}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function ProjectLink({ p }: { p: Project }) {
+  return (
+    <Link href={`/projects/${p.slug}`} className="flex min-w-0 items-center gap-3 text-sm hover:underline">
+      <Logo image={p.image ?? null} gradient={p.logoGradient} ticker={p.ticker} size={24} />
+      <span className="truncate">
+        {p.name} <span className="text-muted">{p.ticker}</span>
+      </span>
+    </Link>
+  );
+}
+
+function Change({ n, className = "text-2xl" }: { n: number; className?: string }) {
+  return (
+    <span className={`whitespace-nowrap font-extralight ${className} ${n >= 0 ? "text-up" : "text-down"}`}>
+      {n >= 0 ? "+" : "−"}
+      {Math.abs(n).toFixed(1)}%
+    </span>
+  );
 }
 
 export default async function Home() {
   const projects = await getProjects();
-  const { addresses, projectEntries, rows, radar, upcoming, reports, topics, stats, announcements, movers, talked } =
+  const { addresses, projectEntries, rows, stats, gainers, losers, turnover, early, tvlLeaders, nearHigh, farHigh, radar } =
     collect(projects);
-  const [topic, ...moreTopics] = topics;
+  const asOf = marketSnapshot.fetchedAt;
 
   return (
     <main className="mx-auto w-full max-w-[1720px] px-5 pb-16 sm:px-10">
@@ -135,8 +214,8 @@ export default async function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-up opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-up" />
             </span>
-            Live validators: <span className="text-ink">{LIVE.validators}</span>
-            <span className="text-faint">· {grouped(LIVE.checksLastHour)} checks in the last hour</span>
+            Market data updated <span className="text-ink">{longDate(asOf)}, {timeUTC(asOf)}</span>
+            <span className="text-faint">· community verification opens soon</span>
           </p>
           <h1 className="text-[clamp(2.4rem,5vw,4.6rem)] font-light uppercase leading-[1.02] tracking-tight [text-wrap:balance]">
             Every address verified by real people.
@@ -148,17 +227,17 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Numbers: everything the community has validated */}
-      <section aria-label="Validated on DeFiance" className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
+      {/* Numbers */}
+      <section aria-label="DeFiance in numbers" className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
         {[
           [String(stats.projects), "Projects tracked"],
-          [String(stats.verified), `Contract addresses verified · ${stats.pending} pending`],
-          [String(stats.accounts), "Official accounts verified"],
-          [String(stats.events), "Milestones, unlocks & events checked"],
-          [String(stats.alertsConfirmed), "Alerts confirmed"],
-          [grouped(stats.reports), "Pulse Reports published"],
-          [grouped(stats.listings), "Listing validations"],
-          [grouped(stats.confirmations), "Independent confirmations in total"],
+          [`$${compact(stats.marketCap)}`, "Combined market cap"],
+          [`$${compact(stats.volume)}`, "Traded in the last 24 hours"],
+          [`$${compact(stats.tvl)}`, `Value locked across ${stats.tvlCount} DeFi protocols`],
+          [String(stats.addresses), `Contract addresses collected · ${stats.verified} verified`],
+          [String(stats.accounts), "Official accounts collected"],
+          [String(stats.chains), "Chains covered"],
+          [String(stats.early), "Young tokens on watch"],
         ].map(([n, label]) => (
           <div key={label} className="bg-bg px-6 py-7 sm:px-8">
             <div className="text-[clamp(2.2rem,4vw,3.6rem)] font-extralight leading-none">{n}</div>
@@ -166,13 +245,10 @@ export default async function Home() {
           </div>
         ))}
       </section>
-      <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">Sample data while DeFiance is in design.</p>
-
-      {/* Latest announcements */}
-      <section className="mt-20">
-        <SectionTitle id="announcements">Latest announcements</SectionTitle>
-        <Announcements items={announcements} />
-      </section>
+      <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
+        Live market data from {marketSnapshot.sources.join(", ")}. Addresses and accounts are collected automatically and wait for
+        members to verify them.
+      </p>
 
       {/* Projects */}
       <section className="mt-20">
@@ -180,210 +256,214 @@ export default async function Home() {
         <ProjectsTable rows={rows} />
       </section>
 
-      {/* Market pulse + community */}
+      {/* Market pulse */}
       <section className="mt-20">
         <SectionTitle id="market">Market pulse</SectionTitle>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-light uppercase tracking-wide">Top movers</h3>
-              <span className="text-xs text-muted">24h</span>
-            </div>
+          <Tile title="Top gainers" meta="24h">
             <ul className="space-y-4">
-              {movers.map((p) => {
-                const up = p.market.change24h >= 0;
-                return (
-                  <li key={p.slug} className="flex items-center justify-between gap-4">
-                    <Link href={`/projects/${p.slug}`} className="min-w-0 truncate text-sm hover:underline">
-                      {p.name} <span className="text-muted">{p.ticker}</span>
-                    </Link>
-                    <span className={`whitespace-nowrap text-2xl font-extralight ${up ? "text-up" : "text-down"}`}>
-                      {up ? "+" : "−"}
-                      {Math.abs(p.market.change24h).toFixed(1)}%
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-light uppercase tracking-wide">Most talked about</h3>
-              <span className="text-xs text-muted">Mentions · velocity</span>
-            </div>
-            <ul className="space-y-4">
-              {talked.map((p) => (
+              {gainers.map((p) => (
                 <li key={p.slug} className="flex items-center justify-between gap-4">
-                  <Link href={`/projects/${p.slug}`} className="min-w-0 truncate text-sm hover:underline">
-                    {p.name} <span className="text-muted">{p.ticker}</span>
-                  </Link>
+                  <ProjectLink p={p} />
+                  <Change n={p.market.change24h} />
+                </li>
+              ))}
+            </ul>
+          </Tile>
+          <Tile title="Top losers" meta="24h">
+            <ul className="space-y-4">
+              {losers.map((p) => (
+                <li key={p.slug} className="flex items-center justify-between gap-4">
+                  <ProjectLink p={p} />
+                  <Change n={p.market.change24h} />
+                </li>
+              ))}
+            </ul>
+          </Tile>
+          <Tile title="Most traded" meta="Volume ÷ market cap" className="md:col-span-2 lg:col-span-1">
+            <ul className="space-y-4">
+              {turnover.map(({ p, t }) => (
+                <li key={p.slug} className="flex items-center justify-between gap-4">
+                  <ProjectLink p={p} />
                   <span className="whitespace-nowrap text-sm">
-                    {compact(p.social.mentions)}{" "}
-                    <span className={p.social.velocityPerHour >= 0 ? "text-up" : "text-down"}>
-                      {p.social.velocityPerHour >= 0 ? "+" : "−"}
-                      {Math.abs(p.social.velocityPerHour)}%/h
-                    </span>
+                    <span className="text-2xl font-extralight">{t.toFixed(0)}%</span>{" "}
+                    <span className="text-xs text-muted">${compact(p.market.volume24h)}</span>
                   </span>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 md:col-span-2 lg:col-span-1">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-light uppercase tracking-wide">Top validators</h3>
-              <span className="text-xs text-muted">This week</span>
-            </div>
-            <ol className="space-y-4">
-              {topValidators.map((t, i) => (
-                <li key={t.member.handle} className="grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-3 text-sm">
-                  <span className="text-faint">{i + 1}</span>
-                  <span className="min-w-0 truncate">
-                    <span className="font-semibold">{t.member.handle}</span>{" "}
-                    <span className="text-xs text-muted">Tier {t.member.tier}</span>
-                  </span>
-                  <span className="whitespace-nowrap text-right text-xs text-ink/80">
-                    {t.checksThisWeek} checks · <span className="text-up">{Math.round(t.accuracy * 100)}%</span> accurate
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          </Tile>
         </div>
       </section>
 
-      {/* Across all projects */}
+      {/* Early & meme */}
+      {early.length > 0 && (
+        <section className="mt-20">
+          <SectionTitle id="early">Early &amp; meme</SectionTitle>
+          <p className="-mt-2 mb-6 max-w-3xl px-1 text-sm leading-relaxed text-muted sm:px-6">
+            <span className="text-[#9b8cff]">Young tokens trending on DEXes right now.</span> Each one has a public website or X
+            account and real liquidity, but none is verified yet. Most tokens like these lose most of their value.
+          </p>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-5">
+            {early.map((p) => {
+              const d = p.dex!;
+              const total = d.buys24h + d.sells24h || 1;
+              const buyPct = Math.round((d.buys24h / total) * 100);
+              return (
+                <li key={p.slug} className="min-w-0">
+                  <Link href={`/projects/${p.slug}`} className="flex h-full min-w-0 flex-col border border-line bg-panel p-5 hover:border-line-strong">
+                    <div className="flex items-center gap-3">
+                      <Logo image={p.image ?? null} gradient={p.logoGradient} ticker={p.ticker} size={36} />
+                      <div className="min-w-0">
+                        <div className="truncate text-sm uppercase tracking-wide">{p.name}</div>
+                        <div className="truncate text-xs text-muted">
+                          {p.ticker} · {chainInfo(d.network).name} · {Math.max(0, daysBetween(d.createdAt, asOf))}d old
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-6 flex items-end justify-between gap-3">
+                      <Change n={p.market.change24h} className="text-[clamp(2rem,3vw,2.75rem)] leading-none" />
+                      <span className="text-right text-xs text-muted">
+                        {price(p.market.price)}
+                        <br />${compact(p.market.marketCap)} cap
+                      </span>
+                    </div>
+                    <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
+                      <div>
+                        <dt className="text-faint">Liquidity</dt>
+                        <dd className="mt-0.5 text-ink/90">${compact(d.liquidityUsd)}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-faint">Volume 24h</dt>
+                        <dd className="mt-0.5 text-ink/90">${compact(p.market.volume24h)}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-faint">Holders</dt>
+                        <dd className="mt-0.5 text-ink/90">{d.holders ? compact(d.holders) : "–"}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-faint">Top 10 addresses</dt>
+                        <dd className={`mt-0.5 ${d.top10Share !== null && d.top10Share > 0.5 ? "text-down" : "text-ink/90"}`}>
+                          {d.top10Share !== null ? `${Math.round(d.top10Share * 100)}%` : "–"}
+                        </dd>
+                      </div>
+                    </dl>
+                    <div className="mt-auto pt-6">
+                      <div className="flex h-1.5 w-full overflow-hidden bg-line" title={`${d.buys24h} buys, ${d.sells24h} sells in 24h`}>
+                        <div className="bg-up" style={{ width: `${buyPct}%` }} />
+                        <div className="bg-down" style={{ width: `${100 - buyPct}%` }} />
+                      </div>
+                      <div className="mt-1.5 flex justify-between text-[11px] text-faint">
+                        <span>{grouped(d.buys24h)} buys</span>
+                        <span>{grouped(d.sells24h)} sells</span>
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* Across DeFiance */}
       <section className="mt-20">
         <SectionTitle id="across">Across DeFiance</SectionTitle>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Risk radar */}
-          <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 lg:col-span-5">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-light uppercase tracking-wide">Risk radar</h3>
-              <span className="text-xs text-down">{stats.alertsWeek} alerts this week</span>
-            </div>
+          <Tile title="Risk radar" meta="Automatic signals" className="lg:col-span-5">
             <ul className="space-y-5">
-              {radar.slice(0, 6).map((a) => (
+              {radar.slice(0, 7).map((a) => (
                 <li key={a.id} className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wider">
                     <span className={`h-1.5 w-1.5 rounded-full ${sevDot[a.severity]}`} />
                     <span className={sevText[a.severity]}>{a.severity}</span>
-                    <span className="text-faint">
-                      · {a.kind} · {shortDate(a.date)}
-                    </span>
-                    {!a.confirmed && <span className="normal-case tracking-normal text-warn">· unconfirmed</span>}
+                    <span className="text-faint">· {a.kind}</span>
                   </div>
                   <Link href={`/projects/${a.project.slug}`} className="mt-1.5 block text-sm leading-snug hover:underline">
-                    <span className="text-muted">{a.project.name}:</span> {a.title}
+                    <span className="text-muted">{a.project.name}:</span> {a.text}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+            <p className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
+              Computed from market and DEX data. Community alerts appear here once members confirm them.
+            </p>
+          </Tile>
 
-          {/* Coming up */}
-          <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 lg:col-span-3">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-light uppercase tracking-wide">Coming up</h3>
-              <span className="text-xs text-muted">Unlocks & events</span>
-            </div>
+          <Tile title="Value locked" meta="DefiLlama" className="lg:col-span-3">
             <ul className="divide-y divide-line">
-              {upcoming.slice(0, 6).map((u) => (
-                <li key={u.id} className="py-3 first:pt-0">
-                  <div className="flex items-baseline justify-between gap-3 text-xs">
-                    <span className="text-muted">{shortDate(u.date)}</span>
-                    <span className="text-faint">{relativeDays(AS_OF, u.date)}</span>
-                  </div>
-                  <Link href={`/projects/${u.project.slug}`} className="mt-1 block text-sm leading-snug hover:underline">
-                    {u.project.ticker} · {u.type === "unlock" ? `${compact(u.amount)} unlock (${u.percentOfSupply}%)` : u.title}
-                  </Link>
+              {tvlLeaders.map((p) => (
+                <li key={p.slug} className="flex items-center justify-between gap-3 py-3 first:pt-0">
+                  <ProjectLink p={p} />
+                  <span className="whitespace-nowrap text-right text-sm">
+                    ${compact(p.tvl!.usd)}
+                    {p.tvl!.change7d !== null && (
+                      <span className={`block text-[11px] ${p.tvl!.change7d >= 0 ? "text-up" : "text-down"}`}>
+                        {p.tvl!.change7d >= 0 ? "+" : "−"}
+                        {Math.abs(p.tvl!.change7d).toFixed(1)}% 7d
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
-          </div>
+          </Tile>
 
-          {/* Latest Pulse Reports */}
-          <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 lg:col-span-4">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-light uppercase tracking-wide">Latest Pulse Reports</h3>
-            </div>
-            <ul className="space-y-6">
-              {reports.slice(0, 5).map((r) => (
-                <li key={r.id} className="grid grid-cols-[64px_minmax(0,1fr)] gap-4">
-                  <span className={`text-4xl font-extralight leading-none ${scoreColor(r.score)}`}>{r.score.toFixed(1)}</span>
-                  <div className="min-w-0">
-                    <Link href={`/projects/${r.project.slug}#pulse`} className="text-sm leading-snug hover:underline">
-                      {r.title}
-                    </Link>
-                    {r.body && <p className="mt-1 line-clamp-1 text-xs text-ink/60">{r.body}</p>}
-                    <div className="mt-1 text-xs text-muted">
-                      {r.project.name} · {r.author.handle} (Tier {r.author.tier}) · {shortDate(r.date)}
-                    </div>
-                  </div>
+          <Tile title="All-time highs" meta="Distance from the peak" className="lg:col-span-4">
+            <div className="text-xs uppercase tracking-wider text-[#c056ff]">Closest to the high</div>
+            <ul className="mt-3 space-y-3">
+              {nearHigh.map((p) => (
+                <li key={p.slug} className="flex items-center justify-between gap-3">
+                  <ProjectLink p={p} />
+                  <span className="whitespace-nowrap text-xl font-extralight">{p.ath!.changePct!.toFixed(0)}%</span>
                 </li>
               ))}
             </ul>
-          </div>
+            <div className="mt-8 text-xs uppercase tracking-wider text-[#c056ff]">Furthest from the high</div>
+            <ul className="mt-3 space-y-3">
+              {farHigh.map((p) => (
+                <li key={p.slug} className="flex items-center justify-between gap-3">
+                  <ProjectLink p={p} />
+                  <span className="whitespace-nowrap text-xl font-extralight text-down">{p.ath!.changePct!.toFixed(0)}%</span>
+                </li>
+              ))}
+            </ul>
+          </Tile>
         </div>
       </section>
 
-      {/* Topic of the week */}
-      {topic && (
-        <section className="mt-20">
-          <SectionTitle id="topic">Topic of the week</SectionTitle>
-          <div className="grid grid-cols-1 border border-line lg:grid-cols-12">
-            <FeaturedTopic topic={topic} />
-            <ul className="divide-y divide-line border-t border-line lg:col-span-5 lg:border-l lg:border-t-0">
-              {moreTopics.slice(0, 3).map((t) => (
-                <li key={t.id} className="p-6 sm:p-8">
-                  <div className="text-xs text-muted">
-                    {t.category} · {shortDate(t.date)}
-                  </div>
-                  <h3 className="mt-2 text-lg font-light leading-snug">{t.title}</h3>
-                  <div className="mt-3 text-xs text-faint">
-                    {grouped(t.views)} views · {t.likes} likes · {t.shares} shares
-                  </div>
-                </li>
-              ))}
-            </ul>
+      {/* What members add */}
+      <section className="mt-20">
+        <SectionTitle id="community">From the community</SectionTitle>
+        <div className="grid grid-cols-1 border border-line lg:grid-cols-12">
+          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+            <h3 className="text-[clamp(1.8rem,3.2vw,3rem)] font-light leading-[1.1] tracking-tight [text-wrap:balance]">
+              <span className="text-[#9b8cff]">Announcements, Pulse Reports and topics</span> appear here as members publish them.
+            </h3>
+            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink/80">
+              Nothing in this section is written by DeFiance on anyone&apos;s behalf. Until the first members join, the demo project shows
+              how a fully verified page looks.
+            </p>
+            <div className="mt-10">
+              <Link href={`/projects/${demoSlug}`} className="rounded-md bg-chip px-5 py-2.5 text-sm text-ink/90 hover:bg-line">
+                See the demo project →
+              </Link>
+            </div>
           </div>
-        </section>
-      )}
-
+          <ul className="divide-y divide-line border-t border-line lg:col-span-5 lg:border-l lg:border-t-0">
+            {[
+              ["Tier 1 · Securer", "Confirm contract addresses and official accounts, blind and independently."],
+              ["Tier 2 · Analyst", "Write Pulse Reports. Anyone can flag abuse; the team removes it and penalises the author."],
+              ["Tier 3 · Steward", "List new projects for community validation and rule on delisting requests."],
+            ].map(([t, d]) => (
+              <li key={t} className="p-6 sm:p-8">
+                <div className="text-xs text-muted">{t}</div>
+                <p className="mt-2 text-lg font-light leading-snug">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </main>
-  );
-}
-
-function FeaturedTopic({ topic }: { topic: Topic }) {
-  const [lead, ...rest] = topic.title.split(":");
-  return (
-    <article className="flex min-h-[320px] flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:min-h-[440px]">
-      <div>
-        <div className="text-xs text-muted">{topic.category}</div>
-        <h3 className="mt-4 text-[clamp(1.8rem,3.2vw,3rem)] font-light leading-[1.1] tracking-tight [text-wrap:balance]">
-          {rest.length ? (
-            <>
-              <span className="text-[#9b8cff]">{lead}:</span>
-              {rest.join(":")}
-            </>
-          ) : (
-            topic.title
-          )}
-        </h3>
-        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink/80">{topic.summary}</p>
-      </div>
-      <footer className="mt-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 text-[13px] text-ink/80">
-        <span>
-          Listed by <span className="font-semibold text-ink">{topic.listedBy}</span>
-        </span>
-        <span className="flex flex-wrap gap-x-8 gap-y-1">
-          <span>{shortDate(topic.date)}</span>
-          <span>{grouped(topic.views)} views</span>
-          <span>{topic.likes} likes</span>
-          <span>{topic.shares} shares</span>
-        </span>
-      </footer>
-    </article>
   );
 }

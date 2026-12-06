@@ -31,6 +31,18 @@ npm run build:pages     # writes out/ for the /DeFiance path; BASE_PATH= npm run
 
 `.github/workflows/pages.yml` rebuilds and publishes it on every push. One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
 
+## Market data
+
+The site shows real market data for 40 projects: the top 20 by market cap (stablecoins and tokenized funds, stocks or metals left out), 10 DeFi projects ranked 100–200, and 10 young tokens trending on DEXes. It comes from CoinGecko, GeckoTerminal and DefiLlama and is stored in `src/data/market-snapshot.json`, so builds never depend on a live API.
+
+```bash
+npm run data:fetch
+```
+
+A full run takes about 25 minutes because of CoinGecko's free rate limit. `EARLY_ONLY=1` refreshes only the young tokens; `META_ONLY=1` refreshes only TVL and descriptions.
+
+Contract addresses and official accounts are collected automatically and shown as unverified until members confirm them. No reviews, alerts or announcements are written for real projects. The fictional Aurora Finance page (`/projects/aurora-finance`) is kept as a labelled demo of a fully verified project.
+
 ## Structure
 
 - `src/lib/types.ts` – the data model (projects, verification, feed items).

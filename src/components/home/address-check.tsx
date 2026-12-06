@@ -11,6 +11,8 @@ export interface AddressEntry {
   confirmations: number;
   required: number;
   by?: "community" | "team";
+  /** Collected automatically from this source; not yet confirmed by members. */
+  source?: string;
   project: { slug: string; name: string; ticker: string };
 }
 
@@ -42,7 +44,8 @@ export function AddressCheck({ addresses, projects }: { addresses: AddressEntry[
     return projects.filter((p) => p.name.toLowerCase().includes(s) || p.ticker.toLowerCase().startsWith(s)).slice(0, 5);
   }, [projects, query, looksLikeAddress]);
 
-  const example = addresses.find((a) => a.status === "verified" && a.address.startsWith("0x"));
+  const example =
+    addresses.find((a) => a.status === "verified" && a.address.startsWith("0x")) ?? addresses.find((a) => a.address.startsWith("0x"));
 
   return (
     <div className="w-full">
@@ -75,7 +78,8 @@ export function AddressCheck({ addresses, projects }: { addresses: AddressEntry[
           <div className="rounded-md border border-down/40 bg-down/10 px-5 py-4 text-sm">
             <span className="font-semibold text-down">Not on DeFiance.</span>{" "}
             <span className="text-ink/80">
-              Nobody has verified this address. If someone sent it to you in a DM or a reply, treat it as a scam until proven otherwise.
+              This address doesn&apos;t belong to any project we track. If someone sent it to you in a DM or a reply, treat it as a scam
+              until proven otherwise.
             </span>
           </div>
         )}
@@ -83,13 +87,17 @@ export function AddressCheck({ addresses, projects }: { addresses: AddressEntry[
           <div
             key={m.chain + m.address}
             className={`flex flex-wrap items-center justify-between gap-3 rounded-md border px-5 py-4 text-sm ${
-              m.status === "verified" ? "border-up/40 bg-up/10" : "border-warn/40 bg-warn/10"
+              m.status === "verified" ? "border-up/40 bg-up/10" : m.source ? "border-line-strong bg-panel" : "border-warn/40 bg-warn/10"
             }`}
           >
             <span>
               {m.status === "verified" ? (
                 <span className="font-semibold text-up">
                   Verified{m.by === "team" ? " by the DeFiance team" : ` by ${m.confirmations} people`}.
+                </span>
+              ) : m.source && m.confirmations === 0 ? (
+                <span className="font-semibold text-ink">
+                  Matches the address {m.source} lists. <span className="font-normal text-warn">Not yet confirmed by members.</span>
                 </span>
               ) : (
                 <span className="font-semibold text-warn">

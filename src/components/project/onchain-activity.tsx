@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { OnchainActivity, WalletLabel } from "@/lib/types";
-import { chains, compact, grouped, shortAddress, shortDate, timeUTC } from "@/lib/format";
+import { chainInfo, compact, grouped, shortAddress, shortDate, timeUTC } from "@/lib/format";
 
 /* Everything here comes from chain data, not from people. */
 
@@ -145,7 +145,7 @@ export function OnchainActivitySection({ data, ticker }: { data: OnchainActivity
                   {compact(t.amount)} <span className="text-muted">· ${compact(t.usd)}</span>
                 </span>
                 <a
-                  href={`${chains[t.chain].explorer(t.txHash).replace(/\/(address|account)\//, "/tx/")}`}
+                  href={`${chainInfo(t.chain).explorer(t.txHash).replace(/\/(address|account)\//, "/tx/")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="row-start-1 whitespace-nowrap text-right font-mono text-xs text-faint hover:text-ink md:row-auto"
@@ -171,7 +171,7 @@ export function OnchainActivitySection({ data, ticker }: { data: OnchainActivity
                     <Wallet w={w.label} />
                   </div>
                   <div className="font-mono text-xs text-faint">
-                    {chains[w.chain].name} · {shortAddress(w.address)}
+                    {chainInfo(w.chain).name} · {shortAddress(w.address)}
                   </div>
                 </div>
                 <div className="shrink-0 text-right text-sm">

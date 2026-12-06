@@ -66,7 +66,9 @@ export function shortAddress(address: string) {
   return `${address.slice(0, 6)}…${address.slice(-4)}`;
 }
 
-export const chains: Record<ChainId, { name: string; color: string; explorer: (a: string) => string }> = {
+type ChainStyle = { name: string; color: string; explorer: (a: string) => string };
+
+export const chains: Record<string, ChainStyle> = {
   ethereum: { name: "Ethereum", color: "#8a92b2", explorer: (a) => `https://etherscan.io/address/${a}` },
   arbitrum: { name: "Arbitrum", color: "#2d9cdb", explorer: (a) => `https://arbiscan.io/address/${a}` },
   base: { name: "Base", color: "#2f6bff", explorer: (a) => `https://basescan.org/address/${a}` },
@@ -75,4 +77,43 @@ export const chains: Record<ChainId, { name: string; color: string; explorer: (a
   polygon: { name: "Polygon", color: "#8247e5", explorer: (a) => `https://polygonscan.com/address/${a}` },
   solana: { name: "Solana", color: "#14f195", explorer: (a) => `https://solscan.io/account/${a}` },
   avalanche: { name: "Avalanche", color: "#e84142", explorer: (a) => `https://snowtrace.io/address/${a}` },
+  tron: { name: "Tron", color: "#ff060a", explorer: (a) => `https://tronscan.org/#/token20/${a}` },
+  sui: { name: "Sui", color: "#4da2ff", explorer: (a) => `https://suivision.xyz/coin/${a}` },
+  ton: { name: "TON", color: "#0098ea", explorer: (a) => `https://tonviewer.com/${a}` },
+  hyperevm: { name: "HyperEVM", color: "#97fce4", explorer: (a) => `https://hyperevmscan.io/address/${a}` },
+  sonic: { name: "Sonic", color: "#fe9a4c", explorer: (a) => `https://sonicscan.org/address/${a}` },
+  berachain: { name: "Berachain", color: "#a0522d", explorer: (a) => `https://berascan.com/address/${a}` },
+  aptos: { name: "Aptos", color: "#d9d9d9", explorer: (a) => `https://explorer.aptoslabs.com/coin/${a}` },
+  near: { name: "NEAR", color: "#d9d9d9", explorer: (a) => `https://nearblocks.io/address/${a}` },
+  stellar: { name: "Stellar", color: "#d9d9d9", explorer: (a) => `https://stellar.expert/explorer/public/search?term=${a}` },
+  linea: { name: "Linea", color: "#61dfff", explorer: (a) => `https://lineascan.build/address/${a}` },
+  zksync: { name: "zkSync", color: "#8c8dfc", explorer: (a) => `https://explorer.zksync.io/address/${a}` },
+  mantle: { name: "Mantle", color: "#65b3ae", explorer: (a) => `https://mantlescan.xyz/address/${a}` },
+  sei: { name: "Sei", color: "#9b1c2e", explorer: (a) => `https://seitrace.com/address/${a}` },
+  monad: { name: "Monad", color: "#836ef9", explorer: (a) => `https://monadscan.com/address/${a}` },
+  blast: { name: "Blast", color: "#fcfc03", explorer: (a) => `https://blastscan.io/address/${a}` },
+  scroll: { name: "Scroll", color: "#ffeeda", explorer: (a) => `https://scrollscan.com/address/${a}` },
+  gnosis: { name: "Gnosis", color: "#3e6957", explorer: (a) => `https://gnosisscan.io/address/${a}` },
+  unichain: { name: "Unichain", color: "#f50db4", explorer: (a) => `https://uniscan.xyz/address/${a}` },
 };
+
+const titleCase = (s: string) => s.replace(/(^|[-_ ])(\w)/g, (_m, sep: string, c: string) => (sep ? " " : "") + c.toUpperCase());
+
+/** Style for any chain key; unknown chains get a neutral style and a search link. */
+export function chainInfo(id: ChainId): ChainStyle {
+  return (
+    chains[id] ?? {
+      name: titleCase(id),
+      color: "#6b6b6b",
+      explorer: (a: string) => `https://www.coingecko.com/en/search?query=${encodeURIComponent(a)}`,
+    }
+  );
+}
+
+/** Price with sensible precision, including sub-cent meme prices. */
+export function price(n: number) {
+  if (n >= 1) return usd(n);
+  if (n === 0) return "$0";
+  const digits = Math.max(4, -Math.floor(Math.log10(n)) + 3);
+  return `$${n.toFixed(Math.min(digits, 12))}`;
+}

@@ -1,5 +1,5 @@
 import type { MarketData, PulseSummary, SocialPresence } from "@/lib/types";
-import { compact, grouped, shortDate, usd, weekday } from "@/lib/format";
+import { compact, grouped, price, shortDate, weekday } from "@/lib/format";
 import { Arrow, Card, Label } from "../ui";
 
 export function PulseScoreCard({ pulse }: { pulse: PulseSummary }) {
@@ -74,7 +74,7 @@ export function MarketCard({ market }: { market: MarketData }) {
         <div className="flex flex-col gap-5">
           <div>
             <Label>Price</Label>
-            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{usd(market.price)}</div>
+            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{price(market.price)}</div>
           </div>
           <div>
             <Label>Market Cap</Label>
@@ -86,10 +86,10 @@ export function MarketCard({ market }: { market: MarketData }) {
           </div>
         </div>
         <div className="flex flex-col items-end justify-between text-right">
-          <div className={`whitespace-nowrap text-[clamp(2.75rem,4.6vw,4.5rem)] font-light tracking-tight ${up ? "text-up" : "text-down"}`}>
+          <div className={`whitespace-nowrap text-[clamp(2.25rem,3vw,4.5rem)] font-light tracking-tight ${up ? "text-up" : "text-down"}`}>
             <span>{Math.abs(market.change24h).toFixed(1)}%</span>
             <Arrow up={up} />
-            <span className="ml-2 text-2xl tracking-normal text-ink">/ Day</span>
+            <span className="ml-2 text-lg tracking-normal text-ink">/ Day</span>
           </div>
           <div>
             <Label>Volume 24h</Label>

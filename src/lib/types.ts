@@ -31,17 +31,15 @@ export interface Verification {
    * and are labelled as such; community confirmations take over as it grows.
    */
   by?: "community" | "team";
+  /**
+   * Where an unverified item was collected from automatically (e.g. "CoinGecko").
+   * Collected items start at 0 confirmations; members still have to confirm them.
+   */
+  source?: string;
 }
 
-export type ChainId =
-  | "ethereum"
-  | "arbitrum"
-  | "base"
-  | "optimism"
-  | "bnb"
-  | "polygon"
-  | "solana"
-  | "avalanche";
+/** Chain key, e.g. "ethereum", "solana". Unknown chains fall back to a generic style. */
+export type ChainId = string;
 
 export interface ContractAddress {
   chain: ChainId;
@@ -101,6 +99,7 @@ export interface MarketData {
   fdv: number;
   volume24h: number;
   change24h: number;
+  change7d?: number | null;
 }
 
 /** A single price sample. `t` is an ISO timestamp. */
@@ -263,24 +262,90 @@ export interface OnchainActivity {
   wallets: TrackedWallet[];
 }
 
+/* ------------------------------------------------------------------ */
+/* Market data collected automatically                                 */
+/* ------------------------------------------------------------------ */
+
+export type Cohort = "top" | "mid" | "early";
+
+export interface SupplyInfo {
+  circulating: number | null;
+  total: number | null;
+  max: number | null;
+}
+
+export interface AllTimeHigh {
+  price: number | null;
+  date: string | null;
+  /** % below the all-time high (negative). */
+  changePct: number | null;
+}
+
+export interface TvlInfo {
+  usd: number;
+  change7d: number | null;
+  chains: string[];
+}
+
+/** DEX trading data for young tokens that trade mainly on-chain. */
+export interface DexInfo {
+  network: ChainId;
+  pool: string;
+  dex: string | null;
+  liquidityUsd: number;
+  createdAt: string;
+  buys24h: number;
+  sells24h: number;
+  holders: number | null;
+  /** Share of supply held by the 10 largest wallets (0–1). */
+  top10Share: number | null;
+  /** GeckoTerminal trust score, 0–100. */
+  gtScore: number | null;
+  url: string;
+}
+
+export interface DataSource {
+  names: string[];
+  fetchedAt: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
   ticker: string;
   category: string;
   description: string;
-  /** Gradient used for the placeholder logo until real logos exist. */
+  /** Gradient used for the placeholder logo when no logo image exists. */
   logoGradient: [string, string];
+  /** Logo image URL (collected from CoinGecko / GeckoTerminal). */
+  image?: string | null;
   /** Reference "now" for this snapshot of data. */
   asOf: string;
   listing: ListingInfo;
   contracts: ContractAddress[];
   accounts: OfficialAccount[];
-  pulse: PulseSummary;
-  social: SocialPresence;
+  /** Missing until the first Pulse Report is published. */
+  pulse?: PulseSummary;
+  /** Missing until social monitoring covers the project. */
+  social?: SocialPresence;
   market: MarketData;
   prices: PricePoint[];
   feed: FeedItem[];
-  onchain: OnchainActivity;
+  /** Missing until on-chain monitors cover the project. */
+  onchain?: OnchainActivity;
   topics: Topic[];
+
+  /* Real-data fields */
+  cohort?: Cohort;
+  rank?: number | null;
+  categories?: string[];
+  supply?: SupplyInfo | null;
+  ath?: AllTimeHigh | null;
+  tvl?: TvlInfo | null;
+  dex?: DexInfo | null;
+  /** Native coin of its own chain: it has no token contract. */
+  native?: boolean;
+  source?: DataSource;
+  /** A fictional, fully populated example used to show the design. */
+  demo?: boolean;
 }

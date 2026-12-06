@@ -53,6 +53,17 @@ export function VerificationBadge({ v, compact = false }: { v: Verification; com
       </span>
     );
   }
+  if (v.source && v.confirmations === 0) {
+    return (
+      <span
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 py-0.5 text-[11px] text-muted"
+        title={`Collected automatically from ${v.source}. No DeFiance member has confirmed it yet.`}
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-warn" />
+        {compact ? "Unverified" : `Unverified · from ${v.source}`}
+      </span>
+    );
+  }
   return (
     <span
       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-warn/30 bg-warn/10 px-2.5 py-0.5 text-[11px] text-warn"

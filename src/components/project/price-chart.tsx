@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { PricePoint } from "@/lib/types";
-import { shortDate, timeUTC, usd } from "@/lib/format";
+import { price, shortDate, timeUTC } from "@/lib/format";
 
 const RANGES = {
   "24h": 1,
@@ -36,7 +36,11 @@ function smoothPath(pts: [number, number][]) {
 }
 
 export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: string }) {
-  const [range, setRange] = useState<Range>("1m");
+  // Only offer ranges the history actually covers (young tokens have weeks, not years).
+  const firstT = prices.length ? Date.parse(prices[0].t) : Date.parse(asOf);
+  const historyDays = (Date.parse(asOf) - firstT) / 86_400_000;
+  const available = (Object.keys(RANGES) as Range[]).filter((r) => RANGES[r] <= 1 || historyDays >= RANGES[r] * 0.8);
+  const [range, setRange] = useState<Range>(available.includes("1m") ? "1m" : available[available.length - 1]);
   const [hover, setHover] = useState<number | null>(null);
 
   const data = useMemo(() => {
@@ -94,7 +98,7 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
             onChange={(e) => setRange(e.target.value as Range)}
             className="w-40 appearance-none rounded bg-chip px-4 py-2 pr-10 text-sm text-ink outline-none hover:bg-line focus-visible:ring-1 focus-visible:ring-ink/40"
           >
-            {Object.keys(RANGES).map((r) => (
+            {available.map((r) => (
               <option key={r} value={r}>
                 {r}
               </option>
@@ -146,7 +150,7 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
               className="pointer-events-none absolute top-0 -translate-x-1/2 rounded bg-chip px-3 py-1.5 text-xs whitespace-nowrap shadow-lg"
               style={{ left: `${(hxy[0] / W) * 100}%` }}
             >
-              <div className="text-ink">{usd(hp.p)}</div>
+              <div className="text-ink">{price(hp.p)}</div>
               <div className="text-muted">
                 {shortDate(hp.t)} {range === "24h" || range === "7d" ? `· ${timeUTC(hp.t)}` : ""}
               </div>

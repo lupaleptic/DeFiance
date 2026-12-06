@@ -159,7 +159,7 @@ function Unlocks({
   market: MarketData;
   className: string;
 }) {
-  const circulating = Math.round((market.marketCap / market.fdv) * 100);
+  const circulating = market.fdv > 0 ? Math.min(100, Math.round((market.marketCap / market.fdv) * 100)) : 100;
   const upcomingPct = unlocks.reduce((n, u) => n + u.percentOfSupply, 0);
   const max = Math.max(...unlocks.map((u) => u.percentOfSupply), 1);
   const next = unlocks[0];

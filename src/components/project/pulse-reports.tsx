@@ -10,7 +10,10 @@ function scoreColor(score: number) {
   return "text-down";
 }
 
-export function PulseReports({ pulse, reports, ticker }: { pulse: PulseSummary; reports: ReportItem[]; ticker: string }) {
+const EMPTY: PulseSummary = { score: 0, reviews: 0, distribution: [0, 0, 0, 0, 0], holderShare: 0 };
+
+export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseSummary; reports: ReportItem[]; ticker: string }) {
+  const pulse = given ?? EMPTY;
   const max = Math.max(...pulse.distribution, 1);
   const sorted = [...reports].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
@@ -19,7 +22,9 @@ export function PulseReports({ pulse, reports, ticker }: { pulse: PulseSummary; 
       {/* Summary */}
       <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 lg:col-span-4">
         <div className="flex items-end gap-3">
-          <span className="text-[7rem] font-extralight leading-[0.8] tracking-tighter">{pulse.score.toFixed(1)}</span>
+          <span className={`text-[7rem] font-extralight leading-[0.8] tracking-tighter ${given ? "" : "text-line-strong"}`}>
+            {given ? pulse.score.toFixed(1) : "–"}
+          </span>
           <span className="pb-1 text-2xl font-light text-muted">/ 10</span>
         </div>
         <p className="mt-4 text-sm text-muted">
@@ -45,7 +50,7 @@ export function PulseReports({ pulse, reports, ticker }: { pulse: PulseSummary; 
 
         <div className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-6 text-sm">
           <div>
-            <div className="text-2xl font-light">{Math.round(pulse.holderShare * 100)}%</div>
+            <div className="text-2xl font-light">{given ? `${Math.round(pulse.holderShare * 100)}%` : "–"}</div>
             <div className="text-xs text-muted">of authors hold {ticker}</div>
           </div>
           <div>

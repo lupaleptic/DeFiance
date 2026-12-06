@@ -2,21 +2,24 @@ import type { MarketData, PulseSummary, SocialPresence } from "@/lib/types";
 import { compact, grouped, price, shortDate, weekday } from "@/lib/format";
 import { Arrow, Card, Label } from "../ui";
 
-export function PulseScoreCard({ pulse }: { pulse: PulseSummary }) {
-  const pct = Math.max(0, Math.min(100, pulse.score * 10));
-  const whole = Number.isInteger(pulse.score);
+export function PulseScoreCard({ pulse }: { pulse?: PulseSummary }) {
+  const pct = pulse ? Math.max(0, Math.min(100, pulse.score * 10)) : 0;
+  const whole = pulse ? Number.isInteger(pulse.score) : true;
   return (
     <Card className="flex h-full min-w-0 flex-col">
       <div className="flex items-start justify-between">
         <div>
           <Label>Reviews</Label>
-          <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{pulse.reviews}</div>
+          <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{pulse?.reviews ?? 0}</div>
           <p className="mt-3 max-w-[14rem] text-xs text-muted">
-            Weighted by each author&apos;s accuracy record, not by likes.
+            {pulse ? "Weighted by each author\u2019s accuracy record, not by likes." : "No Pulse Reports yet. Tier 2 Analysts can publish the first one."}
           </p>
         </div>
-        <div className="text-[clamp(6rem,9vw,9rem)] font-extralight leading-none tracking-tighter" aria-label={`Pulse score ${pulse.score} out of 10`}>
-          {whole ? pulse.score : pulse.score.toFixed(1)}
+        <div
+          className={`text-[clamp(6rem,9vw,9rem)] font-extralight leading-none tracking-tighter ${pulse ? "" : "text-line-strong"}`}
+          aria-label={pulse ? `Pulse score ${pulse.score} out of 10` : "No Pulse score yet"}
+        >
+          {pulse ? (whole ? pulse.score : pulse.score.toFixed(1)) : "–"}
         </div>
       </div>
       <div className="mt-auto pt-8">

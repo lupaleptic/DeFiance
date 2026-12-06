@@ -10,7 +10,7 @@ import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
 import { OnchainActivitySection } from "@/components/project/onchain-activity";
 import { Announcements } from "@/components/project/announcements";
-import { CommunityPending, MarketStructure, NoPulseCard } from "@/components/project/market-structure";
+import { MarketStructure } from "@/components/project/market-structure";
 import { SentimentCard } from "@/components/project/sentiment-card";
 import type { AnnouncementItem, ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
@@ -45,7 +45,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const announcements = project.feed.filter((i): i is AnnouncementItem => i.type === "announcement");
   const reports = project.feed.filter((i): i is ReportItem => i.type === "report");
-  const hasCommunity = project.feed.length > 0;
 
   return (
     <main className="mx-auto w-full max-w-[1720px] px-5 pb-16 sm:px-10">
@@ -66,7 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <div className="flex min-w-0 flex-col">
           <SectionTitle
             action={
-              <a href={project.pulse ? "#pulse" : "#happening"} className={buttonCls}>
+              <a href="#pulse" className={buttonCls}>
                 Visit Pulse
               </a>
             }
@@ -74,11 +73,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             Pulse score
           </SectionTitle>
           <div className="flex-1">
-            {project.pulse ? <PulseScoreCard pulse={project.pulse} /> : <NoPulseCard ticker={project.ticker} />}
+            <PulseScoreCard pulse={project.pulse} />
           </div>
         </div>
         <div className="flex min-w-0 flex-col lg:col-span-2">
-          <SectionTitle>{project.social ? "Social presence" : "Sentiment & market"}</SectionTitle>
+          <SectionTitle>Social presence</SectionTitle>
           <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
             {project.social ? <SocialPresenceCard social={project.social} /> : <SentimentCard sentiment={project.sentiment} />}
             <MarketCard market={project.market} />
@@ -91,60 +90,43 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <PriceChart prices={project.prices} asOf={project.asOf} />
       </section>
 
+      <section className="mt-20">
+        <SectionTitle id="happening">What&apos;s happening</SectionTitle>
+        <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
+      </section>
+
+      <section className="mt-20">
+        <SectionTitle id="announcements">Announcements</SectionTitle>
+        <Announcements items={announcements} />
+      </section>
+
+      <section className="mt-20">
+        <SectionTitle id="onchain">On-chain activity</SectionTitle>
+        <OnchainActivitySection data={project.onchain} dex={project.dex} ticker={project.ticker} />
+      </section>
+
+      <section className="mt-20">
+        <SectionTitle id="pulse">Pulse reports</SectionTitle>
+        <PulseReports pulse={project.pulse} reports={reports} ticker={project.ticker} />
+      </section>
+
+      <section className="mt-20">
+        <SectionTitle
+          action={
+            <Link href="/" className={buttonCls}>
+              View all
+            </Link>
+          }
+        >
+          Linked topics
+        </SectionTitle>
+        <LinkedTopics topics={project.topics} />
+      </section>
+
       {!project.demo && (
         <section className="mt-20">
           <SectionTitle id="market">Market structure</SectionTitle>
           <MarketStructure project={project} />
-        </section>
-      )}
-
-      {hasCommunity ? (
-        <>
-          <section className="mt-20">
-            <SectionTitle id="happening">What&apos;s happening</SectionTitle>
-            <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
-          </section>
-
-          {announcements.length > 0 && (
-            <section className="mt-20">
-              <SectionTitle id="announcements">Announcements</SectionTitle>
-              <Announcements items={announcements} />
-            </section>
-          )}
-        </>
-      ) : (
-        <section className="mt-20">
-          <SectionTitle id="happening">What&apos;s happening</SectionTitle>
-          <CommunityPending ticker={project.ticker} />
-        </section>
-      )}
-
-      {project.onchain && (
-        <section className="mt-20">
-          <SectionTitle id="onchain">On-chain activity</SectionTitle>
-          <OnchainActivitySection data={project.onchain} ticker={project.ticker} />
-        </section>
-      )}
-
-      {project.pulse && (
-        <section className="mt-20">
-          <SectionTitle id="pulse">Pulse reports</SectionTitle>
-          <PulseReports pulse={project.pulse} reports={reports} ticker={project.ticker} />
-        </section>
-      )}
-
-      {project.topics.length > 0 && (
-        <section className="mt-20">
-          <SectionTitle
-            action={
-              <Link href="/" className={buttonCls}>
-                View all
-              </Link>
-            }
-          >
-            Linked topics
-          </SectionTitle>
-          <LinkedTopics topics={project.topics} />
         </section>
       )}
 

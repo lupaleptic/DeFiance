@@ -21,24 +21,6 @@ function Tile({ title, meta, children, className = "" }: { title: string; meta?:
 
 const big = "text-[clamp(2.75rem,4.6vw,4.5rem)] font-extralight leading-none tracking-tight";
 
-/** Replaces the Pulse score card until the first Pulse Report exists. */
-export function NoPulseCard({ ticker }: { ticker: string }) {
-  return (
-    <Card className="flex h-full min-w-0 flex-col">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <Label>Reviews</Label>
-          <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">0</div>
-        </div>
-        <div className="text-[clamp(6rem,9vw,9rem)] font-extralight leading-none tracking-tighter text-line-strong">–</div>
-      </div>
-      <p className="mt-auto pt-8 text-sm leading-relaxed text-muted">
-        No Pulse Reports on {ticker} yet. Tier 2 Analysts can publish the first one.
-      </p>
-    </Card>
-  );
-}
-
 /** Supply for listed coins; liquidity and trading for young DEX tokens. */
 export function SupplyOrLiquidityCard({ project }: { project: Project }) {
   const { dex, supply, market, ticker } = project;
@@ -201,25 +183,3 @@ export function MarketStructure({ project }: { project: Project }) {
   );
 }
 
-/** One honest panel in place of the community sections, until they have content. */
-export function CommunityPending({ ticker }: { ticker: string }) {
-  const items = [
-    ["Roadmap & unlocks", "Milestones, deadlines and token unlocks, confirmed by members.", "Add a milestone"],
-    ["Announcements", "Picked up from official channels once the collectors cover this project.", "Suggest a channel"],
-    ["Community alerts", "Warning signs reported by members and confirmed before they go live.", "Report a warning sign"],
-    ["Pulse Reports", `Opinion pieces on ${ticker} by Tier 2 Analysts. None published yet.`, "Write a report"],
-  ];
-  return (
-    <div className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-      {items.map(([title, body, cta]) => (
-        <div key={title} className="flex min-w-0 flex-col bg-bg p-6 sm:p-7">
-          <h3 className="text-lg font-light uppercase tracking-wide">{title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{body}</p>
-          <button type="button" className="mt-auto self-start pt-6 text-xs text-ink/80 hover:text-ink">
-            {cta} →
-          </button>
-        </div>
-      ))}
-    </div>
-  );
-}

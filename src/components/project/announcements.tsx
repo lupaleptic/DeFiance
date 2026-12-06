@@ -1,4 +1,5 @@
 import type { AnnouncementItem, FeedSource } from "@/lib/types";
+import Link from "next/link";
 import { shortDate } from "@/lib/format";
 import { AccountIcon } from "../icons";
 
@@ -19,7 +20,9 @@ function twoSentences(text: string) {
   return parts.slice(0, 2).join("").trim();
 }
 
-function Card({ a, featured = false }: { a: AnnouncementItem; featured?: boolean }) {
+export type AnnouncementWithProject = AnnouncementItem & { project?: { slug: string; name: string } };
+
+function Card({ a, featured = false }: { a: AnnouncementWithProject; featured?: boolean }) {
   const text = twoSentences(`${a.title} ${a.body ?? ""}`.trim());
   const lead = a.title;
   const rest = text.slice(lead.length);
@@ -38,11 +41,16 @@ function Card({ a, featured = false }: { a: AnnouncementItem; featured?: boolean
       </p>
 
       <footer className={`mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 text-[13px] text-ink/80`}>
-        <span className="text-ink">
+        <span className="flex items-center gap-3 text-ink">
           {a.source === "telegram" || a.source === "x" ? (
             <AccountIcon kind={a.source} className={featured ? "h-7 w-7" : "h-4 w-4"} />
           ) : (
             <span className="block h-2 w-2 rounded-full bg-ink" />
+          )}
+          {a.project && (
+            <Link href={`/projects/${a.project.slug}`} className="uppercase tracking-wide hover:underline">
+              {a.project.name}
+            </Link>
           )}
         </span>
         <span className="flex flex-wrap items-baseline gap-x-8 gap-y-1">
@@ -59,7 +67,7 @@ function Card({ a, featured = false }: { a: AnnouncementItem; featured?: boolean
   );
 }
 
-export function Announcements({ items }: { items: AnnouncementItem[] }) {
+export function Announcements({ items }: { items: AnnouncementWithProject[] }) {
   const sorted = [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   if (sorted.length === 0) {
     return <p className="border border-line p-8 text-sm text-muted">No announcements yet.</p>;

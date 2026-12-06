@@ -643,6 +643,8 @@ interface Quick {
   report?: { title: string; body: string; score: number; author: Member; date: string };
   alert?: { title: string; body: string; severity: "low" | "medium" | "high"; date: string; confirmations: number };
   upcoming?: { title: string; date: string; kind: "AMA" | "unlock"; amount?: number; pct?: number };
+  announcement?: { title: string; body: string; source: "telegram" | "x"; date: string };
+  topic?: Project["topics"][number];
 }
 
 const QUICK_AS_OF = "2026-12-05T18:00:00.000Z";
@@ -675,6 +677,16 @@ function quickProject(q: Quick): Project {
       body: q.alert.body,
       severity: q.alert.severity,
       verification: v(q.alert.confirmations, 5, q.alert.date),
+    });
+  }
+  if (q.announcement) {
+    feed.push({
+      id: `${q.slug}-ann`,
+      type: "announcement",
+      auto: true,
+      sourceUrl: q.announcement.source === "x" ? "https://x.com/" : "https://t.me/",
+      verification: team(q.announcement.date),
+      ...q.announcement,
     });
   }
   if (q.upcoming) {
@@ -744,7 +756,7 @@ function quickProject(q: Quick): Project {
       transfers: [],
       wallets: [],
     },
-    topics: [],
+    topics: q.topic ? [q.topic] : [],
   };
 }
 
@@ -757,6 +769,7 @@ projects.push(
     contracts: [["arbitrum", "Token", 29], ["arbitrum", "Staking", 12]], social: [6, 61_400, "HIGH"], holders: 31_904,
     report: { title: "Volume is real, vault risk is not small", body: "Fees track volume closely and the team ships on time. The shared vault takes the other side of every trade, so a big trending market can hurt LPs.", score: 7.6, author: members.mara, date: "2026-12-04T10:00:00.000Z" },
     upcoming: { title: "Kestrel v2 AMA", date: "2026-12-08T18:00:00.000Z", kind: "AMA" },
+    announcement: { title: "Kestrel v2 is in public testnet.", body: "Cross-margin and a second liquidity vault are live for testing, with mainnet planned for January.", source: "x", date: "2026-12-05T14:00:00.000Z" },
   }),
   quickProject({
     slug: "orbit-staking", name: "Orbit Staking", ticker: "ORB", category: "DeFi · Liquid staking",
@@ -764,6 +777,8 @@ projects.push(
     gradient: ["#7b5cff", "#00d2ff"], seed: 302, price: 0.884, marketCap: 154_000_000, fdv: 310_000_000, volume24h: 9_800_000, change24h: 1.2, drift: 0.4,
     pulse: [8.4, 22], listing: { status: "listed", listedBy: members.defiant01, listedAt: "2026-05-19T10:00:00.000Z", validators: 28 },
     contracts: [["solana", "Token", 24]], social: [2, 12_300, "LOW"], holders: 22_118,
+    topic: { id: "t5", category: "Staking", title: "Liquid staking tokens: how many validators is enough?", summary: "Comparing validator spread and slashing history across the staking projects on DeFiance.", listedBy: "mara.eth", date: "2026-11-26T00:00:00.000Z", views: 1_902, likes: 38, shares: 14 },
+    announcement: { title: "orbSOL passes 2M SOL staked.", body: "Validator set expands to 160 with a new decentralisation score published weekly.", source: "telegram", date: "2026-12-03T16:00:00.000Z" },
   }),
   quickProject({
     slug: "quarry-rwa", name: "Quarry", ticker: "QRY", category: "RWA · Credit",
@@ -780,6 +795,8 @@ projects.push(
     gradient: ["#ffd23c", "#ff5f6d"], seed: 304, price: 0.336, marketCap: 74_300_000, fdv: 336_000_000, volume24h: 6_700_000, change24h: -8.9, drift: -0.5,
     pulse: [3.8, 41], listing: { status: "delisting-requested", listedBy: members.defiant01, listedAt: "2026-03-11T10:00:00.000Z", validators: 31 },
     contracts: [["ethereum", "Token", 33], ["arbitrum", "Bridge", 14], ["base", "Bridge", 9]], social: [-14, 88_210, "HIGH"], holders: 18_770,
+    announcement: { title: "Post-mortem coming this week.", body: "The team says user funds lost in the Base route exploit will be covered from the treasury.", source: "x", date: "2026-12-04T20:00:00.000Z" },
+    topic: { id: "t4", category: "Security", title: "Bridges keep breaking: what should a listing require?", summary: "After the Lumen pause, Stewards debate minimum audit, pause-key and insurance rules for bridge listings.", listedBy: "DeFiant01", date: "2026-12-01T00:00:00.000Z", views: 3_377, likes: 64, shares: 29 },
     report: { title: "Paused bridge, silent team", body: "The bridge has been paused for six days after an exploit on the Base route. No post-mortem yet and the team has posted twice.", score: 2.9, author: members.nodewatch, date: "2026-12-05T08:00:00.000Z" },
     alert: { title: "Bridge paused after exploit on Base route", body: "Roughly $3.4M drained before the pause. Delisting requested by 23 members; Stewards are reviewing.", severity: "high", date: "2026-11-29T22:00:00.000Z", confirmations: 23 },
   }),
@@ -797,6 +814,7 @@ projects.push(
     pulse: [8.0, 48], listing: { status: "listed", listedBy: members.defiant01, listedAt: "2026-01-20T10:00:00.000Z", validators: 52 },
     contracts: [["ethereum", "Token", 41], ["bnb", "Token", 15], ["avalanche", "Token", 11]], social: [3, 27_900, "MEDIUM"], holders: 64_330,
     upcoming: { title: "Ecosystem unlock", date: "2026-12-15T00:00:00.000Z", kind: "unlock", amount: 25_000_000, pct: 5 },
+    announcement: { title: "Nimbus feeds now live on Base", body: "and two more chains, bringing the total to 34 supported networks.", source: "telegram", date: "2026-12-05T10:30:00.000Z" },
   }),
 );
 

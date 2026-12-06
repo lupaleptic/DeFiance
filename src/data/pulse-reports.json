@@ -445,8 +445,8 @@
             "url": "https://support.paxos.com/articles/7549510230-bitcoin-cash-network-upgrade-on-may-2026"
           },
           {
-            "label": "Upgrade overview",
-            "url": "https://news.bitcoin.com/fi/bitcoin-com-tukee-toukokuun-2026-bitcoin-cash-paivitysta/"
+            "label": "BCH updates, CoinMarketCap",
+            "url": "https://coinmarketcap.com/cmc-ai/bitcoin-cash/latest-updates"
           }
         ]
       }
@@ -457,15 +457,15 @@
         "date": "2026-12-05T09:10:00.000Z",
         "score": 4.8,
         "title": "Institutional chain, inflationary coin",
-        "body": "Canton is used by real financial institutions, which is rare. But Canton Coin has no max supply: every 10 minutes new CC is minted to super validators and app providers, and users burn CC for traffic. Supply is already about 40.2B. Mint has been running ahead of burn, and trading is only ~$15M a day on a $2.8B cap.",
+        "body": "Canton is used by real financial institutions, which is rare. But Canton Coin has no max supply: every 10 minutes new CC is minted to super validators and app providers, and users burn CC for traffic. Supply is already about 40.2B. Analysts tracking it say mint has been running ahead of burn, and trading is only ~$15M a day on a $2.8B cap.",
         "sources": [
           {
             "label": "Canton Coin tokenomics",
             "url": "https://docs.canton.network/overview/reference/canton-coin-tokenomics"
           },
           {
-            "label": "Mint vs burn analysis",
-            "url": "https://dev.to/mrnasdog/cc-inflation-analysis-june-2026-mint-still-ahead-of-the-burn-cd5"
+            "label": "Canton on DefiLlama",
+            "url": "https://defillama.com/unlocks/canton"
           }
         ]
       }

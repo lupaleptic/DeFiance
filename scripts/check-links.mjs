@@ -28,7 +28,7 @@ const SKIP = /^(https?:\/\/)(api\.|coins\.llama\.fi|public\.api\.bsky\.app|rpc\.
 
 const links = new Map(); // url → Set of "where"
 const add = (url, where) => {
-  if (typeof url !== "string" || !/^https?:\/\//.test(url) || SKIP.test(url) || url.includes("${")) return;
+  if (typeof url !== "string" || !/^https?:\/\//.test(url) || SKIP.test(url) || url.includes("${") || url.endsWith("$")) return;
   if (!links.has(url)) links.set(url, new Set());
   links.get(url).add(where);
 };

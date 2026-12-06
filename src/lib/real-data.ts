@@ -15,6 +15,7 @@ import rawSentimentHistory from "@/data/sentiment-history.json";
 import rawResearch from "@/data/research-snapshot.json";
 import rawValidation from "@/data/validation-snapshot.json";
 import rawPulse from "@/data/pulse-reports.json";
+import { isBroken, working } from "./links";
 import type {
   AccountKind,
   AlertItem,
@@ -80,7 +81,14 @@ function sentimentFor(slug: string): SentimentInfo | null {
   if (!s) return null;
   const day = sentimentSnapshot.collectedAt.slice(0, 10);
   const previous = (sentimentHistory[slug] ?? []).filter((r) => r.date < day && r.score !== null).pop();
-  return { ...s, previousScore: previous?.score ?? null, unreachable: sentimentSnapshot.unreachable };
+  const clean = <T extends { examples: { good: { url: string }[]; bad: { url: string }[] } } | null | undefined>(r: T): T =>
+    r ? { ...r, examples: { good: working(r.examples.good), bad: working(r.examples.bad) } } : r;
+  return {
+    ...s,
+    sources: { ...s.sources, comments: clean(s.sources.comments), news: clean(s.sources.news) },
+    previousScore: previous?.score ?? null,
+    unreachable: sentimentSnapshot.unreachable,
+  };
 }
 
 interface RawActivity {
@@ -256,7 +264,8 @@ function researchFeed(slug: string): FeedItem[] {
       auto: true,
       verification: aggregated(host(a.source)),
     }));
-  return [...unlocks, ...events, ...milestones, ...alerts, ...announcements];
+  // Drop source links the link check found broken; the item itself stays.
+  return [...unlocks, ...events, ...milestones, ...alerts, ...announcements].map((x) => (isBroken(x.sourceUrl) ? { ...x, sourceUrl: undefined } : x));
 }
 
 function notesFor(slug: string): HappeningNotes | undefined {
@@ -296,7 +305,7 @@ function reportsFor(slug: string): ReportItem[] {
     score: r.score,
     author: { handle: `DeFiant #${r.author}`, tier: 3, reputation: 0, team: true },
     holdsToken: false,
-    sources: r.sources,
+    sources: working(r.sources),
   }));
 }
 
@@ -374,7 +383,7 @@ function toProject(p: RawProject): Project {
       label: "Token",
       verification: validated(validation.contracts[`${p.slug}|${c.chain}|${c.address}`], source),
     })),
-    accounts: p.accounts
+    accounts: working(p.accounts)
       .filter((a) => (seenKinds.has(a.kind) ? false : (seenKinds.add(a.kind), true)))
       .map((a) => ({ ...a, url: cleanLink(a.url), verification: validated(validation.accounts[`${p.slug}|${a.kind}`], source) })),
     market: p.market,

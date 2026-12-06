@@ -211,7 +211,8 @@ async function stocktwits(ticker, name, sure = false) {
   const bearish = msgs.filter((m) => m.entities?.sentiment?.basic === "Bearish").length;
   return {
     tags: { messages: msgs.length, bullish, bearish },
-    comments: msgs.map((m) => ({ id: `st${m.id}`, text: decode(m.body), url: `https://stocktwits.com/message/${m.id}`, platform: "stocktwits" })),
+    comments: msgs.map((m) => ({ id: `st${m.id}`, text: decode(m.body), // StockTwits only serves a message at /{username}/message/{id}.
+      url: m.user?.username ? `https://stocktwits.com/${m.user.username}/message/${m.id}` : `https://stocktwits.com/symbol/${ticker.toUpperCase()}.X`, platform: "stocktwits" })),
   };
 }
 

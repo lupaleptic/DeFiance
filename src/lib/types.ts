@@ -186,7 +186,8 @@ export interface ReportItem extends Omit<FeedBase, "verification"> {
   author: Member;
   /** Author disclosed holding the token. */
   holdsToken: boolean;
-  /** Pages the report is based on. */
+  /** Picked by the DeFiance team as the report to read first. */
+  choice?: boolean;
 }
 
 export interface ListingEventItem extends FeedBase {

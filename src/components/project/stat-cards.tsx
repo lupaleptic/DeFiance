@@ -1,0 +1,104 @@
+import type { MarketData, PulseSummary, SocialPresence } from "@/lib/types";
+import { compact, grouped, shortDate, usd, weekday } from "@/lib/format";
+import { Arrow, Card, Label } from "../ui";
+
+export function PulseScoreCard({ pulse }: { pulse: PulseSummary }) {
+  const pct = Math.max(0, Math.min(100, pulse.score * 10));
+  const whole = Number.isInteger(pulse.score);
+  return (
+    <Card className="flex h-full flex-col">
+      <div className="flex items-start justify-between">
+        <div>
+          <Label>Reviews</Label>
+          <div className="mt-1 text-3xl font-light">{pulse.reviews}</div>
+          <p className="mt-3 max-w-[14rem] text-xs text-muted">
+            Weighted by each author&apos;s accuracy record, not by likes.
+          </p>
+        </div>
+        <div className="text-[7.5rem] font-extralight leading-none tracking-tighter sm:text-[9rem]" aria-label={`Pulse score ${pulse.score} out of 10`}>
+          {whole ? pulse.score : pulse.score.toFixed(1)}
+        </div>
+      </div>
+      <div className="mt-auto pt-8">
+        <div className="relative h-[3px] w-full bg-line">
+          <div className="pulse-gradient absolute inset-y-0 left-0" style={{ width: `${pct}%` }} />
+        </div>
+        <div className="mt-2 flex justify-between text-[10px] text-faint">
+          <span>0</span>
+          <span>10</span>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+const intensityColor = { LOW: "text-muted", MEDIUM: "text-warn", HIGH: "text-down" } as const;
+
+export function SocialPresenceCard({ social }: { social: SocialPresence }) {
+  const up = social.velocityPerHour >= 0;
+  return (
+    <Card className="flex h-full flex-col">
+      <div className="flex items-start justify-between gap-4">
+        <div className="whitespace-nowrap text-sm text-ink/80">
+          <div>{shortDate(social.asOf)}</div>
+          <div>{weekday(social.asOf)}</div>
+        </div>
+        <div className="text-right">
+          <Label>Velocity</Label>
+          <div className="text-xs text-ink/80">Sudden spikes indicate real-time virality</div>
+        </div>
+      </div>
+      <div className={`mt-6 text-right text-6xl font-light tracking-tight sm:text-7xl ${up ? "text-up" : "text-down"}`}>
+        <span>{Math.abs(social.velocityPerHour)}%</span>
+        <Arrow up={up} />
+        <span className="ml-2 text-2xl tracking-normal text-ink">/ Hour</span>
+      </div>
+      <div className="mt-auto flex items-end justify-between gap-4 pt-6">
+        <div>
+          <Label>Mentions</Label>
+          <div className="mt-1 text-3xl font-light">{grouped(social.mentions)}</div>
+        </div>
+        <div className={`text-6xl font-light leading-none tracking-tight sm:text-[5.5rem] ${intensityColor[social.intensity]}`}>
+          {social.intensity}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+export function MarketCard({ market }: { market: MarketData }) {
+  const up = market.change24h >= 0;
+  return (
+    <Card className="flex h-full flex-col">
+      <div className="grid flex-1 grid-cols-[auto_1fr] gap-x-4">
+        <div className="flex flex-col gap-5">
+          <div>
+            <Label>Price</Label>
+            <div className="mt-1 text-3xl font-light">{usd(market.price)}</div>
+          </div>
+          <div>
+            <Label>Market Cap</Label>
+            <div className="mt-1 text-3xl font-light">${compact(market.marketCap)}</div>
+          </div>
+          <div>
+            <Label>Fully Diluted</Label>
+            <div className="mt-1 text-3xl font-light">${compact(market.fdv)}</div>
+          </div>
+        </div>
+        <div className="flex flex-col items-end justify-between text-right">
+          <div className={`whitespace-nowrap text-6xl font-light tracking-tight sm:text-7xl ${up ? "text-up" : "text-down"}`}>
+            <span>{Math.abs(market.change24h).toFixed(1)}%</span>
+            <Arrow up={up} />
+            <span className="ml-2 text-2xl tracking-normal text-ink">/ Day</span>
+          </div>
+          <div>
+            <Label>Volume 24h</Label>
+            <div className={`text-6xl font-light leading-none tracking-tight sm:text-[5.5rem] ${up ? "text-up" : "text-down"}`}>
+              {compact(market.volume24h)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}

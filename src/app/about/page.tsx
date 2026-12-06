@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "About" };
+
+const tiers = [
+  {
+    n: "01",
+    name: "Securer",
+    body: "Verifies project information: official social channels and contract addresses on every chain. Submissions are blind and independent; an item goes live once enough people match.",
+  },
+  {
+    n: "02",
+    name: "Analyst",
+    body: "Writes Pulse Reports. Reports are weighted by the author's track record, not by likes, and authors disclose whether they hold the token.",
+  },
+  {
+    n: "03",
+    name: "Steward",
+    body: "Lists projects, which the community then validates within a time window. Reviews delisting requests and decides to keep or delist. Approving a project that later turns out to be a scam costs reputation.",
+  },
+];
+
+export default function About() {
+  return (
+    <main className="mx-auto w-full max-w-[1720px] px-5 pb-16 sm:px-10">
+      <section className="px-1 pt-16 sm:px-6 sm:pt-24">
+        <h1 className="max-w-4xl text-4xl font-light uppercase leading-tight tracking-wide sm:text-6xl">Secured by people</h1>
+        <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-muted">
+          Software does the checking, people confirm it, and every approval is on the record. Nobody gains power
+          without a track record, and anybody who approves a scam loses some.
+        </p>
+      </section>
+      <section className="mt-16 grid gap-6 lg:grid-cols-3">
+        {tiers.map((t) => (
+          <div key={t.n} className="border border-line bg-panel p-6">
+            <div className="text-6xl font-extralight text-faint">{t.n}</div>
+            <h2 className="mt-6 text-2xl font-light uppercase tracking-wide">{t.name}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink/80">{t.body}</p>
+          </div>
+        ))}
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,214 @@
+/**
+ * DeFiance core data model.
+ *
+ * Everything shown on a project page is either verified by the community
+ * or clearly marked as pending. These types mirror what the database will
+ * hold later; for now they are filled from mock data.
+ */
+
+export type Tier = 1 | 2 | 3;
+
+/** A DeFiance member. Reputation is earned by being right; points by sharing. */
+export interface Member {
+  handle: string;
+  tier: Tier;
+  reputation: number;
+}
+
+/**
+ * Community verification of a single piece of information.
+ * Securers submit blind; once `confirmations` reaches `required`
+ * the item goes live as verified.
+ */
+export interface Verification {
+  status: "verified" | "pending" | "disputed";
+  confirmations: number;
+  required: number;
+  /** ISO date the item became verified (if it has). */
+  verifiedAt?: string;
+}
+
+export type ChainId =
+  | "ethereum"
+  | "arbitrum"
+  | "base"
+  | "optimism"
+  | "bnb"
+  | "polygon"
+  | "solana"
+  | "avalanche";
+
+export interface ContractAddress {
+  chain: ChainId;
+  address: string;
+  /** What this contract is: the token itself, staking, vesting, etc. */
+  label: "Token" | "Staking" | "Vesting" | "Treasury" | "Bridge" | "Router";
+  verification: Verification;
+}
+
+export type AccountKind =
+  | "website"
+  | "x"
+  | "telegram"
+  | "discord"
+  | "youtube"
+  | "github"
+  | "docs";
+
+export interface OfficialAccount {
+  kind: AccountKind;
+  url: string;
+  handle: string;
+  verification: Verification;
+}
+
+export interface ListingInfo {
+  status: "listed" | "validating" | "delisting-requested" | "delisted";
+  listedBy: Member;
+  listedAt: string;
+  /** Community members who validated the listing in the time window. */
+  validators: number;
+  /** End of the community validation window (when status is validating). */
+  windowEndsAt?: string;
+}
+
+export interface PulseSummary {
+  /** 0 – 10, weighted by each author's accuracy record. */
+  score: number;
+  reviews: number;
+}
+
+export interface SocialPresence {
+  asOf: string;
+  /** % change in mentions per hour. Sudden spikes = real-time virality. */
+  velocityPerHour: number;
+  mentions: number;
+  intensity: "LOW" | "MEDIUM" | "HIGH";
+}
+
+export interface MarketData {
+  price: number;
+  marketCap: number;
+  fdv: number;
+  volume24h: number;
+  change24h: number;
+}
+
+/** A single price sample. `t` is an ISO timestamp. */
+export interface PricePoint {
+  t: string;
+  p: number;
+}
+
+/* ------------------------------------------------------------------ */
+/* Project feed                                                        */
+/* ------------------------------------------------------------------ */
+
+export type FeedSource =
+  | "community"
+  | "project"
+  | "telegram"
+  | "x"
+  | "onchain"
+  | "github"
+  | "defiance";
+
+interface FeedBase {
+  id: string;
+  /** ISO date the event happened or is scheduled for. */
+  date: string;
+  title: string;
+  body?: string;
+  source: FeedSource;
+  sourceUrl?: string;
+  /** Who added it to DeFiance. */
+  submittedBy?: Member;
+  verification: Verification;
+}
+
+export interface MilestoneItem extends FeedBase {
+  type: "milestone";
+  status: "delivered" | "missed" | "upcoming" | "in-progress";
+  /** Original promised date (ISO). */
+  promisedFor: string;
+  /** How many times the deadline moved. */
+  delays: number;
+}
+
+export interface UnlockItem extends FeedBase {
+  type: "unlock";
+  amount: number;
+  percentOfSupply: number;
+  recipient: string;
+}
+
+export interface EventItem extends FeedBase {
+  type: "event";
+  kind: "AMA" | "Launch" | "Conference" | "Governance vote";
+  where: string;
+}
+
+export interface AnnouncementItem extends FeedBase {
+  type: "announcement";
+}
+
+export interface AlertItem extends FeedBase {
+  type: "alert";
+  severity: "low" | "medium" | "high";
+}
+
+export interface ReportItem extends FeedBase {
+  type: "report";
+  score: number;
+  author: Member;
+  /** Author disclosed holding the token. */
+  holdsToken: boolean;
+}
+
+export interface ListingEventItem extends FeedBase {
+  type: "listing";
+}
+
+export type FeedItem =
+  | MilestoneItem
+  | UnlockItem
+  | EventItem
+  | AnnouncementItem
+  | AlertItem
+  | ReportItem
+  | ListingEventItem;
+
+export type FeedType = FeedItem["type"];
+
+export interface Topic {
+  id: string;
+  category: string;
+  title: string;
+  summary: string;
+  listedBy: string;
+  date: string;
+  views: number;
+  likes: number;
+  shares: number;
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  ticker: string;
+  category: string;
+  description: string;
+  /** Gradient used for the placeholder logo until real logos exist. */
+  logoGradient: [string, string];
+  /** Reference "now" for this snapshot of data. */
+  asOf: string;
+  listing: ListingInfo;
+  contracts: ContractAddress[];
+  accounts: OfficialAccount[];
+  pulse: PulseSummary;
+  social: SocialPresence;
+  market: MarketData;
+  prices: PricePoint[];
+  feed: FeedItem[];
+  topics: Topic[];
+}

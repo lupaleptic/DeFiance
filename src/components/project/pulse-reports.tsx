@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { PulseSummary, ReportItem } from "@/lib/types";
 import { TeamEmblem } from "../team-emblem";
 import { shortDate } from "@/lib/format";
@@ -107,11 +106,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
                 <span>
                   <span className="font-semibold">{r.author.handle}</span>
                   {r.author.team && <TeamEmblem className="ml-1.5" />}
-                  {r.author.team ? (
-                    <Link href="/about#special-squad" className="ml-2 text-xs text-muted hover:text-ink">
-                      Special Squad
-                    </Link>
-                  ) : (
+                  {!r.author.team && (
                     <span className="ml-2 text-xs text-muted">
                       Rank {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
                     </span>

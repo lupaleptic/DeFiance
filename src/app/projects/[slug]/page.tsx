@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <p className="mt-16 px-1 text-[11px] text-faint sm:px-6">
           Market data from {project.source.names.join(", ")}, collected {longDate(project.source.fetchedAt)} at{" "}
           {timeUTC(project.source.fetchedAt)}. Addresses and accounts are collected automatically and are not verified until members
-          confirm them.
+          confirm them. Everything else is aggregated by DeFiance from the sources shown.
         </p>
       )}
     </main>

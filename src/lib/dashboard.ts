@@ -1,11 +1,12 @@
 /**
  * The validation queue for the member dashboard, built from real projects:
- * every collected item that no member has confirmed yet.
+ * every contract address and official account no member has confirmed yet.
  */
 import type { Project } from "./types";
 import { chainInfo } from "./format";
 
-export type QueueKind = "contract" | "account" | "unlock" | "event" | "milestone" | "alert" | "announcement";
+/** Members validate addresses and official accounts. Everything else is aggregated by DeFiance. */
+export type QueueKind = "contract" | "account";
 
 export interface QueueItem {
   id: string;
@@ -15,9 +16,7 @@ export interface QueueItem {
   /** The collected value. For contracts it stays hidden until you submit (blind check). */
   value: string;
   detail?: string;
-  date?: string;
   /** Where the information came from. */
-  sourceUrl?: string;
   sourceName?: string;
   /** Where to check it: the official website, docs or the account itself. */
   checkUrl?: string;
@@ -74,35 +73,6 @@ export function buildQueue(projects: Project[]): QueueProject[] {
           sourceName: c.verification.source,
           checkUrl: docs ?? site,
           explorerUrl: chainInfo(c.chain).explorer(c.address),
-        });
-      }
-      for (const f of p.feed) {
-        if (f.type === "report" || f.type === "listing") continue;
-        if (f.verification.status === "verified") continue;
-        const kind = f.type as QueueKind;
-        items.push({
-          id: `${p.slug}:${f.type}:${f.id}`,
-          kind,
-          label:
-            f.type === "unlock"
-              ? "Token unlock"
-              : f.type === "event"
-                ? `Upcoming ${f.kind}`
-                : f.type === "milestone"
-                  ? `Roadmap · ${f.status.replace("-", " ")}`
-                  : f.type === "alert"
-                    ? `Alert · ${f.severity}`
-                    : "Announcement",
-          value: f.title,
-          detail:
-            f.type === "unlock"
-              ? `${f.amount.toLocaleString("en-US")} ${p.ticker} · ${f.percentOfSupply}% of supply · ${f.recipient}`
-              : f.type === "event"
-                ? f.where
-                : f.body,
-          date: f.date,
-          sourceUrl: f.sourceUrl,
-          sourceName: f.verification.source,
         });
       }
       return {

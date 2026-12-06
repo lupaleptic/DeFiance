@@ -77,12 +77,12 @@ export function HappeningBento({
       <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
         <Alerts items={alerts} note={notes?.alerts} />
         <div className="border border-line bg-panel p-6">
-          <h3 className="text-sm font-semibold">Know something we don&apos;t?</h3>
+          <h3 className="text-sm font-semibold">Spotted something wrong or missing?</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted">
-            Add a milestone, unlock, AMA or warning sign. It goes live once other members confirm it.
+            This section is aggregated by DeFiance from the sources shown. Tell us and the team checks it against the source.
           </p>
           <button type="button" className="mt-4 w-full rounded-md bg-chip py-2 text-sm hover:bg-line">
-            Submit
+            Report it
           </button>
         </div>
       </div>
@@ -331,7 +331,9 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
                   </a>
                 )}
                 {!confirmed && (
-                  <p className="mt-2 text-[11px] leading-relaxed text-warn">Unconfirmed report. Don&apos;t act on this alone.</p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-warn">
+                    {a.verification.status === "aggregated" ? "Read the source before acting on this." : "Unconfirmed report. Don't act on this alone."}
+                  </p>
                 )}
               </li>
             );

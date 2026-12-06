@@ -2,9 +2,14 @@
 
 /**
  * Dashboard state kept in this browser until member accounts go live:
- * your checks and your Pulse Report drafts.
+ * your checks, your Pulse Report drafts, the member roster with tiers and
+ * roles, and Steward decisions on listings.
+ *
+ * Once accounts exist this moves to the server, where tiers and roles must be
+ * enforced: a browser can't be trusted with permissions.
  */
 import { useSyncExternalStore } from "react";
+import { ME } from "@/lib/me";
 
 export type Verdict = "confirmed" | "rejected" | "unsure" | "match" | "mismatch";
 
@@ -25,13 +30,57 @@ export interface Draft {
   savedAt: string;
 }
 
+export type TierLevel = 1 | 2 | 3;
+export type Role = "founder" | "admin" | "member";
+export type MemberStatus = "active" | "invited" | "suspended";
+
+export interface HistoryEntry {
+  at: string;
+  /** DeFiant number of whoever made the change. */
+  by: number;
+  text: string;
+}
+
+export interface MemberRecord {
+  number: number;
+  tier: TierLevel;
+  role: Role;
+  status: MemberStatus;
+  joined: string;
+  avatar: string | null;
+  /** Every tier, role and status change, on the record. */
+  history: HistoryEntry[];
+}
+
+export interface ListingDecision {
+  status: "delisted" | "listed";
+  at: string;
+  by: number;
+  reason: string;
+}
+
 interface State {
   checks: Record<string, Check>;
   drafts: Draft[];
+  members: MemberRecord[];
+  listings: Record<string, ListingDecision>;
 }
 
+export const TIER_NAMES: Record<TierLevel, string> = { 1: "Securer", 2: "Analyst", 3: "Steward" };
+export const ROLE_NAMES: Record<Role, string> = { founder: "Founder", admin: "Admin", member: "Member" };
+
+const FOUNDER: MemberRecord = {
+  number: ME.number,
+  tier: 3,
+  role: "founder",
+  status: "active",
+  joined: ME.joined,
+  avatar: null,
+  history: [{ at: `${ME.joined}T00:00:00.000Z`, by: ME.number, text: "Founded DeFiance" }],
+};
+
 const KEY = "defiance:dashboard:v1";
-const EMPTY: State = { checks: {}, drafts: [] };
+const EMPTY: State = { checks: {}, drafts: [], members: [FOUNDER], listings: {} };
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
@@ -39,7 +88,12 @@ function read(): State {
   if (cache) return cache;
   try {
     const raw = localStorage.getItem(KEY);
-    cache = raw ? { ...EMPTY, ...(JSON.parse(raw) as State) } : EMPTY;
+    const saved = raw ? (JSON.parse(raw) as Partial<State>) : {};
+    cache = {
+      ...EMPTY,
+      ...saved,
+      members: saved.members?.some((m) => m.number === ME.number) ? saved.members : [FOUNDER, ...(saved.members ?? [])],
+    };
   } catch {
     cache = EMPTY;
   }
@@ -65,6 +119,14 @@ export function useDashboard(): State {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
 
+/** The signed-in DeFiant's record. */
+export function useMe(): MemberRecord {
+  const { members } = useDashboard();
+  return members.find((m) => m.number === ME.number) ?? FOUNDER;
+}
+
+export const canUseGodMode = (m: MemberRecord) => m.status === "active" && (m.role === "founder" || m.role === "admin");
+
 export function update(fn: (s: State) => State) {
   cache = fn(read());
   try {
@@ -81,5 +143,49 @@ export function setCheck(id: string, check: Check | null) {
     if (check) checks[id] = check;
     else delete checks[id];
     return { ...s, checks };
+  });
+}
+
+/** Changes one member and writes the change to their history. */
+export function changeMember(number: number, change: Partial<Omit<MemberRecord, "number" | "history">>, text: string) {
+  update((s) => ({
+    ...s,
+    members: s.members.map((m) =>
+      m.number === number
+        ? { ...m, ...change, history: [{ at: new Date().toISOString(), by: ME.number, text }, ...m.history] }
+        : m,
+    ),
+  }));
+}
+
+/** Pre-assigns a number, tier and role to someone you invite. */
+export function inviteMember(tier: TierLevel, role: Role): number {
+  let number = 0;
+  update((s) => {
+    number = Math.max(...s.members.map((m) => m.number)) + 1;
+    const record: MemberRecord = {
+      number,
+      tier,
+      role,
+      status: "invited",
+      joined: new Date().toISOString().slice(0, 10),
+      avatar: null,
+      history: [{ at: new Date().toISOString(), by: ME.number, text: `Invited as ${TIER_NAMES[tier]}${role === "admin" ? ", admin" : ""}` }],
+    };
+    return { ...s, members: [...s.members, record] };
+  });
+  return number;
+}
+
+export function removeInvite(number: number) {
+  update((s) => ({ ...s, members: s.members.filter((m) => !(m.number === number && m.status === "invited")) }));
+}
+
+export function decideListing(slug: string, decision: ListingDecision | null) {
+  update((s) => {
+    const listings = { ...s.listings };
+    if (decision) listings[slug] = decision;
+    else delete listings[slug];
+    return { ...s, listings };
   });
 }

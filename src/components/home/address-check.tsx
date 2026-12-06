@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import type { Verification } from "@/lib/types";
 
 export interface AddressEntry {
   address: string;
   chain: string;
   label: string;
-  status: "verified" | "pending" | "disputed";
+  status: Verification["status"];
   confirmations: number;
   required: number;
   by?: "community" | "team";

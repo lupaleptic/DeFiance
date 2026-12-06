@@ -35,8 +35,8 @@ export function ReportComposer({ projects }: { projects: Option[] }) {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="min-w-0 border border-line bg-panel p-5 sm:p-7 lg:col-span-7">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <div className="min-w-0 border border-line bg-panel p-5 sm:p-7 xl:col-span-7">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h3 className="text-lg font-light uppercase tracking-wide">{editing ? "Edit draft" : "New Pulse Report"}</h3>
           <span className="text-xs text-faint">Signed as {defiantName(ME.number)}</span>
@@ -125,7 +125,7 @@ export function ReportComposer({ projects }: { projects: Option[] }) {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col border border-line bg-panel lg:col-span-5">
+      <div className="flex min-w-0 flex-col border border-line bg-panel xl:col-span-5">
         <div className="flex items-baseline justify-between border-b border-line px-5 py-4 sm:px-7">
           <h3 className="text-lg font-light uppercase tracking-wide">Your drafts</h3>
           <span className="text-xs text-muted">{drafts.length}</span>

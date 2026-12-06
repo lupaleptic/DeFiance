@@ -21,7 +21,11 @@ export interface Member {
  * the item goes live as verified.
  */
 export interface Verification {
-  status: "verified" | "pending" | "disputed";
+  /**
+   * `aggregated`: collected by DeFiance from a named source (news, research,
+   * announcements). Only addresses and accounts go to members for validation.
+   */
+  status: "verified" | "pending" | "disputed" | "aggregated";
   confirmations: number;
   required: number;
   /** ISO date the item became verified (if it has). */

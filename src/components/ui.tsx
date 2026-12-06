@@ -46,6 +46,17 @@ export function VerificationBadge({ v, compact = false }: { v: Verification; com
       </span>
     );
   }
+  if (v.status === "aggregated") {
+    return (
+      <span
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 py-0.5 text-[11px] text-muted"
+        title={`Aggregated by DeFiance from ${v.source ?? "a public source"}. Read the source before acting on it.`}
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#c056ff]" />
+        {compact ? "Aggregated" : `Aggregated · ${v.source ?? "public source"}`}
+      </span>
+    );
+  }
   if (v.status === "disputed") {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-down/40 bg-down/10 px-2.5 py-0.5 text-[11px] text-down">

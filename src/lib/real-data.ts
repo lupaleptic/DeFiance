@@ -4,8 +4,8 @@
  * Everything here comes from public market data. Contract addresses and
  * official accounts are marked unverified (0 confirmations, with their
  * source) until DeFiance members confirm them. Announcements, incidents,
- * news and on-chain data come from scripts/fetch-activity.mjs and are marked
- * as collected automatically. Nothing is invented: Pulse Reports and
+ * news, research and on-chain data are aggregated by DeFiance from named
+ * sources (scripts/fetch-activity.mjs, scripts/research-projects.mjs). Nothing is invented: Pulse Reports and
  * roadmaps come from members only.
  */
 import raw from "@/data/market-snapshot.json";
@@ -87,8 +87,8 @@ interface RawActivity {
   hacks: { date: string; name: string; amount: number | null; technique: string; returned: number | null; url: string }[];
   dextools: string | null;
 }
-const activity = rawActivity as unknown as { collectedAt: string; projects: Record<string, RawActivity> };
-export const activityMeta = { collectedAt: activity.collectedAt };
+const activity = rawActivity as unknown as { collectedAt: string; unreachable?: string[]; projects: Record<string, RawActivity> };
+export const activityMeta = { collectedAt: activity.collectedAt, unreachable: activity.unreachable ?? [] };
 
 const usd = (n: number) =>
   n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
@@ -106,7 +106,7 @@ function feedFor(slug: string): FeedItem[] {
     source: x.source,
     sourceUrl: x.sourceUrl,
     auto: true,
-    verification: unverified(x.source === "github" ? "GitHub" : "the official Telegram channel"),
+    verification: aggregated(x.source === "github" ? "GitHub" : "the official Telegram channel"),
   }));
   const hacks: AlertItem[] = a.hacks.map((h, i) => ({
     type: "alert",
@@ -118,7 +118,7 @@ function feedFor(slug: string): FeedItem[] {
     source: "defiance",
     sourceUrl: h.url,
     auto: true,
-    verification: unverified("DefiLlama"),
+    verification: aggregated("DefiLlama"),
   }));
   return [...announcements, ...hacks];
 }
@@ -197,7 +197,7 @@ function researchFeed(slug: string): FeedItem[] {
     source: "defiance",
     sourceUrl: u.source,
     auto: true,
-    verification: unverified(host(u.source)),
+    verification: aggregated(host(u.source)),
   }));
   const events: EventItem[] = r.events.map((e, i) => ({
     type: "event",
@@ -209,7 +209,7 @@ function researchFeed(slug: string): FeedItem[] {
     source: "defiance",
     sourceUrl: e.source,
     auto: true,
-    verification: unverified(host(e.source)),
+    verification: aggregated(host(e.source)),
   }));
   const milestones: MilestoneItem[] = r.milestones.map((m, i) => ({
     type: "milestone",
@@ -223,7 +223,7 @@ function researchFeed(slug: string): FeedItem[] {
     source: "defiance",
     sourceUrl: m.source,
     auto: true,
-    verification: unverified(host(m.source)),
+    verification: aggregated(host(m.source)),
   }));
   const alerts: AlertItem[] = r.alerts.map((a, i) => ({
     type: "alert",
@@ -235,7 +235,7 @@ function researchFeed(slug: string): FeedItem[] {
     source: "defiance",
     sourceUrl: a.source,
     auto: true,
-    verification: unverified(host(a.source)),
+    verification: aggregated(host(a.source)),
   }));
   // Official announcements found by research, unless the collector already has the same post.
   const known = new Set((activity.projects[slug]?.announcements ?? []).map((a) => a.sourceUrl));
@@ -250,7 +250,7 @@ function researchFeed(slug: string): FeedItem[] {
       source: a.channel,
       sourceUrl: a.source,
       auto: true,
-      verification: unverified(host(a.source)),
+      verification: aggregated(host(a.source)),
     }));
   return [...unlocks, ...events, ...milestones, ...alerts, ...announcements];
 }
@@ -279,6 +279,8 @@ function gradient(name: string): [string, string] {
 }
 
 const unverified = (source: string): Verification => ({ status: "pending", confirmations: 0, required: 5, source });
+/** Collected and kept up to date by DeFiance from a named source. Members don't validate these. */
+const aggregated = (source: string): Verification => ({ status: "aggregated", confirmations: 0, required: 0, source });
 
 function category(p: RawProject) {
   if (p.cohort === "early") return `New token · ${p.dex?.network ? p.dex.network[0].toUpperCase() + p.dex.network.slice(1) : "DEX"}`;
@@ -334,3 +336,9 @@ function toProject(p: RawProject): Project {
 }
 
 export const realProjects: Project[] = snapshot.projects.map(toProject);
+
+/** When each collector last ran, for the god mode data page. */
+export const researchMeta = {
+  collectedAt: (rawResearch as { collectedAt?: string }).collectedAt ?? null,
+  researched: Object.entries(research.projects).map(([slug, r]) => ({ slug, at: r.researchedAt })),
+};

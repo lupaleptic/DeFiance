@@ -421,7 +421,7 @@ export default async function Home() {
               ))}
             </ul>
             <p className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
-              Computed from market and DEX data. Community alerts appear here once members confirm them.
+              Computed by DeFiance from market and DEX data.
             </p>
           </Tile>
 

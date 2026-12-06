@@ -38,27 +38,19 @@ body {
   background: linear-gradient(90deg, #ff2d1f 0%, #9b3cff 40%, #3a7bff 70%, #1fe07a 100%);
 }
 
-/* Pulse section cover: arcs rippling out from below (pulse-cover.tsx) */
-.pulse-ring {
-  position: absolute;
-  left: 50%;
-  top: 135%;
-  width: 190%;
-  aspect-ratio: 2.2 / 1;
-  border-radius: 50%;
-  border: 1px solid rgba(214, 140, 255, 0.45);
-  box-shadow:
-    0 0 14px rgba(192, 86, 255, 0.18),
-    inset 0 18px 30px -18px rgba(150, 80, 255, 0.3);
-  transform: translate(-50%, -50%) scale(0.18);
-  opacity: 0;
-  animation: pulse-ring 9s linear infinite;
+/* Pulse section cover: thread drawn with scroll (pulse-thread.tsx sets --p) */
+.pulse-thread { --p: 0; }
+.pulse-thread-main {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, var(--p) * 1.6 - 0.15, 1));
 }
-@keyframes pulse-ring {
-  0% { transform: translate(-50%, -50%) scale(0.18); opacity: 0; }
-  12% { opacity: 0.8; }
-  70% { opacity: 0.45; }
-  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+.pulse-thread-left {
+  transform: translate(calc((1 - var(--p)) * -50px), calc((1 - var(--p)) * -12px));
+  opacity: calc(0.35 + var(--p) * 0.65);
+}
+.pulse-thread-right {
+  transform: translate(calc((1 - var(--p)) * 50px), calc((1 - var(--p)) * 12px));
+  opacity: calc(var(--p) * 1);
 }
 .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; box-shadow: 0 0 8px #c056ff; }
 @keyframes pulse-dot {
@@ -66,6 +58,5 @@ body {
   50% { opacity: 0.4; transform: scale(0.7); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pulse-ring { animation-play-state: paused; }
   .pulse-dot { animation: none; }
 }

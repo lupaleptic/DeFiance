@@ -234,12 +234,14 @@ function score(s) {
   if (typeof votes === "number" && votes > 0 && votes < 100)
     parts.push({ id: "votes", label: "CoinGecko votes", value: votes, weight: 0.35, sample: null });
   const tg = s.telegram;
-  if (tg && tg.reactionsPositive + tg.reactionsNegative >= 20)
+  // Many channels only allow positive reactions. With no 👎 at all we can't tell
+  // dislike from "not allowed", so reactions only count once some negatives appear.
+  if (tg && tg.reactionsNegative > 0 && tg.reactionsPositive + tg.reactionsNegative >= 20)
     parts.push({
       id: "reactions",
       label: "Telegram reactions",
       value: clamp((tg.reactionsPositive / (tg.reactionsPositive + tg.reactionsNegative)) * 100),
-      weight: 0.25,
+      weight: 0.3,
       sample: tg.reactionsPositive + tg.reactionsNegative,
     });
   const rd = s.reddit;
@@ -248,10 +250,11 @@ function score(s) {
       id: "text",
       label: rd.method === "claude" ? "Reddit comments · AI-rated" : "Reddit comments",
       value: clamp(50 + ((rd.positive - rd.negative) / (rd.positive + rd.negative)) * 50),
-      weight: 0.25,
+      weight: 0.35,
       sample: rd.comments,
     });
   // Activity: share of members online (Discord / Telegram groups) and post reach (channels).
+  // Shown next to the score but not part of it: busy is not the same as happy.
   const activity = [];
   if (s.discord?.online && s.discord.members) activity.push(Math.min(1, s.discord.online / s.discord.members / 0.2));
   if (tg?.online && tg.members) activity.push(Math.min(1, tg.online / tg.members / 0.1));
@@ -259,17 +262,20 @@ function score(s) {
   if (activity.length)
     parts.push({
       id: "activity",
-      label: "Community activity",
+      label: "Community activity · not in score",
       value: clamp((activity.reduce((a, b) => a + b, 0) / activity.length) * 100),
-      weight: 0.15,
+      weight: 0,
       sample: null,
     });
 
-  if (parts.length < 2) return { score: null, confidence: "insufficient", parts };
-  const w = parts.reduce((n, p) => n + p.weight, 0);
-  const value = Math.round(parts.reduce((n, p) => n + p.value * p.weight, 0) / w);
-  const confidence = parts.length >= 3 ? "high" : "low";
-  return { score: value, confidence, parts: parts.map((p) => ({ ...p, value: Math.round(p.value) })) };
+  const rounded = parts.map((p) => ({ ...p, value: Math.round(p.value) }));
+  // Only mood sources (votes, reactions, comments) count, and we need two of them.
+  const mood = parts.filter((p) => p.weight > 0);
+  if (mood.length < 2) return { score: null, confidence: "insufficient", parts: rounded };
+  const w = mood.reduce((n, p) => n + p.weight, 0);
+  const value = Math.round(mood.reduce((n, p) => n + p.value * p.weight, 0) / w);
+  const confidence = mood.length >= 3 ? "high" : "low";
+  return { score: value, confidence, parts: rounded };
 }
 
 /* ------------------------------------------------------------------ */

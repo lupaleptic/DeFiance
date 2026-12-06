@@ -8,6 +8,9 @@ export function moodOf(score: number) {
   return { word: "BEARISH", cls: "text-down" };
 }
 
+/** Mood sources with enough data (activity is shown but not scored). */
+const moodCount = (s: SentimentInfo) => s.parts.filter((p) => p.weight > 0).length;
+
 const barColor = (v: number) => (v >= 65 ? "bg-up" : v >= 45 ? "bg-ink/70" : "bg-down");
 
 /** What each source contributed, in plain words, even when it couldn't be scored. */
@@ -68,7 +71,7 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
                 {p.sample ? <span className="text-faint"> · {compact(p.sample)}</span> : null}
               </span>
               <span className="h-1 bg-line">
-                <span className={`block h-1 ${barColor(p.value)}`} style={{ width: `${p.value}%` }} />
+                <span className={`block h-1 ${p.weight > 0 ? barColor(p.value) : "bg-line-strong"}`} style={{ width: `${p.value}%` }} />
               </span>
               <span className="text-right text-ink/80">{p.value}</span>
             </li>
@@ -82,11 +85,11 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
         {lines.length > 0 && <div className="text-muted">{lines.join(" · ")}</div>}
         <div className="mt-1">
           {s?.confidence === "insufficient"
-            ? waiting.length
-              ? `Not connected yet: ${waiting.join(", ")}. A score needs at least two sources; only CoinGecko was available on this run.`
-              : "We show a score once at least two sources have enough data."
+            ? `A score needs two mood sources: CoinGecko votes, Telegram reactions (where 👎 is allowed) or rated comments. ${
+                moodCount(s) === 1 ? "One was found on this run." : "None had enough data on this run."
+              }${waiting.length ? ` Not connected yet: ${waiting.join(", ")}.` : ""}`
             : s?.confidence === "low"
-              ? "Low confidence: based on two sources."
+              ? "Low confidence: based on two mood sources. Activity is shown but not scored."
               : s
                 ? "Votes, reactions and comment mood, weighted. Not verified by members."
                 : "Sentiment appears after the next collection run."}

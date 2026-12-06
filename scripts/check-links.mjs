@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
- * Checks every external link the site shows: official accounts and logos,
- * sources behind aggregated items and Pulse Reports, news, sentiment quotes,
- * block-explorer links for every contract address, and links written in the
- * code.
+ * Checks every external link a project page shows: its official accounts
+ * (website, X, Telegram, Discord, YouTube, Reddit) and the block-explorer link
+ * for every contract address. The site shows no other outside links.
  *
  *   npm run links:check
  *
@@ -15,7 +14,7 @@
  *
  * Writes src/data/link-report.json (every link that isn't ok, and where it appears).
  */
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createJiti } from "jiti";
 
 const ROOT = new URL("../", import.meta.url);
@@ -23,41 +22,25 @@ const DATA = new URL("src/data/", ROOT);
 const OUT = new URL("src/data/link-report.json", ROOT);
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const CONCURRENCY = 10;
-/** API endpoints our collectors call; they're not links people click. */
-const SKIP = /^(https?:\/\/)(api\.|coins\.llama\.fi|public\.api\.bsky\.app|rpc\.|xrplcluster|horizon\.stellar|localhost|example\.)/;
 
 const links = new Map(); // url → Set of "where"
 const add = (url, where) => {
-  if (typeof url !== "string" || !/^https?:\/\//.test(url) || SKIP.test(url) || url.includes("${") || url.endsWith("$")) return;
+  if (typeof url !== "string" || !/^https?:\/\//.test(url)) return;
   if (!links.has(url)) links.set(url, new Set());
   links.get(url).add(where);
 };
 
-/** Walks a JSON value, labelling links with the file and the project they belong to. */
-function walk(value, file, project = null, parentKey = "") {
-  const where = project ? `${file} › ${project}` : file;
-  if (typeof value === "string") return add(value, where);
-  if (Array.isArray(value)) return value.forEach((v) => walk(v, file, project));
-  if (value && typeof value === "object") {
-    const here = typeof value.slug === "string" ? value.slug : project;
-    for (const [k, v] of Object.entries(value)) walk(v, file, parentKey === "projects" && !project ? k : here, k);
-  }
-}
+/** The account kinds a project page links to (src/lib/real-data.ts, SHOWN_ACCOUNTS). */
+const SHOWN = new Set(["website", "x", "telegram", "discord", "youtube", "reddit"]);
 
 async function collect() {
-  for (const f of await readdir(DATA)) {
-    if (!f.endsWith(".json") || f === "link-report.json") continue;
-    walk(JSON.parse(await readFile(new URL(f, DATA), "utf8")), f);
-  }
-  // Explorer links shown next to every contract address.
   const jiti = createJiti(import.meta.url);
   const { chainInfo } = await jiti.import(new URL("src/lib/format.ts", ROOT).pathname);
   const market = JSON.parse(await readFile(new URL("market-snapshot.json", DATA), "utf8"));
-  for (const p of market.projects) for (const c of p.contracts) add(chainInfo(c.chain).explorer(c.address), `explorer › ${p.slug} › ${c.chain}`);
-  // Links written in the code.
-  const { execSync } = await import("node:child_process");
-  const out = execSync(`grep -rhoE "https?://[^\\"'\\\`) <>{}]+" src --include=*.tsx --include=*.ts || true`, { cwd: ROOT.pathname }).toString();
-  for (const u of new Set(out.split("\n").filter(Boolean))) add(u.replace(/[.,;]+$/, ""), "code");
+  for (const p of market.projects) {
+    for (const a of p.accounts) if (SHOWN.has(a.kind)) add(a.url, `account › ${p.slug} › ${a.kind}`);
+    for (const c of p.contracts) add(chainInfo(c.chain).explorer?.(c.address), `explorer › ${p.slug} › ${c.chain}`);
+  }
 }
 
 async function check(url) {

@@ -14,13 +14,7 @@ export function LinkedTopics({ topics }: { topics: Topic[] }) {
             <Chip className="px-8">{t.category}</Chip>
           </div>
           <h3 className="mt-5 text-xl font-light uppercase leading-snug">
-            {t.url ? (
-              <a href={t.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                {t.title}
-              </a>
-            ) : (
-              t.title
-            )}
+            {t.title}
           </h3>
           {t.summary && <p className="mt-3 text-sm leading-snug text-ink/80">{t.summary}</p>}
           <div className="mt-auto pt-10">
@@ -30,11 +24,7 @@ export function LinkedTopics({ topics }: { topics: Topic[] }) {
               </span>
               <span>{shortDate(t.date)}</span>
             </div>
-            {t.url ? (
-              <a href={t.url} target="_blank" rel="noopener noreferrer" className="mt-6 block text-sm text-ink/80 hover:text-ink">
-                Read the article ↗
-              </a>
-            ) : (
+            {t.url ? null : (
             <div className="mt-6 flex gap-14 text-sm text-ink/80">
               <span className="flex items-center gap-2" title="Views">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-faint" aria-hidden>

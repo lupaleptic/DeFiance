@@ -282,7 +282,7 @@ function notesFor(slug: string): HappeningNotes | undefined {
 
 /**
  * Pulse Reports from the Special Squad (the DeFiance team), written from each
- * project's collected data and linked sources. Disclosed on /terms and /about.
+ * project's collected data. Disclosed on /terms and /about.
  */
 interface RawReport {
   author: number;
@@ -290,7 +290,6 @@ interface RawReport {
   score: number;
   title: string;
   body: string;
-  sources: { label: string; url: string }[];
 }
 const pulseData = rawPulse as unknown as { projects: Record<string, RawReport[]> };
 
@@ -305,7 +304,6 @@ function reportsFor(slug: string): ReportItem[] {
     score: r.score,
     author: { handle: `DeFiant #${r.author}`, tier: 3, reputation: 0, team: true },
     holdsToken: false,
-    sources: working(r.sources),
   }));
 }
 
@@ -341,6 +339,9 @@ function cleanLink(u: string): string {
 }
 
 const unverified = (source: string): Verification => ({ status: "pending", confirmations: 0, required: 5, source });
+
+/** The only official links a project page shows, besides block explorers. */
+const SHOWN_ACCOUNTS = new Set<AccountKind>(["website", "x", "telegram", "discord", "youtube", "reddit"]);
 
 /** Automated validation pass (scripts/validate-data.mjs): which independent sources agree with each item. */
 const validation = rawValidation as unknown as { checkedAt: string; contracts: Record<string, string[]>; accounts: Record<string, string[]> };
@@ -384,6 +385,7 @@ function toProject(p: RawProject): Project {
       verification: validated(validation.contracts[`${p.slug}|${c.chain}|${c.address}`], source),
     })),
     accounts: working(p.accounts)
+      .filter((a) => SHOWN_ACCOUNTS.has(a.kind))
       .filter((a) => (seenKinds.has(a.kind) ? false : (seenKinds.add(a.kind), true)))
       .map((a) => ({ ...a, url: cleanLink(a.url), verification: validated(validation.accounts[`${p.slug}|${a.kind}`], source) })),
     market: p.market,

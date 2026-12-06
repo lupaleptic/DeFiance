@@ -219,10 +219,10 @@ function accountsFromCg(links) {
     });
   const discord = links.chat_url?.find((u) => /discord\.(gg|com)/.test(u));
   if (discord) out.push({ kind: "discord", url: discord, handle: discord.replace(/^https?:\/\/(www\.)?/, "") });
-  const gh = links.repos_url?.github?.find(Boolean);
-  if (gh) out.push({ kind: "github", url: gh, handle: gh.replace(/^https?:\/\/(www\.)?github\.com\//, "") });
-  const docs = links.whitepaper;
-  if (docs && /^https?:/.test(docs)) out.push({ kind: "docs", url: docs, handle: new URL(docs).hostname.replace(/^www\./, "") });
+  const reddit = links.subreddit_url;
+  if (reddit && /reddit\.com\/r\/[^/]+/.test(reddit)) out.push({ kind: "reddit", url: reddit, handle: `r/${reddit.match(/\/r\/([^/?#]+)/)[1]}` });
+  const youtube = [...(links.chat_url ?? []), ...(links.announcement_url ?? [])].find((u) => /youtube\.com\/(@|c\/|channel\/|user\/)/.test(u));
+  if (youtube) out.push({ kind: "youtube", url: youtube, handle: youtube.replace(/^https?:\/\/(www\.)?/, "") });
   return out;
 }
 

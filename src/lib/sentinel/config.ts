@@ -3,9 +3,6 @@
 
 export type Timeframe = "3d" | "1d" | "8h" | "4h" | "1h" | "30m" | "15m" | "5m" | "3m";
 
-/** Where people read the full reading. */
-export const SENTINEL_URL = "https://lupaleptic.github.io/Sentinel/";
-
 /** Largest first, as Sentinel lists them. */
 export const TIMEFRAMES: Timeframe[] = ["3d", "1d", "8h", "4h", "1h", "30m", "15m", "5m", "3m"];
 /** Sentinel opens on 1H. */

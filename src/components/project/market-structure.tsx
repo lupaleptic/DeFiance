@@ -165,9 +165,6 @@ export function MarketStructure({ project }: { project: Project }) {
           <p className="mt-3 text-xs text-muted">
             Pool opened {longDate(dex.createdAt)} on {dex.network[0].toUpperCase() + dex.network.slice(1)}.
           </p>
-          <a href={dex.url} target="_blank" rel="noopener noreferrer" className="mt-auto pt-6 text-xs text-ink/80 hover:text-ink">
-            View pool ↗
-          </a>
         </Tile>
       ) : (
         <Tile title="Total value locked">

@@ -66,7 +66,7 @@ export function shortAddress(address: string) {
   return `${address.slice(0, 6)}…${address.slice(-4)}`;
 }
 
-type ChainStyle = { name: string; color: string; explorer: (a: string) => string };
+type ChainStyle = { name: string; color: string; explorer?: (a: string) => string };
 
 export const chains: Record<string, ChainStyle> = {
   ethereum: { name: "Ethereum", color: "#8a92b2", explorer: (a) => `https://etherscan.io/address/${a}` },
@@ -101,19 +101,29 @@ export const chains: Record<string, ChainStyle> = {
   scroll: { name: "Scroll", color: "#ffeeda", explorer: (a) => `https://scrollscan.com/address/${a}` },
   gnosis: { name: "Gnosis", color: "#3e6957", explorer: (a) => `https://gnosisscan.io/address/${a}` },
   unichain: { name: "Unichain", color: "#f50db4", explorer: (a) => `https://uniscan.xyz/address/${a}` },
+  celo: { name: "Celo", color: "#fcff52", explorer: (a) => `https://celoscan.io/address/${a}` },
+  cronos: { name: "Cronos", color: "#002d74", explorer: (a) => `https://cronoscan.com/address/${a}` },
+  moonbeam: { name: "Moonbeam", color: "#e1147b", explorer: (a) => `https://moonscan.io/address/${a}` },
+  moonriver: { name: "Moonriver", color: "#f2b705", explorer: (a) => `https://moonriver.moonscan.io/address/${a}` },
+  opbnb: { name: "opBNB", color: "#f3ba2f", explorer: (a) => `https://opbnb.bscscan.com/address/${a}` },
+  "polygon-zkevm": { name: "Polygon zkEVM", color: "#8247e5", explorer: (a) => `https://zkevm.polygonscan.com/address/${a}` },
+  taiko: { name: "Taiko", color: "#e81899", explorer: (a) => `https://taikoscan.io/address/${a}` },
+  fraxtal: { name: "Fraxtal", color: "#9a9a9a", explorer: (a) => `https://fraxscan.com/address/${a}` },
+  "world-chain": { name: "World Chain", color: "#bdbdbd", explorer: (a) => `https://worldscan.org/address/${a}` },
+  abstract: { name: "Abstract", color: "#41f09c", explorer: (a) => `https://abscan.org/address/${a}` },
+  apechain: { name: "ApeChain", color: "#0054fa", explorer: (a) => `https://apescan.io/address/${a}` },
+  starknet: { name: "Starknet", color: "#ec796b", explorer: (a) => `https://voyager.online/contract/${a}` },
+  mode: { name: "Mode", color: "#dffe00", explorer: (a) => `https://explorer.mode.network/address/${a}` },
+  "metis-andromeda": { name: "Metis", color: "#00dacc", explorer: (a) => `https://andromeda-explorer.metis.io/address/${a}` },
+  rootstock: { name: "Rootstock", color: "#ff9100", explorer: (a) => `https://explorer.rootstock.io/address/${a}` },
+  "x-layer": { name: "X Layer", color: "#cfcfcf", explorer: (a) => `https://www.oklink.com/xlayer/address/${a}` },
 };
 
 const titleCase = (s: string) => s.replace(/(^|[-_ ])(\w)/g, (_m, sep: string, c: string) => (sep ? " " : "") + c.toUpperCase());
 
-/** Style for any chain key; unknown chains get a neutral style and a search link. */
+/** Style for any chain key; unknown chains get a neutral style and no explorer link. */
 export function chainInfo(id: ChainId): ChainStyle {
-  return (
-    chains[id] ?? {
-      name: titleCase(id),
-      color: "#6b6b6b",
-      explorer: (a: string) => `https://www.coingecko.com/en/search?query=${encodeURIComponent(a)}`,
-    }
-  );
+  return chains[id] ?? { name: titleCase(id), color: "#6b6b6b" };
 }
 
 /** Price with sensible precision, including sub-cent meme prices. */

@@ -75,7 +75,7 @@ export function buildQueue(projects: Project[]): QueueProject[] {
           value: c.address,
           sourceName: c.verification.source,
           checkUrl: docs ?? site,
-          explorerUrl: chainInfo(c.chain).explorer(c.address),
+          explorerUrl: chainInfo(c.chain).explorer?.(c.address),
         });
       }
       return {

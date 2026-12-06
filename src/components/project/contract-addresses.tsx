@@ -36,7 +36,7 @@ function Row({ c }: { c: ContractAddress }) {
 
       <div className="col-span-2 flex items-center gap-2 lg:col-span-1">
         {verified && <CopyButton value={c.address} />}
-        {(verified || auto) && (
+        {(verified || auto) && chain.explorer && (
           <a
             href={chain.explorer(c.address)}
             target="_blank"

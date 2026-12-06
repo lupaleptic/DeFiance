@@ -90,17 +90,6 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
             </div>
             <h3 className="mt-6 text-xl font-light uppercase leading-snug">{r.title}</h3>
             {r.body && <p className="mt-3 text-sm leading-relaxed text-ink/80">{r.body}</p>}
-            {r.sources && r.sources.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
-                {r.sources.map((s) => (
-                  <li key={s.url} className="min-w-0">
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-faint hover:text-ink">
-                      {s.label} ↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
             <div className="mt-auto pt-8">
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-sm">
                 <span>

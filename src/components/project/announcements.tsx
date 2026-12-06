@@ -56,11 +56,6 @@ function Card({ a, featured = false }: { a: AnnouncementWithProject; featured?: 
         <span className="flex flex-wrap items-baseline gap-x-8 gap-y-1">
           <span>{shortDate(a.date)}</span>
           <span>Via ({via[a.source]})</span>
-          {a.sourceUrl ? (
-            <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-ink hover:underline">
-              Source ↗
-            </a>
-          ) : null}
         </span>
       </footer>
     </article>

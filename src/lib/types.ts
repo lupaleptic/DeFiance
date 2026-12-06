@@ -61,6 +61,7 @@ export type AccountKind =
   | "telegram"
   | "discord"
   | "youtube"
+  | "reddit"
   | "github"
   | "docs";
 
@@ -186,7 +187,6 @@ export interface ReportItem extends Omit<FeedBase, "verification"> {
   /** Author disclosed holding the token. */
   holdsToken: boolean;
   /** Pages the report is based on. */
-  sources?: { label: string; url: string }[];
 }
 
 export interface ListingEventItem extends FeedBase {

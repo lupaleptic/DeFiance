@@ -253,7 +253,7 @@ export function OnchainActivitySection({ data, ticker }: { data?: OnchainView | 
                     <Wallet w={w.label} />
                   </div>
                   <a
-                    href={chainInfo(w.chain).explorer(w.address)}
+                    href={chainInfo(w.chain).explorer?.(w.address)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-xs text-faint hover:text-ink"
@@ -297,5 +297,5 @@ function txUrl(chain: string, hash: string) {
   if (utxo[chain]) return utxo[chain] + hash;
   if (chain === "solana") return `https://solscan.io/tx/${hash}`;
   if (chain === "tron") return `https://tronscan.org/#/transaction/${hash}`;
-  return chainInfo(chain).explorer(hash).replace(/\/(address|account|token)\//, "/tx/");
+  return chainInfo(chain).explorer?.(hash).replace(/\/(address|account|token)\//, "/tx/");
 }

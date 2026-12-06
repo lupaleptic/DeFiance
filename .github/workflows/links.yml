@@ -1,5 +1,5 @@
-# Checks every external link on the site (accounts, sources, news, explorer
-# links, links in the code) once a week and on demand, and commits the report
+# Checks every outside link a project page shows (official accounts and
+# block-explorer links) once a week and on demand, and commits the report
 # to src/data/link-report.json. Doesn't redeploy.
 name: Links
 

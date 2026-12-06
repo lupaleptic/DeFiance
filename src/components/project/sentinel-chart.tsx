@@ -8,7 +8,6 @@
  * src/lib/sentinel).
  */
 import type { ReactNode } from "react";
-import { SENTINEL_URL } from "@/lib/sentinel/config";
 import { useTimeframe } from "@/lib/sentinel/use-sentinel";
 import { longDate, price, timeUTC } from "@/lib/format";
 import { PriceChartView } from "./price-chart";
@@ -65,9 +64,7 @@ export function SentinelHourChart({ symbol, name, fallback }: { symbol: string; 
                 {r.confirmError}. Retry
               </button>
             ) : (
-              <a href={SENTINEL_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                1H reading by Sentinel ↗
-              </a>
+              <span>1H reading by Sentinel</span>
             )}
           </div>
         }

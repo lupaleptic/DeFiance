@@ -281,11 +281,6 @@ function Roadmap({ milestones, note, className }: { milestones: MilestoneItem[];
                   <div className="mt-0.5 text-xs text-muted">
                     <span className={s.cls}>{s.text}</span> · promised {shortDate(m.promisedFor)}
                     {m.delays > 0 && <span className="text-warn"> · moved {m.delays}×</span>}
-                    {m.sourceUrl && (
-                      <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-2 text-faint hover:text-ink">
-                        source ↗
-                      </a>
-                    )}
                   </div>
                 </li>
               );
@@ -325,14 +320,9 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
                   <VerificationBadge v={a.verification} />
                 </div>
                 {a.body && <p className="mt-1.5 text-xs leading-relaxed text-muted">{a.body}</p>}
-                {a.sourceUrl && (
-                  <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] text-faint hover:text-ink">
-                    Source ↗
-                  </a>
-                )}
                 {!confirmed && (
                   <p className="mt-2 text-[11px] leading-relaxed text-warn">
-                    {a.verification.status === "aggregated" ? "Read the source before acting on this." : "Unconfirmed report. Don't act on this alone."}
+                    {a.verification.status === "aggregated" ? "Collected automatically. Check it before acting on it." : "Unconfirmed report. Don't act on this alone."}
                   </p>
                 )}
               </li>

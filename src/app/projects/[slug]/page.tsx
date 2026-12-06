@@ -90,17 +90,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </section>
 
       <section className="mt-20">
-        <SectionTitle
-          action={
-            project.dextools ? (
-              <a href={project.dextools} target="_blank" rel="noopener noreferrer" className={buttonCls}>
-                DEXTools chart ↗
-              </a>
-            ) : undefined
-          }
-        >
-          Price performance
-        </SectionTitle>
+        <SectionTitle>Price performance</SectionTitle>
         {sentinel ? (
           <SentinelHourChart
             symbol={sentinel.symbol}

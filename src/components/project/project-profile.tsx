@@ -103,7 +103,8 @@ export function TeamAndToken({ profile }: { profile: ProjectProfile }) {
 
 /* Supply and distribution (On-chain data) ---------------------------- */
 
-const SHADES = ["bg-ink/80", "bg-ink/60", "bg-ink/45", "bg-ink/32", "bg-ink/22", "bg-ink/15", "bg-ink/10", "bg-ink/6"];
+/** Categorical slots in fixed order, validated for colorblind separation and 3:1 contrast on the dark panel. */
+const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
 
 export function SupplyTile({ profile, className = "" }: { profile: ProjectProfile; className?: string }) {
   const { supply } = profile;
@@ -118,16 +119,21 @@ export function SupplyTile({ profile, className = "" }: { profile: ProjectProfil
         {supply.distribution.length > 0 ? (
           <div>
             <div className="text-xs uppercase tracking-wide text-faint">Distribution</div>
-            <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-chip">
+            <div className="mt-3 flex h-2.5 w-full gap-[2px] overflow-hidden rounded">
               {supply.distribution.map((d, i) => (
-                <span key={d.group} className={SHADES[i % SHADES.length]} style={{ width: `${d.percent}%` }} />
+                <span
+                  key={d.group}
+                  className="h-full first:rounded-l last:rounded-r"
+                  style={{ flexGrow: d.percent, flexBasis: 0, background: SERIES[i % SERIES.length] }}
+                  title={`${d.group}: ${d.percent}%`}
+                />
               ))}
             </div>
             <ul className="mt-4 space-y-1.5 text-sm text-ink/85">
               {supply.distribution.map((d, i) => (
                 <li key={d.group} className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-2">
-                    <span className={`h-2 w-2 rounded-full ${SHADES[i % SHADES.length]}`} aria-hidden />
+                    <span className="h-2.5 w-2.5 rounded-sm" style={{ background: SERIES[i % SERIES.length] }} aria-hidden />
                     {d.group}
                   </span>
                   <span className="text-muted">{d.percent}%</span>

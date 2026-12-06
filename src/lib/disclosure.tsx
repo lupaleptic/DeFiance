@@ -1,4 +1,10 @@
 import { TeamEmblem } from "@/components/team-emblem";
+import pulse from "@/data/pulse-reports.json";
+
+/** Every squad number that has published on the site, from the published reports. */
+export const SQUAD_NUMBERS = [
+  ...new Set(Object.values((pulse as { projects: Record<string, { author: number }[]> }).projects).flat().map((r) => r.author)),
+].sort((a, b) => a - b);
 
 /**
  * The two disclosures every visitor should see before they rely on the site:
@@ -18,6 +24,11 @@ export function SpecialSquadDisclosure() {
         independent members of the community, and their reports are not independent reviews.
       </p>
       <p>Special Squad reports never claim a token position: they always show &ldquo;No position disclosed&rdquo;.</p>
+      <p>
+        Special Squad numbers publishing today: {SQUAD_NUMBERS.map((n) => `DeFiant #${n}`).join(", ")}. They write Pulse Reports
+        on a project&apos;s utility, team, supply and wallet distribution, and take part in validating contract addresses and
+        official accounts. This list is updated whenever a number joins or leaves the squad.
+      </p>
     </>
   );
 }

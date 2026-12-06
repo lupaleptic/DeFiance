@@ -21,7 +21,8 @@ export function SpecialSquadDisclosure() {
       <p>
         Pulse Reports and validations from Special Squad numbers are produced by the DeFiance team, with the help of AI tools, from
         public data. Several squad numbers can be operated by the same team. They are not independent members of the community,
-        and their reports are not independent reviews.
+        and their reports are not independent reviews. Each squad number writes in its own voice, from formal to blunt and informal,
+        with emojis, strong opinions and the odd typo, but every report is based on the project&apos;s collected data.
       </p>
       <p>Special Squad reports never claim a token position: they always show &ldquo;No position disclosed&rdquo;.</p>
       <p>

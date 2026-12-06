@@ -6,18 +6,17 @@ import type { CSSProperties, ReactNode } from "react";
  * globals.css); motion stops for people who ask for reduced motion.
  */
 
-const RINGS = 8;
+const RINGS = 6;
 const PERIOD = 9; // seconds for one ring to travel out
 
 export function PulseCover({ id, title, children }: { id?: string; title: ReactNode; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-6 overflow-hidden rounded-[28px] border border-line bg-[#07050c]">
+    <div id={id} className="scroll-mt-6 overflow-hidden rounded-[28px] border border-line">
       <div className="relative h-64 overflow-hidden sm:h-72">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_45%,transparent)]" aria-hidden>
           {Array.from({ length: RINGS }, (_, i) => (
             <span key={i} className="pulse-ring" style={{ animationDelay: `${(-PERIOD * i) / RINGS}s` } as CSSProperties} />
           ))}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#07050c]" />
         </div>
         <div className="relative flex h-full items-end px-5 pb-6 sm:px-8">
           <div>

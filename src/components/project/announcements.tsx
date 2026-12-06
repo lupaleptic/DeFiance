@@ -26,7 +26,7 @@ function Card({ a, featured = false }: { a: AnnouncementItem; featured?: boolean
 
   return (
     <article
-      className={`flex min-w-0 flex-col justify-between bg-black p-6 sm:p-8 ${featured ? "min-h-[340px] lg:min-h-[520px]" : "min-h-[160px]"}`}
+      className={`flex min-w-0 flex-col justify-between p-6 sm:p-8 ${featured ? "min-h-[340px] lg:min-h-[520px]" : "min-h-[160px]"}`}
     >
       <p
         className={`font-light leading-[1.18] tracking-[-0.01em] text-ink ${
@@ -62,15 +62,15 @@ function Card({ a, featured = false }: { a: AnnouncementItem; featured?: boolean
 export function Announcements({ items }: { items: AnnouncementItem[] }) {
   const sorted = [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   if (sorted.length === 0) {
-    return <p className="bg-black p-8 text-sm text-muted">No announcements yet.</p>;
+    return <p className="border border-line p-8 text-sm text-muted">No announcements yet.</p>;
   }
   const [first, ...rest] = sorted;
   return (
-    <div className="grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-12">
-      <div className="grid lg:col-span-7">
+    <div className="grid grid-cols-1 border border-line lg:grid-cols-12">
+      <div className="grid border-b border-line lg:col-span-7 lg:border-b-0 lg:border-r">
         <Card a={first} featured />
       </div>
-      <div className="grid grid-cols-1 gap-px lg:col-span-5">
+      <div className="grid grid-cols-1 divide-y divide-line lg:col-span-5">
         {rest.slice(0, 3).map((a) => (
           <Card key={a.id} a={a} />
         ))}

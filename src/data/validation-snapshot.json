@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T14:01:55.688Z",
+  "checkedAt": "2026-12-06T18:04:50.180Z",
   "method": "Cross-checked against DEX Screener and DefiLlama",
   "contracts": {
     "bnb|ethereum|0xb8c77482e45f1f44de1745f52c74426c631bdd52": [
@@ -79,10 +79,6 @@
       "DEX Screener"
     ],
     "pancakeswap|aptos|0x159df6b7689437016108a019fd5bef736bac692b6d4a1f10c941f6fbb9a74ca6::oft::CakeOFT": [
-      "CoinGecko",
-      "DEX Screener"
-    ],
-    "pancakeswap|linea|0x0d1e753a25ebda689453309112904807625befbe": [
       "CoinGecko",
       "DEX Screener"
     ],

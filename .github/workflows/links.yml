@@ -1,0 +1,40 @@
+# Checks every external link on the site (accounts, sources, news, explorer
+# links, links in the code) once a week and on demand, and commits the report
+# to src/data/link-report.json. Doesn't redeploy.
+name: Links
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check links
+        run: npm run links:check
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/link-report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Link report for $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          fi

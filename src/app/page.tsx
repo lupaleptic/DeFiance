@@ -144,6 +144,10 @@ function collect(projects: Project[]) {
     accounts: projects.reduce((n, p) => n + p.accounts.length, 0),
     chains: chainsCovered.size,
     early: projects.filter((p) => p.cohort === "early").length,
+    accountsVerified: projects.reduce((n, p) => n + p.accounts.filter((a) => a.verification.status === "verified").length, 0),
+    reports: projects.reduce((n, p) => n + p.feed.filter((i) => i.type === "report").length, 0),
+    roadmap: projects.reduce((n, p) => n + (p.profile?.roadmap.length ?? 0), 0),
+    risks: projects.reduce((n, p) => n + (p.profile?.risks.length ?? 0), 0),
   };
 
   const byChange = [...projects].sort((a, b) => b.market.change24h - a.market.change24h);
@@ -237,12 +241,12 @@ export default async function Home() {
       <section aria-label="DeFiance in numbers" className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
         {[
           [String(stats.projects), "Projects tracked"],
-          [`$${compact(stats.marketCap)}`, "Combined market cap"],
-          [`$${compact(stats.volume)}`, "Traded in the last 24 hours"],
-          [`$${compact(stats.tvl)}`, `Value locked across ${stats.tvlCount} DeFi protocols`],
+          [String(stats.verified + stats.accountsVerified), "Validations"],
           [String(stats.addresses), `Contract addresses collected · ${stats.verified} validated`],
-          [String(stats.accounts), "Official accounts collected"],
-          [String(stats.chains), "Chains covered"],
+          [String(stats.accounts), `Official accounts collected · ${stats.accountsVerified} validated`],
+          [String(stats.reports), "Pulse Reports published"],
+          [String(stats.risks), "Risks documented"],
+          [String(stats.roadmap), "Roadmap milestones tracked"],
           [String(stats.early), "Young tokens on watch"],
         ].map(([n, label]) => (
           <div key={label} className="bg-bg px-6 py-7 sm:px-8">
@@ -252,8 +256,7 @@ export default async function Home() {
         ))}
       </section>
       <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
-        Live market data from {marketSnapshot.sources.join(", ")}. Addresses and accounts are collected automatically and show as
-        Validated once independent sources and DeFiants agree.
+        Addresses and accounts are collected automatically and show as Validated once independent sources and DeFiants agree.
       </p>
 
       {/* Projects */}

@@ -21,6 +21,15 @@ npm run dev
 
 Open http://localhost:3000 and pick a project, e.g. `/projects/aurora-finance`.
 
+## Design preview
+
+A static single-file preview lives in `docs/index.html` (served by GitHub Pages from `/docs`). Regenerate it after design changes:
+
+```bash
+npm run build && npx next start -p 3123
+node scripts/preview/snapshot.js
+```
+
 ## Structure
 
 - `src/lib/types.ts` – the data model (projects, verification, feed items).

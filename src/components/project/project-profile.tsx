@@ -3,6 +3,7 @@ import type { ProjectProfile } from "@/lib/types";
 import { longDate } from "@/lib/format";
 import { AccountIcon } from "../icons";
 import { PersonAvatar } from "./person-avatar";
+import { DistributionWaffle } from "./distribution-waffle";
 
 /*
  * Pieces of the researched profile (scripts/research-profiles.mjs), each shown
@@ -103,9 +104,6 @@ export function TeamAndToken({ profile }: { profile: ProjectProfile }) {
 
 /* Supply and distribution (On-chain data) ---------------------------- */
 
-/** Distribution colors from the DeFiance palette: purples, blue and emblem gold, then muted tones. */
-const SLICE = ["#c056ff", "#6c8cff", "#e9c96f", "#9b8cff", "#d68cff", "#4f6bd8", "#b08a3e", "#6e5a8f"];
-
 export function SupplyTile({ profile, className = "" }: { profile: ProjectProfile; className?: string }) {
   const { supply } = profile;
   if (!supply.summary && supply.distribution.length === 0 && !supply.concentration) return null;
@@ -122,27 +120,7 @@ export function SupplyTile({ profile, className = "" }: { profile: ProjectProfil
 
       {parts.length > 0 && (
         <Tile title="Distribution" meta="Share of the initial supply" className="lg:col-span-7">
-          <div className="flex h-3.5 w-full gap-[3px]" role="img" aria-label={parts.map((d) => `${d.group} ${d.percent}%`).join(", ")}>
-            {parts.map((d, i) => (
-              <span
-                key={d.group}
-                title={`${d.group}: ${d.percent}%`}
-                className="h-full min-w-[4px] first:rounded-l-full last:rounded-r-full"
-                style={{ flexGrow: d.percent, flexBasis: 0, background: SLICE[i % SLICE.length] }}
-              />
-            ))}
-          </div>
-          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-            {parts.map((d, i) => (
-              <li key={d.group} className="flex min-w-0 items-center gap-2.5 text-sm">
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: SLICE[i % SLICE.length] }} aria-hidden />
-                <span className="min-w-0 truncate text-ink/85" title={d.group}>
-                  {d.group}
-                </span>
-                <span className="ml-auto shrink-0 tabular-nums text-muted">{d.percent}%</span>
-              </li>
-            ))}
-          </ul>
+          <DistributionWaffle parts={parts} />
         </Tile>
       )}
     </div>

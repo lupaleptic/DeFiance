@@ -158,7 +158,7 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
             {data.change >= 0 ? "+" : ""}
             {data.change.toFixed(1)}% <span className="text-base text-muted">/ {range}</span>
           </div>
-          <div data-trend className="text-5xl font-light leading-none tracking-tight sm:text-7xl xl:text-[6.5rem]">{data.trend}</div>
+          <div data-trend className="text-[clamp(2.4rem,7.5vw,6.5rem)] font-light leading-none tracking-tight">{data.trend}</div>
         </div>
       </div>
     </div>

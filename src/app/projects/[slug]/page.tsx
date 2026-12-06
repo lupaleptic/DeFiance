@@ -16,6 +16,7 @@ import { MarketStructure } from "@/components/project/market-structure";
 import { SentimentCard } from "@/components/project/sentiment-card";
 import type { AnnouncementItem, ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
+import { ProjectProfileSection } from "@/components/project/project-profile";
 import { SectionTitle } from "@/components/ui";
 import { compact, longDate, timeUTC } from "@/lib/format";
 
@@ -64,6 +65,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <SectionTitle id="contracts">Contract addresses</SectionTitle>
         <ContractAddresses contracts={project.contracts} native={project.native} name={project.name} ticker={project.ticker} />
       </section>
+
+      {project.profile && (
+        <section className="mt-20">
+          <SectionTitle id="profile">Project profile</SectionTitle>
+          <ProjectProfileSection profile={project.profile} />
+        </section>
+      )}
 
       <section className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col">

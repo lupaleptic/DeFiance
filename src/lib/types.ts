@@ -418,6 +418,21 @@ export interface DataSource {
   fetchedAt: string;
 }
 
+/** Researched profile of a project (scripts/research-profiles.mjs). */
+export interface ProjectProfile {
+  researchedAt: string;
+  tagline: string;
+  bio: string;
+  launched: string;
+  team: { anonymous: boolean; summary: string; people: { name: string; role: string }[] };
+  organization: string;
+  tokenUse: string[];
+  supply: { summary: string; distribution: { group: string; percent: number }[]; concentration: string };
+  audits: { firm: string; date: string }[];
+  roadmap: { period: string; goal: string; status: "planned" | "in-progress" | "delivered" }[];
+  risks: string[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -445,6 +460,7 @@ export interface Project {
   /** Collected on-chain data for real projects. */
   chain?: OnchainView | null;
   /** Researched context for sections that are legitimately empty (e.g. "fully unlocked"). */
+  profile?: ProjectProfile;
   notes?: HappeningNotes;
   /** DEXTools chart for the main pool (small projects and new tokens). */
   dextools?: string | null;

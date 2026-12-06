@@ -15,6 +15,7 @@ import rawSentimentHistory from "@/data/sentiment-history.json";
 import rawResearch from "@/data/research-snapshot.json";
 import rawValidation from "@/data/validation-snapshot.json";
 import rawPulse from "@/data/pulse-reports.json";
+import rawProfiles from "@/data/profile-snapshot.json";
 import { isBroken, working } from "./links";
 import type {
   AccountKind,
@@ -33,6 +34,7 @@ import type {
   Cohort,
   DexInfo,
   Project,
+  ProjectProfile,
   SentimentInfo,
   SupplyInfo,
   TvlInfo,
@@ -343,6 +345,17 @@ const unverified = (source: string): Verification => ({ status: "pending", confi
 /** The only official links a project page shows, besides block explorers. */
 const SHOWN_ACCOUNTS = new Set<AccountKind>(["website", "x", "telegram", "discord", "youtube", "reddit"]);
 
+const profiles = rawProfiles as unknown as { projects: Record<string, ProjectProfile & { sources?: string[] }> };
+
+/** The researched profile, without the pages it came from (those stay in the data). */
+function profileFor(slug: string): ProjectProfile | undefined {
+  const p = profiles.projects[slug];
+  if (!p) return undefined;
+  const shown: ProjectProfile & { sources?: string[] } = { ...p };
+  delete shown.sources;
+  return shown;
+}
+
 /** Automated validation pass (scripts/validate-data.mjs): which independent sources agree with each item. */
 const validation = rawValidation as unknown as { checkedAt: string; contracts: Record<string, string[]>; accounts: Record<string, string[]> };
 export const validationMeta = { checkedAt: validation.checkedAt, contracts: Object.keys(validation.contracts).length, accounts: Object.keys(validation.accounts).length };
@@ -393,6 +406,7 @@ function toProject(p: RawProject): Project {
     feed: [...feedFor(p.slug), ...researchFeed(p.slug), ...reports],
     pulse: pulseFor(reports),
     notes: notesFor(p.slug),
+    profile: profileFor(p.slug),
     topics: topicsFor(p.slug),
     chain: chainFor(p.slug),
     dextools: activity.projects[p.slug]?.dextools ?? null,

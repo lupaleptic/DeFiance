@@ -67,7 +67,15 @@ export function ProjectHeader({ project }: { project: Project }) {
         </p>
         )}
 
-        <p className="mt-10 max-w-[68rem] text-[15px] leading-relaxed text-ink/85">{project.description}</p>
+        {project.profile ? (
+          <div className="mt-10 max-w-[68rem] space-y-4 text-[15px] leading-relaxed text-ink/85">
+            {project.profile.bio.split(/\n\s*\n/).map((para) => (
+              <p key={para.slice(0, 40)}>{para}</p>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-10 max-w-[68rem] text-[15px] leading-relaxed text-ink/85">{project.description}</p>
+        )}
 
         {project.categories && project.categories.length > 1 && (
           <ul className="mt-6 flex flex-wrap gap-2">

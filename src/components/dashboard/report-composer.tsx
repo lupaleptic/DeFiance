@@ -99,7 +99,7 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
             value={form.body}
             onChange={(e) => setForm({ ...form, body: e.target.value })}
             rows={8}
-            placeholder="A report, not a comment: what you looked at, what you found, and why it matters for the score you gave."
+            placeholder="A report, not a comment, and not about price moves: what you looked at in the project (team, product, supply, holders, security), what you found, and why it matters for your score."
             className="resize-y rounded-md border border-line bg-bg px-3 py-2 text-sm leading-relaxed text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
           />
           <span className="text-right text-[11px] text-faint">{form.body.trim().length < MIN_BODY ? `${MIN_BODY - form.body.trim().length} more characters` : "Ready"}</span>

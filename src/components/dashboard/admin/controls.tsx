@@ -4,6 +4,7 @@
 import { defiantName } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
 import { TIER_COLOR } from "../avatar";
+import { TeamEmblem } from "@/components/team-emblem";
 import { changeMember, removeInvite, ROLE_NAMES, useMe, type MemberRecord, type TierLevel } from "../store";
 
 /** What the signed-in DeFiant may do to this member. Founders can't be changed; only the founder appoints admins. */
@@ -27,6 +28,13 @@ export const STATUS_STYLE = { active: "text-up", invited: "text-warn", suspended
 export const STATUS_NAME = { active: "Active", invited: "Invited", suspended: "Suspended" } as const;
 
 export function RankControl({ m, editable }: { m: MemberRecord; editable: boolean }) {
+  // The Special Squad has no rank to move up or down.
+  if (m.squad)
+    return (
+      <span className="flex items-center gap-1.5 whitespace-nowrap text-[#d6b25e]">
+        <TeamEmblem /> Special Squad
+      </span>
+    );
   return (
     <div className="flex items-center gap-2">
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: TIER_COLOR[m.tier] }} />

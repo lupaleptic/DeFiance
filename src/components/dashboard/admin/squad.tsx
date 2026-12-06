@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { defiantName } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
-import { Avatar, TIER_COLOR } from "../avatar";
+import { Avatar } from "../avatar";
 import { TeamEmblem } from "@/components/team-emblem";
-import { inviteMembers, lastActivity, outOfRange, renumberSquad, setSquad, SQUAD_RANGE, useDashboard, useMe, type Role, type TierLevel } from "../store";
-import { RankControl, RoleControl, STATUS_NAME, STATUS_STYLE, StatusAction, useMay } from "./controls";
+import { inviteMembers, lastActivity, outOfRange, renumberSquad, setSquad, SQUAD_RANGE, useDashboard, useMe, type Role } from "../store";
+import { RoleControl, STATUS_NAME, STATUS_STYLE, StatusAction, useMay } from "./controls";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 const SQUAD_SIZE = 100;
@@ -21,10 +21,8 @@ export function SpecialSquad() {
   const squad = useMemo(() => members.filter((m) => m.squad).sort((a, b) => a.number - b.number), [members]);
   const others = members.filter((m) => !m.squad && may(m).squad);
   const [query, setQuery] = useState("");
-  const [rank, setRank] = useState<"all" | TierLevel>("all");
   const [role, setRole] = useState<"all" | Role>("all");
   const [addCount, setAddCount] = useState(SQUAD_SIZE);
-  const [addRank, setAddRank] = useState<TierLevel>(1);
   const [addRole, setAddRole] = useState<Role>("member");
   const [move, setMove] = useState("");
 
@@ -32,12 +30,14 @@ export function SpecialSquad() {
   const freeInRange = HIGH - LOW + 1 - members.filter((m) => m.number >= LOW && m.number <= HIGH).length;
 
   const list = squad
-    .filter((m) => (rank === "all" || m.tier === rank) && (role === "all" || m.role === role))
+    .filter((m) => role === "all" || m.role === role)
     .filter((m) => !query.trim() || String(m.number).includes(query.replace(/\D/g, "")));
 
   const stats = [
     { label: "Special Squad", value: squad.length, note: `${squad.filter((m) => m.status === "active").length} active` },
-    ...([1, 2, 3] as TierLevel[]).map((t) => ({ label: rankLabel(t), value: squad.filter((m) => m.tier === t).length, note: "In the squad", color: TIER_COLOR[t] })),
+    { label: "Active", value: squad.filter((m) => m.status === "active").length, note: "Signed up", color: "#1fe07a" },
+    { label: "Suspended", value: squad.filter((m) => m.status === "suspended").length, note: "In the squad", color: "#ff2d1f" },
+    { label: "Members", value: squad.filter((m) => m.role === "member").length, note: "Not admins" },
     { label: "Admins", value: squad.filter((m) => m.role === "admin").length, note: "In the squad" },
     { label: "Invited", value: squad.filter((m) => m.status === "invited").length, note: "Not signed up yet" },
   ];
@@ -75,7 +75,8 @@ export function SpecialSquad() {
           <h3 className="text-lg font-light uppercase tracking-wide">Add to the squad</h3>
           <p className="mt-1 text-sm text-muted">
             Each gets a random free number between #{LOW} and #{HIGH} ({freeInRange} left), so the low numbers stay free. Each one is a
-            normal DeFiant profile.
+            normal DeFiant profile with no rank: the Special
+            Squad can do everything.
           </p>
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <label className="grid gap-2 text-xs text-muted">
@@ -89,16 +90,6 @@ export function SpecialSquad() {
                 className="w-24 rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none"
               />
             </label>
-            <label className="grid gap-2 text-xs text-muted">
-              Rank
-              <select value={addRank} onChange={(e) => setAddRank(Number(e.target.value) as TierLevel)} className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none">
-                {([1, 2, 3] as TierLevel[]).map((t) => (
-                  <option key={t} value={t}>
-                    {rankLabel(t)}
-                  </option>
-                ))}
-              </select>
-            </label>
             {founder && (
               <label className="grid gap-2 text-xs text-muted">
                 Role
@@ -111,7 +102,7 @@ export function SpecialSquad() {
             <button
               type="button"
               disabled={freeInRange === 0}
-              onClick={() => inviteMembers(Math.min(addCount, freeInRange), addRank, founder ? addRole : "member", true)}
+              onClick={() => inviteMembers(Math.min(addCount, freeInRange), 3, founder ? addRole : "member", true)}
               className="rounded-md bg-ink px-5 py-2 text-sm text-bg hover:bg-ink/90 disabled:opacity-40"
             >
               Add {Math.min(addCount, freeInRange)}
@@ -120,7 +111,7 @@ export function SpecialSquad() {
         </div>
         <div>
           <h3 className="text-lg font-light uppercase tracking-wide">Move a DeFiant in</h3>
-          <p className="mt-1 text-sm text-muted">Someone already on DeFiance joins the squad and keeps their rank and record.</p>
+          <p className="mt-1 text-sm text-muted">Someone already on DeFiance joins the squad and keeps their record. Their rank becomes Special Squad.</p>
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <select value={move} onChange={(e) => setMove(e.target.value)} aria-label="DeFiant to add" className="min-w-0 rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none">
               <option value="">{others.length ? "Pick a DeFiant" : "No one else to add"}</option>
@@ -148,14 +139,6 @@ export function SpecialSquad() {
       {/* Filters */}
       <div className="flex flex-col gap-3 border border-line bg-panel p-4 sm:flex-row sm:items-center sm:p-5">
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find DeFiant #" inputMode="numeric" className="min-w-0 rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-line-strong focus:outline-none sm:w-44" />
-        <select value={rank} onChange={(e) => setRank(e.target.value === "all" ? "all" : (Number(e.target.value) as TierLevel))} aria-label="Rank" className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none">
-          <option value="all">All ranks</option>
-          {([1, 2, 3] as TierLevel[]).map((t) => (
-            <option key={t} value={t}>
-              {rankLabel(t)}
-            </option>
-          ))}
-        </select>
         <select value={role} onChange={(e) => setRole(e.target.value as "all" | Role)} aria-label="Role" className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none">
           <option value="all">All roles</option>
           <option value="admin">Admins</option>
@@ -169,11 +152,10 @@ export function SpecialSquad() {
       {/* The squad */}
       <div className="border border-line bg-panel">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[980px] text-sm">
+          <table className="w-full min-w-[860px] text-sm">
             <thead>
               <tr className="border-b border-line text-left text-[11px] uppercase tracking-wider text-faint">
                 <th className="px-5 py-3 font-normal">DeFiant</th>
-                <th className="px-3 py-3 font-normal">Rank</th>
                 <th className="px-3 py-3 font-normal">Role</th>
                 <th className="px-3 py-3 font-normal">Status</th>
                 <th className="px-3 py-3 font-normal">Latest activity</th>
@@ -199,9 +181,6 @@ export function SpecialSquad() {
                           <span className="block text-[11px] text-faint">Profile & activity</span>
                         </span>
                       </Link>
-                    </td>
-                    <td className="px-3 py-3">
-                      <RankControl m={m} editable={can.tier} />
                     </td>
                     <td className="px-3 py-3">
                       <RoleControl m={m} editable={can.role} />
@@ -241,8 +220,8 @@ export function SpecialSquad() {
           list.length === 0 && <p className="px-5 py-8 text-sm text-muted">No squad member matches.</p>
         )}
         <p className="border-t border-line px-5 py-4 text-xs leading-relaxed text-faint">
-          Squad members are normal DeFiants: same ranks, same blind checks, same rules. Their activity shows what they actually do once
-          their accounts are live. Until then, changes are saved in this browser and every change is kept on the record.
+          Squad members have no rank: the Special Squad can do everything. Their emblem shows next to their number wherever it
+          appears, and their activity shows what they actually do once their accounts are live. Until then, changes are saved in this browser and every change is kept on the record.
         </p>
       </div>
     </div>

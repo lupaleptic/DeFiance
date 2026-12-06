@@ -53,7 +53,7 @@ export interface MemberRecord {
   avatar: string | null;
   /** Every tier, role and status change, on the record. */
   history: HistoryEntry[];
-  /** In the founder's Special Squad. */
+  /** In the founder's Special Squad: no rank, every permission (stored as tier 3). */
   squad?: boolean;
 }
 
@@ -96,7 +96,10 @@ function read(): State {
     cache = {
       ...EMPTY,
       ...saved,
-      members: saved.members?.some((m) => m.number === ME.number) ? saved.members : [FOUNDER, ...(saved.members ?? [])],
+      members: (saved.members?.some((m) => m.number === ME.number) ? saved.members : [FOUNDER, ...(saved.members ?? [])]).map(
+        // The Special Squad has no rank: it carries every permission, stored as the top tier.
+        (m) => (m.squad && m.tier !== 3 ? { ...m, tier: 3 as TierLevel } : m),
+      ),
     };
   } catch {
     cache = EMPTY;
@@ -198,10 +201,11 @@ export function inviteMembers(count: number, tier: TierLevel, role: Role, squad 
     const taken = new Set(s.members.map((m) => m.number));
     numbers = squad ? randomSquadNumbers(taken, count) : nextNumbers(taken, count);
     const at = new Date().toISOString();
-    const text = `Invited at ${rankLabel(tier)}${role === "admin" ? ", admin" : ""}${squad ? ", Special Squad" : ""}`;
+    const admin = role === "admin" ? ", admin" : "";
+    const text = squad ? `Invited to the Special Squad${admin}` : `Invited at ${rankLabel(tier)}${admin}`;
     const records: MemberRecord[] = numbers.map((number) => ({
       number,
-      tier,
+      tier: squad ? 3 : tier,
       role,
       status: "invited",
       joined: at.slice(0, 10),
@@ -242,8 +246,12 @@ export function renumberSquad() {
 
 /** Puts a member in or out of the Special Squad, on the record. */
 export function setSquad(number: number, on: boolean) {
-  changeMember(number, { squad: on || undefined }, on ? "Added to the Special Squad" : "Removed from the Special Squad");
+  if (on) changeMember(number, { squad: true, tier: 3 }, "Added to the Special Squad");
+  else changeMember(number, { squad: undefined, tier: 3 }, `Removed from the Special Squad, now ${rankLabel(3)}`);
 }
+
+/** "Special Squad" for squad members, who have no rank; "Rank N" for everyone else. */
+export const standing = (m: Pick<MemberRecord, "squad" | "tier">) => (m.squad ? "Special Squad" : rankLabel(m.tier));
 
 /** The latest thing on a member's record. */
 export const lastActivity = (m: MemberRecord) => m.history.reduce<HistoryEntry | null>((a, h) => (!a || h.at > a.at ? h : a), null);

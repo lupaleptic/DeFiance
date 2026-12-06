@@ -50,7 +50,7 @@ export function MemberProfile() {
           {m.squad && <TeamEmblem className="ml-2" />}
         </div>
         <div className="mt-1 text-sm text-muted">
-          {rankedTitle(m.tier)} · {ROLE_NAMES[m.role]}
+          {m.squad ? "Special Squad" : rankedTitle(m.tier)} · {ROLE_NAMES[m.role]}
         </div>
         {m.squad && (
           <p className="mt-3 text-xs text-muted">

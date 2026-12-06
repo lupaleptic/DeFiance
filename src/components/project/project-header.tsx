@@ -56,7 +56,7 @@ export function ProjectHeader({ project }: { project: Project }) {
           {listing.status === "validating" ? "Proposed" : "Listed"} by{" "}
           <span className="font-semibold text-ink">{listing.listedBy.handle}</span>
           {listing.listedBy.team && <TeamEmblem className="ml-1" />}
-          <span className="text-faint"> (Rank {listing.listedBy.tier})</span> · {shortDate(listing.listedAt)} ·{" "}
+          <span className="text-faint"> ({listing.listedBy.team ? "Special Squad" : `Rank ${listing.listedBy.tier}`})</span> · {shortDate(listing.listedAt)} ·{" "}
           {listing.status === "validating" && listing.windowEndsAt ? (
             <>
               {listing.validators} validations so far, window closes {relativeDays(project.asOf, listing.windowEndsAt)}

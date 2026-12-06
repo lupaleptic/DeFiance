@@ -7,6 +7,7 @@ import { defiantName, ME } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
 import { Avatar, TIER_COLOR } from "../avatar";
 import { TeamEmblem } from "@/components/team-emblem";
+import { RankControl } from "./controls";
 import {
   changeMember,
   inviteMember,
@@ -28,7 +29,7 @@ export function Members() {
   const me = useMe();
   const founder = me.role === "founder";
   const [query, setQuery] = useState("");
-  const [tier, setTier] = useState<"all" | TierLevel>("all");
+  const [tier, setTier] = useState<"all" | "squad" | TierLevel>("all");
   const [role, setRole] = useState<"all" | Role>("all");
   const [open, setOpen] = useState<number | null>(null);
   const [inviting, setInviting] = useState(false);
@@ -36,7 +37,7 @@ export function Members() {
   const list = useMemo(
     () =>
       members
-        .filter((m) => (tier === "all" || m.tier === tier) && (role === "all" || m.role === role))
+        .filter((m) => (tier === "all" || (tier === "squad" ? m.squad : !m.squad && m.tier === tier)) && (role === "all" || m.role === role))
         .filter((m) => !query.trim() || String(m.number).includes(query.replace(/\D/g, "")))
         .sort((a, b) => a.number - b.number),
     [members, tier, role, query],
@@ -56,7 +57,7 @@ export function Members() {
   const counts = {
     total: members.length,
     active: members.filter((m) => m.status === "active").length,
-    tiers: ([1, 2, 3] as TierLevel[]).map((t) => members.filter((m) => m.tier === t).length),
+    tiers: ([1, 2, 3] as TierLevel[]).map((t) => members.filter((m) => !m.squad && m.tier === t).length),
     admins: members.filter((m) => m.role === "admin" || m.role === "founder").length,
   };
 
@@ -94,7 +95,7 @@ export function Members() {
         />
         <select
           value={tier}
-          onChange={(e) => setTier(e.target.value === "all" ? "all" : (Number(e.target.value) as TierLevel))}
+          onChange={(e) => setTier(e.target.value === "all" || e.target.value === "squad" ? e.target.value : (Number(e.target.value) as TierLevel))}
           aria-label="Rank"
           className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none"
         >
@@ -104,6 +105,7 @@ export function Members() {
               {rankLabel(t)}
             </option>
           ))}
+          <option value="squad">Special Squad</option>
         </select>
         <select
           value={role}
@@ -165,38 +167,10 @@ export function Members() {
                           <Link href={`/dashboard/admin/member?n=${m.number}`} className="text-muted hover:text-ink">
                             Profile
                           </Link>
-                          {m.squad && <span className="text-[#d6b25e]">Special Squad</span>}
                         </div>
                       </td>
                       <td className="px-3 py-3">
-                        <div className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: TIER_COLOR[m.tier] }} />
-                          <span className="w-14">{rankLabel(m.tier)}</span>
-                          {can.tier && (
-                            <span className="flex gap-1">
-                              <button
-                                type="button"
-                                disabled={m.tier === 3}
-                                onClick={() => changeMember(m.number, { tier: (m.tier + 1) as TierLevel }, `Promoted to ${rankLabel(m.tier + 1)}`)}
-                                className="rounded bg-chip px-2 py-0.5 text-xs text-up hover:bg-line disabled:opacity-30"
-                                title="Promote"
-                                aria-label={`Promote ${defiantName(m.number)}`}
-                              >
-                                ▲
-                              </button>
-                              <button
-                                type="button"
-                                disabled={m.tier === 1}
-                                onClick={() => changeMember(m.number, { tier: (m.tier - 1) as TierLevel }, `Moved down to ${rankLabel(m.tier - 1)}`)}
-                                className="rounded bg-chip px-2 py-0.5 text-xs text-down hover:bg-line disabled:opacity-30"
-                                title="Demote"
-                                aria-label={`Demote ${defiantName(m.number)}`}
-                              >
-                                ▼
-                              </button>
-                            </span>
-                          )}
-                        </div>
+                        <RankControl m={m} editable={can.tier} />
                       </td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2">

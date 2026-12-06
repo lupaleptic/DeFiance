@@ -35,8 +35,8 @@ export default function About() {
           with a track record.
         </p>
         <p className="mt-4 max-w-3xl text-lg font-light leading-relaxed text-muted">
-          DeFiants who belong to the DeFiance team carry the team emblem <TeamEmblem /> next to their number, on everything they verify
-          or write.
+          The Special Squad is the DeFiance team. Its DeFiants have no rank and carry the emblem <TeamEmblem /> next to their number,
+          on everything they verify or write.
         </p>
       </section>
       <section className="mt-16 grid gap-6 lg:grid-cols-3">

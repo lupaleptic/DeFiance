@@ -95,7 +95,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
                   <span className="font-semibold">{r.author.handle}</span>
                   {r.author.team && <TeamEmblem className="ml-1.5" />}
                   <span className="ml-2 text-xs text-muted">
-                    Rank {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
+                    {r.author.team ? "Special Squad" : `Rank ${r.author.tier}`} · rep {r.author.reputation.toLocaleString("en-US")}
                   </span>
                 </span>
                 <span className="text-muted">{shortDate(r.date)}</span>

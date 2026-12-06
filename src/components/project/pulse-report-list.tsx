@@ -83,10 +83,10 @@ function Box({
         </span>
         <FlagButton />
       </div>
-      <h3 className="mt-6 text-xl font-light uppercase leading-snug">
-        {r.title}
-      </h3>
-      <p className="mt-3 text-sm leading-relaxed text-ink/80">{r.body}</p>
+      <h3 className="mt-6 text-xl font-normal leading-snug">{r.title}</h3>
+      <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink/80">
+        {r.body}
+      </p>
       <div className="mt-auto pt-8">
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-sm">
           <Author r={r} />
@@ -129,12 +129,12 @@ function Row({ r, ticker }: { r: ReportItem; ticker: string }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-4">
-          <h4 className="text-sm font-medium uppercase leading-snug tracking-wide">
-            {r.title}
-          </h4>
+          <h4 className="text-[15px] font-medium leading-snug">{r.title}</h4>
           <FlagButton />
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-ink/75">{r.body}</p>
+        <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink/75">
+          {r.body}
+        </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
           <Author r={r} />
           <span>{shortDate(r.date)}</span>

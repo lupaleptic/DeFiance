@@ -1,4 +1,4 @@
-import type { SentimentInfo } from "@/lib/types";
+import type { RatedText, SentimentInfo } from "@/lib/types";
 import { compact, shortDate, weekday } from "@/lib/format";
 import { Card, Label } from "../ui";
 
@@ -19,7 +19,7 @@ function sourceLines(s: SentimentInfo["sources"]) {
   if (s.coingecko?.watchlist) out.push(`${compact(s.coingecko.watchlist)} CoinGecko watchlists`);
   if (s.telegram?.members) out.push(`${compact(s.telegram.members)} on Telegram${s.telegram.online ? ` · ${compact(s.telegram.online)} online` : ""}`);
   if (s.discord) out.push(`${compact(s.discord.members)} on Discord${s.discord.online ? ` · ${compact(s.discord.online)} online` : ""}`);
-  if (s.reddit) out.push(`${s.reddit.comments} Reddit comments read`);
+  if (s.stocktwits?.messages) out.push(`${s.stocktwits.messages} StockTwits posts`);
   return out;
 }
 
@@ -31,7 +31,7 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
   const s = sentiment;
   const mood = s?.score !== null && s?.score !== undefined ? moodOf(s.score) : null;
   const lines = s ? sourceLines(s.sources) : [];
-  const NAMES: Record<string, string> = { "t.me": "Telegram", "discord.com": "Discord", "www.reddit.com": "Reddit" };
+  const NAMES: Record<string, string> = { "t.me": "Telegram", "discord.com": "Discord", "www.reddit.com": "Reddit", "api.stocktwits.com": "StockTwits", "public.api.bsky.app": "Bluesky" };
   const waiting = (s?.unreachable ?? []).map((h) => NAMES[h] ?? h);
 
   return (
@@ -79,13 +79,14 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
         </ul>
       )}
 
-      {s?.sources.reddit && s.sources.reddit.comments > 0 && <CommentMood r={s.sources.reddit} />}
+      {s?.sources.comments && s.sources.comments.comments > 0 && <CommentMood r={s.sources.comments} />}
+      {s?.sources.news && s.sources.news.comments > 0 && <CommentMood r={s.sources.news} news />}
 
       <div className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
         {lines.length > 0 && <div className="text-muted">{lines.join(" · ")}</div>}
         <div className="mt-1">
           {s?.confidence === "insufficient"
-            ? `A score needs two mood sources: CoinGecko votes, Telegram reactions (where 👎 is allowed) or rated comments. ${
+            ? `A score needs two mood sources: CoinGecko votes, Telegram reactions (where 👎 is allowed), StockTwits tags, rated comments or news. ${
                 moodCount(s) === 1 ? "One was found on this run." : "None had enough data on this run."
               }${waiting.length ? ` Not connected yet: ${waiting.join(", ")}.` : ""}`
             : s?.confidence === "low"
@@ -100,7 +101,13 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
 }
 
 /** Share of good / bad comments, with one example of each. */
-function CommentMood({ r }: { r: NonNullable<SentimentInfo["sources"]["reddit"]> }) {
+const PLATFORM: Record<string, string> = { telegram: "Telegram", reddit: "Reddit", stocktwits: "StockTwits", bluesky: "Bluesky", news: "Google News" };
+
+function CommentMood({ r, news = false }: { r: RatedText; news?: boolean }) {
+  const where = Object.entries(r.platforms)
+    .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
+    .map(([k, n]) => `${PLATFORM[k] ?? k} ${n}`)
+    .join(" · ");
   const pct = (n: number) => Math.round((n / r.comments) * 100);
   const good = r.examples?.good[0];
   const bad = r.examples?.bad[0];
@@ -108,7 +115,9 @@ function CommentMood({ r }: { r: NonNullable<SentimentInfo["sources"]["reddit"]>
     <div className="mt-6 border-t border-line pt-4 text-xs">
       <div className="flex flex-wrap justify-between gap-2 text-muted">
         <span>
-          r/{r.subreddit} · {r.comments} comments {r.method === "claude" ? "read by AI" : "scanned"}
+          {news ? `${r.comments} news headlines, last 5 days` : `${r.comments} comments`}{" "}
+          {r.method === "claude" ? "read by AI" : "scanned for mood words"}
+          {news ? "" : ` · ${where}`}
         </span>
         <span>
           <span className="text-up">{pct(r.positive)}% good</span> · <span className="text-down">{pct(r.negative)}% bad</span>
@@ -125,6 +134,7 @@ function CommentMood({ r }: { r: NonNullable<SentimentInfo["sources"]["reddit"]>
             className={`mt-3 block border-l-2 pl-3 leading-relaxed text-ink/80 hover:text-ink ${cls}`}
           >
             &ldquo;{q.text}&rdquo;
+            {q.platform && <span className="ml-1 text-faint">· {PLATFORM[q.platform]}</span>}
           </a>
         ))}
     </div>

@@ -4,14 +4,17 @@
  *
  *   npm run data:sentiment
  *
- * Sources (each one optional; a project scores only with two or more):
+ * Sources (each one optional; a project scores only with two or more mood sources):
  *   CoinGecko   – share of users voting bullish, watchlist users
  *   Telegram    – public channel preview (t.me/s/…): subscribers, views and
  *                 reactions on recent posts; groups: members and online
  *   Discord     – public invite: members and members online
- *   Reddit      – recent comments in the project's subreddit, each rated
- *                 good / bad / neutral by Claude Haiku when ANTHROPIC_API_KEY
- *                 is set, otherwise by a crypto-aware word list
+ *   StockTwits  – public crypto stream: posts and authors' Bullish/Bearish tags
+ *   News        – Google News RSS headlines from the last 5 days, rated the same way
+ *   Comments    – what people write, from Telegram's official discussion widget
+ *                 (comments under channel posts), Reddit, StockTwits and Bluesky
+ *                 cashtag search; each rated good / bad / neutral by Claude Haiku
+ *                 when ANTHROPIC_API_KEY is set, otherwise by a crypto word list
  *
  * Writes src/data/sentiment-snapshot.json and appends one row per project
  * per day to src/data/sentiment-history.json so growth can be measured.
@@ -132,6 +135,7 @@ async function telegram(handle) {
   if (preview && preview.includes("tgme_widget_message")) {
     const subscribers = num(preview.match(/<span class="counter_value">([^<]+)<\/span>\s*<span class="counter_type">(?:subscribers|members)/)?.[1]);
     const posts = preview.split('class="tgme_widget_message_wrap').slice(1, 21);
+    const postIds = posts.map((p) => p.match(/data-post="[^"/]+\/(\d+)"/)?.[1]).filter(Boolean);
     let views = 0;
     let pos = 0;
     let neg = 0;
@@ -155,6 +159,8 @@ async function telegram(handle) {
       avgViews: posts.length ? Math.round(views / posts.length) : null,
       reactionsPositive: pos,
       reactionsNegative: neg,
+      _postIds: postIds,
+      _postTexts: texts,
     };
   }
   const page = await get(`https://t.me/${handle}`, { json: false });
@@ -179,14 +185,100 @@ const excerpt = (t) => {
   return one.length > 160 ? `${one.slice(0, 157).replace(/\s+\S*$/, "")}…` : one;
 };
 
-async function reddit(subredditUrl, projectLabel) {
+/**
+ * Comments under a channel's posts, from Telegram's official discussion widget
+ * (the embed Telegram offers for showing a post's comments on other sites).
+ */
+async function telegramComments(handle, postIds, postTexts) {
+  const own = new Set(postTexts.map((t) => t.slice(0, 80)));
+  const out = [];
+  for (const id of postIds.slice(-8).reverse()) {
+    const html = await get(`https://t.me/${handle}/${id}?embed=1&discussion=1&comments_limit=50`, { json: false });
+    if (!html) continue;
+    const blocks = html.split(/class="tgme_widget_message[ "]/).slice(1);
+    for (const b of blocks) {
+      const t = b.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+      if (!t) continue;
+      const text = strip(t);
+      if (text.length < 3 || own.has(text.slice(0, 80))) continue;
+      const cid = b.match(/data-post-id="(\d+)"/)?.[1] ?? b.match(/data-post="[^"]+\/(\d+)"/)?.[1] ?? String(out.length);
+      out.push({ id: `tg${id}-${cid}`, text, url: `https://t.me/${handle}/${id}?comment=${cid}`, platform: "telegram" });
+    }
+    if (out.length >= 150) break;
+  }
+  return out;
+}
+
+async function redditComments(subredditUrl) {
   const name = subredditUrl.match(/reddit\.com\/r\/([A-Za-z0-9_]+)/)?.[1];
-  if (!name) return null;
+  if (!name) return [];
   const d = await get(`https://www.reddit.com/r/${name}/comments.json?limit=100&raw_json=1`);
-  const comments = (d?.data?.children ?? [])
+  return (d?.data?.children ?? [])
     .map((c) => c.data)
     .filter((c) => c?.body && c.body !== "[deleted]" && c.body !== "[removed]" && !/bot$/i.test(c.author ?? ""))
-    .map((c) => ({ id: c.id, text: c.body, url: `https://www.reddit.com${c.permalink}` }));
+    .map((c) => ({ id: `rd${c.id}`, text: c.body, url: `https://www.reddit.com${c.permalink}`, platform: "reddit" }));
+}
+
+/** StockTwits crypto stream: posts, and the Bullish / Bearish tags authors add themselves. */
+async function stocktwits(ticker, name) {
+  const d = await get(`https://api.stocktwits.com/api/2/streams/symbol/${encodeURIComponent(ticker.toUpperCase())}.X.json`);
+  if (!d?.messages?.length) return { tags: null, comments: [] };
+  // Make sure the symbol is this project, not another coin with the same ticker.
+  const title = (d.symbol?.title ?? "").toLowerCase();
+  const first = name.toLowerCase().split(/\s+/)[0];
+  if (title && !title.includes(first) && !first.includes(title.split(/\s+/)[0])) return { tags: null, comments: [] };
+  const msgs = d.messages.filter((m) => m.body && !m.user?.official);
+  const bullish = msgs.filter((m) => m.entities?.sentiment?.basic === "Bullish").length;
+  const bearish = msgs.filter((m) => m.entities?.sentiment?.basic === "Bearish").length;
+  return {
+    tags: { messages: msgs.length, bullish, bearish },
+    comments: msgs.map((m) => ({ id: `st${m.id}`, text: m.body, url: `https://stocktwits.com/message/${m.id}`, platform: "stocktwits" })),
+  };
+}
+
+/** Bluesky posts that use the project's cashtag, from the open public search API. */
+async function bluesky(ticker) {
+  const tag = `$${ticker.toUpperCase()}`;
+  const d = await get(`https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(tag)}&limit=100&sort=latest`);
+  return (d?.posts ?? [])
+    .filter((p) => p.record?.text?.toUpperCase().includes(tag))
+    .map((p) => ({
+      id: `bs${p.uri.split("/").pop()}`,
+      text: p.record.text,
+      url: `https://bsky.app/profile/${p.author.handle}/post/${p.uri.split("/").pop()}`,
+      platform: "bluesky",
+    }));
+}
+
+/**
+ * News headlines from the last 5 days, from Google News' public RSS feed
+ * (a feed made for readers and apps; no search-page scraping).
+ */
+async function googleNews(name, ticker) {
+  const q = `"${name}" (${ticker} OR crypto OR token) when:5d`;
+  const xml = await get(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`, { json: false });
+  if (!xml) return [];
+  const want = name.toLowerCase();
+  return xml
+    .split("<item>")
+    .slice(1, 61)
+    .map((it, i) => {
+      const tag = (t) => it.match(new RegExp(`<${t}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${t}>`))?.[1]?.trim() ?? "";
+      const title = tag("title").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
+      return { id: `nw${i}`, text: title, url: tag("link"), platform: "news" };
+    })
+    .filter((n) => n.text && n.url && n.text.toLowerCase().includes(want));
+}
+
+/** Rate every collected comment good / bad / neutral and summarise. */
+async function rateComments(all, projectLabel) {
+  const seen = new Set();
+  const comments = all.filter((c) => {
+    const k = c.text.trim().toLowerCase().slice(0, 120);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
   if (!comments.length) return null;
 
   // Claude Haiku reads each comment when a key is configured; otherwise the word list.
@@ -205,9 +297,11 @@ async function reddit(subredditUrl, projectLabel) {
     rated
       .filter((c) => c.label === label && c.text.length >= 25)
       .slice(0, 2)
-      .map((c) => ({ text: excerpt(c.text), url: c.url, reason: c.reason }));
+      .map((c) => ({ text: excerpt(c.text), url: c.url, reason: c.reason, platform: c.platform }));
+  const platforms = {};
+  for (const c of rated) platforms[c.platform] = (platforms[c.platform] ?? 0) + 1;
   return {
-    subreddit: name,
+    platforms,
     method,
     comments: rated.length,
     positive: rated.filter((c) => c.label === "good").length,
@@ -244,14 +338,32 @@ function score(s) {
       weight: 0.3,
       sample: tg.reactionsPositive + tg.reactionsNegative,
     });
-  const rd = s.reddit;
-  if (rd && rd.positive + rd.negative >= 10)
+  const cm = s.comments;
+  if (cm && cm.positive + cm.negative >= 10)
     parts.push({
       id: "text",
-      label: rd.method === "claude" ? "Reddit comments · AI-rated" : "Reddit comments",
-      value: clamp(50 + ((rd.positive - rd.negative) / (rd.positive + rd.negative)) * 50),
+      label: cm.method === "claude" ? "Comments · AI-rated" : "Comments · word list",
+      value: clamp(50 + ((cm.positive - cm.negative) / (cm.positive + cm.negative)) * 50),
       weight: 0.35,
-      sample: rd.comments,
+      sample: cm.comments,
+    });
+  const nw = s.news;
+  if (nw && nw.positive + nw.negative >= 5)
+    parts.push({
+      id: "news",
+      label: nw.method === "claude" ? "News, last 5 days · AI-rated" : "News, last 5 days · word list",
+      value: clamp(50 + ((nw.positive - nw.negative) / (nw.positive + nw.negative)) * 50),
+      weight: 0.2,
+      sample: nw.comments,
+    });
+  const st = s.stocktwits;
+  if (st && st.bullish + st.bearish >= 10)
+    parts.push({
+      id: "tags",
+      label: "StockTwits Bullish / Bearish tags",
+      value: clamp((st.bullish / (st.bullish + st.bearish)) * 100),
+      weight: 0.25,
+      sample: st.bullish + st.bearish,
     });
   // Activity: share of members online (Discord / Telegram groups) and post reach (channels).
   // Shown next to the score but not part of it: busy is not the same as happy.
@@ -269,7 +381,7 @@ function score(s) {
     });
 
   const rounded = parts.map((p) => ({ ...p, value: Math.round(p.value) }));
-  // Only mood sources (votes, reactions, comments) count, and we need two of them.
+  // Only mood sources (votes, reactions, comments, tags) count, and we need two of them.
   const mood = parts.filter((p) => p.weight > 0);
   if (mood.length < 2) return { score: null, confidence: "insufficient", parts: rounded };
   const w = mood.reduce((n, p) => n + p.weight, 0);
@@ -291,11 +403,27 @@ async function main() {
     const tgUrl = p.accounts.find((a) => a.kind === "telegram")?.url;
     const dcUrl = p.accounts.find((a) => a.kind === "discord")?.url;
     const { cg, subreddit } = p.coingeckoId ? await coingecko(p.coingeckoId) : { cg: null, subreddit: null };
+    const handle = tgUrl?.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0];
+    const tg = handle ? await telegram(handle) : null;
+    const st = await stocktwits(p.ticker, p.name);
+    const all = [
+      ...(tg?._postIds ? await telegramComments(handle, tg._postIds, tg._postTexts) : []),
+      ...(subreddit ? await redditComments(subreddit) : []),
+      ...st.comments,
+      ...(await bluesky(p.ticker)),
+    ];
+    if (tg) {
+      delete tg._postIds;
+      delete tg._postTexts;
+    }
+    const news = await googleNews(p.name, p.ticker);
     const s = {
       coingecko: cg,
-      telegram: tgUrl ? await telegram(tgUrl.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0]) : null,
+      telegram: tg,
       discord: dcUrl ? await discord(dcUrl) : null,
-      reddit: subreddit ? await reddit(subreddit, `${p.name} (${p.ticker})`) : null,
+      stocktwits: st.tags,
+      comments: await rateComments(all, `${p.name} (${p.ticker})`),
+      news: await rateComments(news, `${p.name} (${p.ticker})`),
     };
     const result = score(s);
     projects[p.slug] = { ...result, sources: s, collectedAt: now };
@@ -309,7 +437,8 @@ async function main() {
       discord: s.discord?.members ?? null,
     });
     history[p.slug] = rows.slice(-90);
-    console.log(`  ${p.slug}: ${result.score ?? "–"} (${result.parts.map((x) => x.id).join(", ") || "no data"})`);
+    const by = s.comments ? Object.entries(s.comments.platforms).map(([k, v]) => `${k} ${v}`).join(", ") : "no comments";
+    console.log(`  ${p.slug}: ${result.score ?? "–"} (${result.parts.map((x) => x.id).join(", ") || "no data"}; ${by})`);
   }
 
   await writeFile(

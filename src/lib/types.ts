@@ -306,7 +306,7 @@ export interface DexInfo {
 
 /** One input to the DeFiance Sentiment score, 0–100. */
 export interface SentimentPart {
-  id: "votes" | "reactions" | "text" | "activity";
+  id: "votes" | "reactions" | "text" | "news" | "tags" | "activity";
   label: string;
   value: number;
   weight: number;
@@ -319,6 +319,21 @@ export interface SentimentQuote {
   text: string;
   url: string;
   reason: string | null;
+  platform?: CommentPlatform;
+}
+
+export type CommentPlatform = "telegram" | "reddit" | "stocktwits" | "bluesky" | "news";
+
+/** Rated items from one kind of source (comments or news headlines). */
+export interface RatedText {
+  platforms: Partial<Record<CommentPlatform, number>>;
+  /** "claude": each item read and rated by Claude Haiku; "wordlist": keyword rating. */
+  method: "claude" | "wordlist";
+  comments: number;
+  positive: number;
+  negative: number;
+  neutral: number;
+  examples: { good: SentimentQuote[]; bad: SentimentQuote[] };
 }
 
 /** Sentiment computed by DeFiance from public sources. Not community-verified. */
@@ -339,16 +354,12 @@ export interface SentimentInfo {
       reactionsNegative: number;
     } | null;
     discord: { members: number; online: number | null } | null;
-    reddit: {
-      subreddit: string;
-      /** "claude": each comment read and rated by Claude Haiku; "wordlist": keyword rating. */
-      method?: "claude" | "wordlist";
-      comments: number;
-      positive: number;
-      negative: number;
-      neutral: number;
-      examples?: { good: SentimentQuote[]; bad: SentimentQuote[] };
-    } | null;
+    /** Self-tagged posts on StockTwits. */
+    stocktwits?: { messages: number; bullish: number; bearish: number } | null;
+    /** Public comments from every platform, each rated good / bad / neutral. */
+    comments?: RatedText | null;
+    /** Google News headlines from the last 5 days, rated the same way. */
+    news?: RatedText | null;
   };
   collectedAt: string;
   /** Sources that could not be reached during this run. */

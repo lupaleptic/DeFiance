@@ -1,8 +1,8 @@
 # Collects DeFiance Sentiment once a day (and on demand) on GitHub's runners,
-# which can reach Telegram, Discord and Reddit. Commits the new data, then
+# which can reach Telegram, Discord, StockTwits, Bluesky, Reddit and Google News. Commits the new data, then
 # starts the Pages deploy so the site shows it.
 #
-# Reddit comments are rated by Claude Haiku when the ANTHROPIC_API_KEY
+# Comments and headlines are rated by Claude Haiku when the ANTHROPIC_API_KEY
 # repository secret is set (Settings > Secrets and variables > Actions);
 # without it the collector falls back to its word list.
 name: Sentiment

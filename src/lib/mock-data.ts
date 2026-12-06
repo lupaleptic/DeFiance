@@ -802,3 +802,43 @@ projects.push(
     upcoming: { title: "Ecosystem unlock", date: "2026-12-15T00:00:00.000Z", kind: "unlock", amount: 25_000_000, pct: 5 },
   }),
 );
+
+/* ------------------------------------------------------------------ */
+/* Community activity (sample)                                         */
+/* ------------------------------------------------------------------ */
+
+export interface ActivityItem {
+  id: string;
+  minutesAgo: number;
+  member: Member;
+  action: string;
+  target: string;
+  projectSlug: string;
+}
+
+export const recentActivity: ActivityItem[] = [
+  { id: "ac1", minutesAgo: 2, member: members.sora, action: "confirmed", target: "Vela Yield token on Base", projectSlug: "vela-yield" },
+  { id: "ac2", minutesAgo: 5, member: members.quietfox, action: "confirmed", target: "Helix Protocol token on Ethereum", projectSlug: "helix-protocol" },
+  { id: "ac3", minutesAgo: 9, member: members.nodewatch, action: "validated the listing of", target: "Helix Protocol", projectSlug: "helix-protocol" },
+  { id: "ac4", minutesAgo: 14, member: members.mara, action: "confirmed the alert", target: "Bridge paused after exploit (Lumen Bridge)", projectSlug: "lumen-bridge" },
+  { id: "ac5", minutesAgo: 21, member: members.sora, action: "verified the official X account of", target: "Vela Yield", projectSlug: "vela-yield" },
+  { id: "ac6", minutesAgo: 33, member: members.ledgerowl, action: "proposed the listing of", target: "Vela Yield", projectSlug: "vela-yield" },
+  { id: "ac7", minutesAgo: 47, member: members.quietfox, action: "confirmed the unlock", target: "Seed investor cliff (Aurora Finance)", projectSlug: "aurora-finance" },
+  { id: "ac8", minutesAgo: 58, member: members.nodewatch, action: "published a Pulse Report on", target: "Lumen Bridge", projectSlug: "lumen-bridge" },
+];
+
+export interface ValidatorStat {
+  member: Member;
+  checksThisWeek: number;
+  /** Share of checks that matched the final consensus (0–1). */
+  accuracy: number;
+  reputationGained: number;
+}
+
+export const topValidators: ValidatorStat[] = [
+  { member: members.quietfox, checksThisWeek: 184, accuracy: 0.99, reputationGained: 92 },
+  { member: members.sora, checksThisWeek: 161, accuracy: 0.98, reputationGained: 81 },
+  { member: members.nodewatch, checksThisWeek: 117, accuracy: 0.97, reputationGained: 64 },
+  { member: members.mara, checksThisWeek: 96, accuracy: 0.99, reputationGained: 55 },
+  { member: members.ledgerowl, checksThisWeek: 71, accuracy: 1, reputationGained: 48 },
+];

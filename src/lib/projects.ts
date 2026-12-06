@@ -9,3 +9,6 @@ export async function getProjects(): Promise<Project[]> {
 export async function getProject(slug: string): Promise<Project | undefined> {
   return projects.find((p) => p.slug === slug);
 }
+
+export { recentActivity, topValidators } from "./mock-data";
+export type { ActivityItem, ValidatorStat } from "./mock-data";

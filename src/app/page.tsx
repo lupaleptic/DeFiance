@@ -160,7 +160,13 @@ function collect(projects: Project[]) {
   const nearHigh = [...withAth].sort((a, b) => (b.ath!.changePct ?? 0) - (a.ath!.changePct ?? 0)).slice(0, 3);
   const farHigh = [...withAth].sort((a, b) => (a.ath!.changePct ?? 0) - (b.ath!.changePct ?? 0)).slice(0, 3);
 
-  return { addresses, projectEntries, rows, stats, gainers, losers, turnover, early, tvlLeaders, nearHigh, farHigh, radar: signals(projects) };
+  // Community mood: only projects with a DeFiance Sentiment score (two or more sources).
+  const mood = projects
+    .filter((p) => typeof p.sentiment?.score === "number")
+    .map((p) => ({ p, v: p.sentiment!.score! }))
+    .sort((a, b) => b.v - a.v);
+
+  return { addresses, projectEntries, rows, stats, gainers, losers, turnover, early, tvlLeaders, nearHigh, farHigh, mood, radar: signals(projects) };
 }
 
 const sevDot = { high: "bg-down", medium: "bg-warn", low: "bg-muted" } as const;
@@ -200,7 +206,7 @@ function Change({ n, className = "text-2xl" }: { n: number; className?: string }
 
 export default async function Home() {
   const projects = await getProjects();
-  const { addresses, projectEntries, rows, stats, gainers, losers, turnover, early, tvlLeaders, nearHigh, farHigh, radar } =
+  const { addresses, projectEntries, rows, stats, gainers, losers, turnover, early, tvlLeaders, nearHigh, farHigh, mood, radar } =
     collect(projects);
   const asOf = marketSnapshot.fetchedAt;
 
@@ -259,7 +265,7 @@ export default async function Home() {
       {/* Market pulse */}
       <section className="mt-20">
         <SectionTitle id="market">Market pulse</SectionTitle>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           <Tile title="Top gainers" meta="24h">
             <ul className="space-y-4">
               {gainers.map((p) => (
@@ -280,7 +286,7 @@ export default async function Home() {
               ))}
             </ul>
           </Tile>
-          <Tile title="Most traded" meta="Volume ÷ market cap" className="md:col-span-2 lg:col-span-1">
+          <Tile title="Most traded" meta="Volume ÷ market cap">
             <ul className="space-y-4">
               {turnover.map(({ p, t }) => (
                 <li key={p.slug} className="flex items-center justify-between gap-4">
@@ -292,6 +298,35 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+          </Tile>
+          <Tile title="Community mood" meta="DeFiance Sentiment">
+            {mood.length < 3 ? (
+              <p className="text-sm leading-relaxed text-muted">
+                Scores need at least two sources per project: CoinGecko votes plus Telegram, Discord or Reddit. They appear here
+                once those collectors run.
+              </p>
+            ) : (
+              <>
+                <div className="text-xs uppercase tracking-wider text-[#c056ff]">Most positive</div>
+                <ul className="mt-3 space-y-3">
+                  {mood.slice(0, 3).map(({ p, v }) => (
+                    <li key={p.slug} className="flex items-center justify-between gap-3">
+                      <ProjectLink p={p} />
+                      <span className="whitespace-nowrap text-xl font-extralight text-up">{Math.round(v)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 text-xs uppercase tracking-wider text-[#c056ff]">Most negative</div>
+                <ul className="mt-3 space-y-3">
+                  {mood.slice(-2).reverse().map(({ p, v }) => (
+                    <li key={p.slug} className="flex items-center justify-between gap-3">
+                      <ProjectLink p={p} />
+                      <span className={`whitespace-nowrap text-xl font-extralight ${v < 45 ? "text-down" : "text-ink"}`}>{Math.round(v)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Tile>
         </div>
       </section>

@@ -8,12 +8,14 @@
  * until members or the collectors fill them.
  */
 import raw from "@/data/market-snapshot.json";
+import rawSentiment from "@/data/sentiment-snapshot.json";
 import type {
   AccountKind,
   AllTimeHigh,
   Cohort,
   DexInfo,
   Project,
+  SentimentInfo,
   SupplyInfo,
   TvlInfo,
   Verification,
@@ -47,6 +49,19 @@ interface Snapshot {
 }
 
 const snapshot = raw as unknown as Snapshot;
+
+const sentimentSnapshot = rawSentiment as unknown as {
+  collectedAt: string;
+  unreachable: string[];
+  projects: Record<string, Omit<SentimentInfo, "unreachable">>;
+};
+
+function sentimentFor(slug: string): SentimentInfo | null {
+  const s = sentimentSnapshot.projects[slug];
+  return s ? { ...s, unreachable: sentimentSnapshot.unreachable } : null;
+}
+
+export const sentimentMeta = { collectedAt: sentimentSnapshot.collectedAt, unreachable: sentimentSnapshot.unreachable };
 
 export const marketSnapshot = { fetchedAt: snapshot.fetchedAt, sources: snapshot.sources };
 
@@ -104,6 +119,7 @@ function toProject(p: RawProject): Project {
     tvl: p.tvl,
     dex: p.dex,
     native: p.contracts.length === 0,
+    sentiment: sentimentFor(p.slug),
     source: { names: p.cohort === "early" ? ["GeckoTerminal"] : ["CoinGecko", ...(p.tvl ? ["DefiLlama"] : [])], fetchedAt: snapshot.fetchedAt },
   };
 }

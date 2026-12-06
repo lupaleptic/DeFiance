@@ -10,7 +10,8 @@ import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
 import { OnchainActivitySection } from "@/components/project/onchain-activity";
 import { Announcements } from "@/components/project/announcements";
-import { CommunityPending, MarketStructure, NoPulseCard, SupplyOrLiquidityCard } from "@/components/project/market-structure";
+import { CommunityPending, MarketStructure, NoPulseCard } from "@/components/project/market-structure";
+import { SentimentCard } from "@/components/project/sentiment-card";
 import type { AnnouncementItem, ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
 import { SectionTitle } from "@/components/ui";
@@ -77,9 +78,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </div>
         <div className="flex min-w-0 flex-col lg:col-span-2">
-          <SectionTitle>{project.social ? "Social presence" : project.dex ? "Trading" : "Supply & market"}</SectionTitle>
+          <SectionTitle>{project.social ? "Social presence" : "Sentiment & market"}</SectionTitle>
           <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
-            {project.social ? <SocialPresenceCard social={project.social} /> : <SupplyOrLiquidityCard project={project} />}
+            {project.social ? <SocialPresenceCard social={project.social} /> : <SentimentCard sentiment={project.sentiment} />}
             <MarketCard market={project.market} />
           </div>
         </div>

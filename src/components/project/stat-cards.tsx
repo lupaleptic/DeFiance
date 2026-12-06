@@ -93,7 +93,7 @@ export function MarketCard({ market }: { market: MarketData }) {
           </div>
           <div>
             <Label>Volume 24h</Label>
-            <div className={`text-[clamp(2.75rem,5.4vw,5.5rem)] font-light leading-none tracking-tight ${up ? "text-up" : "text-down"}`}>
+            <div className={`text-[clamp(2.25rem,3.4vw,5.5rem)] font-light leading-none tracking-tight ${up ? "text-up" : "text-down"}`}>
               {compact(market.volume24h)}
             </div>
           </div>

@@ -43,6 +43,10 @@ A full run takes about 25 minutes because of CoinGecko's free rate limit. `EARLY
 
 Contract addresses and official accounts are collected automatically and shown as unverified until members confirm them. No reviews, alerts or announcements are written for real projects. The fictional Aurora Finance page (`/projects/aurora-finance`) is kept as a labelled demo of a fully verified project.
 
+### Sentiment
+
+`npm run data:sentiment` computes **DeFiance Sentiment** (0–100) per project from public sources: CoinGecko bullish votes, Telegram channel reactions and member counts, Discord members online (public invites) and the mood of recent Reddit comments, rated with a crypto-aware word list. A project only gets a score with two or more usable sources; every input is shown on its page. Daily rows go to `src/data/sentiment-history.json` so community growth can be measured over time. Sources that can't be reached are skipped and listed, never filled in.
+
 ## Structure
 
 - `src/lib/types.ts` – the data model (projects, verification, feed items).

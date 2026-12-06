@@ -120,7 +120,7 @@ export function MarketStructure({ project }: { project: Project }) {
   const turnover = market.marketCap ? (market.volume24h / market.marketCap) * 100 : 0;
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {ath?.price && (ath.changePct ?? 0) > -99.5 ? (
         <Tile title="All-time high" meta={ath.date ? shortDate(ath.date) : undefined}>
           <div className={`${big} ${ath.changePct !== null && ath.changePct > -10 ? "text-up" : "text-ink"}`}>
@@ -193,6 +193,10 @@ export function MarketStructure({ project }: { project: Project }) {
           <p className="mt-3 text-xs text-muted">Not a DeFi protocol, or not tracked by DefiLlama.</p>
         </Tile>
       )}
+
+      <div className="min-w-0 md:col-span-2">
+        <SupplyOrLiquidityCard project={project} />
+      </div>
     </div>
   );
 }

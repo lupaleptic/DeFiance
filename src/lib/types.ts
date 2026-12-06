@@ -304,6 +304,41 @@ export interface DexInfo {
   url: string;
 }
 
+/** One input to the DeFiance Sentiment score, 0–100. */
+export interface SentimentPart {
+  id: "votes" | "reactions" | "text" | "activity";
+  label: string;
+  value: number;
+  weight: number;
+  /** Number of votes, reactions or comments behind the value, when known. */
+  sample: number | null;
+}
+
+/** Sentiment computed by DeFiance from public sources. Not community-verified. */
+export interface SentimentInfo {
+  /** 0–100, or null when fewer than two sources had enough data. */
+  score: number | null;
+  confidence: "high" | "low" | "insufficient";
+  parts: SentimentPart[];
+  sources: {
+    coingecko: { bullishPct: number | null; watchlist: number | null } | null;
+    telegram: {
+      kind: "channel" | "group";
+      members: number | null;
+      online: number | null;
+      posts: number;
+      avgViews: number | null;
+      reactionsPositive: number;
+      reactionsNegative: number;
+    } | null;
+    discord: { members: number; online: number | null } | null;
+    reddit: { subreddit: string; comments: number; positive: number; negative: number; neutral: number } | null;
+  };
+  collectedAt: string;
+  /** Sources that could not be reached during this run. */
+  unreachable: string[];
+}
+
 export interface DataSource {
   names: string[];
   fetchedAt: string;
@@ -345,6 +380,7 @@ export interface Project {
   dex?: DexInfo | null;
   /** Native coin of its own chain: it has no token contract. */
   native?: boolean;
+  sentiment?: SentimentInfo | null;
   source?: DataSource;
   /** A fictional, fully populated example used to show the design. */
   demo?: boolean;

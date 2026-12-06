@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type {
   AlertItem,
-  AnnouncementItem,
   EventItem,
   FeedItem,
   MarketData,
@@ -62,18 +61,14 @@ export function HappeningBento({
   )[];
   const unlocks = items.filter((i): i is UnlockItem => i.type === "unlock" && future(i)).sort(byDate);
   const milestones = items.filter((i): i is MilestoneItem => i.type === "milestone");
-  const announcements = items
-    .filter((i): i is AnnouncementItem => i.type === "announcement")
-    .sort((a, b) => byDate(b, a));
   const alerts = items.filter((i): i is AlertItem => i.type === "alert").sort((a, b) => byDate(b, a));
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <NextUp items={upcoming} asOf={asOf} ticker={ticker} className="lg:col-span-5" />
       <Unlocks unlocks={unlocks} asOf={asOf} ticker={ticker} market={market} className="lg:col-span-7" />
-      <Roadmap milestones={milestones} className="lg:col-span-4" />
-      <Announcements items={announcements} className="lg:col-span-5" />
-      <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
+      <Roadmap milestones={milestones} className="lg:col-span-6" />
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
         <Alerts items={alerts} />
         <div className="border border-line bg-panel p-6">
           <h3 className="text-sm font-semibold">Know something we don&apos;t?</h3>
@@ -274,37 +269,6 @@ function Roadmap({ milestones, className }: { milestones: MilestoneItem[]; class
             })}
           </ol>
         </>
-      )}
-    </Tile>
-  );
-}
-
-/* Announcements ------------------------------------------------------ */
-
-const sourceName = { telegram: "Telegram", x: "X", project: "Project", community: "Community", onchain: "On-chain", github: "GitHub", defiance: "DeFiance" } as const;
-
-function Announcements({ items, className }: { items: AnnouncementItem[]; className: string }) {
-  return (
-    <Tile title="Announcements" meta="Auto-collected from official channels" className={className}>
-      {items.length === 0 ? (
-        <Empty>No announcements yet.</Empty>
-      ) : (
-        <ul className="divide-y divide-line">
-          {items.slice(0, 6).map((a) => (
-            <li key={a.id}>
-              <a
-                href={a.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid grid-cols-[72px_minmax(0,1fr)_auto] items-baseline gap-4 py-3.5 first:pt-0"
-              >
-                <span className="whitespace-nowrap text-xs text-muted">{shortDate(a.date)}</span>
-                <span className="text-[15px] leading-snug group-hover:underline">{a.title}</span>
-                <span className="text-xs text-faint">{sourceName[a.source]}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       )}
     </Tile>
   );

@@ -1,0 +1,80 @@
+import type { AnnouncementItem, FeedSource } from "@/lib/types";
+import { shortDate } from "@/lib/format";
+import { AccountIcon } from "../icons";
+
+const via: Record<FeedSource, string> = {
+  telegram: "Telegram",
+  x: "X",
+  project: "Project website",
+  community: "Community",
+  onchain: "On-chain",
+  github: "GitHub",
+  defiance: "DeFiance",
+};
+
+/** Announcements are kept to two sentences at most. */
+function twoSentences(text: string) {
+  const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g);
+  if (!parts || parts.length <= 2) return text;
+  return parts.slice(0, 2).join("").trim();
+}
+
+function Card({ a, featured = false }: { a: AnnouncementItem; featured?: boolean }) {
+  const text = twoSentences(`${a.title} ${a.body ?? ""}`.trim());
+  const lead = a.title;
+  const rest = text.slice(lead.length);
+
+  return (
+    <article
+      className={`flex min-w-0 flex-col justify-between bg-black p-6 sm:p-8 ${featured ? "min-h-[340px] lg:min-h-[520px]" : "min-h-[160px]"}`}
+    >
+      <p
+        className={`font-light leading-[1.18] tracking-[-0.01em] text-ink ${
+          featured ? "text-[clamp(1.6rem,2.6vw,2.4rem)]" : "text-[clamp(1.1rem,1.4vw,1.3rem)]"
+        }`}
+      >
+        <span className="text-[#9b8cff]">{lead}</span>
+        {rest}
+      </p>
+
+      <footer className={`mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 text-[13px] text-ink/80`}>
+        <span className="text-ink">
+          {a.source === "telegram" || a.source === "x" ? (
+            <AccountIcon kind={a.source} className={featured ? "h-7 w-7" : "h-4 w-4"} />
+          ) : (
+            <span className="block h-2 w-2 rounded-full bg-ink" />
+          )}
+        </span>
+        <span className="flex flex-wrap items-baseline gap-x-8 gap-y-1">
+          <span>{shortDate(a.date)}</span>
+          <span>Via ({via[a.source]})</span>
+          {a.sourceUrl ? (
+            <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-ink hover:underline">
+              Source ↗
+            </a>
+          ) : null}
+        </span>
+      </footer>
+    </article>
+  );
+}
+
+export function Announcements({ items }: { items: AnnouncementItem[] }) {
+  const sorted = [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  if (sorted.length === 0) {
+    return <p className="bg-black p-8 text-sm text-muted">No announcements yet.</p>;
+  }
+  const [first, ...rest] = sorted;
+  return (
+    <div className="grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-12">
+      <div className="grid lg:col-span-7">
+        <Card a={first} featured />
+      </div>
+      <div className="grid grid-cols-1 gap-px lg:col-span-5">
+        {rest.slice(0, 3).map((a) => (
+          <Card key={a.id} a={a} />
+        ))}
+      </div>
+    </div>
+  );
+}

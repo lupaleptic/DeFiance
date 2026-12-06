@@ -9,6 +9,9 @@ import { ProjectsTable, type ProjectRow } from "@/components/home/projects-table
 /* Reference "now" for the sample data. */
 const AS_OF = "2026-12-05T18:00:00.000Z";
 
+/* Members verifying right now and checks completed in the last hour (sample). */
+const LIVE = { validators: 128, checksLastHour: 342 };
+
 type Tagged<T> = T & { project: Project };
 
 function collect(projects: Project[]) {
@@ -100,6 +103,14 @@ export default async function Home() {
       {/* Hero */}
       <section className="grid gap-12 px-1 pb-10 pt-14 sm:px-6 sm:pt-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
+          <p className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-up opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-up" />
+            </span>
+            Live validators: <span className="text-ink">{LIVE.validators}</span>
+            <span className="text-faint">· {grouped(LIVE.checksLastHour)} checks in the last hour</span>
+          </p>
           <h1 className="text-[clamp(2.4rem,5vw,4.6rem)] font-light uppercase leading-[1.02] tracking-tight [text-wrap:balance]">
             Every address verified by real people.
           </h1>
@@ -229,31 +240,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="mt-20">
-        <SectionTitle id="how">How DeFiance works</SectionTitle>
-        <div className="grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
-          {[
-            ["Securers", "Check official channels and contract addresses on every chain. Each submission is blind and independent; an address goes live once five people match."],
-            ["Analysts", "Write Pulse Reports. Scores are weighted by each author's track record, and authors disclose whether they hold the token."],
-            ["Stewards", "List projects for the community to validate, and decide on delisting requests. Approving a scam costs them reputation."],
-          ].map(([name, body], i) => (
-            <div key={name} className="bg-bg p-6 sm:p-8">
-              <div className="text-xs text-muted">Tier {i + 1}</div>
-              <h3 className="mt-2 text-2xl font-light uppercase tracking-wide">{name}</h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/80">{body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-line bg-panel px-6 py-6 sm:px-8">
-          <p className="max-w-2xl text-lg font-light">
-            Start as a Securer. Nobody gains power without a track record, and everyone starts at tier 1.
-          </p>
-          <button type="button" className="rounded-md bg-ink px-6 py-3 text-sm text-bg hover:bg-ink/90">
-            Join DeFiance
-          </button>
-        </div>
-      </section>
     </main>
   );
 }

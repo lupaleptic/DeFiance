@@ -2,7 +2,7 @@
 
 /**
  * Dashboard state kept in this browser until member accounts go live:
- * your checks, your Pulse Report drafts, the member roster with tiers and
+ * your checks, your Pulse Report drafts and votes, the member roster with tiers and
  * roles, and Rank 3 decisions on listings.
  *
  * Once accounts exist this moves to the server, where tiers and roles must be
@@ -69,6 +69,8 @@ interface State {
   drafts: Draft[];
   members: MemberRecord[];
   listings: Record<string, ListingDecision>;
+  /** Your vote for the best Pulse Report, one per project: project slug to report id. */
+  votes: Record<string, string>;
 }
 
 export const ROLE_NAMES: Record<Role, string> = { founder: "Founder", admin: "Admin", member: "Member" };
@@ -84,7 +86,7 @@ const FOUNDER: MemberRecord = {
 };
 
 const KEY = "defiance:dashboard:v1";
-const EMPTY: State = { checks: {}, drafts: [], members: [FOUNDER], listings: {} };
+const EMPTY: State = { checks: {}, drafts: [], members: [FOUNDER], listings: {}, votes: {} };
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
@@ -142,6 +144,16 @@ export function update(fn: (s: State) => State) {
     /* storage full or blocked: keep it in memory */
   }
   listeners.forEach((l) => l());
+}
+
+/** Votes for the best report on a project, or clears the vote with null. One vote per project. */
+export function setVote(project: string, reportId: string | null) {
+  update((s) => {
+    const votes = { ...s.votes };
+    if (reportId) votes[project] = reportId;
+    else delete votes[project];
+    return { ...s, votes };
+  });
 }
 
 export function setCheck(id: string, check: Check | null) {

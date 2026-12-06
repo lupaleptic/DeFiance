@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type {
+  HappeningNotes,
+  SupplyInfo,
   AlertItem,
   EventItem,
   FeedItem,
@@ -45,11 +47,15 @@ export function HappeningBento({
   asOf,
   ticker,
   market,
+  notes,
+  supply,
 }: {
   items: FeedItem[];
   asOf: string;
   ticker: string;
   market: MarketData;
+  notes?: HappeningNotes;
+  supply?: SupplyInfo | null;
 }) {
   const now = Date.parse(asOf);
   const future = (i: FeedItem) => Date.parse(i.date) > now;
@@ -65,11 +71,11 @@ export function HappeningBento({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <NextUp items={upcoming} asOf={asOf} ticker={ticker} className="lg:col-span-5" />
-      <Unlocks unlocks={unlocks} asOf={asOf} ticker={ticker} market={market} className="lg:col-span-7" />
-      <Roadmap milestones={milestones} className="lg:col-span-6" />
+      <NextUp items={upcoming} asOf={asOf} ticker={ticker} note={notes?.events} className="lg:col-span-5" />
+      <Unlocks unlocks={unlocks} asOf={asOf} ticker={ticker} market={market} supply={supply} note={notes?.unlocks} className="lg:col-span-7" />
+      <Roadmap milestones={milestones} note={notes?.roadmap} className="lg:col-span-6" />
       <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
-        <Alerts items={alerts} />
+        <Alerts items={alerts} note={notes?.alerts} />
         <div className="border border-line bg-panel p-6">
           <h3 className="text-sm font-semibold">Know something we don&apos;t?</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -90,18 +96,20 @@ function NextUp({
   items,
   asOf,
   ticker,
+  note,
   className,
 }: {
   items: (EventItem | UnlockItem)[];
   asOf: string;
   ticker: string;
+  note?: string;
   className: string;
 }) {
   const [next, ...later] = items;
   if (!next) {
     return (
       <Tile title="Next up" className={className}>
-        <Empty>No scheduled events or unlocks.</Empty>
+        <Empty>{note || "No scheduled events or unlocks."}</Empty>
       </Tile>
     );
   }
@@ -151,15 +159,25 @@ function Unlocks({
   asOf,
   ticker,
   market,
+  supply,
+  note,
   className,
 }: {
   unlocks: UnlockItem[];
   asOf: string;
   ticker: string;
   market: MarketData;
+  supply?: SupplyInfo | null;
+  note?: string;
   className: string;
 }) {
-  const circulating = market.fdv > 0 ? Math.min(100, Math.round((market.marketCap / market.fdv) * 100)) : 100;
+  const cap = supply?.max ?? supply?.total ?? null;
+  const circulating =
+    supply?.circulating && cap
+      ? Math.min(100, Math.round((supply.circulating / cap) * 100))
+      : market.fdv > 0
+        ? Math.min(100, Math.round((market.marketCap / market.fdv) * 100))
+        : 100;
   const upcomingPct = unlocks.reduce((n, u) => n + u.percentOfSupply, 0);
   const max = Math.max(...unlocks.map((u) => u.percentOfSupply), 1);
   const next = unlocks[0];
@@ -178,7 +196,7 @@ function Unlocks({
             </div>
           </div>
         ) : (
-          <Empty>No unlocks scheduled.</Empty>
+          <Empty>{note || "No unlocks scheduled."}</Empty>
         )}
         <div>
           <div className="flex justify-between text-xs text-muted">
@@ -227,7 +245,7 @@ const msStatus = {
   upcoming: { text: "Upcoming", dot: "bg-muted", cls: "text-muted" },
 } as const;
 
-function Roadmap({ milestones, className }: { milestones: MilestoneItem[]; className: string }) {
+function Roadmap({ milestones, note, className }: { milestones: MilestoneItem[]; note?: string; className: string }) {
   const delivered = milestones.filter((m) => m.status === "delivered").length;
   const missed = milestones.filter((m) => m.status === "missed").length;
   const delays = milestones.reduce((n, m) => n + m.delays, 0);
@@ -238,7 +256,7 @@ function Roadmap({ milestones, className }: { milestones: MilestoneItem[]; class
   return (
     <Tile title="Roadmap" meta="Promised vs. delivered" className={className}>
       {milestones.length === 0 ? (
-        <Empty>No roadmap tracked yet.</Empty>
+        <Empty>{note || "No roadmap tracked yet."}</Empty>
       ) : (
         <>
           <div className="flex items-end justify-between gap-4">
@@ -263,6 +281,11 @@ function Roadmap({ milestones, className }: { milestones: MilestoneItem[]; class
                   <div className="mt-0.5 text-xs text-muted">
                     <span className={s.cls}>{s.text}</span> · promised {shortDate(m.promisedFor)}
                     {m.delays > 0 && <span className="text-warn"> · moved {m.delays}×</span>}
+                    {m.sourceUrl && (
+                      <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-2 text-faint hover:text-ink">
+                        source ↗
+                      </a>
+                    )}
                   </div>
                 </li>
               );
@@ -276,7 +299,7 @@ function Roadmap({ milestones, className }: { milestones: MilestoneItem[]; class
 
 /* Alerts ------------------------------------------------------------- */
 
-function Alerts({ items }: { items: AlertItem[] }) {
+function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
   const open = items.length;
   return (
     <Tile
@@ -285,7 +308,7 @@ function Alerts({ items }: { items: AlertItem[] }) {
       className="flex-1"
     >
       {open === 0 ? (
-        <Empty>Nothing reported by the community or the project.</Empty>
+        <Empty>{note || "Nothing reported by the community or the project."}</Empty>
       ) : (
         <ul className="space-y-5">
           {items.map((a) => {
@@ -302,6 +325,11 @@ function Alerts({ items }: { items: AlertItem[] }) {
                   <VerificationBadge v={a.verification} />
                 </div>
                 {a.body && <p className="mt-1.5 text-xs leading-relaxed text-muted">{a.body}</p>}
+                {a.sourceUrl && (
+                  <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] text-faint hover:text-ink">
+                    Source ↗
+                  </a>
+                )}
                 {!confirmed && (
                   <p className="mt-2 text-[11px] leading-relaxed text-warn">Unconfirmed report. Don&apos;t act on this alone.</p>
                 )}

@@ -12,11 +12,16 @@ import raw from "@/data/market-snapshot.json";
 import rawSentiment from "@/data/sentiment-snapshot.json";
 import rawActivity from "@/data/activity-snapshot.json";
 import rawSentimentHistory from "@/data/sentiment-history.json";
+import rawResearch from "@/data/research-snapshot.json";
 import type {
   AccountKind,
   AlertItem,
   AnnouncementItem,
+  EventItem,
   FeedItem,
+  HappeningNotes,
+  MilestoneItem,
+  UnlockItem,
   OnchainView,
   Topic,
   AllTimeHigh,
@@ -155,6 +160,97 @@ const emptyChain = (note: string): OnchainView => ({
   note,
 });
 
+interface RawResearch {
+  researchedAt: string;
+  unlockStatus: "scheduled" | "fully-unlocked" | "no-vesting" | "unknown";
+  unlockNote: string;
+  unlocks: { date: string; amount: number; percentOfSupply: number; recipient: string; source: string }[];
+  events: { date: string; kind: EventItem["kind"]; title: string; where: string; source: string }[];
+  eventsNote: string;
+  roadmapNote: string;
+  milestones: { title: string; promisedFor: string; status: MilestoneItem["status"]; deliveredOn: string; delays: number; note: string; source: string }[];
+  alerts: { date: string; severity: "low" | "medium" | "high"; title: string; detail: string; source: string }[];
+}
+const research = rawResearch as unknown as { projects: Record<string, RawResearch> };
+
+const host = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "the web";
+  }
+};
+
+/** Unlocks, events, roadmap and warning signs found by research, each with its source. */
+function researchFeed(slug: string): FeedItem[] {
+  const r = research.projects[slug];
+  if (!r) return [];
+  const unlocks: UnlockItem[] = r.unlocks.map((u, i) => ({
+    type: "unlock",
+    id: `${slug}-unlock-${i}`,
+    date: u.date,
+    title: `${u.percentOfSupply}% of supply unlocks`,
+    amount: u.amount,
+    percentOfSupply: u.percentOfSupply,
+    recipient: u.recipient,
+    source: "defiance",
+    sourceUrl: u.source,
+    auto: true,
+    verification: unverified(host(u.source)),
+  }));
+  const events: EventItem[] = r.events.map((e, i) => ({
+    type: "event",
+    id: `${slug}-event-${i}`,
+    date: e.date,
+    title: e.title,
+    kind: e.kind,
+    where: e.where,
+    source: "defiance",
+    sourceUrl: e.source,
+    auto: true,
+    verification: unverified(host(e.source)),
+  }));
+  const milestones: MilestoneItem[] = r.milestones.map((m, i) => ({
+    type: "milestone",
+    id: `${slug}-ms-${i}`,
+    date: m.deliveredOn || m.promisedFor,
+    title: m.title,
+    body: m.note || undefined,
+    status: m.status,
+    promisedFor: m.promisedFor,
+    delays: m.delays,
+    source: "defiance",
+    sourceUrl: m.source,
+    auto: true,
+    verification: unverified(host(m.source)),
+  }));
+  const alerts: AlertItem[] = r.alerts.map((a, i) => ({
+    type: "alert",
+    id: `${slug}-ralert-${i}`,
+    date: a.date,
+    title: a.title,
+    body: a.detail,
+    severity: a.severity,
+    source: "defiance",
+    sourceUrl: a.source,
+    auto: true,
+    verification: unverified(host(a.source)),
+  }));
+  return [...unlocks, ...events, ...milestones, ...alerts];
+}
+
+function notesFor(slug: string): HappeningNotes | undefined {
+  const r = research.projects[slug];
+  if (!r) return undefined;
+  return {
+    unlocks: r.unlockNote || undefined,
+    events: r.eventsNote || undefined,
+    roadmap: r.roadmapNote || undefined,
+    alerts: r.alerts.length === 0 ? "No warning signs found in the last 90 days." : undefined,
+    researchedAt: r.researchedAt,
+  };
+}
+
 export const sentimentMeta = { collectedAt: sentimentSnapshot.collectedAt, unreachable: sentimentSnapshot.unreachable };
 
 export const marketSnapshot = { fetchedAt: snapshot.fetchedAt, sources: snapshot.sources };
@@ -203,7 +299,8 @@ function toProject(p: RawProject): Project {
       .map((a) => ({ ...a, verification: unverified(source) })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
-    feed: feedFor(p.slug),
+    feed: [...feedFor(p.slug), ...researchFeed(p.slug)],
+    notes: notesFor(p.slug),
     topics: topicsFor(p.slug),
     chain: chainFor(p.slug),
     dextools: activity.projects[p.slug]?.dextools ?? null,

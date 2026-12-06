@@ -102,7 +102,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <section className="mt-20">
         <SectionTitle id="happening">What&apos;s happening</SectionTitle>
-        <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
+        <HappeningBento
+          items={project.feed}
+          asOf={project.asOf}
+          ticker={project.ticker}
+          market={project.market}
+          notes={project.notes}
+          supply={project.supply}
+        />
       </section>
 
       <section className="mt-20">

@@ -10,7 +10,8 @@
     "data:sentiment": "node scripts/fetch-sentiment.mjs",
     "start": "next start",
     "lint": "eslint",
-    "data:activity": "node scripts/fetch-activity.mjs"
+    "data:activity": "node scripts/fetch-activity.mjs",
+    "data:research": "node scripts/research-projects.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

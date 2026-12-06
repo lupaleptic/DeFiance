@@ -396,6 +396,15 @@ export interface SentimentInfo {
   unreachable: string[];
 }
 
+/** Why a What's happening tile has no items, from research. */
+export interface HappeningNotes {
+  unlocks?: string;
+  events?: string;
+  roadmap?: string;
+  alerts?: string;
+  researchedAt?: string;
+}
+
 export interface DataSource {
   names: string[];
   fetchedAt: string;
@@ -427,6 +436,8 @@ export interface Project {
   onchain?: OnchainActivity;
   /** Collected on-chain data for real projects. */
   chain?: OnchainView | null;
+  /** Researched context for sections that are legitimately empty (e.g. "fully unlocked"). */
+  notes?: HappeningNotes;
   /** DEXTools chart for the main pool (small projects and new tokens). */
   dextools?: string | null;
   topics: Topic[];

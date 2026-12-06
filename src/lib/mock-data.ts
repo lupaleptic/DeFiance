@@ -3,7 +3,7 @@
  * fictional. Replace `getProject` / `getProjects` in ./projects.ts with
  * database queries when the backend exists.
  */
-import type { Member, OnchainActivity, PricePoint, Project } from "./types";
+import type { ChainId, ContractAddress, ListingInfo, Member, OnchainActivity, PricePoint, Project } from "./types";
 
 /* Deterministic pseudo-random so server and client render the same. */
 function rng(seed: number) {
@@ -510,7 +510,7 @@ export const projects: Project[] = [
         title: "December unlocks: who is selling?",
         summary: "Nine listed projects unlock more than 1% of supply this month. What the on-chain data says so far.",
         listedBy: "ledger_owl",
-        date: "2026-11-28T00:00:00.000Z",
+        date: "2026-12-04T00:00:00.000Z",
         views: 4102,
         likes: 88,
         shares: 37,
@@ -618,3 +618,187 @@ export const projects: Project[] = [
     topics: [],
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Smaller sample projects for the home page                          */
+/* ------------------------------------------------------------------ */
+
+
+interface Quick {
+  slug: string;
+  name: string;
+  ticker: string;
+  category: string;
+  description: string;
+  gradient: [string, string];
+  seed: number;
+  price: number;
+  marketCap: number;
+  fdv: number;
+  volume24h: number;
+  change24h: number;
+  drift: number;
+  pulse: [score: number, reviews: number];
+  listing: ListingInfo;
+  contracts: [ChainId, ContractAddress["label"], number][];
+  social: [velocity: number, mentions: number, intensity: "LOW" | "MEDIUM" | "HIGH"];
+  holders: number;
+  report?: { title: string; body: string; score: number; author: Member; date: string };
+  alert?: { title: string; body: string; severity: "low" | "medium" | "high"; date: string; confirmations: number };
+  upcoming?: { title: string; date: string; kind: "AMA" | "unlock"; amount?: number; pct?: number };
+}
+
+const QUICK_AS_OF = "2026-12-05T18:00:00.000Z";
+
+function quickProject(q: Quick): Project {
+  const dist: [number, number, number, number, number] =
+    q.pulse[0] >= 7.5 ? [Math.round(q.pulse[1] * 0.5), Math.round(q.pulse[1] * 0.35), Math.round(q.pulse[1] * 0.1), 1, 0]
+    : q.pulse[0] >= 5.5 ? [Math.round(q.pulse[1] * 0.2), Math.round(q.pulse[1] * 0.4), Math.round(q.pulse[1] * 0.3), 2, 1]
+    : [1, Math.round(q.pulse[1] * 0.15), Math.round(q.pulse[1] * 0.3), Math.round(q.pulse[1] * 0.35), Math.round(q.pulse[1] * 0.2)];
+  const feed: Project["feed"] = [
+    {
+      id: `${q.slug}-listing`,
+      type: "listing",
+      date: q.listing.listedAt,
+      title: q.listing.status === "validating" ? "Listing proposed" : "Listed on DeFiance",
+      source: "defiance",
+      verification: v(q.listing.validators, q.listing.status === "validating" ? 25 : 5, q.listing.listedAt),
+    },
+  ];
+  if (q.report) {
+    feed.push({ id: `${q.slug}-report`, type: "report", holdsToken: false, source: "community", verification: v(8, 5, q.report.date), ...q.report });
+  }
+  if (q.alert) {
+    feed.push({
+      id: `${q.slug}-alert`,
+      type: "alert",
+      source: "community",
+      date: q.alert.date,
+      title: q.alert.title,
+      body: q.alert.body,
+      severity: q.alert.severity,
+      verification: v(q.alert.confirmations, 5, q.alert.date),
+    });
+  }
+  if (q.upcoming) {
+    feed.push(
+      q.upcoming.kind === "unlock"
+        ? {
+            id: `${q.slug}-unlock`,
+            type: "unlock",
+            date: q.upcoming.date,
+            title: q.upcoming.title,
+            amount: q.upcoming.amount ?? 0,
+            percentOfSupply: q.upcoming.pct ?? 0,
+            recipient: "Investors",
+            source: "onchain",
+            auto: true,
+            verification: team(QUICK_AS_OF),
+          }
+        : {
+            id: `${q.slug}-ama`,
+            type: "event",
+            kind: "AMA",
+            date: q.upcoming.date,
+            title: q.upcoming.title,
+            where: "X Spaces",
+            source: "x",
+            auto: true,
+            verification: team(QUICK_AS_OF),
+          },
+    );
+  }
+
+  return {
+    slug: q.slug,
+    name: q.name,
+    ticker: q.ticker,
+    category: q.category,
+    description: q.description,
+    logoGradient: q.gradient,
+    asOf: QUICK_AS_OF,
+    listing: q.listing,
+    contracts: q.contracts.map(([chain, label, n], i) => ({
+      chain,
+      label,
+      address: chain === "solana" ? fakeBase58(q.seed * 10 + i) : fakeHex(q.seed * 10 + i),
+      verification: v(n, 5, q.listing.listedAt),
+    })),
+    accounts: [
+      { kind: "website", url: "https://example.com/", handle: `${q.slug}.xyz`, verification: v(12, 5, q.listing.listedAt) },
+      { kind: "x", url: "https://x.com/", handle: `@${q.slug.replace(/-/g, "")}`, verification: v(10, 5, q.listing.listedAt) },
+      { kind: "telegram", url: "https://t.me/", handle: `t.me/${q.slug.replace(/-/g, "")}`, verification: v(4, 5) },
+    ],
+    pulse: { score: q.pulse[0], reviews: q.pulse[1], distribution: dist, holderShare: 0.3 },
+    social: { asOf: QUICK_AS_OF, velocityPerHour: q.social[0], mentions: q.social[1], intensity: q.social[2] },
+    market: { price: q.price, marketCap: q.marketCap, fdv: q.fdv, volume24h: q.volume24h, change24h: q.change24h },
+    prices: priceSeries(q.seed, QUICK_AS_OF, q.price, q.drift, q.change24h / 100 * 3),
+    feed,
+    onchain: {
+      asOf: QUICK_AS_OF,
+      exchangeInflow7d: Math.round(q.marketCap / q.price * 0.006),
+      exchangeOutflow7d: Math.round(q.marketCap / q.price * 0.005),
+      holders: q.holders,
+      holdersChange7d: q.change24h / 2,
+      top10Share: 0.35 + (q.seed % 5) * 0.05,
+      liquidityUsd: q.marketCap * 0.04,
+      liquidityChange7d: q.change24h,
+      alerts: [],
+      transfers: [],
+      wallets: [],
+    },
+    topics: [],
+  };
+}
+
+projects.push(
+  quickProject({
+    slug: "kestrel-perps", name: "Kestrel Perps", ticker: "KST", category: "DeFi · Derivatives",
+    description: "Kestrel is an on-chain perpetuals exchange on Arbitrum with up to 50× leverage and a shared liquidity vault.",
+    gradient: ["#ff9a3c", "#ff3c6e"], seed: 301, price: 1.27, marketCap: 288_000_000, fdv: 640_000_000, volume24h: 41_200_000, change24h: 3.8, drift: 0.9,
+    pulse: [7.9, 34], listing: { status: "listed", listedBy: members.ledgerowl, listedAt: "2026-04-02T10:00:00.000Z", validators: 36 },
+    contracts: [["arbitrum", "Token", 29], ["arbitrum", "Staking", 12]], social: [6, 61_400, "HIGH"], holders: 31_904,
+    report: { title: "Volume is real, vault risk is not small", body: "Fees track volume closely and the team ships on time. The shared vault takes the other side of every trade, so a big trending market can hurt LPs.", score: 7.6, author: members.mara, date: "2026-12-04T10:00:00.000Z" },
+    upcoming: { title: "Kestrel v2 AMA", date: "2026-12-08T18:00:00.000Z", kind: "AMA" },
+  }),
+  quickProject({
+    slug: "orbit-staking", name: "Orbit Staking", ticker: "ORB", category: "DeFi · Liquid staking",
+    description: "Orbit issues orbSOL, a liquid staking token for Solana spread across 140 validators.",
+    gradient: ["#7b5cff", "#00d2ff"], seed: 302, price: 0.884, marketCap: 154_000_000, fdv: 310_000_000, volume24h: 9_800_000, change24h: 1.2, drift: 0.4,
+    pulse: [8.4, 22], listing: { status: "listed", listedBy: members.defiant01, listedAt: "2026-05-19T10:00:00.000Z", validators: 28 },
+    contracts: [["solana", "Token", 24]], social: [2, 12_300, "LOW"], holders: 22_118,
+  }),
+  quickProject({
+    slug: "quarry-rwa", name: "Quarry", ticker: "QRY", category: "RWA · Credit",
+    description: "Quarry tokenises short-term trade finance loans and pays the yield to on-chain lenders in USDC.",
+    gradient: ["#3aff9b", "#2f6bff"], seed: 303, price: 0.0912, marketCap: 61_500_000, fdv: 91_000_000, volume24h: 2_100_000, change24h: -0.6, drift: 0.2,
+    pulse: [6.2, 15], listing: { status: "listed", listedBy: members.ledgerowl, listedAt: "2026-07-07T10:00:00.000Z", validators: 19 },
+    contracts: [["ethereum", "Token", 17], ["base", "Token", 6]], social: [-1, 4_870, "LOW"], holders: 6_402,
+    alert: { title: "Late repayment on pool #14", body: "A borrower in pool #14 is 21 days late. Quarry says the loan is insured; lenders have not been paid yet.", severity: "medium", date: "2026-12-04T14:00:00.000Z", confirmations: 6 },
+    upcoming: { title: "Investor unlock", date: "2026-12-12T00:00:00.000Z", kind: "unlock", amount: 12_000_000, pct: 1.2 },
+  }),
+  quickProject({
+    slug: "lumen-bridge", name: "Lumen Bridge", ticker: "LMN", category: "Infrastructure · Bridge",
+    description: "Lumen moves tokens between eight chains using a validator set secured by restaked ETH.",
+    gradient: ["#ffd23c", "#ff5f6d"], seed: 304, price: 0.336, marketCap: 74_300_000, fdv: 336_000_000, volume24h: 6_700_000, change24h: -8.9, drift: -0.5,
+    pulse: [3.8, 41], listing: { status: "delisting-requested", listedBy: members.defiant01, listedAt: "2026-03-11T10:00:00.000Z", validators: 31 },
+    contracts: [["ethereum", "Token", 33], ["arbitrum", "Bridge", 14], ["base", "Bridge", 9]], social: [-14, 88_210, "HIGH"], holders: 18_770,
+    report: { title: "Paused bridge, silent team", body: "The bridge has been paused for six days after an exploit on the Base route. No post-mortem yet and the team has posted twice.", score: 2.9, author: members.nodewatch, date: "2026-12-05T08:00:00.000Z" },
+    alert: { title: "Bridge paused after exploit on Base route", body: "Roughly $3.4M drained before the pause. Delisting requested by 23 members; Stewards are reviewing.", severity: "high", date: "2026-11-29T22:00:00.000Z", confirmations: 23 },
+  }),
+  quickProject({
+    slug: "vela-yield", name: "Vela Yield", ticker: "VEL", category: "DeFi · Yield",
+    description: "Vela auto-compounds stablecoin yield across lending markets on Base and Optimism.",
+    gradient: ["#00d2ff", "#c056ff"], seed: 305, price: 0.0471, marketCap: 18_900_000, fdv: 47_100_000, volume24h: 1_400_000, change24h: 11.2, drift: 1.8,
+    pulse: [7.1, 5], listing: { status: "validating", listedBy: members.ledgerowl, listedAt: "2026-12-05T09:00:00.000Z", validators: 8, windowEndsAt: "2026-12-08T09:00:00.000Z" },
+    contracts: [["base", "Token", 4], ["optimism", "Token", 2]], social: [31, 3_120, "MEDIUM"], holders: 2_204,
+  }),
+  quickProject({
+    slug: "nimbus-oracle", name: "Nimbus Oracle", ticker: "NMB", category: "Infrastructure · Oracle",
+    description: "Nimbus delivers low-latency price feeds to 30+ chains, secured by staked NMB.",
+    gradient: ["#9ea7ff", "#5cffd6"], seed: 306, price: 3.02, marketCap: 512_000_000, fdv: 1_510_000_000, volume24h: 58_300_000, change24h: -1.9, drift: 0.7,
+    pulse: [8.0, 48], listing: { status: "listed", listedBy: members.defiant01, listedAt: "2026-01-20T10:00:00.000Z", validators: 52 },
+    contracts: [["ethereum", "Token", 41], ["bnb", "Token", 15], ["avalanche", "Token", 11]], social: [3, 27_900, "MEDIUM"], holders: 64_330,
+    upcoming: { title: "Ecosystem unlock", date: "2026-12-15T00:00:00.000Z", kind: "unlock", amount: 25_000_000, pct: 5 },
+  }),
+);

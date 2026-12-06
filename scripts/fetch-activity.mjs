@@ -421,7 +421,8 @@ async function githubReleases(url) {
       out.push({
         id: `gh-${owner}-${r.name}-${x.id}`,
         date: x.published_at,
-        text: `${r.name} ${x.name && x.name !== x.tag_name ? `${x.tag_name}: ${x.name}` : x.tag_name} released.${notes ? ` ${notes.slice(0, 220)}` : ""}`,
+        title: `${r.name} ${x.tag_name} released${x.name && x.name !== x.tag_name && !x.name.includes(x.tag_name) ? `: ${x.name}` : ""}`,
+        text: notes.slice(0, 220),
         url: x.html_url,
         source: "github",
       });
@@ -432,6 +433,7 @@ async function githubReleases(url) {
 
 /** Turn a post into an announcement: first sentence is the headline, one more sentence of body. */
 function toAnnouncement(post) {
+  if (post.title) return { id: post.id, date: post.date, title: post.title, body: post.text, source: post.source, sourceUrl: post.url };
   const clean = post.text.replace(/\s+/g, " ").trim();
   const parts = clean.match(/[^.!?\n]+[.!?]+(\s|$)/g) ?? [clean];
   let title = parts[0].trim();

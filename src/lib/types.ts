@@ -26,6 +26,11 @@ export interface Verification {
   required: number;
   /** ISO date the item became verified (if it has). */
   verifiedAt?: string;
+  /**
+   * Who confirmed it. Early on most items are checked by the DeFiance team
+   * and are labelled as such; community confirmations take over as it grows.
+   */
+  by?: "community" | "team";
 }
 
 export type ChainId =
@@ -127,6 +132,8 @@ interface FeedBase {
   sourceUrl?: string;
   /** Who added it to DeFiance. */
   submittedBy?: Member;
+  /** Picked up automatically by DeFiance monitoring (official channels, chain data). */
+  auto?: boolean;
   verification: Verification;
 }
 
@@ -196,6 +203,60 @@ export interface Topic {
   shares: number;
 }
 
+/* ------------------------------------------------------------------ */
+/* On-chain activity (from chain data, not from people)                */
+/* ------------------------------------------------------------------ */
+
+export interface WalletLabel {
+  name: string;
+  kind: "exchange" | "team" | "treasury" | "vesting" | "whale" | "dex" | "unknown";
+}
+
+export interface LargeTransfer {
+  id: string;
+  date: string;
+  from: WalletLabel;
+  to: WalletLabel;
+  amount: number;
+  usd: number;
+  txHash: string;
+  chain: ChainId;
+}
+
+export interface TrackedWallet {
+  label: WalletLabel;
+  address: string;
+  chain: ChainId;
+  balance: number;
+  change7d: number;
+}
+
+export interface OnchainAlert {
+  id: string;
+  date: string;
+  severity: "low" | "medium" | "high";
+  title: string;
+  detail: string;
+  /** Rule that fired, e.g. "Top-20 wallet → exchange". */
+  rule: string;
+}
+
+export interface OnchainActivity {
+  asOf: string;
+  /** Net token flow into exchanges over 7 days (positive = into exchanges). */
+  exchangeInflow7d: number;
+  exchangeOutflow7d: number;
+  holders: number;
+  holdersChange7d: number;
+  /** Share of supply held by the 10 largest non-contract wallets (0–1). */
+  top10Share: number;
+  liquidityUsd: number;
+  liquidityChange7d: number;
+  alerts: OnchainAlert[];
+  transfers: LargeTransfer[];
+  wallets: TrackedWallet[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -214,5 +275,6 @@ export interface Project {
   market: MarketData;
   prices: PricePoint[];
   feed: FeedItem[];
+  onchain: OnchainActivity;
   topics: Topic[];
 }

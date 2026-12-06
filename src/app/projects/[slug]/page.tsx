@@ -8,6 +8,7 @@ import { MarketCard, PulseScoreCard, SocialPresenceCard } from "@/components/pro
 import { PriceChart } from "@/components/project/price-chart";
 import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
+import { OnchainActivitySection } from "@/components/project/onchain-activity";
 import type { ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
 import { SectionTitle } from "@/components/ui";
@@ -79,6 +80,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <section className="mt-20">
         <SectionTitle id="happening">What&apos;s happening</SectionTitle>
         <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
+      </section>
+
+      <section className="mt-20">
+        <SectionTitle id="onchain">On-chain activity</SectionTitle>
+        <OnchainActivitySection data={project.onchain} ticker={project.ticker} />
       </section>
 
       <section className="mt-20">

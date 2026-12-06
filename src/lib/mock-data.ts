@@ -3,7 +3,7 @@
  * fictional. Replace `getProject` / `getProjects` in ./projects.ts with
  * database queries when the backend exists.
  */
-import type { Member, PricePoint, Project } from "./types";
+import type { Member, OnchainActivity, PricePoint, Project } from "./types";
 
 /* Deterministic pseudo-random so server and client render the same. */
 function rng(seed: number) {
@@ -75,8 +75,83 @@ const v = (confirmations: number, required = 5, verifiedAt?: string) => ({
   verifiedAt: confirmations >= required ? verifiedAt : undefined,
 });
 
+/** Checked by the DeFiance team (labelled as such on the page). */
+const team = (verifiedAt: string) => ({
+  status: "verified" as const,
+  confirmations: 1,
+  required: 1,
+  verifiedAt,
+  by: "team" as const,
+});
+
 const AURORA_AS_OF = "2026-12-05T18:00:00.000Z";
 const HELIX_AS_OF = "2026-12-05T18:00:00.000Z";
+
+
+const auroraOnchain: OnchainActivity = {
+  asOf: AURORA_AS_OF,
+  exchangeInflow7d: 9_800_000,
+  exchangeOutflow7d: 5_600_000,
+  holders: 48_212,
+  holdersChange7d: -1.4,
+  top10Share: 0.41,
+  liquidityUsd: 18_400_000,
+  liquidityChange7d: -6.2,
+  alerts: [
+    {
+      id: "oc-1",
+      date: "2026-12-04T21:12:00.000Z",
+      severity: "medium",
+      title: "Top-20 holder sent 4.2M AUR to Binance",
+      detail: "0.42% of supply moved to an exchange deposit address. Wallet has held since launch.",
+      rule: "Top-20 wallet → exchange",
+    },
+    {
+      id: "oc-2",
+      date: "2026-12-03T02:40:00.000Z",
+      severity: "low",
+      title: "Liquidity down 6% on the main AUR/ETH pool",
+      detail: "Two LP positions withdrawn, $1.1M in total. Pool depth still healthy.",
+      rule: "DEX liquidity −5% in 24h",
+    },
+    {
+      id: "oc-3",
+      date: "2026-11-29T15:05:00.000Z",
+      severity: "low",
+      title: "Treasury multisig signer replaced",
+      detail: "One of seven signers rotated. Threshold unchanged at 4-of-7.",
+      rule: "Admin / owner change",
+    },
+  ],
+  transfers: [
+    { id: "tx1", date: "2026-12-04T21:12:00.000Z", from: { name: "Whale 0x7a3…", kind: "whale" }, to: { name: "Binance", kind: "exchange" }, amount: 4_200_000, usd: 9_170_000, txHash: fakeHex(901, 64), chain: "ethereum" },
+    { id: "tx2", date: "2026-12-04T09:31:00.000Z", from: { name: "Team vesting", kind: "vesting" }, to: { name: "Team wallet 2", kind: "team" }, amount: 1_540_000, usd: 3_360_000, txHash: fakeHex(902, 64), chain: "ethereum" },
+    { id: "tx3", date: "2026-12-03T17:48:00.000Z", from: { name: "OKX", kind: "exchange" }, to: { name: "Unknown 0x19c…", kind: "unknown" }, amount: 2_100_000, usd: 4_590_000, txHash: fakeHex(903, 64), chain: "ethereum" },
+    { id: "tx4", date: "2026-12-03T02:40:00.000Z", from: { name: "AUR/ETH pool", kind: "dex" }, to: { name: "LP 0x5e1…", kind: "unknown" }, amount: 505_000, usd: 1_100_000, txHash: fakeHex(904, 64), chain: "ethereum" },
+    { id: "tx5", date: "2026-12-02T12:15:00.000Z", from: { name: "Treasury", kind: "treasury" }, to: { name: "Coinbase", kind: "exchange" }, amount: 800_000, usd: 1_750_000, txHash: fakeHex(905, 64), chain: "arbitrum" },
+  ],
+  wallets: [
+    { label: { name: "Treasury multisig", kind: "treasury" }, address: fakeHex(105), chain: "ethereum", balance: 128_400_000, change7d: -0.6 },
+    { label: { name: "Team vesting", kind: "vesting" }, address: fakeHex(104), chain: "ethereum", balance: 201_000_000, change7d: -0.8 },
+    { label: { name: "Team wallet 2", kind: "team" }, address: fakeHex(906), chain: "ethereum", balance: 3_920_000, change7d: 64.7 },
+  ],
+};
+
+const helixOnchain: OnchainActivity = {
+  asOf: HELIX_AS_OF,
+  exchangeInflow7d: 1_200_000,
+  exchangeOutflow7d: 3_900_000,
+  holders: 9_870,
+  holdersChange7d: 8.9,
+  top10Share: 0.58,
+  liquidityUsd: 6_100_000,
+  liquidityChange7d: 14.3,
+  alerts: [],
+  transfers: [
+    { id: "htx1", date: "2026-12-05T11:02:00.000Z", from: { name: "Bybit", kind: "exchange" }, to: { name: "Unknown 7Hq…", kind: "unknown" }, amount: 2_400_000, usd: 990_000, txHash: fakeBase58(911, 88), chain: "solana" },
+  ],
+  wallets: [],
+};
 
 export const projects: Project[] = [
   {
@@ -197,33 +272,36 @@ export const projects: Project[] = [
       },
       {
         id: "a-vote",
+        auto: true,
         type: "event",
         kind: "Governance vote",
         date: "2026-12-14T00:00:00.000Z",
         title: "AIP-31: raise reserve factor to 15%",
         where: "On-chain governance",
         source: "project",
-        verification: v(6, 5, "2026-12-05T09:00:00.000Z"),
+        verification: team("2026-12-05T09:00:00.000Z"),
       },
       {
         id: "a-ann-v3",
+        auto: true,
         type: "announcement",
         date: "2026-11-24T10:00:00.000Z",
         title: "v3 timeline update",
         body: "The team moved the v3 launch to end of January, citing a third audit round for the new risk engine.",
         source: "x",
         sourceUrl: "https://x.com/",
-        verification: v(11, 5, "2026-11-24T16:00:00.000Z"),
+        verification: team("2026-11-24T11:00:00.000Z"),
       },
       {
         id: "a-ann-buyback",
+        auto: true,
         type: "announcement",
         date: "2026-11-08T10:00:00.000Z",
         title: "Treasury buyback programme",
         body: "Up to 2% of protocol revenue will buy back AUR each month, executed by the treasury multisig.",
         source: "telegram",
         sourceUrl: "https://t.me/",
-        verification: v(15, 5, "2026-11-08T18:00:00.000Z"),
+        verification: team("2026-11-08T11:00:00.000Z"),
       },
       {
         id: "a-report-sora",
@@ -239,6 +317,7 @@ export const projects: Project[] = [
       },
       {
         id: "a-ama-dec",
+        auto: true,
         type: "event",
         kind: "AMA",
         date: "2026-12-09T16:00:00.000Z",
@@ -247,7 +326,7 @@ export const projects: Project[] = [
         where: "Telegram voice chat",
         source: "telegram",
         sourceUrl: "https://t.me/",
-        verification: v(8, 5, "2026-12-04T10:00:00.000Z"),
+        verification: team("2026-12-04T10:00:00.000Z"),
         submittedBy: members.quietfox,
       },
       {
@@ -264,14 +343,26 @@ export const projects: Project[] = [
         submittedBy: members.mara,
       },
       {
-        id: "a-alert-lp",
+        id: "a-alert-phish",
         type: "alert",
-        severity: "medium",
-        date: "2026-12-04T21:12:00.000Z",
-        title: "Large holder moved 4.2M AUR to an exchange",
-        body: "A top-20 wallet sent 4.2M AUR (0.42% of supply) to a centralized exchange deposit address.",
-        source: "onchain",
-        verification: v(3, 5),
+        severity: "high",
+        date: "2026-12-03T08:30:00.000Z",
+        title: "Phishing site copying the Aurora app",
+        body: "A look-alike domain is asking users to connect wallets and sign approvals. Only use the website listed above.",
+        source: "community",
+        verification: v(7, 5, "2026-12-03T12:00:00.000Z"),
+        submittedBy: members.sora,
+      },
+      {
+        id: "a-alert-discord",
+        type: "alert",
+        severity: "low",
+        date: "2026-12-02T18:00:00.000Z",
+        title: "Discord support unanswered for 9 days",
+        body: "Several members report support tickets going unanswered since late November.",
+        source: "community",
+        verification: v(2, 5),
+        submittedBy: members.quietfox,
       },
       {
         id: "a-report-mara",
@@ -286,14 +377,65 @@ export const projects: Project[] = [
         verification: v(12, 5, "2026-12-03T15:00:00.000Z"),
       },
       {
+        id: "a-ann-1",
+        auto: true,
+        type: "announcement",
+        date: "2026-12-05T09:00:00.000Z",
+        title: "AMA confirmed for December 9 on Telegram",
+        source: "telegram",
+        sourceUrl: "https://t.me/",
+        verification: team("2026-12-05T09:00:00.000Z"),
+      },
+      {
+        id: "a-ann-2",
+        auto: true,
+        type: "announcement",
+        date: "2026-12-04T15:00:00.000Z",
+        title: "Base incentives: 2M AUR over 8 weeks",
+        source: "x",
+        sourceUrl: "https://x.com/",
+        verification: team("2026-12-04T15:00:00.000Z"),
+      },
+      {
+        id: "a-ann-3",
+        auto: true,
+        type: "announcement",
+        date: "2026-11-27T12:00:00.000Z",
+        title: "Third audit firm engaged for v3",
+        source: "x",
+        sourceUrl: "https://x.com/",
+        verification: team("2026-11-27T12:00:00.000Z"),
+      },
+      {
+        id: "a-ann-4",
+        auto: true,
+        type: "announcement",
+        date: "2026-11-18T10:00:00.000Z",
+        title: "November protocol revenue report published",
+        source: "telegram",
+        sourceUrl: "https://t.me/",
+        verification: team("2026-11-18T10:00:00.000Z"),
+      },
+      {
+        id: "a-ann-5",
+        auto: true,
+        type: "announcement",
+        date: "2026-11-02T10:00:00.000Z",
+        title: "New risk parameters for wstETH market",
+        source: "x",
+        sourceUrl: "https://x.com/",
+        verification: team("2026-11-02T10:00:00.000Z"),
+      },
+      {
         id: "a-ann-base",
+        auto: true,
         type: "announcement",
         date: "2026-12-01T13:00:00.000Z",
         title: "Aurora is live on Base",
         body: "Official announcement of the Base deployment. Contract address is awaiting community verification.",
         source: "telegram",
         sourceUrl: "https://t.me/",
-        verification: v(6, 5, "2026-12-01T18:00:00.000Z"),
+        verification: team("2026-12-01T14:00:00.000Z"),
       },
       {
         id: "a-ms-audit",
@@ -344,6 +486,7 @@ export const projects: Project[] = [
         verification: v(41, 5, "2026-02-15T10:00:00.000Z"),
       },
     ],
+    onchain: auroraOnchain,
     topics: [
       {
         id: "t1",
@@ -435,13 +578,14 @@ export const projects: Project[] = [
     feed: [
       {
         id: "h-vote",
+        auto: true,
         type: "event",
         kind: "Governance vote",
         date: "2026-12-11T00:00:00.000Z",
         title: "HIP-14: cut emissions by 20%",
         where: "On-chain governance",
         source: "project",
-        verification: v(5, 5, "2026-12-05T09:00:00.000Z"),
+        verification: team("2026-12-05T09:00:00.000Z"),
       },
       {
         id: "h-ms-eth",
@@ -465,6 +609,7 @@ export const projects: Project[] = [
         verification: v(17, 25),
       },
     ],
+    onchain: helixOnchain,
     topics: [],
   },
 ];

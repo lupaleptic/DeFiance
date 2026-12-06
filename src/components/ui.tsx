@@ -24,6 +24,17 @@ export function Label({ children }: { children: ReactNode }) {
 
 /** Shows how many people confirmed a piece of information. */
 export function VerificationBadge({ v, compact = false }: { v: Verification; compact?: boolean }) {
+  if (v.status === "verified" && v.by === "team") {
+    return (
+      <span
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c056ff]/40 bg-[#c056ff]/10 px-2.5 py-0.5 text-[11px] text-[#d68cff]"
+        title="Checked by the DeFiance team against official sources"
+      >
+        <CheckIcon />
+        {compact ? "Team" : "Checked by DeFiance"}
+      </span>
+    );
+  }
   if (v.status === "verified") {
     return (
       <span

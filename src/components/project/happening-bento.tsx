@@ -9,7 +9,6 @@ import type {
   UnlockItem,
 } from "@/lib/types";
 import { compact, daysBetween, longDate, shortDate, timeUTC } from "@/lib/format";
-import { AccountIcon } from "../icons";
 import { VerificationBadge } from "../ui";
 
 /* ------------------------------------------------------------------ */
@@ -282,36 +281,27 @@ function Roadmap({ milestones, className }: { milestones: MilestoneItem[]; class
 
 /* Announcements ------------------------------------------------------ */
 
+const sourceName = { telegram: "Telegram", x: "X", project: "Project", community: "Community", onchain: "On-chain", github: "GitHub", defiance: "DeFiance" } as const;
+
 function Announcements({ items, className }: { items: AnnouncementItem[]; className: string }) {
   return (
-    <Tile title="Announcements" meta="From verified official channels" className={className}>
+    <Tile title="Announcements" meta="Auto-collected from official channels" className={className}>
       {items.length === 0 ? (
         <Empty>No announcements yet.</Empty>
       ) : (
         <ul className="divide-y divide-line">
-          {items.slice(0, 4).map((a) => (
-            <li key={a.id} className="grid grid-cols-[28px_1fr] gap-3 py-4 first:pt-0">
-              <span className="mt-0.5 text-ink/80">
-                {a.source === "telegram" || a.source === "x" ? (
-                  <AccountIcon kind={a.source} className="h-4 w-4" />
-                ) : (
-                  <span className="mt-1.5 block h-2 w-2 rounded-full bg-ink/60" />
-                )}
-              </span>
-              <div className="min-w-0">
-                <div className="flex items-baseline justify-between gap-3">
-                  <a
-                    href={a.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="truncate text-sm hover:underline"
-                  >
-                    {a.title}
-                  </a>
-                  <span className="shrink-0 text-xs text-muted">{shortDate(a.date)}</span>
-                </div>
-                {a.body && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{a.body}</p>}
-              </div>
+          {items.slice(0, 6).map((a) => (
+            <li key={a.id}>
+              <a
+                href={a.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid grid-cols-[72px_minmax(0,1fr)_auto] items-baseline gap-4 py-3.5 first:pt-0"
+              >
+                <span className="whitespace-nowrap text-xs text-muted">{shortDate(a.date)}</span>
+                <span className="text-[15px] leading-snug group-hover:underline">{a.title}</span>
+                <span className="text-xs text-faint">{sourceName[a.source]}</span>
+              </a>
             </li>
           ))}
         </ul>
@@ -326,12 +316,12 @@ function Alerts({ items }: { items: AlertItem[] }) {
   const open = items.length;
   return (
     <Tile
-      title="Alerts"
+      title="Community alerts"
       meta={open ? <span className="text-down">{open} open</span> : <span className="text-up">All clear</span>}
       className="flex-1"
     >
       {open === 0 ? (
-        <Empty>Nothing flagged by on-chain monitoring or the community.</Empty>
+        <Empty>Nothing reported by the community or the project.</Empty>
       ) : (
         <ul className="space-y-5">
           {items.map((a) => {
@@ -347,10 +337,9 @@ function Alerts({ items }: { items: AlertItem[] }) {
                 <div className="mt-2">
                   <VerificationBadge v={a.verification} />
                 </div>
+                {a.body && <p className="mt-1.5 text-xs leading-relaxed text-muted">{a.body}</p>}
                 {!confirmed && (
-                  <p className="mt-2 text-[11px] leading-relaxed text-warn">
-                    Detected automatically, awaiting community review. Don&apos;t act on this alone.
-                  </p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-warn">Unconfirmed report. Don&apos;t act on this alone.</p>
                 )}
               </li>
             );

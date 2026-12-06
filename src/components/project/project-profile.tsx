@@ -69,7 +69,7 @@ export function ProjectProfileSection({ profile }: { profile: ProjectProfile }) 
             )}
             {supply.summary && <Fact label="Supply">{supply.summary}</Fact>}
             {supply.distribution.length > 0 && (
-              <Fact label="Initial distribution">
+              <Fact label="Supply distribution">
                 <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-chip">
                   {supply.distribution.map((d, i) => (
                     <span key={d.group} className={SHADES[i % SHADES.length]} style={{ width: `${d.percent}%` }} />
@@ -94,7 +94,7 @@ export function ProjectProfileSection({ profile }: { profile: ProjectProfile }) 
 
         <Tile title="Roadmap ahead">
           {profile.roadmap.length === 0 ? (
-            <p className="text-sm text-muted">The project doesn&apos;t publish a roadmap.</p>
+            <p className="text-sm text-muted">No published roadmap found.</p>
           ) : (
             <ol className="relative ml-1 space-y-5 border-l border-line pl-5">
               {profile.roadmap.map((r) => {

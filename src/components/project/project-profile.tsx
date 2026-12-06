@@ -104,20 +104,17 @@ export function TeamAndToken({ profile }: { profile: ProjectProfile }) {
 /* Supply and distribution (On-chain data) ---------------------------- */
 
 /**
- * DeFiance accents, one gradient per allocation group, largest share first:
- * the brand purples, its blue, then the emblem gold, then deeper purples.
+ * Glass tile in DeFiance purple. `t` (0-1) is the group's share relative to
+ * the largest one: bigger shares glow brighter, so size reads at a glance.
  */
-const BLOCKS = [
-  { from: "#d68cff", to: "#9b3dff", text: "text-white" },
-  { from: "#9b8cff", to: "#5b47e6", text: "text-white" },
-  { from: "#6c8cff", to: "#3552d9", text: "text-white" },
-  { from: "#f2d98a", to: "#c9a040", text: "text-[#1a1406]" },
-  { from: "#c056ff", to: "#7a1fc4", text: "text-white" },
-  { from: "#8a7bd6", to: "#4b3d99", text: "text-white" },
-  { from: "#5d6fb8", to: "#33407a", text: "text-white" },
-  { from: "#8a6822", to: "#4a3610", text: "text-white" },
-];
-const fill = (i: number) => BLOCKS[i % BLOCKS.length];
+function glass(t: number) {
+  const a = (min: number, max: number) => (min + (max - min) * t).toFixed(2);
+  return {
+    background: `radial-gradient(130% 110% at 0% 0%, rgba(192,86,255,${a(0.18, 0.55)}) 0%, rgba(120,40,200,${a(0.08, 0.22)}) 38%, rgba(20,8,36,0.9) 72%), linear-gradient(160deg, #1d0b33, #0d0618)`,
+    border: `1px solid rgba(214,140,255,${a(0.14, 0.55)})`,
+    boxShadow: `inset 0 0 ${Math.round(14 + 26 * t)}px rgba(192,86,255,${a(0.12, 0.45)}), inset 0 1px 0 rgba(255,255,255,${a(0.06, 0.28)}), 0 0 ${Math.round(8 + 34 * t)}px rgba(192,86,255,${a(0.04, 0.3)})`,
+  };
+}
 
 export function SupplyTile({ profile, className = "" }: { profile: ProjectProfile; className?: string }) {
   const { supply } = profile;
@@ -135,23 +132,28 @@ export function SupplyTile({ profile, className = "" }: { profile: ProjectProfil
 
       {parts.length > 0 && (
         <Tile title="Distribution" meta="Share of the initial supply" className="lg:col-span-7">
-          {/* Proportional blocks: width is the share; big blocks carry their own label. */}
-          <div className="flex h-36 w-full gap-1.5" role="img" aria-label={parts.map((d) => `${d.group} ${d.percent}%`).join(", ")}>
-            {parts.map((d, i) => {
-              const c = fill(i);
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            {parts.map((d) => {
+              const t = parts[0].percent ? d.percent / parts[0].percent : 0;
               return (
-                <div
+                <li
                   key={d.group}
-                  className={`relative flex min-w-[10px] flex-col justify-between overflow-hidden rounded-xl p-3 ${c.text}`}
-                  style={{ flexGrow: d.percent, flexBasis: 0, backgroundImage: `linear-gradient(150deg, ${c.from}, ${c.to})` }}
-                  title={`${d.group}: ${d.percent}%`}
+                  className="relative flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-[22px] p-4"
+                  style={glass(t)}
                 >
-                  {d.percent >= 9 && <span className="text-2xl font-light leading-none tracking-tight">{d.percent}%</span>}
-                  {d.percent >= 18 && <span className="line-clamp-2 break-words text-xs leading-snug opacity-90">{d.group}</span>}
-                </div>
+                  <span className="self-start text-[11px] tracking-wide text-white/80 [writing-mode:vertical-rl]">
+                    <span className="text-white">{d.percent}%</span> of supply
+                  </span>
+                  <span className="flex min-w-0 items-start gap-1.5 text-[11px] leading-snug text-white/85">
+                    <span className="mt-[3px] text-[8px] text-[#d68cff]" aria-hidden>
+                      ▲
+                    </span>
+                    <span className="line-clamp-2 break-words">{d.group}</span>
+                  </span>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </Tile>
       )}
     </div>

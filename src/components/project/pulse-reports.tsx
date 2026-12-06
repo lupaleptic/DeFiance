@@ -1,15 +1,8 @@
 import type { PulseSummary, ReportItem } from "@/lib/types";
-import { TeamEmblem } from "../team-emblem";
-import { shortDate } from "@/lib/format";
+import { PulseReportList } from "./pulse-report-list";
 
 const bands = ["8–10", "6–8", "4–6", "2–4", "0–2"];
 const bandColors = ["bg-up", "bg-up/60", "bg-warn", "bg-[#ff7a1f]", "bg-down"];
-
-function scoreColor(score: number) {
-  if (score >= 7) return "text-up";
-  if (score >= 5) return "text-warn";
-  return "text-down";
-}
 
 const EMPTY: PulseSummary = { score: 0, reviews: 0, distribution: [0, 0, 0, 0, 0], holderShare: 0 };
 
@@ -69,47 +62,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
       </div>
 
       {/* Reports */}
-      <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-8">
-        {sorted.length === 0 && (
-          <p className="border border-line bg-panel p-7 text-sm text-muted md:col-span-2">No Pulse Reports yet. Rank 2 DeFiants can write the first one.</p>
-        )}
-        {sorted.map((r, i) => (
-          <article
-            key={r.id}
-            className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${i === 0 && sorted.length % 2 === 1 ? "md:col-span-2" : ""}`}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <span className={`text-6xl font-extralight leading-none tracking-tight ${scoreColor(r.score)}`}>{r.score.toFixed(1)}</span>
-              <button
-                type="button"
-                className="rounded-full border border-line px-3 py-1 text-[11px] text-muted hover:border-down/50 hover:text-down"
-                title="Flag this report for abuse, spam or undisclosed conflicts. The team reviews flags and can remove it and penalise the author."
-              >
-                Report
-              </button>
-            </div>
-            <h3 className="mt-6 text-xl font-light uppercase leading-snug">{r.title}</h3>
-            {r.body && <p className="mt-3 text-sm leading-relaxed text-ink/80">{r.body}</p>}
-            <div className="mt-auto pt-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-sm">
-                <span>
-                  <span className="font-semibold">{r.author.handle}</span>
-                  {r.author.team && <TeamEmblem className="ml-1.5" />}
-                  {!r.author.team && (
-                    <span className="ml-2 text-xs text-muted">
-                      Rank {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
-                    </span>
-                  )}
-                </span>
-                <span className="text-muted">{shortDate(r.date)}</span>
-              </div>
-              <div className={`mt-3 text-xs ${r.holdsToken ? "text-warn" : "text-muted"}`}>
-                {r.holdsToken ? `Discloses holding ${ticker}` : `No ${ticker} position disclosed`}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <PulseReportList reports={sorted} ticker={ticker} />
     </div>
   );
 }

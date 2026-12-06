@@ -1,0 +1,95 @@
+import type { PulseSummary, ReportItem } from "@/lib/types";
+import { shortDate } from "@/lib/format";
+import { VerificationBadge } from "../ui";
+
+const bands = ["8–10", "6–8", "4–6", "2–4", "0–2"];
+const bandColors = ["bg-up", "bg-up/60", "bg-warn", "bg-[#ff7a1f]", "bg-down"];
+
+function scoreColor(score: number) {
+  if (score >= 7) return "text-up";
+  if (score >= 5) return "text-warn";
+  return "text-down";
+}
+
+export function PulseReports({ pulse, reports, ticker }: { pulse: PulseSummary; reports: ReportItem[]; ticker: string }) {
+  const max = Math.max(...pulse.distribution, 1);
+  const sorted = [...reports].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {/* Summary */}
+      <div className="flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 lg:col-span-4">
+        <div className="flex items-end gap-3">
+          <span className="text-[7rem] font-extralight leading-[0.8] tracking-tighter">{pulse.score.toFixed(1)}</span>
+          <span className="pb-1 text-2xl font-light text-muted">/ 10</span>
+        </div>
+        <p className="mt-4 text-sm text-muted">
+          From <span className="text-ink">{pulse.reviews} Pulse Reports</span>, weighted by each author&apos;s accuracy record, not by likes.
+        </p>
+
+        <ul className="mt-8 space-y-2.5" aria-label="Score distribution">
+          {pulse.distribution.map((count, i) => (
+            <li key={bands[i]} className="grid grid-cols-[44px_1fr_28px] items-center gap-3 text-xs">
+              <span className="text-muted">{bands[i]}</span>
+              <span className="h-1.5 bg-line">
+                <span className={`block h-full ${bandColors[i]}`} style={{ width: `${(count / max) * 100}%` }} />
+              </span>
+              <span className="text-right text-ink/80">{count}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-6 text-sm">
+          <div>
+            <div className="text-2xl font-light">{Math.round(pulse.holderShare * 100)}%</div>
+            <div className="text-xs text-muted">of authors hold {ticker}</div>
+          </div>
+          <div>
+            <div className="text-2xl font-light">Tier 2+</div>
+            <div className="text-xs text-muted">required to write</div>
+          </div>
+        </div>
+
+        <div className="mt-auto pt-8">
+          <button type="button" className="w-full rounded-md bg-ink py-2.5 text-sm text-bg hover:bg-ink/90">
+            Write a Pulse Report
+          </button>
+        </div>
+      </div>
+
+      {/* Reports */}
+      <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-8">
+        {sorted.length === 0 && (
+          <p className="border border-line bg-panel p-7 text-sm text-muted md:col-span-2">No Pulse Reports yet. Tier 2 members can write the first one.</p>
+        )}
+        {sorted.map((r, i) => (
+          <article
+            key={r.id}
+            className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${i === 0 && sorted.length % 2 === 1 ? "md:col-span-2" : ""}`}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <span className={`text-6xl font-extralight leading-none tracking-tight ${scoreColor(r.score)}`}>{r.score.toFixed(1)}</span>
+              <VerificationBadge v={r.verification} />
+            </div>
+            <h3 className="mt-6 text-xl font-light uppercase leading-snug">{r.title}</h3>
+            {r.body && <p className="mt-3 text-sm leading-relaxed text-ink/80">{r.body}</p>}
+            <div className="mt-auto pt-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-sm">
+                <span>
+                  <span className="font-semibold">{r.author.handle}</span>
+                  <span className="ml-2 text-xs text-muted">
+                    Tier {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
+                  </span>
+                </span>
+                <span className="text-muted">{shortDate(r.date)}</span>
+              </div>
+              <div className={`mt-3 text-xs ${r.holdsToken ? "text-warn" : "text-muted"}`}>
+                {r.holdsToken ? `Discloses holding ${ticker}` : `No ${ticker} position disclosed`}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

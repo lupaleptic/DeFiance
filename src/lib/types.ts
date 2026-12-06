@@ -76,6 +76,10 @@ export interface PulseSummary {
   /** 0 – 10, weighted by each author's accuracy record. */
   score: number;
   reviews: number;
+  /** Review counts by score band, highest first: 8–10, 6–8, 4–6, 2–4, 0–2. */
+  distribution: [number, number, number, number, number];
+  /** Share of reviewers who disclosed holding the token (0–1). */
+  holderShare: number;
 }
 
 export interface SocialPresence {

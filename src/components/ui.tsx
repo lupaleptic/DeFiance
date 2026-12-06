@@ -8,7 +8,7 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 export function SectionTitle({ children, action, id }: { children: ReactNode; action?: ReactNode; id?: string }) {
   return (
     <div id={id} className="mb-6 flex scroll-mt-6 flex-wrap items-center justify-between gap-4 px-1 sm:px-6">
-      <h2 className="text-2xl font-light uppercase tracking-wide sm:text-[2.1rem]">{children}</h2>
+      <h2 className="min-w-0 text-2xl font-light uppercase tracking-wide sm:text-[2.1rem]">{children}</h2>
       {action}
     </div>
   );

@@ -6,16 +6,16 @@ export function PulseScoreCard({ pulse }: { pulse: PulseSummary }) {
   const pct = Math.max(0, Math.min(100, pulse.score * 10));
   const whole = Number.isInteger(pulse.score);
   return (
-    <Card className="flex h-full flex-col">
+    <Card className="flex h-full min-w-0 flex-col">
       <div className="flex items-start justify-between">
         <div>
           <Label>Reviews</Label>
-          <div className="mt-1 text-3xl font-light">{pulse.reviews}</div>
+          <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{pulse.reviews}</div>
           <p className="mt-3 max-w-[14rem] text-xs text-muted">
             Weighted by each author&apos;s accuracy record, not by likes.
           </p>
         </div>
-        <div className="text-[7.5rem] font-extralight leading-none tracking-tighter sm:text-[9rem]" aria-label={`Pulse score ${pulse.score} out of 10`}>
+        <div className="text-[clamp(6rem,9vw,9rem)] font-extralight leading-none tracking-tighter" aria-label={`Pulse score ${pulse.score} out of 10`}>
           {whole ? pulse.score : pulse.score.toFixed(1)}
         </div>
       </div>
@@ -37,7 +37,7 @@ const intensityColor = { LOW: "text-muted", MEDIUM: "text-warn", HIGH: "text-dow
 export function SocialPresenceCard({ social }: { social: SocialPresence }) {
   const up = social.velocityPerHour >= 0;
   return (
-    <Card className="flex h-full flex-col">
+    <Card className="flex h-full min-w-0 flex-col">
       <div className="flex items-start justify-between gap-4">
         <div className="whitespace-nowrap text-sm text-ink/80">
           <div>{shortDate(social.asOf)}</div>
@@ -48,7 +48,7 @@ export function SocialPresenceCard({ social }: { social: SocialPresence }) {
           <div className="text-xs text-ink/80">Sudden spikes indicate real-time virality</div>
         </div>
       </div>
-      <div className={`mt-6 text-right text-6xl font-light tracking-tight sm:text-7xl ${up ? "text-up" : "text-down"}`}>
+      <div className={`mt-6 text-right text-[clamp(2.75rem,4.6vw,4.5rem)] font-light tracking-tight ${up ? "text-up" : "text-down"}`}>
         <span>{Math.abs(social.velocityPerHour)}%</span>
         <Arrow up={up} />
         <span className="ml-2 text-2xl tracking-normal text-ink">/ Hour</span>
@@ -56,9 +56,9 @@ export function SocialPresenceCard({ social }: { social: SocialPresence }) {
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">
         <div>
           <Label>Mentions</Label>
-          <div className="mt-1 text-3xl font-light">{grouped(social.mentions)}</div>
+          <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{grouped(social.mentions)}</div>
         </div>
-        <div className={`text-6xl font-light leading-none tracking-tight sm:text-[5.5rem] ${intensityColor[social.intensity]}`}>
+        <div className={`text-[clamp(2.75rem,5.4vw,5.5rem)] font-light leading-none tracking-tight ${intensityColor[social.intensity]}`}>
           {social.intensity}
         </div>
       </div>
@@ -69,31 +69,31 @@ export function SocialPresenceCard({ social }: { social: SocialPresence }) {
 export function MarketCard({ market }: { market: MarketData }) {
   const up = market.change24h >= 0;
   return (
-    <Card className="flex h-full flex-col">
-      <div className="grid flex-1 grid-cols-[auto_1fr] gap-x-4">
+    <Card className="flex h-full min-w-0 flex-col">
+      <div className="grid flex-1 grid-cols-[auto_minmax(0,1fr)] gap-x-4">
         <div className="flex flex-col gap-5">
           <div>
             <Label>Price</Label>
-            <div className="mt-1 text-3xl font-light">{usd(market.price)}</div>
+            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{usd(market.price)}</div>
           </div>
           <div>
             <Label>Market Cap</Label>
-            <div className="mt-1 text-3xl font-light">${compact(market.marketCap)}</div>
+            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">${compact(market.marketCap)}</div>
           </div>
           <div>
             <Label>Fully Diluted</Label>
-            <div className="mt-1 text-3xl font-light">${compact(market.fdv)}</div>
+            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">${compact(market.fdv)}</div>
           </div>
         </div>
         <div className="flex flex-col items-end justify-between text-right">
-          <div className={`whitespace-nowrap text-6xl font-light tracking-tight sm:text-7xl ${up ? "text-up" : "text-down"}`}>
+          <div className={`whitespace-nowrap text-[clamp(2.75rem,4.6vw,4.5rem)] font-light tracking-tight ${up ? "text-up" : "text-down"}`}>
             <span>{Math.abs(market.change24h).toFixed(1)}%</span>
             <Arrow up={up} />
             <span className="ml-2 text-2xl tracking-normal text-ink">/ Day</span>
           </div>
           <div>
             <Label>Volume 24h</Label>
-            <div className={`text-6xl font-light leading-none tracking-tight sm:text-[5.5rem] ${up ? "text-up" : "text-down"}`}>
+            <div className={`text-[clamp(2.75rem,5.4vw,5.5rem)] font-light leading-none tracking-tight ${up ? "text-up" : "text-down"}`}>
               {compact(market.volume24h)}
             </div>
           </div>

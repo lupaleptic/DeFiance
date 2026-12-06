@@ -6,7 +6,9 @@ import { ProjectHeader } from "@/components/project/project-header";
 import { ContractAddresses } from "@/components/project/contract-addresses";
 import { MarketCard, PulseScoreCard, SocialPresenceCard } from "@/components/project/stat-cards";
 import { PriceChart } from "@/components/project/price-chart";
-import { ProjectFeed } from "@/components/project/project-feed";
+import { HappeningBento } from "@/components/project/happening-bento";
+import { PulseReports } from "@/components/project/pulse-reports";
+import type { ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
 import { SectionTitle } from "@/components/ui";
 
@@ -45,11 +47,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <ContractAddresses contracts={project.contracts} />
       </section>
 
-      <section className="mt-20 grid gap-6 lg:grid-cols-3">
-        <div className="flex flex-col">
+      <section className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="flex min-w-0 flex-col">
           <SectionTitle
             action={
-              <a href="#feed" className={buttonCls}>
+              <a href="#pulse" className={buttonCls}>
                 Visit Pulse
               </a>
             }
@@ -60,9 +62,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <PulseScoreCard pulse={project.pulse} />
           </div>
         </div>
-        <div className="flex flex-col lg:col-span-2">
+        <div className="flex min-w-0 flex-col lg:col-span-2">
           <SectionTitle>Social presence</SectionTitle>
-          <div className="grid flex-1 gap-6 md:grid-cols-2">
+          <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
             <SocialPresenceCard social={project.social} />
             <MarketCard market={project.market} />
           </div>
@@ -75,8 +77,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </section>
 
       <section className="mt-20">
-        <SectionTitle id="feed">Project feed</SectionTitle>
-        <ProjectFeed items={project.feed} asOf={project.asOf} ticker={project.ticker} />
+        <SectionTitle id="happening">What&apos;s happening</SectionTitle>
+        <HappeningBento items={project.feed} asOf={project.asOf} ticker={project.ticker} market={project.market} />
+      </section>
+
+      <section className="mt-20">
+        <SectionTitle id="pulse">Pulse reports</SectionTitle>
+        <PulseReports
+          pulse={project.pulse}
+          reports={project.feed.filter((i): i is ReportItem => i.type === "report")}
+          ticker={project.ticker}
+        />
       </section>
 
       <section className="mt-20">

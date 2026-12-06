@@ -152,8 +152,9 @@ function topicsFor(slug: string): Topic[] {
 function chainFor(slug: string): OnchainView | null {
   const a = activity.projects[slug];
   if (!a) return null;
-  if (!a.onchain) return a.note ? { ...emptyChain(a.note) } : null;
-  return { ...a.onchain, note: a.note };
+  const note = a.note?.replace(/^Wallet-level data for (.+) isn't available from a free source yet\.$/, "On-chain data for $1 is coming soon.");
+  if (!a.onchain) return note ? { ...emptyChain(note) } : null;
+  return { ...a.onchain, note };
 }
 
 const emptyChain = (note: string): OnchainView => ({

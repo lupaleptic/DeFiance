@@ -11,6 +11,8 @@
  *   Blockscout    – EVM tokens (Ethereum, Base, Arbitrum, Optimism): named
  *                   top holders, verified contract, transfers, exchange flows
  *   Blockchair    – Bitcoin-style coins: holders and the largest transfers
+ *   BNB Chain     – balances of attributed wallets; holder counts of BEP-20
+ *                   tokens (NodeReal, with NODEREAL_API_KEY; public RPC otherwise)
  *   Telegram      – posts in the project's official channel (announcements)
  *   GitHub        – releases of the project's most active repositories
  *   DefiLlama     – recorded hacks and exploits
@@ -324,6 +326,19 @@ function withLastGood(fresh, prev) {
 
 const rpc = (url, method, params) => get(url, { body: { jsonrpc: "2.0", id: 1, method, params }, gap: 400 });
 
+/** BNB Chain: NodeReal with a key (adds holder counts), the public RPC otherwise. The key sits in the URL, so calls stay quiet. */
+const NODEREAL = process.env.NODEREAL_API_KEY ? `https://bsc-mainnet.nodereal.io/v1/${process.env.NODEREAL_API_KEY}` : null;
+const BSC_RPC = NODEREAL ?? "https://bsc-dataseed.bnbchain.org";
+const bscCall = (method, params) => get(BSC_RPC, { body: { jsonrpc: "2.0", id: 1, method, params }, gap: 250, quiet: true });
+
+/** Holder count of a BEP-20 token (NodeReal only). */
+async function bep20Holders(address) {
+  if (!NODEREAL) return null;
+  const d = await bscCall("nr_getTokenHolderCount", [address]);
+  const hex = d?.result?.result ?? d?.result;
+  return typeof hex === "string" && /^0x[0-9a-f]+$/i.test(hex) ? parseInt(hex, 16) : null;
+}
+
 /** Balance in whole coins, or null. `token` is the project's contract on that chain, for token holdings. */
 async function balanceOf(chain, address, token) {
   try {
@@ -371,6 +386,19 @@ async function balanceOf(chain, address, token) {
         if (!a) return null;
         if (token) return +(a.trc20?.find((t) => t[token])?.[token] ?? 0) / 1e18;
         return a.balance / 1e6;
+      }
+      case "bnb": {
+        if (token) {
+          const pad = address.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+          const [bal, dec] = await Promise.all([
+            bscCall("eth_call", [{ to: token, data: `0x70a08231${pad}` }, "latest"]),
+            bscCall("eth_call", [{ to: token, data: "0x313ce567" }, "latest"]),
+          ]);
+          if (!bal?.result || bal.result === "0x") return null;
+          return Number(BigInt(bal.result)) / 10 ** (dec?.result && dec.result !== "0x" ? parseInt(dec.result, 16) : 18);
+        }
+        const d = await bscCall("eth_getBalance", [address, "latest"]);
+        return d?.result ? Number(BigInt(d.result)) / 1e18 : null;
       }
       case "stellar": {
         const d = await get(`https://horizon.stellar.org/accounts/${address}`, { gap: 400 });
@@ -601,7 +629,8 @@ async function main() {
     if (use("wallets")) {
       for (const w of research.projects?.[p.slug]?.wallets ?? []) {
         if (wallets.some((x) => x.address.toLowerCase() === w.address.toLowerCase())) continue;
-        const contract = p.contracts.find((c) => c.chain === w.chain || (w.chain === "bnb" && c.chain === "bnb"))?.address ?? null;
+        // A coin's own chain holds it natively (BNB on BNB Chain), not as a token contract.
+        const contract = NO_TOKEN.has(p.slug) ? null : (p.contracts.find((c) => c.chain === w.chain)?.address ?? null);
         const balance = await balanceOf(w.chain, w.address, contract);
         if (balance === null) continue;
         wallets.push({ label: { name: w.label, kind: w.kind }, address: w.address, chain: w.chain, balance, source: w.source });
@@ -631,9 +660,10 @@ async function main() {
       to: t.kind === "buy" ? { name: `Wallet ${short(t.trader)}`, kind: "whale" } : poolLabel,
     }))).map((t, i) => ({ id: `${p.slug}-t${i}`, chain: token?.chain ?? p.slug, ...t }));
 
-    const holders = bs?.holders ?? gt?.holders ?? bc?.holders ?? null;
+    const nrHolders = token?.network === "bsc" && !bs?.holders && !gt?.holders && use("bnbchain") ? await bep20Holders(token.address) : null;
+    const holders = bs?.holders ?? gt?.holders ?? bc?.holders ?? nrHolders ?? null;
     const prevHolders = prev.onchain?.holders ?? null;
-    const hasChain = Boolean(gt || bs || bc || tracked.length);
+    const hasChain = Boolean(gt || bs || bc || nrHolders || tracked.length);
     const onchain = hasChain
       ? {
           asOf: now,
@@ -653,7 +683,7 @@ async function main() {
           transferKind: bs?.large?.length || bc?.large?.length ? "transfers" : gt?.trades?.length ? "trades" : null,
           threshold: bs?.threshold ?? gt?.threshold ?? (bc ? null : null),
           wallets: tracked,
-          sources: [gt && "GeckoTerminal", bs && "Blockscout", bc && "Blockchair"].filter(Boolean),
+          sources: [gt && "GeckoTerminal", bs && "Blockscout", bc && "Blockchair", nrHolders && "NodeReal", tracked.some((w) => w.chain === "bnb") && "BNB Chain"].filter(Boolean),
         }
       : null;
 
@@ -664,7 +694,7 @@ async function main() {
 
     projects[p.slug] = {
       onchain,
-      note: NATIVE_NOTE[p.slug] ?? (!hasChain ? `Wallet-level data for ${p.name} isn't available from a free source yet.` : null),
+      note: NATIVE_NOTE[p.slug] ?? (!hasChain ? `On-chain data for ${p.name} is coming soon.` : null),
       announcements,
       topics: articles,
       hacks,

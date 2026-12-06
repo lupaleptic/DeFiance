@@ -33,6 +33,7 @@ jobs:
         run: npm run data:activity
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          NODEREAL_API_KEY: ${{ secrets.NODEREAL_API_KEY }}
       - name: Validate addresses and accounts
         run: npm run data:validate
         continue-on-error: true

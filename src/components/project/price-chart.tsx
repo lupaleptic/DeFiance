@@ -35,7 +35,11 @@ function smoothPath(pts: [number, number][]) {
   return d;
 }
 
-export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: string }) {
+/**
+ * The collected price history (CoinGecko / GeckoTerminal snapshot). It draws
+ * price only: trend readings come from Sentinel (see sentinel-price.tsx).
+ */
+export function PriceChart({ prices, asOf, note }: { prices: PricePoint[]; asOf: string; note?: string }) {
   // Only offer ranges the history actually covers (young tokens have weeks, not years).
   const firstT = prices.length ? Date.parse(prices[0].t) : Date.parse(asOf);
   const historyDays = (Date.parse(asOf) - firstT) / 86_400_000;
@@ -77,14 +81,12 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
     const first = values[0];
     const last = values[values.length - 1];
     const change = ((last - first) / first) * 100;
-    const trend = change > 3 ? "UPTREND" : change < -3 ? "DOWNTREND" : "SIDEWAYS";
-    return { pts, line, avg, change, trend, path: smoothPath(line), avgPath: smoothPath(avg) };
+    return { pts, line, avg, change, path: smoothPath(line), avgPath: smoothPath(avg) };
   }, [prices, asOf, range]);
 
-  const up = data.trend === "UPTREND";
-  const flat = data.trend === "SIDEWAYS";
-  const color = flat ? "text-ink" : up ? "text-up" : "text-down";
-  const stops = flat ? ["#9a9a9a", "#f2f2f2"] : up ? ["#14b8a6", "#1fe07a"] : ["#ff8a1f", "#ff2d1f"];
+  const up = data.change >= 0;
+  const color = up ? "text-up" : "text-down";
+  const stops = up ? ["#14b8a6", "#1fe07a"] : ["#ff8a1f", "#ff2d1f"];
   const hp = hover !== null ? data.pts[hover] : null;
   const hxy = hover !== null ? data.line[hover] : null;
 
@@ -125,7 +127,7 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
             className="h-[220px] w-full overflow-visible sm:h-[260px]"
             preserveAspectRatio="none"
             role="img"
-            aria-label={`Price ${data.trend.toLowerCase()} over ${range}, ${data.change.toFixed(1)}%`}
+            aria-label={`Collected price over ${range}, ${data.change >= 0 ? "up" : "down"} ${Math.abs(data.change).toFixed(1)}%`}
             onMouseLeave={() => setHover(null)}
             onMouseMove={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
@@ -157,12 +159,13 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
             </div>
           )}
         </div>
-        <div className={`text-right ${color}`} data-trend-box>
-          <div className="text-2xl font-light" data-change>
-            {data.change >= 0 ? "+" : ""}
-            {data.change.toFixed(1)}% <span className="text-base text-muted">/ {range}</span>
+        <div className="text-right" data-change-box>
+          <div className={`text-[clamp(2.4rem,6vw,5rem)] font-light leading-none tracking-tight ${color}`} data-change>
+            {data.change >= 0 ? "+" : "−"}
+            {Math.abs(data.change).toFixed(1)}% <span className="text-lg tracking-normal text-muted">/ {range}</span>
           </div>
-          <div data-trend className="text-[clamp(2.4rem,7.5vw,6.5rem)] font-light leading-none tracking-tight">{data.trend}</div>
+          <div className="mt-3 text-xs text-muted">Collected price as of {shortDate(asOf)}, {timeUTC(asOf)}</div>
+          {note && <p className="ml-auto mt-2 max-w-xs text-xs leading-relaxed text-faint">{note}</p>}
         </div>
       </div>
     </div>

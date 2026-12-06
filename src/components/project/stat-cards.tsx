@@ -1,6 +1,7 @@
 import type { MarketData, PulseSummary, SocialPresence } from "@/lib/types";
 import { compact, grouped, price, shortDate, weekday } from "@/lib/format";
 import { Arrow, Card, Label } from "../ui";
+import { LiveDayChange, LivePrice, LiveTag } from "./live-price";
 
 export function PulseScoreCard({ pulse }: { pulse?: PulseSummary }) {
   const pct = pulse ? Math.max(0, Math.min(100, pulse.score * 10)) : 0;
@@ -69,15 +70,20 @@ export function SocialPresenceCard({ social }: { social: SocialPresence }) {
   );
 }
 
-export function MarketCard({ market }: { market: MarketData }) {
+/** `live` is the Sentinel market, when there is one: price and day change then update live. */
+export function MarketCard({ market, live = null }: { market: MarketData; live?: string | null }) {
   const up = market.change24h >= 0;
   return (
     <Card className="flex h-full min-w-0 flex-col">
       <div className="grid flex-1 grid-cols-[auto_minmax(0,1fr)] gap-x-4">
         <div className="flex flex-col gap-5">
           <div>
-            <Label>Price</Label>
-            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">{price(market.price)}</div>
+            <Label>
+              Price{live && <LiveTag symbol={live} />}
+            </Label>
+            <div className="mt-1 text-[clamp(1.5rem,2.2vw,1.875rem)] font-light">
+              {live ? <LivePrice symbol={live} fallback={market.price} /> : price(market.price)}
+            </div>
           </div>
           <div>
             <Label>Market Cap</Label>
@@ -89,11 +95,15 @@ export function MarketCard({ market }: { market: MarketData }) {
           </div>
         </div>
         <div className="flex flex-col items-end justify-between text-right">
-          <div className={`whitespace-nowrap text-[clamp(2.25rem,3vw,4.5rem)] font-light tracking-tight ${up ? "text-up" : "text-down"}`}>
-            <span>{Math.abs(market.change24h).toFixed(1)}%</span>
-            <Arrow up={up} />
-            <span className="ml-2 text-lg tracking-normal text-ink">/ Day</span>
-          </div>
+          {live ? (
+            <LiveDayChange symbol={live} fallback={market.change24h} />
+          ) : (
+            <div className={`whitespace-nowrap text-[clamp(2.25rem,3vw,4.5rem)] font-light tracking-tight ${up ? "text-up" : "text-down"}`}>
+              <span>{Math.abs(market.change24h).toFixed(1)}%</span>
+              <Arrow up={up} />
+              <span className="ml-2 text-lg tracking-normal text-ink">/ Day</span>
+            </div>
+          )}
           <div>
             <Label>Volume 24h</Label>
             <div className={`text-[clamp(2.25rem,3.4vw,5.5rem)] font-light leading-none tracking-tight ${up ? "text-up" : "text-down"}`}>

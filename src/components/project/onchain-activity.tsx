@@ -37,7 +37,7 @@ const kindColor: Record<WalletLabel["kind"], string> = {
 };
 
 function Wallet({ w }: { w: WalletLabel }) {
-  return <span className={`truncate ${kindColor[w.kind]}`}>{w.name}</span>;
+  return <span className={`block min-w-0 truncate ${kindColor[w.kind]}`} title={w.name}>{w.name}</span>;
 }
 
 const severityCls = { high: "text-down", medium: "text-down", low: "text-warn" } as const;

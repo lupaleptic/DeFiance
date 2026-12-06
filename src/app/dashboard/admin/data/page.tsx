@@ -4,6 +4,7 @@ import { activityMeta, marketSnapshot, researchMeta, sentimentMeta } from "@/lib
 import { longDate, timeUTC } from "@/lib/format";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { GodModeGate } from "@/components/dashboard/admin/gate";
+import { SENTINEL_BY_SLUG } from "@/lib/sentinel/config";
 
 export const metadata: Metadata = { title: "Aggregated data" };
 
@@ -13,14 +14,34 @@ export default async function DataPage() {
   const projects = (await getProjects()).filter((p) => !p.demo);
   const researched = new Map(researchMeta.researched.map((r) => [r.slug, r.at]));
 
-  const collectors = [
+  const onSentinel = projects.filter((p) => SENTINEL_BY_SLUG[p.slug]).map((p) => p.name);
+
+  const collectors: {
+    name: string;
+    gathers: string;
+    from: string;
+    schedule: string;
+    last: string | null;
+    lastLabel?: string;
+    issues: string[];
+    warn?: boolean;
+  }[] = [
+    {
+      name: "Price & trend",
+      gathers: `Live price, Sentinel's direction on 9 timeframes and the move since each trend was confirmed. Covers the ${onSentinel.length} projects that are Sentinel markets: ${onSentinel.join(", ")}. The rest show the collected price, with no trend reading.`,
+      from: "Sentinel (USDT perpetual futures)",
+      schedule: "Live, in each visitor's browser",
+      last: null,
+      lastLabel: "Live",
+      issues: [],
+    },
     {
       name: "Market data",
-      gathers: "Prices, charts, market cap, volume, supply, contracts and official accounts",
+      gathers: "Collected prices and charts, market cap, volume, supply, contracts and official accounts",
       from: marketSnapshot.sources.join(", "),
       schedule: "By hand, not scheduled yet",
       last: marketSnapshot.fetchedAt,
-      issues: [] as string[],
+      issues: [],
       warn: true,
     },
     {
@@ -45,7 +66,7 @@ export default async function DataPage() {
       from: "Web search by Claude, every item with its source",
       schedule: "Weekly, Mondays 04:13 UTC (needs API credit)",
       last: researchMeta.collectedAt,
-      issues: [] as string[],
+      issues: [],
     },
   ];
 
@@ -67,7 +88,7 @@ export default async function DataPage() {
             <dl className="mt-5 grid gap-2 border-t border-line pt-4 text-xs">
               <div className="flex justify-between gap-4">
                 <dt className="text-faint">Last run</dt>
-                <dd className="text-right">{when(c.last)}</dd>
+                <dd className="text-right">{c.lastLabel ?? when(c.last)}</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-faint">Sources</dt>

@@ -6,6 +6,8 @@ import { ProjectHeader } from "@/components/project/project-header";
 import { ContractAddresses } from "@/components/project/contract-addresses";
 import { MarketCard, PulseScoreCard, SocialPresenceCard } from "@/components/project/stat-cards";
 import { PriceChart } from "@/components/project/price-chart";
+import { SentinelPrice } from "@/components/project/sentinel-price";
+import { sentinelMarket } from "@/lib/sentinel/config";
 import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
 import { OnchainActivitySection, demoView } from "@/components/project/onchain-activity";
@@ -45,6 +47,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const announcements = project.feed.filter((i): i is AnnouncementItem => i.type === "announcement");
   const reports = project.feed.filter((i): i is ReportItem => i.type === "report");
+  // Price and its movement come from Sentinel for the markets it covers.
+  const sentinel = project.demo ? null : sentinelMarket(project.slug);
 
   return (
     <main className="mx-auto w-full max-w-[1720px] px-5 pb-16 sm:px-10">
@@ -80,7 +84,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <SectionTitle>Social presence</SectionTitle>
           <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
             {project.social ? <SocialPresenceCard social={project.social} /> : <SentimentCard sentiment={project.sentiment} />}
-            <MarketCard market={project.market} />
+            <MarketCard market={project.market} live={sentinel?.symbol ?? null} />
           </div>
         </div>
       </section>
@@ -97,7 +101,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         >
           Price performance
         </SectionTitle>
-        <PriceChart prices={project.prices} asOf={project.asOf} />
+        {sentinel ? (
+          <SentinelPrice
+            symbol={sentinel.symbol}
+            name={project.name}
+            fallback={<PriceChart prices={project.prices} asOf={project.asOf} />}
+          />
+        ) : (
+          <PriceChart
+            prices={project.prices}
+            asOf={project.asOf}
+            note={project.demo ? undefined : `${project.name} isn't a Sentinel market yet, so there is no trend reading. This is the collected price only.`}
+          />
+        )}
       </section>
 
       <section className="mt-20">

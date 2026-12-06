@@ -13,9 +13,6 @@ export function SiteHeader() {
         <Link href="/" className="rounded-md px-4 py-2 text-ink/90 hover:text-ink">
           Projects
         </Link>
-        <Link href="/fonts" className="hidden rounded-md px-4 py-2 text-ink/90 hover:text-ink sm:block">
-          Fonts
-        </Link>
         <Link href="/about" className="hidden rounded-md px-4 py-2 text-ink/90 hover:text-ink sm:block">
           About
         </Link>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
-import { FontPreview } from "@/components/font-preview";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
@@ -22,7 +21,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mx-auto w-full max-w-[1720px] px-5 py-10 text-xs text-faint sm:px-10">
           DeFiance · Every address verified by real people. Every approval on the record.
         </footer>
-        <FontPreview />
       </body>
     </html>
   );

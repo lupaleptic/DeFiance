@@ -53,12 +53,12 @@ Contract addresses and official accounts are collected automatically and shown a
 
 ## Price and trend: Sentinel
 
-Price and its movement come from **Sentinel** (https://lupaleptic.github.io/Sentinel/). For the projects that are Sentinel markets (Bitcoin, Ethereum, Solana, BNB, XRP, Dogecoin, Cardano, Chainlink, TRON, Litecoin, Bitcoin Cash, NEAR), the project page shows the live perpetual futures price, Sentinel's confirmed direction on each of its 9 timeframes, the move since the current trend was confirmed and its recent changes. Like Sentinel's web edition, each visitor's browser works this out from completed candles; there is no server. The engine in `src/lib/sentinel/` is a port of Sentinel's own code, with the same rule version (`sentinel-2026-12-ema-bb-macd-v1`), and `src/lib/sentinel/README.md` maps each file to its Sentinel original. Other projects show the collected price with no trend reading. When Sentinel adds a market DeFiance lists, add it to `SENTINEL_BY_SLUG` in `src/lib/sentinel/config.ts`.
+Price and its movement come from **Sentinel** (https://lupaleptic.github.io/Sentinel/). For the projects that are Sentinel markets (Bitcoin, Ethereum, Solana, BNB, XRP, Dogecoin, Cardano, Chainlink, TRON, Litecoin, Bitcoin Cash, NEAR), the project page's price chart shows the last 120 hourly candles of the live perpetual futures price, Sentinel's confirmed 1H direction and the move since that trend was confirmed. Like Sentinel's web edition, each visitor's browser works this out from completed candles; there is no server. The engine in `src/lib/sentinel/` is a port of Sentinel's own code, with the same rule version (`sentinel-2026-12-ema-bb-macd-v1`), and `src/lib/sentinel/README.md` maps each file to its Sentinel original. Other projects show the collected price chart. When Sentinel adds a market DeFiance lists, add it to `SENTINEL_BY_SLUG` in `src/lib/sentinel/config.ts`.
 
 ## Structure
 
 - `src/lib/types.ts` – the data model (projects, verification, feed items).
 - `src/lib/mock-data.ts` – fictional sample projects. Replace `src/lib/projects.ts` with database queries when the backend exists.
 - `src/app/projects/[slug]/page.tsx` – the project page.
-- `src/components/project/` – page sections: header, contract addresses, stat cards, Sentinel price performance, collected price chart, project feed, linked topics.
+- `src/components/project/` – page sections: header, contract addresses, stat cards, price chart (Sentinel 1H or collected), project feed, linked topics.
 - `src/lib/sentinel/` – Sentinel's trend engine and futures feed, ported for the browser.

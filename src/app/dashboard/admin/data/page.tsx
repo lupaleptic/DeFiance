@@ -28,7 +28,7 @@ export default async function DataPage() {
   }[] = [
     {
       name: "Price & trend",
-      gathers: `Live price, Sentinel's direction on 9 timeframes and the move since each trend was confirmed. Covers the ${onSentinel.length} projects that are Sentinel markets: ${onSentinel.join(", ")}. The rest show the collected price, with no trend reading.`,
+      gathers: `Live price, Sentinel's 1H direction and the move since that trend was confirmed. Covers the ${onSentinel.length} projects that are Sentinel markets: ${onSentinel.join(", ")}. The rest show the collected price chart.`,
       from: "Sentinel (USDT perpetual futures)",
       schedule: "Live, in each visitor's browser",
       last: null,

@@ -6,7 +6,7 @@ import { ProjectHeader } from "@/components/project/project-header";
 import { ContractAddresses } from "@/components/project/contract-addresses";
 import { MarketCard, PulseScoreCard, SocialPresenceCard } from "@/components/project/stat-cards";
 import { PriceChart } from "@/components/project/price-chart";
-import { SentinelPrice } from "@/components/project/sentinel-price";
+import { SentinelHourChart } from "@/components/project/sentinel-chart";
 import { sentinelMarket } from "@/lib/sentinel/config";
 import { HappeningBento } from "@/components/project/happening-bento";
 import { PulseReports } from "@/components/project/pulse-reports";
@@ -102,17 +102,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           Price performance
         </SectionTitle>
         {sentinel ? (
-          <SentinelPrice
+          <SentinelHourChart
             symbol={sentinel.symbol}
             name={project.name}
             fallback={<PriceChart prices={project.prices} asOf={project.asOf} />}
           />
         ) : (
-          <PriceChart
-            prices={project.prices}
-            asOf={project.asOf}
-            note={project.demo ? undefined : `${project.name} isn't a Sentinel market yet, so there is no trend reading. This is the collected price only.`}
-          />
+          <PriceChart prices={project.prices} asOf={project.asOf} />
         )}
       </section>
 

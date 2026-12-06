@@ -4,7 +4,7 @@
 // hooks/use-market-feed.ts polls every 10 seconds). One poll per market and
 // timeframe, however many components read it.
 import { useCallback, useSyncExternalStore } from "react";
-import { TIMEFRAMES, type Timeframe } from "./config";
+import type { Timeframe } from "./config";
 import { fetchBrowserMarket } from "./feed";
 import type { MarketData } from "./candles";
 
@@ -95,33 +95,4 @@ export function useMarket(symbol: string | null, interval: Timeframe, every = 10
   const sub = useCallback((fn: () => void) => (symbol ? subscribe(symbol, interval, every, fn) : () => {}), [symbol, interval, every]);
   const get = useCallback(() => (symbol ? entry(symbol, interval).feed : EMPTY), [symbol, interval]);
   return useSyncExternalStore(sub, get, () => EMPTY);
-}
-
-export type MarketFeeds = Record<Timeframe, MarketFeed>;
-const EMPTY_ALL = Object.fromEntries(TIMEFRAMES.map((tf) => [tf, EMPTY])) as MarketFeeds;
-const combined = new Map<string, { feeds: MarketFeed[]; value: MarketFeeds }>();
-
-/**
- * Every timeframe of one market: the selected one every 10 seconds, as
- * Sentinel does, the others every 30.
- */
-export function useAllMarkets(symbol: string | null, selected: Timeframe): MarketFeeds {
-  const sub = useCallback(
-    (fn: () => void) => {
-      if (!symbol) return () => {};
-      const offs = TIMEFRAMES.map((tf) => subscribe(symbol, tf, tf === selected ? 10000 : 30000, fn));
-      return () => offs.forEach((off) => off());
-    },
-    [symbol, selected],
-  );
-  const get = useCallback(() => {
-    if (!symbol) return EMPTY_ALL;
-    const feeds = TIMEFRAMES.map((tf) => entry(symbol, tf).feed);
-    const saved = combined.get(symbol);
-    if (saved && saved.feeds.every((f, i) => f === feeds[i])) return saved.value;
-    const value = Object.fromEntries(TIMEFRAMES.map((tf, i) => [tf, feeds[i]])) as MarketFeeds;
-    combined.set(symbol, { feeds, value });
-    return value;
-  }, [symbol]);
-  return useSyncExternalStore(sub, get, () => EMPTY_ALL);
 }

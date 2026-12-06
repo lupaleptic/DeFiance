@@ -16,9 +16,9 @@ same market and timeframe on Sentinel.
 | `feed.ts` | `lib/mexc-feed.ts`, `lib/gate-feed.ts`, `lib/trend-history.ts` |
 | `engine.ts` | `lib/trend-engine.ts` |
 | `recovery.ts` | `lib/trend-recovery.ts`, `lib/performance-periods.ts` |
-| `momentum.ts` | `lib/timeframe-line.ts` (`liveReading`), `lib/trend-summary.ts` |
 | `client.ts` | `lib/trend-client.ts` (static edition path only) |
 | `market-store.ts` | `hooks/use-market-feed.ts` (polling the latest candles), shared by every component on the page |
+| `use-sentinel.ts` | `hooks/use-market-feed.ts`, `hooks/use-confirmed-trend.ts` (one market and timeframe) |
 
 When Sentinel changes its rule (a new version id) or adds a market, bring the
 change here too. Markets are matched to DeFiance projects by slug in

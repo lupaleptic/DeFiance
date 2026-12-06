@@ -8,7 +8,7 @@ import { useState } from "react";
  * Hovering (or focusing) a group fades the others.
  */
 
-const COLORS = ["#7c6cff", "#c056ff", "#6c8cff", "#e9c96f", "#d68cff", "#4f6bd8", "#b08a3e", "#9b8cff"];
+const COLORS = ["#8b6cff", "#2fa8e0", "#bf8f26", "#d65aa8", "#4f63e8", "#a87fff", "#a8701a", "#1fa39e"];
 const OFF = "rgba(155, 140, 255, 0.13)";
 
 /** Whole dots per group (largest remainder), never more than 100 in total. */

@@ -23,7 +23,7 @@ Open http://localhost:3000 and pick a project, e.g. `/projects/aurora-finance`.
 
 ## Web preview (GitHub Pages)
 
-Live at **https://lupaleptic.github.io/DeFiance/**. A browser-only build of the site with sample data.
+Live at **https://lupaleptic.github.io/DeFiance/**. A browser-only build of the site with a snapshot of real market data.
 
 ```bash
 npm run build:pages     # writes out/ for the /DeFiance path; BASE_PATH= npm run build:pages for a domain root

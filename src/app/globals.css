@@ -38,20 +38,7 @@ body {
   background: linear-gradient(90deg, #ff2d1f 0%, #9b3cff 40%, #3a7bff 70%, #1fe07a 100%);
 }
 
-/* Pulse section cover: thread drawn with scroll (pulse-thread.tsx sets --p) */
-.pulse-thread { --p: 0; }
-.pulse-thread-main {
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - clamp(0, var(--p) * 1.6 - 0.15, 1));
-}
-.pulse-thread-left {
-  transform: translate(calc((1 - var(--p)) * -50px), calc((1 - var(--p)) * -12px));
-  opacity: calc(0.35 + var(--p) * 0.65);
-}
-.pulse-thread-right {
-  transform: translate(calc((1 - var(--p)) * 50px), calc((1 - var(--p)) * 12px));
-  opacity: calc(var(--p) * 1);
-}
+/* Pulse section cover dot (pulse-cover.tsx) */
 .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; box-shadow: 0 0 8px #c056ff; }
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }

@@ -2,7 +2,8 @@
 /**
  * Checks every external link a project page shows: its official accounts
  * (website, X, Telegram, Discord, YouTube, Reddit) and the block-explorer link
- * for every contract address. The site shows no other outside links.
+ * for every contract address, and the X accounts of key team members. The site
+ * shows no other outside links.
  *
  *   npm run links:check
  *
@@ -41,6 +42,10 @@ async function collect() {
     for (const a of p.accounts) if (SHOWN.has(a.kind)) add(a.url, `account › ${p.slug} › ${a.kind}`);
     for (const c of p.contracts) add(chainInfo(c.chain).explorer?.(c.address), `explorer › ${p.slug} › ${c.chain}`);
   }
+  // X accounts of a project's key people (Team card).
+  const profiles = JSON.parse(await readFile(new URL("profile-snapshot.json", DATA), "utf8"));
+  for (const [slug, p] of Object.entries(profiles.projects))
+    for (const person of p.team.people) if (person.x) add(`https://x.com/${person.x}`, `team › ${slug} › ${person.name}`);
 }
 
 async function check(url) {

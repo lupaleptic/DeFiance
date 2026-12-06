@@ -68,15 +68,18 @@
     "people": [
      {
       "name": "Vitalik Buterin",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "VitalikButerin"
      },
      {
       "name": "Gavin Wood",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "gavofyork"
      },
      {
       "name": "Joseph Lubin",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "ethereumJoseph"
      }
     ]
    },
@@ -146,7 +149,8 @@
     "people": [
      {
       "name": "Changpeng Zhao",
-      "role": "Binance co-founder"
+      "role": "Binance co-founder",
+      "x": "cz_binance"
      }
     ]
    },
@@ -234,23 +238,28 @@
     "people": [
      {
       "name": "Brad Garlinghouse",
-      "role": "Ripple CEO"
+      "role": "Ripple CEO",
+      "x": "bgarlinghouse"
      },
      {
       "name": "Chris Larsen",
-      "role": "Ripple co-founder"
+      "role": "Ripple co-founder",
+      "x": "chrislarsensf"
      },
      {
       "name": "David Schwartz",
-      "role": "XRP Ledger co-creator"
+      "role": "XRP Ledger co-creator",
+      "x": "JoelKatz"
      },
      {
       "name": "Jed McCaleb",
-      "role": "XRP Ledger co-creator"
+      "role": "XRP Ledger co-creator",
+      "x": "JedMcCaleb"
      },
      {
       "name": "Arthur Britto",
-      "role": "XRP Ledger co-creator"
+      "role": "XRP Ledger co-creator",
+      "x": "ahbritto"
      }
     ]
    },
@@ -329,11 +338,13 @@
     "people": [
      {
       "name": "Anatoly Yakovenko",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "aeyakovenko"
      },
      {
       "name": "Raj Gokal",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "rajgokal"
      }
     ]
    },
@@ -431,7 +442,8 @@
     "people": [
      {
       "name": "Justin Sun",
-      "role": "Founder"
+      "role": "Founder",
+      "x": "justinsuntron"
      }
     ]
    },
@@ -515,11 +527,13 @@
     "people": [
      {
       "name": "Jeff Yan",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "chameleon_jeff"
      },
      {
       "name": "iliensinc (pseudonym)",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "iliensinc"
      }
     ]
    },
@@ -615,11 +629,13 @@
     "people": [
      {
       "name": "Zooko Wilcox",
-      "role": "Founder of Electric Coin Company"
+      "role": "Founder of Electric Coin Company",
+      "x": "zooko"
      },
      {
       "name": "Josh Swihart",
-      "role": "Leads ZODL, former ECC CEO"
+      "role": "Leads ZODL, former ECC CEO",
+      "x": "jswihart"
      }
     ]
    },
@@ -699,7 +715,8 @@
      },
      {
       "name": "Paolo Ardoino",
-      "role": "CTO, Bitfinex"
+      "role": "CTO, Bitfinex",
+      "x": "paoloardoino"
      },
      {
       "name": "Giancarlo Devasini",
@@ -751,15 +768,18 @@
     "people": [
      {
       "name": "Billy Markus",
-      "role": "Co-creator"
+      "role": "Co-creator",
+      "x": "BillyM2k"
      },
      {
       "name": "Jackson Palmer",
-      "role": "Co-creator"
+      "role": "Co-creator",
+      "x": "ummjackson"
      },
      {
       "name": "Timothy Stebbing",
-      "role": "Dogecoin Foundation director; CTO, House of Doge"
+      "role": "Dogecoin Foundation director; CTO, House of Doge",
+      "x": "tjstebbing"
      }
     ]
    },
@@ -813,7 +833,8 @@
     "people": [
      {
       "name": "Sergey Nazarov",
-      "role": "Co-founder, CEO of Chainlink Labs"
+      "role": "Co-founder, CEO of Chainlink Labs",
+      "x": "SergeyNazarov"
      },
      {
       "name": "Steve Ellis",
@@ -967,7 +988,8 @@
     "people": [
      {
       "name": "Riccardo Spagni",
-      "role": "Core Team member, former lead maintainer (until 2019)"
+      "role": "Core Team member, former lead maintainer (until 2019)",
+      "x": "fluffypony"
      }
     ]
    },
@@ -1039,7 +1061,8 @@
     "people": [
      {
       "name": "Charles Hoskinson",
-      "role": "Founder, CEO of Input Output"
+      "role": "Founder, CEO of Input Output",
+      "x": "IOHK_Charles"
      },
      {
       "name": "Jeremy Wood",
@@ -1134,7 +1157,8 @@
     "people": [
      {
       "name": "Jed McCaleb",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "JedMcCaleb"
      },
      {
       "name": "Joyce Kim",
@@ -1220,11 +1244,13 @@
     "people": [
      {
       "name": "Illia Polosukhin",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "ilblackdragon"
      },
      {
       "name": "Alexander Skidanov",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "AlexSkidanov"
      }
     ]
    },
@@ -1387,7 +1413,8 @@
     "people": [
      {
       "name": "Yuval Rooz",
-      "role": "Co-founder and CEO, Digital Asset"
+      "role": "Co-founder and CEO, Digital Asset",
+      "x": "YuvalRooz"
      },
      {
       "name": "Shaul Kfir",
@@ -1554,7 +1581,8 @@
     "people": [
      {
       "name": "Charlie Lee",
-      "role": "Creator; Litecoin Foundation director"
+      "role": "Creator; Litecoin Foundation director",
+      "x": "SatoshiLite"
      },
      {
       "name": "Alan Austin",
@@ -1707,7 +1735,8 @@
      },
      {
       "name": "Sean Dawson",
-      "role": "Head of Research"
+      "role": "Head of Research",
+      "x": "SeanNotShorn"
      }
     ]
    },
@@ -1780,7 +1809,8 @@
     "people": [
      {
       "name": "Mike Silagadze",
-      "role": "Co-founder and CEO"
+      "role": "Co-founder and CEO",
+      "x": "mikesilagadze"
      },
      {
       "name": "Rok Kopp",
@@ -1895,7 +1925,8 @@
     "people": [
      {
       "name": "Mike Cahill",
-      "role": "CEO, Douro Labs"
+      "role": "CEO, Douro Labs",
+      "x": "mdomcahill"
      },
      {
       "name": "Jayant Krishnamurthy",
@@ -1996,7 +2027,8 @@
     "people": [
      {
       "name": "Andrei Grachev",
-      "role": "Founding Partner"
+      "role": "Founding Partner",
+      "x": "ag_dwf"
      },
      {
       "name": "Artem Tolkachev",
@@ -2192,7 +2224,8 @@
     "people": [
      {
       "name": "Alexander Cutler",
-      "role": "CEO, Dromos Labs"
+      "role": "CEO, Dromos Labs",
+      "x": "wagmiAlexander"
      }
     ]
    },
@@ -2263,7 +2296,8 @@
     "people": [
      {
       "name": "Justin Sun",
-      "role": "Founder"
+      "role": "Founder",
+      "x": "justinsuntron"
      }
     ]
    },
@@ -2396,7 +2430,8 @@
      },
      {
       "name": "Jayendra Jog",
-      "role": "Co-founder"
+      "role": "Co-founder",
+      "x": "jayendra_jog"
      },
      {
       "name": "Justin Barlow",
@@ -2538,11 +2573,13 @@
     "people": [
      {
       "name": "Christopher Smith",
-      "role": "Founder and CEO"
+      "role": "Founder and CEO",
+      "x": "YuviLightman"
      },
      {
       "name": "Joseph Mattia",
-      "role": "Co-founder and COO"
+      "role": "Co-founder and COO",
+      "x": "JoeMattia"
      }
     ]
    },
@@ -2905,7 +2942,8 @@
     "people": [
      {
       "name": "ross.wei (pseudonym)",
-      "role": "Lead developer"
+      "role": "Lead developer",
+      "x": "z0r0zzz"
      }
     ]
    },

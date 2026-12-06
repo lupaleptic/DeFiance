@@ -21,14 +21,15 @@ npm run dev
 
 Open http://localhost:3000 and pick a project, e.g. `/projects/aurora-finance`.
 
-## Design preview
+## Web preview (GitHub Pages)
 
-A static single-file preview lives in `docs/index.html` (served by GitHub Pages from `/docs`). Regenerate it after design changes:
+Live at **https://lupaleptic.github.io/DeFiance/**. A browser-only build of the site with sample data.
 
 ```bash
-npm run build && npx next start -p 3123
-node scripts/preview/snapshot.js
+npm run build:pages     # writes out/ for the /DeFiance path; BASE_PATH= npm run build:pages for a domain root
 ```
+
+`.github/workflows/pages.yml` rebuilds and publishes it on every push. One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
 
 ## Structure
 

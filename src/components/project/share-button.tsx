@@ -14,7 +14,8 @@ export function ShareButton({ path }: { path: string }) {
       type="button"
       data-share={path}
       onClick={async () => {
-        const url = `${window.location.origin}${path}?ref=you`;
+        const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+        const url = `${window.location.origin}${base}${path}?ref=you`;
         try {
           await navigator.clipboard.writeText(url);
           setCopied(true);

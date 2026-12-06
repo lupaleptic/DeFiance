@@ -103,49 +103,73 @@ export function TeamAndToken({ profile }: { profile: ProjectProfile }) {
 
 /* Supply and distribution (On-chain data) ---------------------------- */
 
-/** Categorical slots in fixed order, validated for colorblind separation and 3:1 contrast on the dark panel. */
-const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
+/**
+ * DeFiance accents, one gradient per allocation group, largest share first:
+ * the brand purples, its blue, then the emblem gold, then deeper purples.
+ */
+const BLOCKS = [
+  { from: "#d68cff", to: "#9b3dff", text: "text-white" },
+  { from: "#9b8cff", to: "#5b47e6", text: "text-white" },
+  { from: "#6c8cff", to: "#3552d9", text: "text-white" },
+  { from: "#f2d98a", to: "#c9a040", text: "text-[#1a1406]" },
+  { from: "#c056ff", to: "#7a1fc4", text: "text-white" },
+  { from: "#8a7bd6", to: "#4b3d99", text: "text-white" },
+  { from: "#5d6fb8", to: "#33407a", text: "text-white" },
+  { from: "#8a6822", to: "#4a3610", text: "text-white" },
+];
+const fill = (i: number) => BLOCKS[i % BLOCKS.length];
 
 export function SupplyTile({ profile, className = "" }: { profile: ProjectProfile; className?: string }) {
   const { supply } = profile;
   if (!supply.summary && supply.distribution.length === 0 && !supply.concentration) return null;
+  const parts = [...supply.distribution].sort((a, b) => b.percent - a.percent);
   return (
-    <Tile title="Supply and distribution" className={className}>
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+    <div className={`grid grid-cols-1 gap-6 lg:grid-cols-12 ${className}`}>
+      <Tile title="Supply" className={parts.length ? "lg:col-span-5" : "lg:col-span-12"}>
         <dl className="space-y-5">
-          {supply.summary && <Fact label="Supply">{supply.summary}</Fact>}
+          {supply.summary && <Fact label="How it works">{supply.summary}</Fact>}
           {supply.concentration && <Fact label="Concentration">{supply.concentration}</Fact>}
+          {!parts.length && <Fact label="Distribution">No allocation breakdown: mined, fair-launched, or not published.</Fact>}
         </dl>
-        {supply.distribution.length > 0 ? (
-          <div>
-            <div className="text-xs uppercase tracking-wide text-faint">Distribution</div>
-            <div className="mt-3 flex h-2.5 w-full gap-[2px] overflow-hidden rounded">
-              {supply.distribution.map((d, i) => (
-                <span
+      </Tile>
+
+      {parts.length > 0 && (
+        <Tile title="Distribution" meta="Share of the initial supply" className="lg:col-span-7">
+          {/* Proportional blocks: width is the share; big blocks carry their own label. */}
+          <div className="flex h-36 w-full gap-1.5" role="img" aria-label={parts.map((d) => `${d.group} ${d.percent}%`).join(", ")}>
+            {parts.map((d, i) => {
+              const c = fill(i);
+              return (
+                <div
                   key={d.group}
-                  className="h-full first:rounded-l last:rounded-r"
-                  style={{ flexGrow: d.percent, flexBasis: 0, background: SERIES[i % SERIES.length] }}
+                  className={`relative flex min-w-[10px] flex-col justify-between overflow-hidden rounded-xl p-3 ${c.text}`}
+                  style={{ flexGrow: d.percent, flexBasis: 0, backgroundImage: `linear-gradient(150deg, ${c.from}, ${c.to})` }}
                   title={`${d.group}: ${d.percent}%`}
-                />
-              ))}
-            </div>
-            <ul className="mt-4 space-y-1.5 text-sm text-ink/85">
-              {supply.distribution.map((d, i) => (
-                <li key={d.group} className="flex items-center justify-between gap-4">
-                  <span className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-sm" style={{ background: SERIES[i % SERIES.length] }} aria-hidden />
-                    {d.group}
-                  </span>
-                  <span className="text-muted">{d.percent}%</span>
-                </li>
-              ))}
-            </ul>
+                >
+                  {d.percent >= 9 && <span className="text-2xl font-light leading-none tracking-tight">{d.percent}%</span>}
+                  {d.percent >= 18 && <span className="line-clamp-2 break-words text-xs leading-snug opacity-90">{d.group}</span>}
+                </div>
+              );
+            })}
           </div>
-        ) : (
-          <p className="text-sm text-muted">No allocation breakdown: mined, fair-launched, or not published.</p>
-        )}
-      </div>
-    </Tile>
+          <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            {parts.map((d, i) => (
+              <li key={d.group} className="flex items-center justify-between gap-4 border-b border-line pb-2">
+                <span className="flex min-w-0 items-center gap-2.5 text-ink/85">
+                  <span
+                    className="h-3 w-3 shrink-0 rounded"
+                    style={{ backgroundImage: `linear-gradient(150deg, ${fill(i).from}, ${fill(i).to})` }}
+                    aria-hidden
+                  />
+                  <span className="truncate">{d.group}</span>
+                </span>
+                <span className="shrink-0 tabular-nums text-muted">{d.percent}%</span>
+              </li>
+            ))}
+          </ul>
+        </Tile>
+      )}
+    </div>
   );
 }
 

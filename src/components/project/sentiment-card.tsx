@@ -76,6 +76,8 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
         </ul>
       )}
 
+      {s?.sources.reddit && s.sources.reddit.comments > 0 && <CommentMood r={s.sources.reddit} />}
+
       <div className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
         {lines.length > 0 && <div className="text-muted">{lines.join(" · ")}</div>}
         <div className="mt-1">
@@ -91,5 +93,37 @@ export function SentimentCard({ sentiment }: { sentiment: SentimentInfo | null |
         </div>
       </div>
     </Card>
+  );
+}
+
+/** Share of good / bad comments, with one example of each. */
+function CommentMood({ r }: { r: NonNullable<SentimentInfo["sources"]["reddit"]> }) {
+  const pct = (n: number) => Math.round((n / r.comments) * 100);
+  const good = r.examples?.good[0];
+  const bad = r.examples?.bad[0];
+  return (
+    <div className="mt-6 border-t border-line pt-4 text-xs">
+      <div className="flex flex-wrap justify-between gap-2 text-muted">
+        <span>
+          r/{r.subreddit} · {r.comments} comments {r.method === "claude" ? "read by AI" : "scanned"}
+        </span>
+        <span>
+          <span className="text-up">{pct(r.positive)}% good</span> · <span className="text-down">{pct(r.negative)}% bad</span>
+        </span>
+      </div>
+      {[good && { q: good, cls: "border-up/50" }, bad && { q: bad, cls: "border-down/50" }]
+        .filter((x): x is { q: NonNullable<typeof good>; cls: string } => Boolean(x))
+        .map(({ q, cls }) => (
+          <a
+            key={q.url}
+            href={q.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mt-3 block border-l-2 pl-3 leading-relaxed text-ink/80 hover:text-ink ${cls}`}
+          >
+            &ldquo;{q.text}&rdquo;
+          </a>
+        ))}
+    </div>
   );
 }

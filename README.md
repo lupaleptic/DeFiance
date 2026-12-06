@@ -45,7 +45,9 @@ Contract addresses and official accounts are collected automatically and shown a
 
 ### Sentiment
 
-`npm run data:sentiment` computes **DeFiance Sentiment** (0–100) per project from public sources: CoinGecko bullish votes, Telegram channel reactions and member counts, Discord members online (public invites) and the mood of recent Reddit comments, rated with a crypto-aware word list. A project only gets a score with two or more usable sources; every input is shown on its page. Daily rows go to `src/data/sentiment-history.json` so community growth can be measured over time. Sources that can't be reached are skipped and listed, never filled in.
+`npm run data:sentiment` computes **DeFiance Sentiment** (0–100) per project from public sources: CoinGecko bullish votes, Telegram channel reactions and member counts, Discord members online (public invites) and the mood of recent Reddit comments, each rated good, bad or neutral by Claude Haiku (word-list fallback without an API key). A project only gets a score with two or more usable sources; every input is shown on its page. Daily rows go to `src/data/sentiment-history.json` so community growth can be measured over time. Sources that can't be reached are skipped and listed, never filled in.
+
+`.github/workflows/sentiment.yml` runs the collector daily on GitHub's runners (they can reach Telegram, Discord and Reddit), commits the data and redeploys the site. For AI rating, add an `ANTHROPIC_API_KEY` repository secret under **Settings → Secrets and variables → Actions**.
 
 ## Structure
 

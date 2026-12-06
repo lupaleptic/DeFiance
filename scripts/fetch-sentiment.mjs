@@ -9,14 +9,16 @@
  *   Telegram    – public channel preview (t.me/s/…): subscribers, views and
  *                 reactions on recent posts; groups: members and online
  *   Discord     – public invite: members and members online
- *   Reddit      – recent comments in the project's subreddit, rated with a
- *                 crypto-aware word list (positive / negative / neutral)
+ *   Reddit      – recent comments in the project's subreddit, each rated
+ *                 good / bad / neutral by Claude Haiku when ANTHROPIC_API_KEY
+ *                 is set, otherwise by a crypto-aware word list
  *
  * Writes src/data/sentiment-snapshot.json and appends one row per project
  * per day to src/data/sentiment-history.json so growth can be measured.
  * Hosts that can't be reached are skipped and reported, never faked.
  */
 import { readFile, writeFile } from "node:fs/promises";
+import { canRate, rateMessages } from "./lib/rate-messages.mjs";
 
 const MARKET = new URL("../src/data/market-snapshot.json", import.meta.url);
 const OUT = new URL("../src/data/sentiment-snapshot.json", import.meta.url);
@@ -171,22 +173,48 @@ async function discord(url) {
   return { members: d.approximate_member_count, online: d.approximate_presence_count ?? null };
 }
 
-async function reddit(subredditUrl) {
+/** A short, quotable excerpt of a public comment (no usernames). */
+const excerpt = (t) => {
+  const one = t.replace(/\s+/g, " ").trim();
+  return one.length > 160 ? `${one.slice(0, 157).replace(/\s+\S*$/, "")}…` : one;
+};
+
+async function reddit(subredditUrl, projectLabel) {
   const name = subredditUrl.match(/reddit\.com\/r\/([A-Za-z0-9_]+)/)?.[1];
   if (!name) return null;
   const d = await get(`https://www.reddit.com/r/${name}/comments.json?limit=100&raw_json=1`);
-  const comments = d?.data?.children?.map((c) => c.data?.body ?? "") ?? [];
+  const comments = (d?.data?.children ?? [])
+    .map((c) => c.data)
+    .filter((c) => c?.body && c.body !== "[deleted]" && c.body !== "[removed]" && !/bot$/i.test(c.author ?? ""))
+    .map((c) => ({ id: c.id, text: c.body, url: `https://www.reddit.com${c.permalink}` }));
   if (!comments.length) return null;
-  let pos = 0;
-  let neg = 0;
-  let neutral = 0;
-  for (const c of comments) {
-    const m = textMood(c);
-    if (m === null || m === 0) neutral++;
-    else if (m > 0) pos++;
-    else neg++;
+
+  // Claude Haiku reads each comment when a key is configured; otherwise the word list.
+  let labels = null;
+  let method = "wordlist";
+  if (canRate()) {
+    labels = await rateMessages(projectLabel, comments);
+    if (labels.size) method = "claude";
   }
-  return { subreddit: name, comments: comments.length, positive: pos, negative: neg, neutral };
+  const rated = comments.map((c) => {
+    if (method === "claude") return { ...c, label: labels.get(c.id)?.label ?? "neutral", reason: labels.get(c.id)?.reason ?? null };
+    const m = textMood(c.text);
+    return { ...c, label: m === null || m === 0 ? "neutral" : m > 0 ? "good" : "bad", reason: null };
+  });
+  const pick = (label) =>
+    rated
+      .filter((c) => c.label === label && c.text.length >= 25)
+      .slice(0, 2)
+      .map((c) => ({ text: excerpt(c.text), url: c.url, reason: c.reason }));
+  return {
+    subreddit: name,
+    method,
+    comments: rated.length,
+    positive: rated.filter((c) => c.label === "good").length,
+    negative: rated.filter((c) => c.label === "bad").length,
+    neutral: rated.filter((c) => c.label === "neutral").length,
+    examples: { good: pick("good"), bad: pick("bad") },
+  };
 }
 
 /* ------------------------------------------------------------------ */
@@ -218,7 +246,7 @@ function score(s) {
   if (rd && rd.positive + rd.negative >= 10)
     parts.push({
       id: "text",
-      label: "Reddit comments",
+      label: rd.method === "claude" ? "Reddit comments · AI-rated" : "Reddit comments",
       value: clamp(50 + ((rd.positive - rd.negative) / (rd.positive + rd.negative)) * 50),
       weight: 0.25,
       sample: rd.comments,
@@ -261,7 +289,7 @@ async function main() {
       coingecko: cg,
       telegram: tgUrl ? await telegram(tgUrl.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0]) : null,
       discord: dcUrl ? await discord(dcUrl) : null,
-      reddit: subreddit ? await reddit(subreddit) : null,
+      reddit: subreddit ? await reddit(subreddit, `${p.name} (${p.ticker})`) : null,
     };
     const result = score(s);
     projects[p.slug] = { ...result, sources: s, collectedAt: now };

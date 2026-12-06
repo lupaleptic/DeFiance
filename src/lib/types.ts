@@ -314,6 +314,13 @@ export interface SentimentPart {
   sample: number | null;
 }
 
+/** A short excerpt of a public comment, linked to the original. */
+export interface SentimentQuote {
+  text: string;
+  url: string;
+  reason: string | null;
+}
+
 /** Sentiment computed by DeFiance from public sources. Not community-verified. */
 export interface SentimentInfo {
   /** 0–100, or null when fewer than two sources had enough data. */
@@ -332,7 +339,16 @@ export interface SentimentInfo {
       reactionsNegative: number;
     } | null;
     discord: { members: number; online: number | null } | null;
-    reddit: { subreddit: string; comments: number; positive: number; negative: number; neutral: number } | null;
+    reddit: {
+      subreddit: string;
+      /** "claude": each comment read and rated by Claude Haiku; "wordlist": keyword rating. */
+      method?: "claude" | "wordlist";
+      comments: number;
+      positive: number;
+      negative: number;
+      neutral: number;
+      examples?: { good: SentimentQuote[]; bad: SentimentQuote[] };
+    } | null;
   };
   collectedAt: string;
   /** Sources that could not be reached during this run. */

@@ -12,6 +12,7 @@ export function ShareButton({ path }: { path: string }) {
   return (
     <button
       type="button"
+      data-share={path}
       onClick={async () => {
         const url = `${window.location.origin}${path}?ref=you`;
         try {

@@ -7,6 +7,7 @@ export function CopyButton({ value, label = "Copy", className = "" }: { value: s
   return (
     <button
       type="button"
+      data-copy={value}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);

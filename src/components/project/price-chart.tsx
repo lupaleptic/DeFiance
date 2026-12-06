@@ -85,7 +85,7 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
   const hxy = hover !== null ? data.line[hover] : null;
 
   return (
-    <div className="border border-line bg-panel p-6">
+    <div className="border border-line bg-panel p-6" data-chart>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <label className="relative">
           <span className="sr-only">Time range</span>
@@ -131,12 +131,12 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
           >
             <defs>
               <linearGradient id="price-stroke" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stopColor={stops[0]} />
-                <stop offset="100%" stopColor={stops[1]} />
+                <stop data-stop0 offset="0%" stopColor={stops[0]} />
+                <stop data-stop1 offset="100%" stopColor={stops[1]} />
               </linearGradient>
             </defs>
-            <path d={data.avgPath} fill="none" stroke="#5c5c5c" strokeWidth="1.2" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
-            <path d={data.path} fill="none" stroke="url(#price-stroke)" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path data-avg d={data.avgPath} fill="none" stroke="#5c5c5c" strokeWidth="1.2" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
+            <path data-line d={data.path} fill="none" stroke="url(#price-stroke)" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             {hxy && (
               <line x1={hxy[0]} x2={hxy[0]} y1={0} y2={H} stroke="#333" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             )}
@@ -153,12 +153,12 @@ export function PriceChart({ prices, asOf }: { prices: PricePoint[]; asOf: strin
             </div>
           )}
         </div>
-        <div className={`text-right ${color}`}>
-          <div className="text-2xl font-light">
+        <div className={`text-right ${color}`} data-trend-box>
+          <div className="text-2xl font-light" data-change>
             {data.change >= 0 ? "+" : ""}
             {data.change.toFixed(1)}% <span className="text-base text-muted">/ {range}</span>
           </div>
-          <div className="text-5xl font-light leading-none tracking-tight sm:text-7xl xl:text-[6.5rem]">{data.trend}</div>
+          <div data-trend className="text-5xl font-light leading-none tracking-tight sm:text-7xl xl:text-[6.5rem]">{data.trend}</div>
         </div>
       </div>
     </div>

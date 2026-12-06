@@ -47,11 +47,11 @@ export function ProjectFeed({ items, asOf, ticker }: { items: FeedItem[]; asOf: 
     <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
       <div className="min-w-0">
         <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Filter feed">
-          <FilterChip active={filter === "all"} onClick={() => setFilter("all")}>
+          <FilterChip active={filter === "all"} value="all" onClick={() => setFilter("all")}>
             All
           </FilterChip>
           {types.map((t) => (
-            <FilterChip key={t} active={filter === t} onClick={() => setFilter(t)}>
+            <FilterChip key={t} active={filter === t} value={t} onClick={() => setFilter(t)}>
               <span className={`h-1.5 w-1.5 rounded-full ${typeMeta[t].dot}`} />
               {typeMeta[t].plural}
             </FilterChip>
@@ -59,7 +59,7 @@ export function ProjectFeed({ items, asOf, ticker }: { items: FeedItem[]; asOf: 
         </div>
 
         {upcoming.length > 0 && (
-          <div className="mb-6 border border-line-strong bg-panel">
+          <div className="mb-6 border border-line-strong bg-panel" data-upcoming>
             <div className="border-b border-line px-6 py-3 text-xs uppercase tracking-widest text-muted">Coming up</div>
             <ul className="divide-y divide-line">
               {upcoming.map((item) => (
@@ -98,11 +98,12 @@ export function ProjectFeed({ items, asOf, ticker }: { items: FeedItem[]; asOf: 
   );
 }
 
-function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function FilterChip({ active, value, onClick, children }: { active: boolean; value: string; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       role="tab"
+      data-filter={value}
       aria-selected={active}
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded px-3 py-1.5 text-xs transition ${
@@ -153,7 +154,7 @@ function FeedRow({ item, asOf, ticker, upcoming = false }: { item: FeedItem; asO
   const unconfirmed = item.verification.status !== "verified";
 
   return (
-    <li className={`grid gap-4 px-6 py-5 md:grid-cols-[150px_1fr_auto] ${unconfirmed && item.type === "alert" ? "bg-down/[0.03]" : ""}`}>
+    <li data-type={item.type} className={`grid gap-4 px-6 py-5 md:grid-cols-[150px_1fr_auto] ${unconfirmed && item.type === "alert" ? "bg-down/[0.03]" : ""}`}>
       <div className="flex items-center gap-3 md:block">
         <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-ink/80">
           <span className={`h-2 w-2 rounded-full ${meta.dot}`} />

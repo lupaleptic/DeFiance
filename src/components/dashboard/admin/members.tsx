@@ -247,7 +247,8 @@ export function Members() {
 }
 
 function InviteForm({ founder }: { founder: boolean }) {
-  const [tier, setTier] = useState<TierLevel>(1);
+  // The founder's direct invites join the Special Squad unless a rank is picked.
+  const [tier, setTier] = useState<TierLevel | "squad">(founder ? "squad" : 1);
   const [admin, setAdmin] = useState(false);
   const [made, setMade] = useState<number | null>(null);
   const base = typeof window === "undefined" ? "" : `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
@@ -255,15 +256,16 @@ function InviteForm({ founder }: { founder: boolean }) {
   return (
     <div className="border border-line bg-panel p-5 sm:p-6">
       <h3 className="text-lg font-light uppercase tracking-wide">Invite a DeFiant</h3>
-      <p className="mt-1 text-sm text-muted">Give someone their number and starting rank before they join, e.g. a teammate.</p>
+      <p className="mt-1 text-sm text-muted">Give someone their number before they join. Your invites go into the Special Squad unless you pick a rank.</p>
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end">
         <label className="grid gap-2 text-xs text-muted">
-          Starting rank
+          Joins as
           <select
             value={tier}
-            onChange={(e) => setTier(Number(e.target.value) as TierLevel)}
+            onChange={(e) => setTier(e.target.value === "squad" ? "squad" : (Number(e.target.value) as TierLevel))}
             className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:outline-none"
           >
+            {founder && <option value="squad">Special Squad</option>}
             {([1, 2, 3] as TierLevel[]).map((t) => (
               <option key={t} value={t}>
                 {rankLabel(t)}
@@ -279,7 +281,7 @@ function InviteForm({ founder }: { founder: boolean }) {
         )}
         <button
           type="button"
-          onClick={() => setMade(inviteMember(tier, admin ? "admin" : "member"))}
+          onClick={() => setMade(inviteMember(tier === "squad" ? 3 : tier, admin ? "admin" : "member", tier === "squad"))}
           className="rounded-md bg-ink px-5 py-2 text-sm text-bg hover:bg-ink/90"
         >
           Create invite
@@ -288,7 +290,7 @@ function InviteForm({ founder }: { founder: boolean }) {
       {made !== null && (
         <div className="mt-5 rounded-md bg-chip p-4 text-sm">
           <div>
-            {defiantName(made)} is reserved at {rankLabel(tier)}
+            {defiantName(made)} is reserved {tier === "squad" ? "in the Special Squad" : `at ${rankLabel(tier)}`}
             {admin ? ", admin" : ""}.
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-3">

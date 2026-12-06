@@ -1,0 +1,44 @@
+import { TeamEmblem } from "@/components/team-emblem";
+
+/**
+ * The two disclosures every visitor should see before they rely on the site:
+ * who the Special Squad is, and what "Validated" means. Shared by the Terms,
+ * the sign-up accept step and the About page so they never drift apart.
+ */
+export function SpecialSquadDisclosure() {
+  return (
+    <>
+      <p>
+        The Special Squad is the DeFiance team. Its DeFiants carry the emblem <TeamEmblem /> next to their number wherever it
+        appears, and hovering it reads &ldquo;Special Squad&rdquo;. They have no rank and can do everything a Rank 3 DeFiant can.
+      </p>
+      <p>
+        Pulse Reports and validations from Special Squad numbers are produced by the DeFiance team, with the help of AI tools, from
+        public data and the sources linked in each report. Several squad numbers can be operated by the same team. They are not
+        independent members of the community, and their reports are not independent reviews.
+      </p>
+      <p>Special Squad reports never claim a token position: they always show &ldquo;No position disclosed&rdquo;.</p>
+    </>
+  );
+}
+
+export function ValidationDisclosure() {
+  return (
+    <>
+      <p>
+        <strong className="font-semibold text-ink">Validated</strong> means a contract address or official account passed DeFiance&apos;s
+        checks. Validation combines three things:
+      </p>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>AI tools and automated checks that compare the item across independent sources (today CoinGecko, GeckoTerminal, DEX Screener and DefiLlama), and that re-check what people submit as well as their own results;</li>
+        <li>DeFiants who confirm items blind and independently;</li>
+        <li>members of the DeFiance team, including the Special Squad.</li>
+      </ul>
+      <p>
+        An item can be validated by any mix of these. Validated is not a guarantee and not financial advice: sources can be wrong
+        or compromised. Always check an address on the chain explorer before sending funds, and never use an address sent to you in
+        a DM.
+      </p>
+    </>
+  );
+}

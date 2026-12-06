@@ -94,7 +94,7 @@ export function AddressCheck({ addresses, projects }: { addresses: AddressEntry[
             <span>
               {m.status === "verified" ? (
                 <span className="font-semibold text-up">
-                  Verified{m.by === "team" ? " by the DeFiance team" : ` by ${m.confirmations} people`}.
+                  Validated.
                 </span>
               ) : m.source && m.confirmations === 0 ? (
                 <span className="font-semibold text-ink">

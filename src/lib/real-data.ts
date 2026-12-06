@@ -13,6 +13,8 @@ import rawSentiment from "@/data/sentiment-snapshot.json";
 import rawActivity from "@/data/activity-snapshot.json";
 import rawSentimentHistory from "@/data/sentiment-history.json";
 import rawResearch from "@/data/research-snapshot.json";
+import rawValidation from "@/data/validation-snapshot.json";
+import rawPulse from "@/data/pulse-reports.json";
 import type {
   AccountKind,
   AlertItem,
@@ -23,6 +25,8 @@ import type {
   MilestoneItem,
   UnlockItem,
   OnchainView,
+  PulseSummary,
+  ReportItem,
   Topic,
   AllTimeHigh,
   Cohort,
@@ -267,6 +271,43 @@ function notesFor(slug: string): HappeningNotes | undefined {
   };
 }
 
+/**
+ * Pulse Reports from the Special Squad (the DeFiance team), written from each
+ * project's collected data and linked sources. Disclosed on /terms and /about.
+ */
+interface RawReport {
+  author: number;
+  date: string;
+  score: number;
+  title: string;
+  body: string;
+  sources: { label: string; url: string }[];
+}
+const pulseData = rawPulse as unknown as { projects: Record<string, RawReport[]> };
+
+function reportsFor(slug: string): ReportItem[] {
+  return (pulseData.projects[slug] ?? []).map((r, i) => ({
+    type: "report",
+    id: `${slug}-pulse-${i}`,
+    date: r.date,
+    title: r.title,
+    body: r.body,
+    source: "community",
+    score: r.score,
+    author: { handle: `DeFiant #${r.author}`, tier: 3, reputation: 0, team: true },
+    holdsToken: false,
+    sources: r.sources,
+  }));
+}
+
+function pulseFor(reports: ReportItem[]): PulseSummary | undefined {
+  if (!reports.length) return undefined;
+  const distribution: PulseSummary["distribution"] = [0, 0, 0, 0, 0];
+  for (const r of reports) distribution[r.score >= 8 ? 0 : r.score >= 6 ? 1 : r.score >= 4 ? 2 : r.score >= 2 ? 3 : 4]++;
+  const score = Math.round((reports.reduce((a, r) => a + r.score, 0) / reports.length) * 10) / 10;
+  return { score, reviews: reports.length, distribution, holderShare: reports.filter((r) => r.holdsToken).length / reports.length };
+}
+
 export const sentimentMeta = { collectedAt: sentimentSnapshot.collectedAt, unreachable: sentimentSnapshot.unreachable };
 
 export const marketSnapshot = { fetchedAt: snapshot.fetchedAt, sources: snapshot.sources };
@@ -291,6 +332,14 @@ function cleanLink(u: string): string {
 }
 
 const unverified = (source: string): Verification => ({ status: "pending", confirmations: 0, required: 5, source });
+
+/** Automated validation pass (scripts/validate-data.mjs): which independent sources agree with each item. */
+const validation = rawValidation as unknown as { checkedAt: string; contracts: Record<string, string[]>; accounts: Record<string, string[]> };
+export const validationMeta = { checkedAt: validation.checkedAt, contracts: Object.keys(validation.contracts).length, accounts: Object.keys(validation.accounts).length };
+const validated = (agree: string[] | undefined, fallback: string): Verification =>
+  agree
+    ? { status: "verified", confirmations: agree.length, required: 2, verifiedAt: validation.checkedAt, source: agree.join(", ") }
+    : unverified(fallback);
 /** Collected and kept up to date by DeFiance from a named source. Members don't validate these. */
 const aggregated = (source: string): Verification => ({ status: "aggregated", confirmations: 0, required: 0, source });
 
@@ -302,6 +351,7 @@ function category(p: RawProject) {
 
 function toProject(p: RawProject): Project {
   const source = p.cohort === "early" ? "GeckoTerminal" : "CoinGecko";
+  const reports = reportsFor(p.slug);
   const seenKinds = new Set<string>();
   return {
     slug: p.slug,
@@ -322,14 +372,15 @@ function toProject(p: RawProject): Project {
       chain: c.chain,
       address: c.address,
       label: "Token",
-      verification: unverified(source),
+      verification: validated(validation.contracts[`${p.slug}|${c.chain}|${c.address}`], source),
     })),
     accounts: p.accounts
       .filter((a) => (seenKinds.has(a.kind) ? false : (seenKinds.add(a.kind), true)))
-      .map((a) => ({ ...a, url: cleanLink(a.url), verification: unverified(source) })),
+      .map((a) => ({ ...a, url: cleanLink(a.url), verification: validated(validation.accounts[`${p.slug}|${a.kind}`], source) })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
-    feed: [...feedFor(p.slug), ...researchFeed(p.slug)],
+    feed: [...feedFor(p.slug), ...researchFeed(p.slug), ...reports],
+    pulse: pulseFor(reports),
     notes: notesFor(p.slug),
     topics: topicsFor(p.slug),
     chain: chainFor(p.slug),

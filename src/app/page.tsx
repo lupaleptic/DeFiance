@@ -221,10 +221,10 @@ export default async function Home() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-up" />
             </span>
             Market data updated <span className="text-ink">{longDate(asOf)}, {timeUTC(asOf)}</span>
-            <span className="text-faint">· community verification opens soon</span>
+            <span className="text-faint">· community validation opens soon</span>
           </p>
           <h1 className="text-[clamp(2.4rem,5vw,4.6rem)] font-light uppercase leading-[1.02] tracking-tight [text-wrap:balance]">
-            Every address verified by real people.
+            Every address validated.
           </h1>
           <p className="mt-5 text-lg font-light text-muted sm:text-2xl">Every approval on the record.</p>
         </div>
@@ -240,7 +240,7 @@ export default async function Home() {
           [`$${compact(stats.marketCap)}`, "Combined market cap"],
           [`$${compact(stats.volume)}`, "Traded in the last 24 hours"],
           [`$${compact(stats.tvl)}`, `Value locked across ${stats.tvlCount} DeFi protocols`],
-          [String(stats.addresses), `Contract addresses collected · ${stats.verified} verified`],
+          [String(stats.addresses), `Contract addresses collected · ${stats.verified} validated`],
           [String(stats.accounts), "Official accounts collected"],
           [String(stats.chains), "Chains covered"],
           [String(stats.early), "Young tokens on watch"],
@@ -252,8 +252,8 @@ export default async function Home() {
         ))}
       </section>
       <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
-        Live market data from {marketSnapshot.sources.join(", ")}. Addresses and accounts are collected automatically and wait for
-        members to verify them.
+        Live market data from {marketSnapshot.sources.join(", ")}. Addresses and accounts are collected automatically and show as
+        Validated once independent sources and DeFiants agree.
       </p>
 
       {/* Projects */}

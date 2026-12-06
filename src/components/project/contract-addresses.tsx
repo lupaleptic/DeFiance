@@ -48,7 +48,7 @@ function Row({ c }: { c: ContractAddress }) {
         )}
         {!verified && (
           <button type="button" className="rounded border border-warn/40 px-3 py-1.5 text-xs text-warn hover:bg-warn/10">
-            Help verify
+            Help validate
           </button>
         )}
       </div>
@@ -80,7 +80,10 @@ export function ContractAddresses({
   }
 
   const pending = contracts.filter((c) => c.verification.status !== "verified").length;
-  const collected = contracts.find((c) => c.verification.source)?.verification.source;
+  // Where the addresses came from: the original source, not the list of sources that agreed on a validated one.
+  const collected =
+    contracts.find((c) => c.verification.status !== "verified" && c.verification.source)?.verification.source ??
+    contracts.find((c) => c.verification.source)?.verification.source?.split(", ")[0];
   const key = (c: ContractAddress) => `${c.chain}-${c.address}`;
 
   return (
@@ -89,8 +92,9 @@ export function ContractAddresses({
         <p className="text-xs text-muted">
           {collected ? (
             <>
-              Collected automatically from <span className="text-ink">{collected}</span>. Each address goes live as verified once{" "}
-              <span className="text-ink">5 DeFiants confirm it blind</span>. Until then, check it on the explorer before you use it.
+              Collected from <span className="text-ink">{collected}</span>. An address shows as{" "}
+              <span className="text-ink">Validated</span> once independent sources and DeFiants agree on it. Until then, check it on the
+              explorer before you use it.
             </>
           ) : (
             <>
@@ -101,7 +105,7 @@ export function ContractAddresses({
         </p>
         {pending > 0 && (
           <span className="text-xs text-warn">
-            {pending} awaiting verification{collected ? "" : ". Don't use until verified"}.
+            {pending} awaiting validation{collected ? "" : ". Don't use until validated"}.
           </span>
         )}
       </div>

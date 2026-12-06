@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { PulseSummary, ReportItem } from "@/lib/types";
 import { TeamEmblem } from "../team-emblem";
 import { shortDate } from "@/lib/format";
@@ -29,7 +30,8 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
           <span className="pb-1 text-2xl font-light text-muted">/ 10</span>
         </div>
         <p className="mt-4 text-sm text-muted">
-          From <span className="text-ink">{pulse.reviews} Pulse Reports</span>, weighted by each author&apos;s accuracy record, not by likes.
+          From <span className="text-ink">{pulse.reviews} Pulse Reports</span>. Scores are weighted by each author&apos;s accuracy record
+          once they have one, never by likes.
         </p>
 
         <ul className="mt-8 space-y-2.5" aria-label="Score distribution">
@@ -89,14 +91,31 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
             </div>
             <h3 className="mt-6 text-xl font-light uppercase leading-snug">{r.title}</h3>
             {r.body && <p className="mt-3 text-sm leading-relaxed text-ink/80">{r.body}</p>}
+            {r.sources && r.sources.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                {r.sources.map((s) => (
+                  <li key={s.url} className="min-w-0">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-faint hover:text-ink">
+                      {s.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="mt-auto pt-8">
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-sm">
                 <span>
                   <span className="font-semibold">{r.author.handle}</span>
                   {r.author.team && <TeamEmblem className="ml-1.5" />}
-                  <span className="ml-2 text-xs text-muted">
-                    {r.author.team ? "Special Squad" : `Rank ${r.author.tier}`} · rep {r.author.reputation.toLocaleString("en-US")}
-                  </span>
+                  {r.author.team ? (
+                    <Link href="/about#special-squad" className="ml-2 text-xs text-muted hover:text-ink">
+                      Special Squad
+                    </Link>
+                  ) : (
+                    <span className="ml-2 text-xs text-muted">
+                      Rank {r.author.tier} · rep {r.author.reputation.toLocaleString("en-US")}
+                    </span>
+                  )}
                 </span>
                 <span className="text-muted">{shortDate(r.date)}</span>
               </div>

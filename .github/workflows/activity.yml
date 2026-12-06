@@ -1,7 +1,8 @@
 # Collects project activity once a day (and on demand) on GitHub's runners:
 # on-chain data and tracked wallets (GeckoTerminal, Blockscout, Blockchair),
 # project updates (official Telegram channels, GitHub releases), hacks
-# (DefiLlama) and news (Google News RSS). Commits the data and redeploys.
+# (DefiLlama) and news (Google News RSS), then cross-checks addresses and
+# accounts (DEX Screener, DefiLlama). Commits the data and redeploys.
 name: Activity
 
 on:
@@ -32,12 +33,15 @@ jobs:
         run: npm run data:activity
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate addresses and accounts
+        run: npm run data:validate
+        continue-on-error: true
       - name: Commit new data
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/activity-snapshot.json src/data/activity-history.json
+          git add src/data/activity-snapshot.json src/data/activity-history.json src/data/validation-snapshot.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

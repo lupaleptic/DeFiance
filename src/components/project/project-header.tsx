@@ -94,9 +94,9 @@ export function ProjectHeader({ project }: { project: Project }) {
                     className={`group relative flex items-center ${verified ? "text-ink" : "text-faint"} hover:text-ink`}
                     title={`${accountNames[a.kind]}: ${a.handle} — ${
                       verified
-                        ? `verified by ${a.verification.confirmations} people`
+                        ? "validated"
                         : a.verification.source
-                          ? `collected from ${a.verification.source}, not yet verified`
+                          ? `collected from ${a.verification.source}, not yet validated`
                           : `pending, ${a.verification.confirmations}/${a.verification.required} confirmations`
                     }`}
                   >
@@ -106,7 +106,7 @@ export function ProjectHeader({ project }: { project: Project }) {
                       aria-hidden
                     />
                     <span className="sr-only">
-                      {accountNames[a.kind]} {a.handle} ({verified ? "verified" : "pending verification"})
+                      {accountNames[a.kind]} {a.handle} ({verified ? "validated" : "awaiting validation"})
                     </span>
                   </a>
                 </li>
@@ -114,9 +114,9 @@ export function ProjectHeader({ project }: { project: Project }) {
             })}
           </ul>
           <p className="mt-3 text-[11px] text-faint">
-            <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-up" /> verified by the community
+            <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-up" /> validated
             <span className="ml-4 mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn" />{" "}
-            {project.source ? "collected automatically, awaiting verification" : "pending verification"}
+            {project.source ? "collected automatically, awaiting validation" : "awaiting validation"}
           </p>
         </div>
         )}
@@ -154,7 +154,7 @@ export function ProjectHeader({ project }: { project: Project }) {
           )}
           {project.source && (
             <button type="button" className="rounded-md border border-warn/40 px-5 py-2 text-sm text-warn hover:bg-warn/10">
-              Help verify
+              Help validate
             </button>
           )}
           {listing.status === "validating" && (

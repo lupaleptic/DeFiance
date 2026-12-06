@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { TeamEmblem } from "@/components/team-emblem";
+import Link from "next/link";
+import { SpecialSquadDisclosure, ValidationDisclosure } from "@/lib/disclosure";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -7,7 +8,7 @@ const ranks = [
   {
     n: "01",
     name: "Rank 1",
-    body: "Verifies project information: official social channels and contract addresses on every chain. Submissions are blind and independent; an item goes live once enough people match.",
+    body: "Validates official social channels and contract addresses on every chain. Submissions are blind and independent, and automated checks compare them with independent sources.",
   },
   {
     n: "02",
@@ -34,10 +35,27 @@ export default function About() {
           Everyone here is a DeFiant, shown only by number. No names. DeFiants are ranked: everyone starts at Rank 1 and moves up
           with a track record.
         </p>
-        <p className="mt-4 max-w-3xl text-lg font-light leading-relaxed text-muted">
-          The Special Squad is the DeFiance team. Its DeFiants have no rank and carry the emblem <TeamEmblem /> next to their number,
-          on everything they verify or write.
-        </p>
+      </section>
+      <section className="mt-12 grid gap-6 px-1 sm:px-6 lg:grid-cols-2">
+        <div id="special-squad" className="scroll-mt-8 border border-line bg-panel p-6">
+          <h2 className="text-2xl font-light uppercase tracking-wide">The Special Squad</h2>
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink/80">
+            <SpecialSquadDisclosure />
+          </div>
+        </div>
+        <div id="validation" className="scroll-mt-8 border border-line bg-panel p-6">
+          <h2 className="text-2xl font-light uppercase tracking-wide">What Validated means</h2>
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink/80">
+            <ValidationDisclosure />
+          </div>
+          <p className="mt-4 text-xs text-faint">
+            Full details in the{" "}
+            <Link href="/terms" className="underline underline-offset-4 hover:text-ink">
+              terms and conditions
+            </Link>
+            .
+          </p>
+        </div>
       </section>
       <section className="mt-16 grid gap-6 lg:grid-cols-3">
         {ranks.map((t) => (

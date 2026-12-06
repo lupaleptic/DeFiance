@@ -24,25 +24,14 @@ export function Label({ children }: { children: ReactNode }) {
 
 /** Shows how many people confirmed a piece of information. */
 export function VerificationBadge({ v, compact = false }: { v: Verification; compact?: boolean }) {
-  if (v.status === "verified" && v.by === "team") {
-    return (
-      <span
-        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c056ff]/40 bg-[#c056ff]/10 px-2.5 py-0.5 text-[11px] text-[#d68cff]"
-        title="Checked by the DeFiance team against official sources"
-      >
-        <CheckIcon />
-        {compact ? "Team" : "Checked by DeFiance"}
-      </span>
-    );
-  }
   if (v.status === "verified") {
     return (
       <span
         className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-up/30 bg-up/10 px-2.5 py-0.5 text-[11px] text-up"
-        title={`Confirmed independently by ${v.confirmations} community members`}
+        title={`Validated${v.source ? `: ${v.source} agree` : ""}. Validation combines automated checks, DeFiants and the DeFiance team; see About.`}
       >
         <CheckIcon />
-        {compact ? v.confirmations : `Verified by ${v.confirmations}`}
+        Validated
       </span>
     );
   }
@@ -68,10 +57,10 @@ export function VerificationBadge({ v, compact = false }: { v: Verification; com
     return (
       <span
         className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong px-2.5 py-0.5 text-[11px] text-muted"
-        title={`Collected automatically from ${v.source}. No DeFiance member has confirmed it yet.`}
+        title={`Collected automatically from ${v.source}. Not validated yet: check it on the explorer before you use it.`}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-warn" />
-        {compact ? "Unverified" : `Unverified · from ${v.source}`}
+        {compact ? "Not validated" : `Not validated · from ${v.source}`}
       </span>
     );
   }

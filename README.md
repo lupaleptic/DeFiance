@@ -62,3 +62,8 @@ Price and its movement come from **Sentinel** (https://lupaleptic.github.io/Sent
 - `src/app/projects/[slug]/page.tsx` – the project page.
 - `src/components/project/` – page sections: header, contract addresses, stat cards, price chart (Sentinel 1H or collected), project feed, linked topics.
 - `src/lib/sentinel/` – Sentinel's trend engine and futures feed, ported for the browser.
+
+## Validation and the Special Squad
+
+- `npm run data:validate` (scripts/validate-data.mjs) cross-checks every contract address and official account against DEX Screener and DefiLlama. Items that match an independent source show as **Validated**; the rest stay awaiting validation. It runs daily in the Activity workflow and writes `src/data/validation-snapshot.json`.
+- Pulse Reports from the Special Squad (the DeFiance team) live in `src/data/pulse-reports.json`, each with its sources. Who the squad is and what Validated means are disclosed on `/terms`, `/join` (the read-and-accept step) and `/about`, from `src/lib/disclosure.tsx`.

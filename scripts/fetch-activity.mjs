@@ -125,11 +125,19 @@ const short = (a) => (a.length > 12 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a);
 function mainToken(p) {
   if (p.dex) {
     const network = GT_NET[p.dex.network] ?? p.dex.network;
-    const c = p.contracts.find((x) => GT_NET[x.chain] === network) ?? p.contracts[0];
+    const c = p.contracts.find((x) => GT_NET[x.chain] === network && dexReady(x)) ?? p.contracts.find(dexReady);
     return c ? { network, address: c.address, chain: c.chain } : null;
   }
-  for (const c of p.contracts) if (GT_NET[c.chain]) return { network: GT_NET[c.chain], address: c.address, chain: c.chain };
+  for (const c of p.contracts) if (GT_NET[c.chain] && dexReady(c)) return { network: GT_NET[c.chain], address: c.address, chain: c.chain };
   return null;
+}
+
+/**
+ * CoinGecko's "hyperliquid" platform lists HyperCore token IDs (16 bytes),
+ * which aren't HyperEVM contracts, so DEX data can't be looked up for them.
+ */
+function dexReady(c) {
+  return c.chain !== "hyperliquid" || /^0x[0-9a-f]{40}$/i.test(c.address);
 }
 
 async function geckoterminal(p, token) {
@@ -280,9 +288,11 @@ async function blockchair({ chain, decimals }, priceUsd) {
     { gap: 2500 },
   );
   if (!stats && !txs) return null;
+  // A part that failed stays undefined, so the caller can keep the last good value.
   return {
-    holders: stats?.data?.hodling_addresses ?? null,
-    large: (txs?.data ?? []).map((t) => ({
+    at: new Date().toISOString(),
+    holders: stats ? (stats.data?.hodling_addresses ?? null) : undefined,
+    large: txs?.data?.map((t) => ({
       date: new Date(`${t.time.replace(" ", "T")}Z`).toISOString(),
       txHash: t.hash,
       amount: +t.output_total / 10 ** decimals,
@@ -291,6 +301,21 @@ async function blockchair({ chain, decimals }, priceUsd) {
       to: { name: "Unlabelled wallet", kind: "unknown" },
     })),
   };
+}
+
+/**
+ * Blockchair's free quota is often used up on shared CI machines. Keep the
+ * last good holder count for up to a week and last week's large transfers,
+ * rather than blanking the section for a day.
+ */
+function withLastGood(fresh, prev) {
+  const recent = (x) => x && Date.now() - Date.parse(x.at ?? 0) < 7 * DAY;
+  const old = recent(prev) ? prev : null;
+  const holders = fresh?.holders !== undefined ? fresh.holders : old?.holders ?? null;
+  const large = (fresh?.large ?? old?.large ?? []).filter((t) => Date.now() - Date.parse(t.date) < 7 * DAY);
+  if (!fresh && !old) return null;
+  // `at` dates the holder count, so a kept count still expires a week after it was read.
+  return { at: fresh?.holders !== undefined ? fresh.at : old?.at ?? fresh.at, holders, large };
 }
 
 /* ------------------------------------------------------------------ */
@@ -544,7 +569,7 @@ async function main() {
     const gt = token && use("geckoterminal") ? await geckoterminal(p, token) : prev.raw?.gt ?? null;
     const bsBase = token && BLOCKSCOUT[token.network];
     const bs = bsBase && use("blockscout") ? await blockscout(bsBase, token.address, p.market.price, p.cohort) : prev.raw?.bs ?? null;
-    const bc = BLOCKCHAIR[p.slug] && use("blockchair") ? await blockchair(BLOCKCHAIR[p.slug], p.market.price) : prev.raw?.bc ?? null;
+    const bc = BLOCKCHAIR[p.slug] && use("blockchair") ? withLastGood(await blockchair(BLOCKCHAIR[p.slug], p.market.price), prev.raw?.bc) : prev.raw?.bc ?? null;
 
     const tgHandle = p.accounts.find((a) => a.kind === "telegram")?.url.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0];
     const ghUrl = p.accounts.find((a) => a.kind === "github")?.url;

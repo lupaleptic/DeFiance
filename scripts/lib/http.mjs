@@ -44,7 +44,8 @@ export async function get(url, { json = true, gap = 0, tries = 4, headers = {}, 
       return null;
     }
     if (res.ok) return json ? res.json().catch(() => null) : res.text();
-    if (res.status === 403 || res.status === 401) {
+    // 430 is Blockchair's "daily limit used up" (shared CI addresses hit it); retrying only wastes calls.
+    if (res.status === 403 || res.status === 401 || res.status === 430) {
       unreachable.add(host);
       console.warn(`  ${host} refused (${res.status}), skipping it for this run`);
       return null;

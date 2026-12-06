@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useMemo, useState } from "react";
 import { CopyButton } from "@/components/project/copy-button";
 import { defiantName, ME } from "@/lib/me";
@@ -156,6 +157,12 @@ export function Members() {
                             <span className="block text-[11px] text-faint">{self ? "You" : open === m.number ? "Hide history" : "History"}</span>
                           </span>
                         </button>
+                        <div className="mt-1 flex items-center gap-2 pl-11 text-[11px]">
+                          <Link href={`/dashboard/admin/member?n=${m.number}`} className="text-muted hover:text-ink">
+                            Profile
+                          </Link>
+                          {m.squad && <span className="rounded-full bg-[#c056ff]/15 px-2 py-0.5 text-[#d68cff]">Special Squad</span>}
+                        </div>
                       </td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2">

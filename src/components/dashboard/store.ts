@@ -53,6 +53,8 @@ export interface MemberRecord {
   avatar: string | null;
   /** Every tier, role and status change, on the record. */
   history: HistoryEntry[];
+  /** In the founder's Special Squad. */
+  squad?: boolean;
 }
 
 export interface ListingDecision {
@@ -161,23 +163,42 @@ export function changeMember(number: number, change: Partial<Omit<MemberRecord, 
 }
 
 /** Pre-assigns a number, tier and role to someone you invite. */
-export function inviteMember(tier: TierLevel, role: Role): number {
-  let number = 0;
-  update((s) => {
-    number = Math.max(...s.members.map((m) => m.number)) + 1;
-    const record: MemberRecord = {
-      number,
-      tier,
-      role,
-      status: "invited",
-      joined: new Date().toISOString().slice(0, 10),
-      avatar: null,
-      history: [{ at: new Date().toISOString(), by: ME.number, text: `Invited at ${rankLabel(tier)}${role === "admin" ? ", admin" : ""}` }],
-    };
-    return { ...s, members: [...s.members, record] };
-  });
-  return number;
+export function inviteMember(tier: TierLevel, role: Role, squad = false): number {
+  return inviteMembers(1, tier, role, squad)[0];
 }
+
+/** Reserves `count` numbers at once, e.g. for the Special Squad. Returns the numbers. */
+export function inviteMembers(count: number, tier: TierLevel, role: Role, squad = false): number[] {
+  const numbers: number[] = [];
+  update((s) => {
+    const first = Math.max(...s.members.map((m) => m.number)) + 1;
+    const at = new Date().toISOString();
+    const text = `Invited at ${rankLabel(tier)}${role === "admin" ? ", admin" : ""}${squad ? ", Special Squad" : ""}`;
+    const records: MemberRecord[] = Array.from({ length: count }, (_, i) => {
+      numbers.push(first + i);
+      return {
+        number: first + i,
+        tier,
+        role,
+        status: "invited",
+        joined: at.slice(0, 10),
+        avatar: null,
+        squad: squad || undefined,
+        history: [{ at, by: ME.number, text }],
+      };
+    });
+    return { ...s, members: [...s.members, ...records] };
+  });
+  return numbers;
+}
+
+/** Puts a member in or out of the Special Squad, on the record. */
+export function setSquad(number: number, on: boolean) {
+  changeMember(number, { squad: on || undefined }, on ? "Added to the Special Squad" : "Removed from the Special Squad");
+}
+
+/** The latest thing on a member's record. */
+export const lastActivity = (m: MemberRecord) => m.history.reduce<HistoryEntry | null>((a, h) => (!a || h.at > a.at ? h : a), null);
 
 export function removeInvite(number: number) {
   update((s) => ({ ...s, members: s.members.filter((m) => !(m.number === number && m.status === "invited")) }));

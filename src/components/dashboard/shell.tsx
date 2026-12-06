@@ -65,6 +65,7 @@ function Sidebar() {
       god: true,
       items: [
         { href: "/dashboard/admin/members", label: "DeFiants", count: members.length },
+        { href: "/dashboard/admin/squad", label: "Special Squad", count: members.filter((m) => m.squad).length || undefined },
         { href: "/dashboard/admin/listings", label: "Listings" },
         { href: "/dashboard/admin/data", label: "Aggregated data" },
       ],

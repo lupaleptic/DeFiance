@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { defiantName, ME } from "@/lib/me";
-import { update, useDashboard, type Draft } from "./store";
+import { setVote, update, useDashboard, type Draft } from "./store";
+import type { VoteProject } from "./report-voting";
 
 interface Option {
   slug: string;
@@ -16,12 +17,18 @@ const MIN_BODY = 150;
 const BLANK = { project: "", score: 5, title: "", body: "", holdsToken: false };
 
 /** Rank 2+ DeFiants write Pulse Reports here. Drafts stay in this browser until accounts go live. */
-export function ReportComposer({ projects }: { projects: Option[] }) {
-  const { drafts } = useDashboard();
+export function ReportComposer({ projects, voting }: { projects: Option[]; voting: VoteProject[] }) {
+  const { drafts, votes } = useDashboard();
+  const me = defiantName(ME.number);
   const [form, setForm] = useState({ ...BLANK, project: projects[0]?.slug ?? "" });
   const [editing, setEditing] = useState<string | null>(null);
   const name = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
-  const ready = form.project && form.title.trim().length >= 6 && form.body.trim().length >= MIN_BODY;
+  // Before a report can be saved, its author votes for the best existing report
+  // on the same project. Your own reports can't be picked.
+  const candidates = (voting.find((v) => v.slug === form.project)?.reports ?? []).filter((r) => r.author !== me);
+  const pick = candidates.some((r) => r.id === votes[form.project]) ? votes[form.project] : "";
+  const needsPick = candidates.length > 0;
+  const ready = form.project && form.title.trim().length >= 6 && form.body.trim().length >= MIN_BODY && (!needsPick || pick);
 
   const save = () => {
     if (!ready) return;
@@ -102,6 +109,36 @@ export function ReportComposer({ projects }: { projects: Option[] }) {
           <input type="checkbox" checked={form.holdsToken} onChange={(e) => setForm({ ...form, holdsToken: e.target.checked })} className="accent-[#c056ff]" />
           I hold this token
         </label>
+
+        {needsPick && (
+          <div className="mt-6 border-t border-line pt-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-xs text-muted">Best report on {name(form.project)} so far (required)</span>
+              <span className={`text-[11px] ${pick ? "text-up" : "text-faint"}`}>{pick ? "Voted ✓" : "Pick one to save"}</span>
+            </div>
+            <p className="mt-1 text-[11px] text-faint">Your vote counts toward the Community pick. You can&apos;t pick your own report.</p>
+            <ul className="mt-3 max-h-64 divide-y divide-line overflow-y-auto rounded-md border border-line">
+              {candidates.map((r) => (
+                <li key={r.id}>
+                  <label className={`flex cursor-pointer items-start gap-3 px-3 py-2.5 text-sm ${pick === r.id ? "bg-up/5" : "hover:bg-chip"}`}>
+                    <input
+                      type="radio"
+                      name="best-report"
+                      checked={pick === r.id}
+                      onChange={() => setVote(form.project, r.id)}
+                      className="mt-1 accent-[#c056ff]"
+                    />
+                    <span className="w-8 shrink-0 tabular-nums text-ink/70">{r.score.toFixed(1)}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-medium uppercase tracking-wide">{r.title}</span>
+                      <span className="mt-0.5 block line-clamp-2 text-xs text-muted">{r.excerpt}</span>
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <button

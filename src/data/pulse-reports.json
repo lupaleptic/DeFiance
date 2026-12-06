@@ -7,7 +7,8 @@
         "date": "2026-12-06T19:14:02.352Z",
         "score": 8,
         "title": "quantum thing is real tbh",
-        "body": "everyone laughs when you bring up quantum but BIP-360 is still a draft with no activation date. and nobody agreed what happens to satoshis ~1.1M exposed coins. freeze them? let them move? devs been arguing about this for years and its starting to feel like they'll wait untill its urgent. still the best money we have, just... pls hurry"
+        "body": "everyone laughs when you bring up quantum but BIP-360 is still a draft with no activation date. and nobody agreed what happens to satoshis ~1.1M exposed coins. freeze them? let them move? devs been arguing about this for years and its starting to feel like they'll wait untill its urgent. still the best money we have, just... pls hurry",
+        "community": true
       },
       {
         "author": 96,
@@ -550,7 +551,8 @@
         "date": "2026-12-03T16:10:00.000Z",
         "score": 7.3,
         "title": "Supply has no cap, issuance is the thing to watch",
-        "body": "ETH has no max supply. About 122.3M are out there and new ETH comes from staking issuance, with burns only offsetting it when the network is busy. There's no team unlock to worry about, but low activity means net inflation. Also: a wallet (0x5CBC) dumping ETH was first labelled as the Ethereum Foundation and that label is disputed, so don't trust screenshots of it."
+        "body": "ETH has no max supply. About 122.3M are out there and new ETH comes from staking issuance, with burns only offsetting it when the network is busy. There's no team unlock to worry about, but low activity means net inflation. Also: a wallet (0x5CBC) dumping ETH was first labelled as the Ethereum Foundation and that label is disputed, so don't trust screenshots of it.",
+        "community": true
       },
       {
         "author": 463,
@@ -685,7 +687,8 @@
         "date": "2026-12-05T08:30:00.000Z",
         "score": 7.5,
         "title": "Burns are steady, control is not spread out",
-        "body": "Vesting ended back in 2021 and supply keeps shrinking through the quarterly auto-burn (35th and 36th done this year). Fermi brought 0.45s blocks. The flip side is the original split: 40% went to the founding team, and the chain is still closely tied to one exchange. If that relationship changes, BNB changes with it."
+        "body": "Vesting ended back in 2021 and supply keeps shrinking through the quarterly auto-burn (35th and 36th done this year). Fermi brought 0.45s blocks. The flip side is the original split: 40% went to the founding team, and the chain is still closely tied to one exchange. If that relationship changes, BNB changes with it.",
+        "community": true
       },
       {
         "author": 251,
@@ -814,7 +817,8 @@
         "date": "2026-12-06T19:11:35.352Z",
         "score": 6.6,
         "title": "One company still sets the supply",
-        "body": "Up to 1 billion XRP leaves escrow every month, around 70% goes back, and Ripple decides what happens with the rest. That's a monthly supply decision by a single company, scheduled to continue into 2029. Add validator lists heavily shaped by Ripple and the Foundation. You can like the tech; I don't like who holds the steering wheel."
+        "body": "Up to 1 billion XRP leaves escrow every month, around 70% goes back, and Ripple decides what happens with the rest. That's a monthly supply decision by a single company, scheduled to continue into 2029. Add validator lists heavily shaped by Ripple and the Foundation. You can like the tech; I don't like who holds the steering wheel.",
+        "community": true
       },
       {
         "author": 577,
@@ -1133,7 +1137,8 @@
         "date": "2026-12-04T13:30:00.000Z",
         "score": 7,
         "title": "Supply drip from FTX and staking",
-        "body": "About 637K SOL a month still unlocks from the old Alameda/FTX allocation, and staking adds roughly 396K SOL a week. No team cliffs left, but it's steady new supply. The app layer is where people get hurt: an MEV bot lost ~$856K to a compromised key and a pump.fun token dropped 60% on a suspected $2.15M hack."
+        "body": "About 637K SOL a month still unlocks from the old Alameda/FTX allocation, and staking adds roughly 396K SOL a week. No team cliffs left, but it's steady new supply. The app layer is where people get hurt: an MEV bot lost ~$856K to a compromised key and a pump.fun token dropped 60% on a suspected $2.15M hack.",
+        "community": true
       },
       {
         "author": 512,
@@ -1233,7 +1238,8 @@
         "date": "2026-12-06T19:10:27.352Z",
         "score": 7.2,
         "title": "USDT dependency",
-        "body": "TRON's main real-world use is moving Tether's USDT cheaply. That is genuine demand, and it is large. It is also a single point of dependency: any problem at Tether, or a shift of USDT volume to another chain, would hit activity directly. 27 Super Representatives produce all blocks."
+        "body": "TRON's main real-world use is moving Tether's USDT cheaply. That is genuine demand, and it is large. It is also a single point of dependency: any problem at Tether, or a shift of USDT volume to another chain, would hit activity directly. 27 Super Representatives produce all blocks.",
+        "community": true
       },
       {
         "author": 251,
@@ -1397,7 +1403,8 @@
         "date": "2026-12-06T19:09:49.352Z",
         "score": 6.9,
         "title": "Validators overrode a market. Remember that.",
-        "body": "In the 2025 JELLY incident, validators voted to delist a market and override its price. There are 27 of them. The bridge sits behind validator multisigs. It's a fantastic exchange until the day a small group decides your trade doesn't count. That day already happened once."
+        "body": "In the 2025 JELLY incident, validators voted to delist a market and override its price. There are 27 of them. The bridge sits behind validator multisigs. It's a fantastic exchange until the day a small group decides your trade doesn't count. That day already happened once.",
+        "community": true
       },
       {
         "author": 302,
@@ -1596,7 +1603,8 @@
         "date": "2026-12-06T19:09:21.352Z",
         "score": 7.1,
         "title": "Privacy coin, transparent users",
-        "body": "Zcash's whole selling point is privacy, and MOST ZEC still sits in transparent addresses. So most holders don't actually get the privacy they're paying for. The tech is incredible. The defaults and wallets needed to push shielded use years ago, and the devs knew it."
+        "body": "Zcash's whole selling point is privacy, and MOST ZEC still sits in transparent addresses. So most holders don't actually get the privacy they're paying for. The tech is incredible. The defaults and wallets needed to push shielded use years ago, and the devs knew it.",
+        "community": true
       },
       {
         "author": 58,
@@ -1831,7 +1839,8 @@
         "date": "2026-12-04T11:20:00.000Z",
         "score": 6.2,
         "title": "An $8B token with about $1M of daily volume",
-        "body": "LEO's value depends on iFinex buying it back (at least 27% of revenue) and on the pledge to burn 80% of any recovered Bitfinex hack funds. That's a promise from one company. Daily trading is around $1M on an $8B market cap, so you can't really get in or out size. Only ~3,800 holders on Ethereum."
+        "body": "LEO's value depends on iFinex buying it back (at least 27% of revenue) and on the pledge to burn 80% of any recovered Bitfinex hack funds. That's a promise from one company. Daily trading is around $1M on an $8B market cap, so you can't really get in or out size. Only ~3,800 holders on Ethereum.",
+        "community": true
       },
       {
         "author": 345,
@@ -1946,7 +1955,8 @@
         "date": "2026-12-05T16:00:00.000Z",
         "score": 7.3,
         "title": "It's a meme with ETFs now, utility is still thin",
-        "body": "Foundation-backed ETF on Nasdaq since January, plus REX-Osprey's from 2025. Demand has been pretty muted though. Supply has no cap: about 10,000 DOGE per block forever, roughly 5B a year. That's fine as long as people use it, which is the part that never really took off."
+        "body": "Foundation-backed ETF on Nasdaq since January, plus REX-Osprey's from 2025. Demand has been pretty muted though. Supply has no cap: about 10,000 DOGE per block forever, roughly 5B a year. That's fine as long as people use it, which is the part that never really took off.",
+        "community": true
       },
       {
         "author": 141,
@@ -2109,7 +2119,8 @@
         "date": "2026-12-06T19:07:34.352Z",
         "score": 7.7,
         "title": "Systemic importance",
-        "body": "A large part of DeFi depends on Chainlink price feeds. That is the strength and the risk: a faulty feed or node failure could cause losses across many protocols at once. Holder distribution is healthy (over 1 million holders, top 10 at about 6.6%), which is better than most tokens."
+        "body": "A large part of DeFi depends on Chainlink price feeds. That is the strength and the risk: a faulty feed or node failure could cause losses across many protocols at once. Holder distribution is healthy (over 1 million holders, top 10 at about 6.6%), which is better than most tokens.",
+        "community": true
       },
       {
         "author": 417,
@@ -2267,7 +2278,8 @@
         "date": "2026-12-05T18:30:00.000Z",
         "score": 5.4,
         "title": "97% in the top 10 wallets",
-        "body": "Even after excluding contracts and exchanges, the 10 largest wallets hold about 97% of on-chain WBT, and we can only see 922 holders. Only 118.6M of 400M WBT circulate (market cap ~$5.4B vs FDV ~$13.4B). Daily volume of ~$700M on a token this concentrated mostly trades on its own exchange. Burns exist, but the distribution is the story here."
+        "body": "Even after excluding contracts and exchanges, the 10 largest wallets hold about 97% of on-chain WBT, and we can only see 922 holders. Only 118.6M of 400M WBT circulate (market cap ~$5.4B vs FDV ~$13.4B). Daily volume of ~$700M on a token this concentrated mostly trades on its own exchange. Burns exist, but the distribution is the story here.",
+        "community": true
       },
       {
         "author": 389,
@@ -2417,7 +2429,8 @@
         "date": "2026-12-05T07:40:00.000Z",
         "score": 7.1,
         "title": "Strong tech, shrinking places to trade it",
-        "body": "Monero does exactly what it promises and FCMP++ is the biggest privacy upgrade in years, though it's still in testing. The problem is access: KuCoin ended XMR trading on Nov 30 and MEXC before that, after Binance, OKX and Kraken already pulled back. Volume is down to about $48M a day."
+        "body": "Monero does exactly what it promises and FCMP++ is the biggest privacy upgrade in years, though it's still in testing. The problem is access: KuCoin ended XMR trading on Nov 30 and MEXC before that, after Binance, OKX and Kraken already pulled back. Volume is down to about $48M a day.",
+        "community": true
       },
       {
         "author": 577,
@@ -2475,7 +2488,8 @@
         "date": "2026-12-06T19:06:39.352Z",
         "score": 6.7,
         "title": "Peer-reviewed. Peer-unused.",
-        "body": "Years of research papers, and actual DeFi usage is STILL tiny next to the network's size and hype. Upgrades keep arriving later than announced. And it's down 96% from its all-time high. At some point 'methodical' stops being a virtue and starts being an excuse."
+        "body": "Years of research papers, and actual DeFi usage is STILL tiny next to the network's size and hype. Upgrades keep arriving later than announced. And it's down 96% from its all-time high. At some point 'methodical' stops being a virtue and starts being an excuse.",
+        "community": true
       },
       {
         "author": 58,
@@ -2674,7 +2688,8 @@
         "date": "2026-12-06T19:05:48.352Z",
         "score": 6.6,
         "title": "The foundation still owns the story",
-        "body": "The SDF holds about 14.7 billion XLM, roughly 29% of supply, and decides when it's released. One 2026 rich-list analysis put the top 10 wallets at about half of all XLM. Up 7% today, good for holders, but the supply is still largely in the hands of the people who manage it."
+        "body": "The SDF holds about 14.7 billion XLM, roughly 29% of supply, and decides when it's released. One 2026 rich-list analysis put the top 10 wallets at about half of all XLM. Up 7% today, good for holders, but the supply is still largely in the hands of the people who manage it.",
+        "community": true
       },
       {
         "author": 251,
@@ -2888,7 +2903,8 @@
         "date": "2026-12-05T12:35:00.000Z",
         "score": 7.4,
         "title": "Handled the Intents exploit well",
-        "body": "NEAR Intents lost ~$3.8M on Oct 1 because of a bug in the Omni bridge integration, paused everything, named the attacker, and got all of it back within days. That's about the best outcome you can get from a hack. Intents is also where new tokens like QTC are launching, so it's real usage."
+        "body": "NEAR Intents lost ~$3.8M on Oct 1 because of a bug in the Omni bridge integration, paused everything, named the attacker, and got all of it back within days. That's about the best outcome you can get from a hack. Intents is also where new tokens like QTC are launching, so it's real usage.",
+        "community": true
       },
       {
         "author": 577,
@@ -2946,7 +2962,8 @@
         "date": "2026-12-06T19:05:09.352Z",
         "score": 6.7,
         "title": "Cheaper to attack than you think",
-        "body": "Same mining hardware as Bitcoin, a fraction of the hashrate. That makes a majority attack cheaper in principle. The community has already split twice (BSV in 2018, eCash in 2020). It's had years to prove the 'everyday payments' thesis and the adoption numbers mostly come from people selling the story."
+        "body": "Same mining hardware as Bitcoin, a fraction of the hashrate. That makes a majority attack cheaper in principle. The community has already split twice (BSV in 2018, eCash in 2020). It's had years to prove the 'everyday payments' thesis and the adoption numbers mostly come from people selling the story.",
+        "community": true
       },
       {
         "author": 389,
@@ -3068,7 +3085,8 @@
         "date": "2026-12-06T19:04:45.352Z",
         "score": 6.6,
         "title": "Invite-only 'network'",
-        "body": "Super Validators get in by invitation. Early ones earned most of the early minting. Outsiders can't check full network state because data is private. Look, I get it, banks want privacy. But don't call it an open blockchain when the guest list is curated by Digital Asset and friends."
+        "body": "Super Validators get in by invitation. Early ones earned most of the early minting. Outsiders can't check full network state because data is private. Look, I get it, banks want privacy. But don't call it an open blockchain when the guest list is curated by Digital Asset and friends.",
+        "community": true
       },
       {
         "author": 618,
@@ -3261,7 +3279,8 @@
         "date": "2026-12-05T19:40:00.000Z",
         "score": 5.4,
         "title": "90% of supply still locked, 97% in a few wallets",
-        "body": "Only about 1B of 10B BTW circulate. That makes the market cap ~$2.7B but the FDV ~$26.6B. On-chain, the top 10 wallets (pools and contracts included) hold almost 97%. It doubled in a week and hit its high yesterday. TVL is ~$25M and dropped 21% in the same week. Those numbers don't fit together."
+        "body": "Only about 1B of 10B BTW circulate. That makes the market cap ~$2.7B but the FDV ~$26.6B. On-chain, the top 10 wallets (pools and contracts included) hold almost 97%. It doubled in a week and hit its high yesterday. TVL is ~$25M and dropped 21% in the same week. Those numbers don't fit together.",
+        "community": true
       },
       {
         "author": 204,
@@ -3390,7 +3409,8 @@
         "date": "2026-12-05T08:15:00.000Z",
         "score": 6.8,
         "title": "The MWEB exploit is a trust problem",
-        "body": "In April an attacker used a bug in MWEB (the privacy extension) to create an invalid 85,034 LTC peg-out, and the chain had to reorg 13 blocks. The fix was patched privately weeks before the attack, but not everyone upgraded, and some cross-chain services got double-spent. No user funds were lost in the end. The communication around it was poor."
+        "body": "In April an attacker used a bug in MWEB (the privacy extension) to create an invalid 85,034 LTC peg-out, and the chain had to reorg 13 blocks. The fix was patched privately weeks before the attack, but not everyone upgraded, and some cross-chain services got double-spent. No user funds were lost in the end. The communication around it was poor.",
+        "community": true
       },
       {
         "author": 577,
@@ -3469,7 +3489,8 @@
         "date": "2026-12-06T19:03:07.352Z",
         "score": 6.8,
         "title": "Anonymous team, many chains, many contracts",
-        "body": "No named person is accountable. Contracts live on many chains, and an earlier lottery exploit happened AFTER an audit. Governance rules change often and a few large holders can sway the votes. It's a busy, useful DEX. It's also a lot of surface area with nobody's name on it."
+        "body": "No named person is accountable. Contracts live on many chains, and an earlier lottery exploit happened AFTER an audit. Governance rules change often and a few large holders can sway the votes. It's a busy, useful DEX. It's also a lot of surface area with nobody's name on it.",
+        "community": true
       },
       {
         "author": 58,
@@ -3598,7 +3619,8 @@
         "date": "2026-12-06T19:03:00.352Z",
         "score": 6.4,
         "title": "They promised no new minting. Then minted 500M.",
-        "body": "The team pledged no new DRV minting. Then reversed it and minted 500 million extra tokens, and most of them went to the foundation and core contributors. I don't care how good the options engine is, breaking a supply promise is the fastest way to lose my trust. Blame squarely on the team here."
+        "body": "The team pledged no new DRV minting. Then reversed it and minted 500 million extra tokens, and most of them went to the foundation and core contributors. I don't care how good the options engine is, breaking a supply promise is the fastest way to lose my trust. Blame squarely on the team here.",
+        "community": true
       },
       {
         "author": 302,
@@ -3777,7 +3799,8 @@
         "date": "2026-12-05T13:45:00.000Z",
         "score": 6.9,
         "title": "Revoke your AtomicQueue approvals",
-        "body": "In September someone abused the ether.fi Liquid withdrawal contract: solve() didn't check who the solver was, so old token approvals could be drained. About 15 ETH from 11 smart wallets. Small, but the contract can't be paused or upgraded, so if you ever approved it, revoke. They also fought off a domain hijack attempt."
+        "body": "In September someone abused the ether.fi Liquid withdrawal contract: solve() didn't check who the solver was, so old token approvals could be drained. About 15 ETH from 11 smart wallets. Small, but the contract can't be paused or upgraded, so if you ever approved it, revoke. They also fought off a domain hijack attempt.",
+        "community": true
       },
       {
         "author": 251,
@@ -3856,7 +3879,8 @@
         "date": "2026-12-06T19:01:50.352Z",
         "score": 6.9,
         "title": "Free data ended. Good luck competing.",
-        "body": "Pyth retired its free Core feeds and moved users to paid Pyth Pro. Some apps will just switch to Chainlink. A large unlock is due around May 2027. Data comes from a limited set of trading firms and Douro Labs does most of the building. Down 97% from the top. The thesis needs paying customers, fast."
+        "body": "Pyth retired its free Core feeds and moved users to paid Pyth Pro. Some apps will just switch to Chainlink. A large unlock is due around May 2027. Data comes from a limited set of trading firms and Douro Labs does most of the building. Down 97% from the top. The thesis needs paying customers, fast.",
+        "community": true
       },
       {
         "author": 204,
@@ -3936,7 +3960,8 @@
         "date": "2026-12-06T19:01:39.352Z",
         "score": 5.7,
         "title": "A synthetic dollar that depegged",
-        "body": "USDf lost its peg in July 2025. Big chunk of reserves sits OFF-chain. Yield comes from strategies and custodians you can't check. And the project is closely tied to DWF Labs, a market maker that has faced wash-trading allegations. Every one of those alone is a question. Together it's a lot."
+        "body": "USDf lost its peg in July 2025. Big chunk of reserves sits OFF-chain. Yield comes from strategies and custodians you can't check. And the project is closely tied to DWF Labs, a market maker that has faced wash-trading allegations. Every one of those alone is a question. Together it's a lot.",
+        "community": true
       },
       {
         "author": 618,
@@ -4044,7 +4069,8 @@
         "date": "2026-12-06T19:01:16.352Z",
         "score": 6.6,
         "title": "Fees down 43%. One partner pays the bills.",
-        "body": "Early Q4 daily fees were reported down about 43% from September. Most LaunchLab fees in Q3 came from ONE partner, StonkFun. And the team is pseudonymous. When your revenue is one memecoin launchpad and nobody has a name, I'm not excited."
+        "body": "Early Q4 daily fees were reported down about 43% from September. Most LaunchLab fees in Q3 came from ONE partner, StonkFun. And the team is pseudonymous. When your revenue is one memecoin launchpad and nobody has a name, I'm not excited.",
+        "community": true
       },
       {
         "author": 345,
@@ -4188,7 +4214,8 @@
         "date": "2026-12-05T09:35:00.000Z",
         "score": 7.2,
         "title": "Merged with Velodrome, now on seven chains",
-        "body": "Aerodrome and Velodrome merged into Aero on Oct 21 and expanded to Ethereum, Arbitrum, Arc and others. AERO holders got 94.5% of the new supply, which matches where the revenue came from. Supply has no max and only ~793M of ~2.1B is circulating; emissions are now 'adaptive', so read the new rules before locking."
+        "body": "Aerodrome and Velodrome merged into Aero on Oct 21 and expanded to Ethereum, Arbitrum, Arc and others. AERO holders got 94.5% of the new supply, which matches where the revenue came from. Supply has no max and only ~793M of ~2.1B is circulating; emissions are now 'adaptive', so read the new rules before locking.",
+        "community": true
       },
       {
         "author": 345,
@@ -4239,7 +4266,8 @@
         "date": "2026-12-06T19:00:32.352Z",
         "score": 5.8,
         "title": "Unaudited launchpad, one man's ecosystem",
-        "body": "CertiK lists SunPump as having no third-party audit. The only SUN report found is an older SlowMist one. Buybacks lean on SunPump meme trading, which can vanish overnight. And all of it depends on Justin Sun and TRON. Down basically 100% from its all-time high, which tells its own story."
+        "body": "CertiK lists SunPump as having no third-party audit. The only SUN report found is an older SlowMist one. Buybacks lean on SunPump meme trading, which can vanish overnight. And all of it depends on Justin Sun and TRON. Down basically 100% from its all-time high, which tells its own story.",
+        "community": true
       },
       {
         "author": 302,
@@ -4354,7 +4382,8 @@
         "date": "2026-12-06T19:00:02.352Z",
         "score": 5.3,
         "title": "Backed by... loans against itself?",
-        "body": "A big part of the treasury 'backing' is lent out through Cooler Loans, and those loans are backed by OHM. So the backing depends on loans against the token that's being backed. Add the 2022 lawsuit accusing co-founders of cheating an early funder, and pseudonymous founders. Hard pass from me."
+        "body": "A big part of the treasury 'backing' is lent out through Cooler Loans, and those loans are backed by OHM. So the backing depends on loans against the token that's being backed. Add the 2022 lawsuit accusing co-founders of cheating an early funder, and pseudonymous founders. Hard pass from me.",
+        "community": true
       },
       {
         "author": 58,
@@ -4406,7 +4435,8 @@
         "date": "2026-12-06T18:59:57.352Z",
         "score": 6.7,
         "title": "Giga keeps slipping",
-        "body": "Giga was supposed to be the big upgrade. Autobahn consensus, the last part, still has no date. 200,000 TPS and 400ms finality: no date. Meanwhile they're dropping Cosmos support and forcing everyone to migrate. Ship the thing you promised before you rip out the floor under users."
+        "body": "Giga was supposed to be the big upgrade. Autobahn consensus, the last part, still has no date. 200,000 TPS and 400ms finality: no date. Meanwhile they're dropping Cosmos support and forcing everyone to migrate. Ship the thing you promised before you rip out the floor under users.",
+        "community": true
       },
       {
         "author": 618,
@@ -4522,7 +4552,8 @@
         "date": "2026-12-05T20:15:00.000Z",
         "score": 5,
         "title": "Pump.fun meme, spread is okay for its size",
-        "body": "Launched Oct 27 on pump.fun. About 2,900 holders and the top 10 wallets have under 10%, which is better than most memes this young. But ~20K trades a day on a $5M cap with $250K liquidity looks like a lot of bot volume. No team, no roadmap, it's a meme. Size it like one."
+        "body": "Launched Oct 27 on pump.fun. About 2,900 holders and the top 10 wallets have under 10%, which is better than most memes this young. But ~20K trades a day on a $5M cap with $250K liquidity looks like a lot of bot volume. No team, no roadmap, it's a meme. Size it like one.",
+        "community": true
       },
       {
         "author": 96,
@@ -4560,7 +4591,8 @@
         "date": "2026-12-02T06:02:00.000Z",
         "score": 5.5,
         "title": "Quantum-safe from day one 🔐",
-        "body": "Quantus built post-quantum signatures into its chain from the start, which is an interesting idea. The chain only launched in September 2026, so it's very early."
+        "body": "Quantus built post-quantum signatures into its chain from the start, which is an interesting idea. The chain only launched in September 2026, so it's very early.",
+        "community": true
       },
       {
         "author": 58,
@@ -4576,7 +4608,8 @@
         "date": "2026-12-06T18:58:50.352Z",
         "score": 5.4,
         "title": "A star made of pixels",
-        "body": "Claudia sings for a crowd that pays her creator with every trade. The stage is bright; the ticket gives you nothing but a seat."
+        "body": "Claudia sings for a crowd that pays her creator with every trade. The stage is bright; the ticket gives you nothing but a seat.",
+        "community": true
       },
       {
         "author": 96,
@@ -4628,7 +4661,8 @@
         "date": "2026-12-06T18:58:18.352Z",
         "score": 6.6,
         "title": "Meme trend can stop fast",
-        "body": "Launchpad make money from meme launches. Meme trend come and go very fast in history. When it stop, burn stop too. Product is real, but money is not stable."
+        "body": "Launchpad make money from meme launches. Meme trend come and go very fast in history. When it stop, burn stop too. Product is real, but money is not stable.",
+        "community": true
       },
       {
         "author": 96,
@@ -4681,7 +4715,8 @@
         "date": "2026-12-03T19:49:00.000Z",
         "score": 4.6,
         "title": "Unusual mashup 🐕",
-        "body": "Super Inu's main pool is priced against tokenised Nvidia stock, so it moves with both meme sentiment and NVDA. About 50,000 holders, with the top 10 at roughly 19%."
+        "body": "Super Inu's main pool is priced against tokenised Nvidia stock, so it moves with both meme sentiment and NVDA. About 50,000 holders, with the top 10 at roughly 19%.",
+        "community": true
       }
     ],
     "ni-hao-cat": [
@@ -4698,7 +4733,8 @@
         "date": "2026-12-01T13:15:00.000Z",
         "score": 4.5,
         "title": "Friendly cat meme 🐱",
-        "body": "Ni Hao Cat is a cute Pump.fun meme with about 49,000 holders. The top 10 wallets hold about 26%, which is fairly concentrated but not unusual for a meme."
+        "body": "Ni Hao Cat is a cute Pump.fun meme with about 49,000 holders. The top 10 wallets hold about 26%, which is fairly concentrated but not unusual for a meme.",
+        "community": true
       }
     ],
     "quantum-inu": [
@@ -4707,7 +4743,8 @@
         "date": "2026-12-06T18:57:30.352Z",
         "score": 4,
         "title": "Quantum? Inu? Both?? 🤔",
-        "body": "10K holders and top 10 at ~24%, not terrible spread 🤷 But zero website, zero info, and loads of QI copycats. If you're here, you're here for the vibes only."
+        "body": "10K holders and top 10 at ~24%, not terrible spread 🤷 But zero website, zero info, and loads of QI copycats. If you're here, you're here for the vibes only.",
+        "community": true
       },
       {
         "author": 302,
@@ -4760,7 +4797,8 @@
         "date": "2026-12-05T11:50:00.000Z",
         "score": 2.3,
         "title": "110K holders and $51K of liquidity",
-        "body": "VEIL claims to be a privacy layer for Solana and says it has an audit. But it ran ~600% in one day in October and then lost ~80%, and now 110K holders share a pool of about $51K. That smells like airdrop dust and bots. The fee treasury hadn't bought back any VEIL as of mid-October. Also, there's an older unrelated VEIL on Base, don't mix them up."
+        "body": "VEIL claims to be a privacy layer for Solana and says it has an audit. But it ran ~600% in one day in October and then lost ~80%, and now 110K holders share a pool of about $51K. That smells like airdrop dust and bots. The fee treasury hadn't bought back any VEIL as of mid-October. Also, there's an older unrelated VEIL on Base, don't mix them up.",
+        "community": true
       },
       {
         "author": 58,
@@ -4798,7 +4836,8 @@
         "date": "2026-12-05T04:13:00.000Z",
         "score": 3.3,
         "title": "check the contract",
-        "body": "there are lots of look alike fiona tokens and news reports dont name a contract. use the validated address on this page if you buy"
+        "body": "there are lots of look alike fiona tokens and news reports dont name a contract. use the validated address on this page if you buy",
+        "community": true
       }
     ],
     "tacit-token": [
@@ -4814,7 +4853,8 @@
         "date": "2026-12-06T08:52:00.000Z",
         "score": 5.5,
         "title": "Interesting privacy tech 🔐",
-        "body": "Tacit hides token amounts on Bitcoin and runs private ETH pools on Ethereum, Base and Robinhood Chain. That's genuinely interesting tech from a very young project."
+        "body": "Tacit hides token amounts on Bitcoin and runs private ETH pools on Ethereum, Base and Robinhood Chain. That's genuinely interesting tech from a very young project.",
+        "community": true
       },
       {
         "author": 345,

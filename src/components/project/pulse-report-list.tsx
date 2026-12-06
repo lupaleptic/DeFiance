@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { ReportItem } from "@/lib/types";
 import { TeamEmblem } from "../team-emblem";
 import { shortDate } from "@/lib/format";
@@ -12,7 +12,7 @@ import { shortDate } from "@/lib/format";
  * then every other report as rows, newest first, behind a toggle.
  *
  * Votes are only counted once member accounts go live, so until then the
- * Community pick box says voting is open instead of showing a report.
+ * Community pick is pre-selected by the team and says so.
  */
 
 const ROWS = 15;
@@ -55,11 +55,13 @@ function Box({
   ticker,
   label,
   choice,
+  note,
 }: {
   r: ReportItem;
   ticker: string;
   label: string;
   choice?: boolean;
+  note?: ReactNode;
 }) {
   return (
     <article
@@ -97,36 +99,22 @@ function Box({
             ? `Discloses holding ${ticker}`
             : `No ${ticker} position disclosed`}
         </div>
+        {note}
       </div>
     </article>
   );
 }
 
-function CommunityPick() {
+function CommunityNote() {
   return (
-    <div className="flex w-full min-w-0 flex-col border border-dashed border-line-strong bg-panel/60 p-5 sm:p-7">
-      <div className="mb-5 inline-flex items-center gap-1.5 self-start rounded-full bg-chip px-3 py-1 text-[11px] uppercase tracking-wide text-ink/80">
-        Community pick
-      </div>
-      <div className="text-6xl font-extralight leading-none tracking-tight text-faint">
-        –
-      </div>
-      <h3 className="mt-6 text-xl font-light uppercase leading-snug">
-        Voting is open
-      </h3>
-      <p className="mt-3 text-sm leading-relaxed text-ink/80">
-        Rank 2 and 3 DeFiants vote for the best report on each project from
-        their dashboard. The most voted report shows here, and DeFiance awards
-        it along with the DeFiance Choice.
-      </p>
-      <div className="mt-auto pt-8">
-        <Link
-          href="/dashboard/reports"
-          className="inline-flex rounded-md bg-ink px-4 py-2 text-sm text-bg hover:bg-ink/90"
-        >
-          Vote in your dashboard
-        </Link>
-      </div>
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+      <span>Pre-selected until member votes are counted.</span>
+      <Link
+        href="/dashboard/reports"
+        className="text-ink/80 underline-offset-4 hover:underline"
+      >
+        Vote in your dashboard
+      </Link>
     </div>
   );
 }
@@ -182,7 +170,10 @@ export function PulseReportList({
   }
 
   const choice = sorted.find((r) => r.choice) ?? sorted[0];
-  const rest = sorted.filter((r) => r !== choice);
+  const community =
+    sorted.find((r) => r.community && r !== choice) ??
+    sorted.find((r) => r !== choice);
+  const rest = sorted.filter((r) => r !== choice && r !== community);
   const shown = rest.slice(0, rows);
   const left = rest.length - shown.length;
 
@@ -194,7 +185,18 @@ export function PulseReportList({
         <Box r={choice} ticker={ticker} label="DeFiance Choice" choice />
       </div>
       <div className="flex min-w-0 lg:col-span-4">
-        <CommunityPick />
+        {community ? (
+          <Box
+            r={community}
+            ticker={ticker}
+            label="Community pick"
+            note={<CommunityNote />}
+          />
+        ) : (
+          <div className="w-full border border-dashed border-line bg-panel/60 p-7 text-sm text-muted">
+            The Community pick appears once there is a second report.
+          </div>
+        )}
       </div>
 
       {rest.length > 0 && (

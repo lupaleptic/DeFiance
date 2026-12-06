@@ -188,6 +188,8 @@ export interface ReportItem extends Omit<FeedBase, "verification"> {
   holdsToken: boolean;
   /** Picked by the DeFiance team as the report to read first. */
   choice?: boolean;
+  /** The Community pick: the most voted report by Rank 2 and 3 DeFiants. Pre-selected by the team until member votes are counted. */
+  community?: boolean;
 }
 
 export interface ListingEventItem extends FeedBase {

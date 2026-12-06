@@ -42,7 +42,7 @@ export default async function ReportsPage() {
         verified; members can flag them, and your track record weights your
         score.
       </PageHeader>
-      <ReportComposer projects={options} />
+      <ReportComposer projects={options} voting={voting} />
       <ReportVoting projects={voting} />
     </>
   );

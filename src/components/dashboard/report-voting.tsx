@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { defiantName } from "@/lib/me";
 import { setVote, useDashboard, useMe } from "./store";
 
 export interface VoteReport {
@@ -47,7 +48,8 @@ export function ReportVoting({ projects }: { projects: VoteProject[] }) {
         One vote per project for the report you found most useful. The most
         voted report becomes the Community pick on the project page, and
         DeFiance awards it along with the DeFiance Choice. You can change your
-        vote any time.
+        vote any time. Writing a report asks for your vote on that project
+        first, and you can&apos;t vote for your own report.
       </p>
       <p className="mt-2 text-xs text-muted">
         Votes are kept in this browser until member accounts go live. Special
@@ -75,40 +77,46 @@ export function ReportVoting({ projects }: { projects: VoteProject[] }) {
 
           {project && (
             <ul className="mt-6 max-h-[560px] divide-y divide-line overflow-y-auto border-y border-line">
-              {project.reports.map((r) => {
-                const mine = votes[project.slug] === r.id;
-                return (
-                  <li key={r.id} className="flex items-start gap-4 py-4">
-                    <span className="w-10 shrink-0 text-xl font-extralight tabular-nums text-ink/80">
-                      {r.score.toFixed(1)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-medium uppercase tracking-wide">
-                        {r.title}
-                        {r.choice && (
-                          <span className="ml-2 align-middle text-[10px] text-[#e9c96f]">
-                            DeFiance Choice
-                          </span>
-                        )}
+              {project.reports
+                .filter((r) => r.author !== defiantName(me.number))
+                .map((r) => {
+                  const mine = votes[project.slug] === r.id;
+                  return (
+                    <li key={r.id} className="flex items-start gap-4 py-4">
+                      <span className="w-10 shrink-0 text-xl font-extralight tabular-nums text-ink/80">
+                        {r.score.toFixed(1)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-medium uppercase tracking-wide">
+                          {r.title}
+                          {r.choice && (
+                            <span className="ml-2 align-middle text-[10px] text-[#e9c96f]">
+                              DeFiance Choice
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 text-sm text-ink/70">{r.excerpt}</p>
+                        <div className="mt-1 text-xs text-muted">
+                          {r.author}
+                        </div>
                       </div>
-                      <p className="mt-1 text-sm text-ink/70">{r.excerpt}</p>
-                      <div className="mt-1 text-xs text-muted">{r.author}</div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setVote(project.slug, mine ? null : r.id)}
-                      aria-pressed={mine}
-                      className={`shrink-0 rounded-full border px-4 py-1.5 text-xs ${
-                        mine
-                          ? "border-up/50 bg-up/10 text-up"
-                          : "border-line-strong text-ink/80 hover:border-ink/40"
-                      }`}
-                    >
-                      {mine ? "Your vote ✓" : "Vote"}
-                    </button>
-                  </li>
-                );
-              })}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVote(project.slug, mine ? null : r.id)
+                        }
+                        aria-pressed={mine}
+                        className={`shrink-0 rounded-full border px-4 py-1.5 text-xs ${
+                          mine
+                            ? "border-up/50 bg-up/10 text-up"
+                            : "border-line-strong text-ink/80 hover:border-ink/40"
+                        }`}
+                      >
+                        {mine ? "Your vote ✓" : "Vote"}
+                      </button>
+                    </li>
+                  );
+                })}
             </ul>
           )}
         </>

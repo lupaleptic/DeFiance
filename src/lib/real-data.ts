@@ -303,6 +303,7 @@ interface RawReport {
   title: string;
   body: string;
   choice?: boolean;
+  community?: boolean;
 }
 const pulseData = rawPulse as unknown as { projects: Record<string, RawReport[]> };
 
@@ -318,6 +319,7 @@ function reportsFor(slug: string): ReportItem[] {
     author: { handle: `DeFiant #${r.author}`, tier: 3, reputation: 0, team: true },
     holdsToken: false,
     choice: r.choice ?? false,
+    community: r.community ?? false,
   }));
 }
 

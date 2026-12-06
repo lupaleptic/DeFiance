@@ -5,11 +5,12 @@ import { useMemo, useState } from "react";
 import { defiantName } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
 import { Avatar, TIER_COLOR } from "../avatar";
-import { inviteMembers, lastActivity, setSquad, useDashboard, useMe, type Role, type TierLevel } from "../store";
+import { inviteMembers, lastActivity, outOfRange, renumberSquad, setSquad, SQUAD_RANGE, useDashboard, useMe, type Role, type TierLevel } from "../store";
 import { RankControl, RoleControl, STATUS_NAME, STATUS_STYLE, StatusAction, useMay } from "./controls";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 const SQUAD_SIZE = 100;
+const [LOW, HIGH] = SQUAD_RANGE;
 
 export function SpecialSquad() {
   const { members, checks, drafts } = useDashboard();
@@ -25,6 +26,9 @@ export function SpecialSquad() {
   const [addRank, setAddRank] = useState<TierLevel>(1);
   const [addRole, setAddRole] = useState<Role>("member");
   const [move, setMove] = useState("");
+
+  const misplaced = outOfRange(members);
+  const freeInRange = HIGH - LOW + 1 - members.filter((m) => m.number >= LOW && m.number <= HIGH).length;
 
   const list = squad
     .filter((m) => (rank === "all" || m.tier === rank) && (role === "all" || m.role === role))
@@ -52,11 +56,26 @@ export function SpecialSquad() {
         ))}
       </div>
 
+      {misplaced.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-warn/40 bg-warn/10 px-5 py-4 text-sm">
+          <p className="text-warn">
+            {misplaced.length} squad {misplaced.length === 1 ? "member has a number" : "members have numbers"} outside #{LOW}–#{HIGH}. Shuffling
+            gives every squad member who hasn&apos;t joined yet a random number in that range.
+          </p>
+          <button type="button" onClick={renumberSquad} className="rounded-md bg-ink px-4 py-2 text-bg hover:bg-ink/90">
+            Shuffle squad numbers
+          </button>
+        </div>
+      )}
+
       {/* Add members */}
       <div className="grid gap-6 border border-line bg-panel p-5 sm:p-6 lg:grid-cols-2">
         <div>
           <h3 className="text-lg font-light uppercase tracking-wide">Add to the squad</h3>
-          <p className="mt-1 text-sm text-muted">Reserves numbers in the squad. Each one is a normal DeFiant profile.</p>
+          <p className="mt-1 text-sm text-muted">
+            Each gets a random free number between #{LOW} and #{HIGH} ({freeInRange} left), so the low numbers stay free. Each one is a
+            normal DeFiant profile.
+          </p>
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <label className="grid gap-2 text-xs text-muted">
               How many
@@ -90,10 +109,11 @@ export function SpecialSquad() {
             )}
             <button
               type="button"
-              onClick={() => inviteMembers(addCount, addRank, founder ? addRole : "member", true)}
-              className="rounded-md bg-ink px-5 py-2 text-sm text-bg hover:bg-ink/90"
+              disabled={freeInRange === 0}
+              onClick={() => inviteMembers(Math.min(addCount, freeInRange), addRank, founder ? addRole : "member", true)}
+              className="rounded-md bg-ink px-5 py-2 text-sm text-bg hover:bg-ink/90 disabled:opacity-40"
             >
-              Add {addCount}
+              Add {Math.min(addCount, freeInRange)}
             </button>
           </div>
         </div>

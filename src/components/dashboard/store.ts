@@ -167,29 +167,77 @@ export function inviteMember(tier: TierLevel, role: Role, squad = false): number
   return inviteMembers(1, tier, role, squad)[0];
 }
 
-/** Reserves `count` numbers at once, e.g. for the Special Squad. Returns the numbers. */
+/** Special Squad members get random numbers in this range, leaving the low numbers for everyone else. */
+export const SQUAD_RANGE = [37, 500] as const;
+
+/** `count` free numbers drawn at random from the squad range. */
+function randomSquadNumbers(taken: Set<number>, count: number) {
+  const free: number[] = [];
+  for (let n = SQUAD_RANGE[0]; n <= SQUAD_RANGE[1]; n++) if (!taken.has(n)) free.push(n);
+  for (let i = free.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [free[i], free[j]] = [free[j], free[i]];
+  }
+  return free.slice(0, count);
+}
+
+/** The lowest free numbers from #2 up, for everyone outside the squad. */
+function nextNumbers(taken: Set<number>, count: number) {
+  const out: number[] = [];
+  for (let n = 2; out.length < count; n++) if (!taken.has(n)) out.push(n);
+  return out;
+}
+
+/**
+ * Reserves `count` numbers at once. Squad members get random numbers between
+ * 37 and 500; others get the lowest free numbers. Returns the numbers.
+ */
 export function inviteMembers(count: number, tier: TierLevel, role: Role, squad = false): number[] {
-  const numbers: number[] = [];
+  let numbers: number[] = [];
   update((s) => {
-    const first = Math.max(...s.members.map((m) => m.number)) + 1;
+    const taken = new Set(s.members.map((m) => m.number));
+    numbers = squad ? randomSquadNumbers(taken, count) : nextNumbers(taken, count);
     const at = new Date().toISOString();
     const text = `Invited at ${rankLabel(tier)}${role === "admin" ? ", admin" : ""}${squad ? ", Special Squad" : ""}`;
-    const records: MemberRecord[] = Array.from({ length: count }, (_, i) => {
-      numbers.push(first + i);
-      return {
-        number: first + i,
-        tier,
-        role,
-        status: "invited",
-        joined: at.slice(0, 10),
-        avatar: null,
-        squad: squad || undefined,
-        history: [{ at, by: ME.number, text }],
-      };
-    });
+    const records: MemberRecord[] = numbers.map((number) => ({
+      number,
+      tier,
+      role,
+      status: "invited",
+      joined: at.slice(0, 10),
+      avatar: null,
+      squad: squad || undefined,
+      history: [{ at, by: ME.number, text }],
+    }));
     return { ...s, members: [...s.members, ...records] };
   });
   return numbers;
+}
+
+/** Squad members whose numbers are outside 37–500 (e.g. added before the range existed). */
+export const outOfRange = (members: MemberRecord[]) =>
+  members.filter((m) => m.squad && m.role !== "founder" && (m.number < SQUAD_RANGE[0] || m.number > SQUAD_RANGE[1]));
+
+/**
+ * Gives every squad member who hasn't joined yet a new random free number
+ * between 37 and 500, on the record. Members who have joined keep theirs.
+ */
+export function renumberSquad() {
+  update((s) => {
+    const move = s.members.filter((m) => m.squad && m.role !== "founder" && m.status === "invited");
+    const keep = new Set(s.members.filter((m) => !move.includes(m)).map((m) => m.number));
+    const fresh = randomSquadNumbers(keep, move.length);
+    const at = new Date().toISOString();
+    const swap = new Map(move.map((m, i) => [m.number, fresh[i]]));
+    return {
+      ...s,
+      members: s.members.map((m) =>
+        swap.has(m.number) && swap.get(m.number) !== undefined
+          ? { ...m, number: swap.get(m.number)!, history: [{ at, by: ME.number, text: `Number changed from #${m.number} to #${swap.get(m.number)}` }, ...m.history] }
+          : m,
+      ),
+    };
+  });
 }
 
 /** Puts a member in or out of the Special Squad, on the record. */

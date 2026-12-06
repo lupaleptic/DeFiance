@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { ME } from "@/lib/me";
 
 /**
  * Copies a personal referral link. Visits and signups through it earn
  * the sharer points (tracked on DeFiance, no X API needed).
- * Until login exists, the handle is a placeholder.
+ * Until login exists, links carry DeFiant #1's number.
  */
 export function ShareButton({ path }: { path: string }) {
   const [copied, setCopied] = useState(false);
@@ -15,7 +16,7 @@ export function ShareButton({ path }: { path: string }) {
       data-share={path}
       onClick={async () => {
         const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-        const url = `${window.location.origin}${base}${path}?ref=you`;
+        const url = `${window.location.origin}${base}${path}?ref=${ME.number}`;
         try {
           await navigator.clipboard.writeText(url);
           setCopied(true);

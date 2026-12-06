@@ -16,9 +16,9 @@ export function SiteHeader() {
         <Link href="/about" className="hidden rounded-md px-4 py-2 text-ink/90 hover:text-ink sm:block">
           About
         </Link>
-        <button type="button" className="rounded-md bg-chip px-7 py-2 text-ink/90 hover:bg-line">
-          Login
-        </button>
+        <Link href="/dashboard" className="whitespace-nowrap rounded-md bg-chip px-4 py-2 text-ink/90 hover:bg-line sm:px-7">
+          DeFiant #1
+        </Link>
       </nav>
     </header>
   );

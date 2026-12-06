@@ -415,7 +415,8 @@ async function githubReleases(url) {
         .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
         .split("\n")
         .map((l) => l.replace(/^[-\s]+/, "").trim())
-        .filter((l) => l.length > 15 && !/^what'?s changed|full changelog|^https?:/i.test(l))
+        // Lines ending in ":" introduce a link or list that was removed above.
+        .filter((l) => l.length > 15 && !/:$/.test(l) && !/^what'?s changed|full changelog|^https?:/i.test(l))
         .slice(0, 2)
         .join(". ");
       out.push({

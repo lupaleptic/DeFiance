@@ -60,12 +60,13 @@ function priceSeries(
 }
 
 const members: Record<string, Member> = {
-  defiant01: { handle: "DeFiant01", tier: 3, reputation: 2840 },
-  ledgerowl: { handle: "ledger_owl", tier: 3, reputation: 2215 },
-  nodewatch: { handle: "nodewatch", tier: 2, reputation: 1190 },
-  mara: { handle: "mara.eth", tier: 2, reputation: 960 },
-  quietfox: { handle: "quietfox", tier: 1, reputation: 310 },
-  sora: { handle: "sora_k", tier: 1, reputation: 245 },
+  // Demo members. DeFiants are shown by number only, never by name.
+  defiant01: { handle: "DeFiant #7", tier: 3, reputation: 2840 },
+  ledgerowl: { handle: "DeFiant #12", tier: 3, reputation: 2215 },
+  nodewatch: { handle: "DeFiant #23", tier: 2, reputation: 1190 },
+  mara: { handle: "DeFiant #48", tier: 2, reputation: 960 },
+  quietfox: { handle: "DeFiant #61", tier: 1, reputation: 310 },
+  sora: { handle: "DeFiant #88", tier: 1, reputation: 245 },
 };
 
 const v = (confirmations: number, required = 5, verifiedAt?: string) => ({
@@ -483,7 +484,7 @@ export const projects: Project[] = [
         type: "listing",
         date: "2026-02-12T10:00:00.000Z",
         title: "Listed on DeFiance",
-        body: "Listed by DeFiant01. Validated by 41 community members within the 72-hour window.",
+        body: "Listed by DeFiant #7. Validated by 41 community members within the 72-hour window.",
         source: "defiance",
         verification: v(41, 5, "2026-02-15T10:00:00.000Z"),
       },
@@ -495,7 +496,7 @@ export const projects: Project[] = [
         category: "DeFi",
         title: "Are cross-chain lending markets worth the bridge risk?",
         summary: "The community weighs the yield premium of multi-chain lending against the history of bridge exploits.",
-        listedBy: "DeFiant01",
+        listedBy: "DeFiant #7",
         date: "2026-12-02T00:00:00.000Z",
         views: 2698,
         likes: 45,
@@ -506,7 +507,7 @@ export const projects: Project[] = [
         category: "Tokenomics",
         title: "December unlocks: who is selling?",
         summary: "Nine listed projects unlock more than 1% of supply this month. What the on-chain data says so far.",
-        listedBy: "ledger_owl",
+        listedBy: "DeFiant #12",
         date: "2026-12-04T00:00:00.000Z",
         views: 4102,
         likes: 88,
@@ -517,7 +518,7 @@ export const projects: Project[] = [
         category: "Governance",
         title: "When does a multisig become a single point of failure?",
         summary: "A look at signer overlap across the top lending protocols on DeFiance.",
-        listedBy: "nodewatch",
+        listedBy: "DeFiant #23",
         date: "2026-11-19T00:00:00.000Z",
         views: 1534,
         likes: 31,
@@ -777,7 +778,7 @@ projects.push(
     gradient: ["#7b5cff", "#00d2ff"], seed: 302, price: 0.884, marketCap: 154_000_000, fdv: 310_000_000, volume24h: 9_800_000, change24h: 1.2, drift: 0.4,
     pulse: [8.4, 22], listing: { status: "listed", listedBy: members.defiant01, listedAt: "2026-05-19T10:00:00.000Z", validators: 28 },
     contracts: [["solana", "Token", 24]], social: [2, 12_300, "LOW"], holders: 22_118,
-    topic: { id: "t5", category: "Staking", title: "Liquid staking tokens: how many validators is enough?", summary: "Comparing validator spread and slashing history across the staking projects on DeFiance.", listedBy: "mara.eth", date: "2026-11-26T00:00:00.000Z", views: 1_902, likes: 38, shares: 14 },
+    topic: { id: "t5", category: "Staking", title: "Liquid staking tokens: how many validators is enough?", summary: "Comparing validator spread and slashing history across the staking projects on DeFiance.", listedBy: "DeFiant #48", date: "2026-11-26T00:00:00.000Z", views: 1_902, likes: 38, shares: 14 },
     announcement: { title: "orbSOL passes 2M SOL staked.", body: "Validator set expands to 160 with a new decentralisation score published weekly.", source: "telegram", date: "2026-12-03T16:00:00.000Z" },
   }),
   quickProject({
@@ -796,7 +797,7 @@ projects.push(
     pulse: [3.8, 41], listing: { status: "delisting-requested", listedBy: members.defiant01, listedAt: "2026-03-11T10:00:00.000Z", validators: 31 },
     contracts: [["ethereum", "Token", 33], ["arbitrum", "Bridge", 14], ["base", "Bridge", 9]], social: [-14, 88_210, "HIGH"], holders: 18_770,
     announcement: { title: "Post-mortem coming this week.", body: "The team says user funds lost in the Base route exploit will be covered from the treasury.", source: "x", date: "2026-12-04T20:00:00.000Z" },
-    topic: { id: "t4", category: "Security", title: "Bridges keep breaking: what should a listing require?", summary: "After the Lumen pause, Stewards debate minimum audit, pause-key and insurance rules for bridge listings.", listedBy: "DeFiant01", date: "2026-12-01T00:00:00.000Z", views: 3_377, likes: 64, shares: 29 },
+    topic: { id: "t4", category: "Security", title: "Bridges keep breaking: what should a listing require?", summary: "After the Lumen pause, Stewards debate minimum audit, pause-key and insurance rules for bridge listings.", listedBy: "DeFiant #7", date: "2026-12-01T00:00:00.000Z", views: 3_377, likes: 64, shares: 29 },
     report: { title: "Paused bridge, silent team", body: "The bridge has been paused for six days after an exploit on the Base route. No post-mortem yet and the team has posted twice.", score: 2.9, author: members.nodewatch, date: "2026-12-05T08:00:00.000Z" },
     alert: { title: "Bridge paused after exploit on Base route", body: "Roughly $3.4M drained before the pause. Delisting requested by 23 members; Stewards are reviewing.", severity: "high", date: "2026-11-29T22:00:00.000Z", confirmations: 23 },
   }),

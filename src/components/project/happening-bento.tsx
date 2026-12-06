@@ -7,10 +7,12 @@ import type {
   FeedItem,
   MarketData,
   MilestoneItem,
+  ProjectProfile,
   UnlockItem,
 } from "@/lib/types";
 import { compact, daysBetween, longDate, shortDate, timeUTC } from "@/lib/format";
 import { VerificationBadge } from "../ui";
+import { GoalsAhead } from "./project-profile";
 
 /* ------------------------------------------------------------------ */
 /* What's happening: one tile per job, bento layout                    */
@@ -49,6 +51,7 @@ export function HappeningBento({
   market,
   notes,
   supply,
+  goals,
 }: {
   items: FeedItem[];
   asOf: string;
@@ -56,6 +59,7 @@ export function HappeningBento({
   market: MarketData;
   notes?: HappeningNotes;
   supply?: SupplyInfo | null;
+  goals?: ProjectProfile["roadmap"];
 }) {
   const now = Date.parse(asOf);
   const future = (i: FeedItem) => Date.parse(i.date) > now;
@@ -73,13 +77,13 @@ export function HappeningBento({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <NextUp items={upcoming} asOf={asOf} ticker={ticker} note={notes?.events} className="lg:col-span-5" />
       <Unlocks unlocks={unlocks} asOf={asOf} ticker={ticker} market={market} supply={supply} note={notes?.unlocks} className="lg:col-span-7" />
-      <Roadmap milestones={milestones} note={notes?.roadmap} className="lg:col-span-6" />
+      <Roadmap milestones={milestones} goals={goals} note={notes?.roadmap} className="lg:col-span-6" />
       <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
         <Alerts items={alerts} note={notes?.alerts} />
         <div className="border border-line bg-panel p-6">
           <h3 className="text-sm font-semibold">Spotted something wrong or missing?</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted">
-            This section is aggregated by DeFiance from the sources shown. Tell us and the team checks it against the source.
+            This section is collected automatically by DeFiance. Tell us and the team checks it.
           </p>
           <button type="button" className="mt-4 w-full rounded-md bg-chip py-2 text-sm hover:bg-line">
             Report it
@@ -245,7 +249,17 @@ const msStatus = {
   upcoming: { text: "Upcoming", dot: "bg-muted", cls: "text-muted" },
 } as const;
 
-function Roadmap({ milestones, note, className }: { milestones: MilestoneItem[]; note?: string; className: string }) {
+function Roadmap({
+  milestones,
+  goals = [],
+  note,
+  className,
+}: {
+  milestones: MilestoneItem[];
+  goals?: ProjectProfile["roadmap"];
+  note?: string;
+  className: string;
+}) {
   const delivered = milestones.filter((m) => m.status === "delivered").length;
   const missed = milestones.filter((m) => m.status === "missed").length;
   const delays = milestones.reduce((n, m) => n + m.delays, 0);
@@ -256,7 +270,7 @@ function Roadmap({ milestones, note, className }: { milestones: MilestoneItem[];
   return (
     <Tile title="Roadmap" meta="Promised vs. delivered" className={className}>
       {milestones.length === 0 ? (
-        <Empty>{note || "No roadmap tracked yet."}</Empty>
+        goals.length === 0 && <Empty>{note || "No roadmap tracked yet."}</Empty>
       ) : (
         <>
           <div className="flex items-end justify-between gap-4">
@@ -287,6 +301,12 @@ function Roadmap({ milestones, note, className }: { milestones: MilestoneItem[];
             })}
           </ol>
         </>
+      )}
+      {goals.length > 0 && (
+        <div className={milestones.length > 0 ? "mt-10 border-t border-line pt-6" : ""}>
+          <div className="mb-5 text-xs uppercase tracking-wide text-faint">Published goals ahead</div>
+          <GoalsAhead goals={goals} />
+        </div>
       )}
     </Tile>
   );

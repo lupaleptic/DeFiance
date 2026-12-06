@@ -424,7 +424,7 @@ export interface ProjectProfile {
   tagline: string;
   bio: string;
   launched: string;
-  team: { anonymous: boolean; summary: string; people: { name: string; role: string }[] };
+  team: { anonymous: boolean; summary: string; people: { name: string; role: string; x?: string | null }[] };
   organization: string;
   tokenUse: string[];
   supply: { summary: string; distribution: { group: string; percent: number }[]; concentration: string };

@@ -45,7 +45,8 @@ export function compact(n: number) {
   if (abs >= 1e9) return `${trim(n / 1e9)}B`;
   if (abs >= 1e6) return `${trim(n / 1e6)}M`;
   if (abs >= 1e3) return `${trim(n / 1e3)}K`;
-  return String(n);
+  if (abs >= 1 || abs === 0) return trim(n);
+  return String(Number(n.toPrecision(2)));
 }
 
 function trim(n: number) {

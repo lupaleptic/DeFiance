@@ -16,7 +16,7 @@ import { MarketStructure } from "@/components/project/market-structure";
 import { SentimentCard } from "@/components/project/sentiment-card";
 import type { AnnouncementItem, ReportItem } from "@/lib/types";
 import { LinkedTopics } from "@/components/project/linked-topics";
-import { ProjectProfileSection } from "@/components/project/project-profile";
+import { ProfileNote, RisksAndAudits, SupplyTile, TeamAndToken } from "@/components/project/project-profile";
 import { SectionTitle } from "@/components/ui";
 import { compact, longDate, timeUTC } from "@/lib/format";
 
@@ -61,17 +61,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <ProjectHeader project={project} />
 
+      {project.profile && (
+        <section className="mt-20" aria-labelledby="team">
+          <SectionTitle id="team">Team and token</SectionTitle>
+          <TeamAndToken profile={project.profile} />
+          <ProfileNote profile={project.profile} />
+        </section>
+      )}
+
       <section className="mt-20" aria-labelledby="contracts">
         <SectionTitle id="contracts">Contract addresses</SectionTitle>
         <ContractAddresses contracts={project.contracts} native={project.native} name={project.name} ticker={project.ticker} />
       </section>
-
-      {project.profile && (
-        <section className="mt-20">
-          <SectionTitle id="profile">Project profile</SectionTitle>
-          <ProjectProfileSection profile={project.profile} />
-        </section>
-      )}
 
       <section className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col">
@@ -119,6 +120,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           market={project.market}
           notes={project.notes}
           supply={project.supply}
+          goals={project.profile?.roadmap}
         />
       </section>
 
@@ -128,12 +130,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </section>
 
       <section className="mt-20">
-        <SectionTitle id="onchain">On-chain activity</SectionTitle>
+        <SectionTitle id="onchain">On-chain data</SectionTitle>
+        {project.profile && <SupplyTile profile={project.profile} className="mb-6" />}
         <OnchainActivitySection data={project.chain ?? (project.onchain ? demoView(project.onchain) : null)} ticker={project.ticker} />
       </section>
 
       <section className="mt-20">
-        <SectionTitle id="pulse">Pulse reports</SectionTitle>
+        <SectionTitle id="pulse">Pulse</SectionTitle>
+        {project.profile && (
+          <div className="mb-6">
+            <RisksAndAudits profile={project.profile} />
+          </div>
+        )}
         <PulseReports pulse={project.pulse} reports={reports} ticker={project.ticker} />
       </section>
 
@@ -161,7 +169,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <p className="mt-16 px-1 text-[11px] text-faint sm:px-6">
           Market data from {project.source.names.join(", ")}, collected {longDate(project.source.fetchedAt)} at{" "}
           {timeUTC(project.source.fetchedAt)}. Addresses and accounts are collected automatically and are not verified until members
-          confirm them. Everything else is aggregated by DeFiance from the sources shown.
+          confirm them. Everything else is collected automatically by DeFiance from public information.
         </p>
       )}
     </main>

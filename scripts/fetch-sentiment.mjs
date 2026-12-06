@@ -11,8 +11,7 @@
  *   Discord     – public invite: members and members online
  *   StockTwits  – public crypto stream: posts and authors' Bullish/Bearish tags
  *   News        – Google News RSS headlines from the last 5 days, rated the same way
- *   Comments    – what people write, from Telegram's official discussion widget
- *                 (comments under channel posts), Reddit, StockTwits and Bluesky
+ *   Comments    – what people write on Reddit, StockTwits and Bluesky
  *                 cashtag search; each rated good / bad / neutral by Claude Haiku
  *                 when ANTHROPIC_API_KEY is set, otherwise by a crypto word list
  *
@@ -137,7 +136,6 @@ async function telegram(handle) {
   if (preview && preview.includes("tgme_widget_message")) {
     const subscribers = num(preview.match(/<span class="counter_value">([^<]+)<\/span>\s*<span class="counter_type">(?:subscribers|members)/)?.[1]);
     const posts = preview.split('class="tgme_widget_message_wrap').slice(1, 21);
-    const postIds = posts.map((p) => p.match(/data-post="[^"/]+\/(\d+)"/)?.[1]).filter(Boolean);
     let views = 0;
     let pos = 0;
     let neg = 0;
@@ -161,8 +159,6 @@ async function telegram(handle) {
       avgViews: posts.length ? Math.round(views / posts.length) : null,
       reactionsPositive: pos,
       reactionsNegative: neg,
-      _postIds: postIds,
-      _postTexts: texts,
     };
   }
   const page = await get(`https://t.me/${handle}`, { json: false });
@@ -187,36 +183,6 @@ const excerpt = (t) => {
   return one.length > 160 ? `${one.slice(0, 157).replace(/\s+\S*$/, "")}…` : one;
 };
 
-/**
- * Comments under a channel's posts, from Telegram's official discussion widget
- * (the embed Telegram offers for showing a post's comments on other sites).
- */
-let tgDebugged = false;
-async function telegramComments(handle, postIds, postTexts) {
-  const own = new Set(postTexts.map((t) => t.slice(0, 80)));
-  const out = [];
-  for (const id of postIds.slice(-8).reverse()) {
-    const html = await get(`https://t.me/${handle}/${id}?embed=1&discussion=1&comments_limit=50`, { json: false });
-    if (!html) continue;
-    const blocks = html.split(/class="tgme_widget_message[ "]/).slice(1);
-    if (!tgDebugged) {
-      tgDebugged = true;
-      const classes = [...new Set(html.match(/class="tgme_[a-z_]+/g) ?? [])].slice(0, 25).join(" ");
-      console.log(`  telegram widget ${handle}/${id}: ${html.length} bytes, ${blocks.length} message blocks; ${classes}`);
-    }
-    for (const b of blocks) {
-      const t = b.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
-      if (!t) continue;
-      const text = strip(t);
-      if (text.length < 3 || own.has(text.slice(0, 80))) continue;
-      const cid = b.match(/data-post-id="(\d+)"/)?.[1] ?? b.match(/data-post="[^"]+\/(\d+)"/)?.[1] ?? String(out.length);
-      out.push({ id: `tg${id}-${cid}`, text, url: `https://t.me/${handle}/${id}?comment=${cid}`, platform: "telegram" });
-    }
-    if (out.length >= 150) break;
-  }
-  return out;
-}
-
 async function redditComments(subredditUrl) {
   const name = subredditUrl.match(/reddit\.com\/r\/([A-Za-z0-9_]+)/)?.[1];
   if (!name) return [];
@@ -228,13 +194,14 @@ async function redditComments(subredditUrl) {
 }
 
 /** StockTwits crypto stream: posts, and the Bullish / Bearish tags authors add themselves. */
-async function stocktwits(ticker, name) {
+async function stocktwits(ticker, name, sure = false) {
   const d = await get(`https://api.stocktwits.com/api/2/streams/symbol/${encodeURIComponent(ticker.toUpperCase())}.X.json`);
   if (!d?.messages?.length) return { tags: null, comments: [] };
   // Make sure the symbol is this project, not another coin with the same ticker.
   const title = (d.symbol?.title ?? "").toLowerCase();
   const first = name.toLowerCase().split(/\s+/)[0];
-  if (!title || !(title.includes(first) || first.includes(title.split(/\s+/)[0]))) {
+  // Top-20 coins own their ticker (StockTwits calls BNB "Binance", XRP "Ripple").
+  if (!sure && (!title || !(title.includes(first) || first.includes(title.split(/\s+/)[0])))) {
     console.log(`  stocktwits ${ticker}.X is "${d.symbol?.title ?? "?"}", not ${name}; skipped`);
     return { tags: null, comments: [] };
   }
@@ -420,17 +387,12 @@ async function main() {
     const { cg, subreddit } = p.coingeckoId ? await coingecko(p.coingeckoId) : { cg: null, subreddit: null };
     const handle = tgUrl?.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0];
     const tg = handle ? await telegram(handle) : null;
-    const st = await stocktwits(p.ticker, p.name);
+    const st = await stocktwits(p.ticker, p.name, p.cohort === "top");
     const all = [
-      ...(tg?._postIds ? await telegramComments(handle, tg._postIds, tg._postTexts) : []),
       ...(subreddit ? await redditComments(subreddit) : []),
       ...st.comments,
       ...(await bluesky(p.ticker)),
     ];
-    if (tg) {
-      delete tg._postIds;
-      delete tg._postTexts;
-    }
     const news = await googleNews(p.name, p.ticker);
     const s = {
       coingecko: cg,

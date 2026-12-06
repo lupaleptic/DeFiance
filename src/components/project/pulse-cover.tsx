@@ -8,7 +8,7 @@ import { PulseThread } from "./pulse-thread";
 
 export function PulseCover({ id, title, children }: { id?: string; title: ReactNode; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-6 overflow-hidden rounded-[28px] border border-line">
+    <div id={id} data-pulse-cover className="scroll-mt-6 overflow-hidden rounded-[28px] border border-line">
       <div className="relative h-64 overflow-hidden sm:h-72">
         <PulseThread />
         <div className="relative flex h-full items-end px-5 pb-6 sm:px-8">

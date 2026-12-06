@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /*
- * A ribbon of threads in the DeFiance gradient across the Pulse cover. The
+ * A ribbon of threads in the DeFiance gradient across the Pulse cover. It
+ * draws in from right to left as you scroll through the section, complete
+ * when you reach its end. The
  * fanned ribbons and the thread's ends wiggle slowly; scrolling shifts the
  * wave and opens the fans a little. With reduced motion only the scroll
  * shift remains. Paused while off screen.
@@ -47,10 +49,18 @@ export function PulseThread() {
     const left = paths("[data-l]");
     const right = paths("[data-r]");
     const main = svg.querySelector<SVGPathElement>("[data-m]")!;
+    const reveal = svg.querySelector<SVGLinearGradientElement>("#pulse-thread-reveal")!;
     const draw = (time: number) => {
-      const r = svg.getBoundingClientRect();
+      // Progress through the Pulse section: 0 when its top reaches the bottom
+      // of the screen, 1 when its end does. A section taller than the screen
+      // completes as its top reaches the top, while the cover is still seen.
+      const r = (svg.closest("[data-pulse-cover]") ?? svg).getBoundingClientRect();
       const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      const p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, Math.min(r.height, vh * 0.95))));
+      // Reveal from the right edge to the left, with a soft leading edge.
+      const edge = 1260 - p * 1360;
+      reveal.setAttribute("x1", String(edge));
+      reveal.setAttribute("x2", String(edge + 100));
       const s = shapes(time, p);
       left.forEach((el, i) => el.setAttribute("d", s.left[i]));
       right.forEach((el, i) => el.setAttribute("d", s.right[i]));
@@ -98,7 +108,15 @@ export function PulseThread() {
             <stop offset="0.5" stopColor="#7a4dff" />
             <stop offset="1" stopColor="#3d6bff" />
           </linearGradient>
+          <linearGradient id="pulse-thread-reveal" gradientUnits="userSpaceOnUse" x1="1260" x2="1360" y1="0" y2="0">
+            <stop offset="0" stopColor="#000" />
+            <stop offset="1" stopColor="#fff" />
+          </linearGradient>
+          <mask id="pulse-thread-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1400" height="400">
+            <rect x="-100" y="-100" width="1400" height="400" fill="url(#pulse-thread-reveal)" />
+          </mask>
         </defs>
+        <g mask="url(#pulse-thread-mask)">
         {init.left.map((d, i) => (
           <path key={`l${i}`} data-l d={d} fill="url(#pulse-thread-g)" opacity={0.16 + i * 0.07} />
         ))}
@@ -116,6 +134,7 @@ export function PulseThread() {
           style={{ filter: "drop-shadow(0 0 6px rgba(160, 60, 255, 0.55))" }}
           vectorEffect="non-scaling-stroke"
         />
+        </g>
       </svg>
     </div>
   );

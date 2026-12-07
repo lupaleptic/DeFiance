@@ -5635,6 +5635,332 @@
         "https://www.gtreview.com/news/sponsored-content/trade-finance-as-an-asset-class-how-can-institutional-investors-and-asset-managers-benefit/",
         "https://beincrypto.com/brazil-rwa-tokenization-liqi-xdc-100m"
       ]
+    },
+    "dash": {
+      "researchedAt": "2026-12-07T10:38:25.998Z",
+      "tagline": "A payments coin from 2014 with masternodes, instant sends and new private transfers on Evolution.",
+      "bio": "Dash began in 2014 as XCoin, then Darkcoin, created by Evan Duffield. It uses Proof of Work mining plus masternodes, which provide InstantSend, ChainLocks and governance, and part of each block reward funds a treasury voted on by masternodes.\n\nIn 2026 Dash added shielded transactions to its Evolution platform using Zcash's Orchard technology, aiming to cover basic transfers first and later tokenized assets. Some coverage says Platform 4.0 with the shielded pool shipped in July 2026.\n\nDash has a supply cap of about 18.9 million coins. EU anti money laundering rules from July 2027 are expected to restrict privacy coins, which could affect Dash.",
+      "launched": "2014-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Created by Evan Duffield; Dash Core Group develops it with treasury funding.",
+        "people": [
+          {
+            "name": "Evan Duffield",
+            "role": "Founder"
+          }
+        ]
+      },
+      "organization": "Dash Core Group and Dash DAO",
+      "tokenUse": [
+        "Payments",
+        "Masternode collateral",
+        "Fees on Evolution"
+      ],
+      "supply": {
+        "summary": "About 12.87 million DASH circulate under a cap of about 18.9 million.",
+        "distribution": [],
+        "concentration": "Masternodes lock a large share of supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Shielded transfers and tokenized assets on Evolution",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "EU rules may restrict privacy coins from 2027.",
+        "Payment use has fallen behind stablecoins.",
+        "Development depends on treasury funding.",
+        "Several exchanges have delisted privacy coins."
+      ],
+      "sources": [
+        "https://www.dash.org/",
+        "https://crash.dash.org/blog/dash-is-adding-shielded-transactions-to-evolution",
+        "https://cointelegraph.com/news/dash-integrates-z-cash-orchard-privacy",
+        "https://hackernoon.com/dash-brings-zcash-orchard-privacy-to-evolution-chain-for-shielded-transactions",
+        "https://coinmarketcap.com/cmc-ai/dash/latest-updates/"
+      ]
+    },
+    "filecoin": {
+      "researchedAt": "2026-12-07T10:38:25.998Z",
+      "tagline": "A decentralized storage network now shifting from adding capacity to winning paid storage deals.",
+      "bio": "Filecoin is a storage network created by Protocol Labs, the team behind IPFS, that launched in 2020. Storage providers pledge FIL as collateral and earn FIL for storing data, with proofs checked on chain.\n\nThe network has huge capacity but historically little paid demand. Its 2026 strategy shifts focus from growing supply to scaling paid on chain deals. Filecoin Onchain Cloud, which lets apps and AI agents make direct storage agreements, went live on mainnet in March 2026 after a short delay.\n\nOnly about 855 million of nearly 2 billion FIL issued so far circulate, and new FIL keeps being released to providers.",
+      "launched": "2020-10",
+      "team": {
+        "anonymous": false,
+        "summary": "Created by Protocol Labs, founded by Juan Benet; the Filecoin Foundation and FilOz support the network.",
+        "people": [
+          {
+            "name": "Juan Benet",
+            "role": "Founder, Protocol Labs"
+          }
+        ]
+      },
+      "organization": "Filecoin Foundation and Protocol Labs",
+      "tokenUse": [
+        "Paying for storage",
+        "Provider collateral",
+        "Gas"
+      ],
+      "supply": {
+        "summary": "About 855 million FIL circulate, with a theoretical maximum near 2 billion released over time.",
+        "distribution": [],
+        "concentration": "Storage providers lock large amounts of FIL as collateral."
+      },
+      "audits": [
+        {
+          "firm": "Trail of Bits",
+          "date": "2023"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Scale paid on chain deals through Onchain Cloud",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Paid storage demand is small next to capacity.",
+        "Ongoing token releases add supply.",
+        "Centralized cloud storage is cheaper and easier.",
+        "Provider economics depend on FIL price."
+      ],
+      "sources": [
+        "https://filecoin.io/",
+        "https://filecoin.io/blog/the-2026-filecoin-network-strategy",
+        "https://filecoin.io/blog/filecoin-onchain-cloud-is-live-on-mainnet",
+        "https://www.filecoin.io/blog/filecoin-in-2025-year-in-review",
+        "https://coinmarketcap.com/cmc-ai/filecoin/latest-updates"
+      ]
+    },
+    "flare": {
+      "researchedAt": "2026-12-07T10:38:25.998Z",
+      "tagline": "An EVM Layer 1 with built in price and data feeds, bringing XRP into DeFi through FXRP.",
+      "bio": "Flare is an EVM Layer 1 that launched in 2022 with protocols built into the chain: FTSO for price feeds and FDC for data from other chains. Its FAssets system creates overcollateralized versions of tokens from chains without smart contracts.\n\nFXRP, the first FAsset, went live in September 2025 and lets XRP holders use their XRP in DeFi on Flare, which the project calls XRPFi. Flare plans FAssets for BTC and DOGE too. A 2026 governance change was reported to cut FLR inflation to 3% from May 2026, with about half of circulating FLR staked or delegated.\n\nFLR was first distributed through an airdrop to XRP holders.",
+      "launched": "2022-07",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Hugo Philion and Sean Rowan; Flare Labs builds the network.",
+        "people": [
+          {
+            "name": "Hugo Philion",
+            "role": "Co-founder and CEO"
+          },
+          {
+            "name": "Sean Rowan",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Flare Foundation and Flare Labs",
+      "tokenUse": [
+        "Gas",
+        "Staking and delegation to data providers",
+        "Collateral for FAssets",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 88 billion FLR circulate out of about 107 billion, with ongoing inflation.",
+        "distribution": [],
+        "concentration": "About half of circulating FLR is staked or delegated."
+      },
+      "audits": [
+        {
+          "firm": "Coinspect",
+          "date": "2025"
+        },
+        {
+          "firm": "Zellic",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Grow XRPFi and add FAssets for BTC and DOGE",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Value depends on XRP holders using DeFi.",
+        "FAssets rely on agents and collateral that can fail in sharp moves.",
+        "Inflation adds supply even after cuts.",
+        "DeFi value on Flare is still small."
+      ],
+      "sources": [
+        "https://flare.network/",
+        "https://www.theblock.co/post/372161/flare-network-fxrp-xrp-defi",
+        "https://hackernoon.com/flare-lets-xrp-holders-borrow-without-selling-as-nearly-90percent-of-fxrp-goes-to-work-in-defi",
+        "https://thedefiant.io/news/defi/flare-brings-xrp-into-defi-with-fxrp-launch-on-mainnet",
+        "https://blockworks.com/news/flare-network-launches-fassets-with-fxrp-to-bring-xrp-into-defi"
+      ]
+    },
+    "provenance-blockchain": {
+      "researchedAt": "2026-12-07T10:38:25.999Z",
+      "tagline": "A Layer 1 for financial assets, built by Figure, that records billions in loans on chain.",
+      "bio": "Provenance Blockchain is a Proof of Stake Layer 1 built by Figure Technologies for financial services such as home equity loans, private credit and fund records. Figure uses it to originate, sell and finance loans, and reported $4.3 billion in quarterly loan volume.\n\nIn January 2026 the community approved Figure taking an operational role at the Provenance Blockchain Foundation, which stays independent while HASH holders keep governance. Figure, which holds about 25% of HASH, abstains from votes on foundation tokens and plans a new fee based token model to replace inflation driven rewards. In February 2026 Figure priced an SEC registered equity offering issued and settled on blockchain, raising about $150 million.\n\nThe chain's activity is driven mainly by Figure.",
+      "launched": "2021-04",
+      "team": {
+        "anonymous": false,
+        "summary": "Created by Figure Technologies, co-founded by Mike Cagney; the Provenance Blockchain Foundation oversees the network.",
+        "people": [
+          {
+            "name": "Mike Cagney",
+            "role": "Co-founder and Executive Chairman, Figure"
+          }
+        ]
+      },
+      "organization": "Provenance Blockchain Foundation and Figure Technology Solutions",
+      "tokenUse": [
+        "Staking and security",
+        "Governance",
+        "Network fees"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 100 billion HASH, of which about 61 billion circulate.",
+        "distribution": [],
+        "concentration": "Figure holds about 25% of outstanding HASH."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Fee based token model replacing inflation rewards",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Activity depends heavily on Figure.",
+        "Figure holds about a quarter of the supply.",
+        "The fee based model is not yet live.",
+        "Little use beyond financial institutions."
+      ],
+      "sources": [
+        "https://provenance.io/",
+        "https://www.theblock.co/post/386526/figure-operational-role-provenance-blockchain-foundation-community-structure",
+        "https://www.globenewswire.com/fr/news-release/2026/01/21/3223111/0/en/Figure-Technology-Solutions-Announces-Community-Approved-Update-to-Provenance-Blockchain-Foundation-Structure.html",
+        "https://cryptobriefing.com/figure-technologies-blockchain-growth/",
+        "https://www.bloomberg.com/news/articles/2026-01-14/figure-technology-to-enable-direct-stock-lending-over-blockchain"
+      ]
+    },
+    "stacks": {
+      "researchedAt": "2026-12-07T10:38:25.999Z",
+      "tagline": "A Bitcoin layer for smart contracts, secured by Bitcoin blocks and home to the sBTC bridge.",
+      "bio": "Stacks adds smart contracts and apps to Bitcoin. Its blocks are anchored to Bitcoin, and STX holders can stack, or lock, their tokens to earn BTC rewards. It was founded by Muneeb Ali and Ryan Shea as Blockstack.\n\nThe Nakamoto upgrade in October 2024 tied Stacks blocks closely to Bitcoin for near final settlement and enabled sBTC, a bridge for using BTC in Stacks apps. In 2026 Stacks Labs reported more than 1.6 million users and about $437 million in BTC locked in Q1, and a new BTC and STX staking system, PoX-5, was targeted for Q3 2026. The SEC reportedly ended an investigation into Stacks without action.\n\nSTX has no maximum supply; new STX are paid to miners each block.",
+      "launched": "2021-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Muneeb Ali; Stacks Labs and the Stacks Foundation lead development.",
+        "people": [
+          {
+            "name": "Muneeb Ali",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Stacks Foundation and Stacks Labs",
+      "tokenUse": [
+        "Fees",
+        "Stacking for BTC rewards",
+        "Miner rewards"
+      ],
+      "supply": {
+        "summary": "About 1.89 billion STX circulate, with no maximum supply.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [
+        {
+          "firm": "Trail of Bits",
+          "date": "2024"
+        },
+        {
+          "firm": "Clarity Alliance",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026-Q3",
+          "goal": "PoX-5 BTC and STX staking",
+          "status": "in-progress"
+        },
+        {
+          "period": "2026",
+          "goal": "sBTC across more chains",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "sBTC relies on a group of signers to secure BTC.",
+        "No supply cap on STX.",
+        "Bitcoin DeFi remains small next to Ethereum.",
+        "Competing Bitcoin layers are growing."
+      ],
+      "sources": [
+        "https://www.stacks.co/",
+        "https://www.stacks.co/blog/q2-2026",
+        "https://blockworks.com/news/stacks-sbtc-bitcoin-alignment-nakamoto",
+        "https://cryptobriefing.com/stacks-1-6-million-wallets-bitcoin-defi/",
+        "https://defillama.com/chain/Stacks"
+      ]
+    },
+    "vechain": {
+      "researchedAt": "2026-12-07T10:38:25.999Z",
+      "tagline": "An enterprise and sustainability focused Layer 1 that moved to delegated staking with Hayabusa.",
+      "bio": "VeChain launched in 2015 as a supply chain project and its mainnet, VeChainThor, went live in 2018. It uses two tokens: VET for value and staking, and VTHO for gas.\n\nThe Hayabusa upgrade went live in December 2025, moving VeChain to delegated Proof of Stake. VET no longer creates VTHO just by being held; holders must stake through StarGate staking NFTs and delegate to earn. VeChain links rewards to real activity on VeBetter, an app platform that rewards sustainable actions with B3TR.\n\nVeChain and VeBetter whitepapers were listed in ESMA's MiCA register.",
+      "launched": "2018-06",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Sunny Lu; the VeChain Foundation leads the project.",
+        "people": [
+          {
+            "name": "Sunny Lu",
+            "role": "Co-founder and CEO"
+          }
+        ]
+      },
+      "organization": "VeChain Foundation",
+      "tokenUse": [
+        "Staking and delegation",
+        "Governance",
+        "VTHO generation through staking"
+      ],
+      "supply": {
+        "summary": "About 86 billion VET circulate under a cap of about 86.7 billion.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [
+        {
+          "firm": "Hacken",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2025-12",
+          "goal": "Hayabusa delegated staking upgrade",
+          "status": "done"
+        }
+      ],
+      "risks": [
+        "Enterprise partnerships have often not turned into large on chain usage.",
+        "Staking rewards depend on VeBetter activity.",
+        "Much coverage is paid or published by VeChain.",
+        "DeFi on the chain is small."
+      ],
+      "sources": [
+        "https://vechain.org/",
+        "https://vechain.org/the-economics-of-staking-how-hayabusa-rewards-real-activity",
+        "https://invezz.com/news/2025/12/02/vechain-hayabusa-upgrade-goes-live-full-dpos-new-tokenomics-and-mica-compliance/",
+        "https://beincrypto.com/vet-holders-what-to-do-after-vechains-hayabusa-upgrade",
+        "https://decrypt.co/351589/vechain-unveils-new-hayabusa-consensus-and-tokenomics-upgrade"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

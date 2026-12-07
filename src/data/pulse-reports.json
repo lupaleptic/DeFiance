@@ -9946,6 +9946,324 @@
         "body": "Starknet has world class proofs, a strong team, audits and a new role for STRK in fees and staking, plus bitcoin staking. but usage is small, unlocks continue and Cairo limits developers. a middle score.",
         "choice": true
       }
+    ],
+    "provenance-blockchain": [
+      {
+        "author": 432,
+        "date": "2026-12-07T06:16:16.000Z",
+        "score": 6,
+        "title": "Real loans on chain, one company drives it",
+        "body": "Provenance is one of the few chains with serious real world finance on it. Figure uses it for billions in loans every quarter and even settled an SEC registered stock offering on chain in 2026. the catch is that almost all of this comes from Figure, which also holds about a quarter of all HASH.",
+        "community": true
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T01:17:07.000Z",
+        "score": 7,
+        "title": "Bull case: fees finally reach HASH",
+        "body": "Figure plans a new token model that charges network fees instead of paying inflation rewards. with billions in loans moving on chain, even small fees could add up to real value for HASH holders. few chains have this much real financial activity already running."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T02:32:47.000Z",
+        "score": 3,
+        "title": "How it fails: Figure is the whole chain",
+        "body": "If Figure slows down, moves to another chain or keeps fees low to protect its own margins, Provenance has little else. holders also face a large holder in Figure with its own interests. a chain run for one company is fragile, however good that company is."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T01:27:16.000Z",
+        "score": 5,
+        "title": "Governance change is fair",
+        "body": "The January 2026 vote gave Figure an operational role but kept HASH holders in charge of governance, and Figure abstains on votes tied to foundation tokens. that is a reasonable setup, but it still puts a lot of daily control with one firm."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T07:31:22.000Z",
+        "score": 4,
+        "title": "no audit found",
+        "body": "couldnt find a recent public audit for the Provenance chain. it is built on Cosmos SDK which is well tested, but the custom finance modules matter most here. financial users would expect clear reviews."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T09:27:18.000Z",
+        "score": 5,
+        "title": "Supply is large",
+        "body": "About 61 billion of 100 billion HASH circulate. inflation rewards still add supply until the fee model is live. large future releases make the token harder to value."
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T10:32:11.000Z",
+        "score": 5,
+        "title": "Balanced view: real finance, single sponsor",
+        "body": "Provenance has real loan volume, a public company behind it and a plan to move to fee based rewards. but Figure dominates usage and holds about a quarter of HASH, the fee model is not live and no audit was found. a middle score.",
+        "choice": true
+      }
+    ],
+    "stacks": [
+      {
+        "author": 184,
+        "date": "2026-12-07T04:49:36.000Z",
+        "score": 6,
+        "title": "Leading Bitcoin smart contract layer",
+        "body": "Stacks has been building apps on Bitcoin for years, and the Nakamoto upgrade plus sBTC made it a real Bitcoin DeFi hub. Stacks Labs reported over 1.6 million users and about $437 million in BTC locked in early 2026. STX still has no supply cap and the token is far below its old highs.",
+        "community": true
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T00:50:38.000Z",
+        "score": 8,
+        "title": "Bull case: Bitcoin DeFi takes off",
+        "body": "If even a small share of idle bitcoin moves into DeFi, Stacks is one of the best placed layers with sBTC, stacking rewards in BTC and institutional partners like Fireblocks. PoX-5 staking for BTC and STX could add a strong new reason to hold STX."
+      },
+      {
+        "author": 427,
+        "date": "2026-12-07T08:29:50.000Z",
+        "score": 3,
+        "title": "How it fails: other Bitcoin layers win",
+        "body": "Many new Bitcoin layers compete with bigger incentives. if sBTC signers face an incident or users choose rivals, Stacks loses its edge. with no cap on STX and miner rewards restored to 1,000 STX a block, supply keeps growing while demand could fade."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T08:37:38.000Z",
+        "score": 6,
+        "title": "Nakamoto made it much stronger",
+        "body": "Blocks now follow Bitcoin closely and the chain is close to reorg proof, with faster blocks than before. that fixed many old complaints about slow confirmations on Stacks."
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T02:33:44.000Z",
+        "score": 5,
+        "title": "sbtc trust",
+        "body": "sBTC is secured by a group of signers, not pure Bitcoin script. its better than a single custodian but its still trust. users should know that before moving big amounts."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T08:39:45.000Z",
+        "score": 6,
+        "title": "Audited and long running",
+        "body": "Stacks code has been reviewed by firms like Trail of Bits and the network has run since 2021. the SEC reportedly closed its investigation without action, which removes a legal cloud."
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T04:07:23.000Z",
+        "score": 6,
+        "title": "Balanced view: best positioned, still unproven at scale",
+        "body": "Stacks has strong Bitcoin alignment after Nakamoto, a working sBTC bridge, real users and BTC rewards for stackers. but sBTC relies on signers, STX has no cap and rivals are growing fast. a solid middle score.",
+        "choice": true
+      }
+    ],
+    "dash": [
+      {
+        "author": 362,
+        "date": "2026-12-07T03:37:23.000Z",
+        "score": 5,
+        "title": "Old payments coin adding privacy",
+        "body": "Dash has been around since 2014 with masternodes, instant sends and a self funded treasury. in 2026 it added shielded transfers on Evolution using Zcash's Orchard tech. the tech keeps moving, but everyday payment use has moved to stablecoins and privacy rules in the EU could hurt it.",
+        "community": true
+      },
+      {
+        "author": 474,
+        "date": "2026-12-07T05:03:22.000Z",
+        "score": 6,
+        "title": "Bull case: private payments that work",
+        "body": "Dash already offers fast, cheap payments and now adds proven Orchard privacy. if demand for private but simple payments grows, Dash has a working system, a capped supply of about 18.9 million and a treasury that funds development without outside investors."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T08:25:33.000Z",
+        "score": 2,
+        "title": "How it fails: regulators shut the door",
+        "body": "EU rules from July 2027 are expected to restrict privacy coins, and exchanges have delisted them before. if major venues drop Dash, liquidity and users fall fast. combined with fading payment use, that could push it into irrelevance."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T04:22:17.000Z",
+        "score": 6,
+        "title": "Treasury model works",
+        "body": "Part of each block reward funds development through masternode votes. Dash has used this for over a decade without relying on investors. few projects have proven a self funding model this long."
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T03:24:23.000Z",
+        "score": 5,
+        "title": "Masternodes lock supply",
+        "body": "Masternodes need a big collateral and lock much of the supply. that adds security and reduces sell pressure. it also concentrates governance power with larger holders."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T04:35:53.000Z",
+        "score": 4,
+        "title": "payments lost to stablecoins",
+        "body": "people who want to pay in crypto mostly use stablecoins now. Dash was built for payments but that market moved on. privacy may be its new angle but its crowded."
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T00:45:30.000Z",
+        "score": 5,
+        "title": "Balanced view: proven tech, shrinking role",
+        "body": "Dash has long running tech, a capped supply, a working treasury and new Orchard privacy. but payments have shifted to stablecoins, privacy rules are tightening and delistings are a real threat. a middle score.",
+        "choice": true
+      }
+    ],
+    "filecoin": [
+      {
+        "author": 491,
+        "date": "2026-12-07T00:46:00.000Z",
+        "score": 5,
+        "title": "Huge storage, little paid demand",
+        "body": "Filecoin built one of the largest decentralized storage networks, but for years most storage was not paid for by real customers. its 2026 strategy finally targets paid deals, and Onchain Cloud went live on mainnet in March. supply keeps growing while demand is still small.",
+        "community": true
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T01:12:59.000Z",
+        "score": 7,
+        "title": "Bull case: AI agents need storage",
+        "body": "Onchain Cloud lets apps and AI agents make direct storage deals without middlemen. if agents and data heavy apps start paying for verifiable storage, Filecoin has capacity ready and a strong brand from IPFS. paid demand is the missing piece and the team is now focused on it."
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T05:17:03.000Z",
+        "score": 3,
+        "title": "How it fails: cloud is just easier",
+        "body": "Amazon, Google and others offer cheap, simple storage that businesses trust. if Filecoin cannot match ease and price, paid demand stays low. meanwhile new FIL keeps being released to providers, who sell to cover costs, keeping pressure on the token."
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T05:43:11.000Z",
+        "score": 6,
+        "title": "Strong team and history",
+        "body": "Protocol Labs created IPFS, which is widely used across the web. that gives Filecoin real credibility and technical depth. the network has run since 2020 with proofs checked on chain."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T10:09:59.000Z",
+        "score": 4,
+        "title": "Supply keeps coming",
+        "body": "Only about 855 million of nearly 2 billion FIL circulate. releases to providers continue for years. even with collateral locking some, dilution is real."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T08:57:37.000Z",
+        "score": 5,
+        "title": "onchain cloud is early",
+        "body": "onchain cloud is live but early, with small stored amounts reported so far. nearly 4,000 onchain service deals happened before launch. need much bigger numbers to matter."
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T10:16:37.000Z",
+        "score": 5,
+        "title": "Balanced view: big capacity, demand test",
+        "body": "Filecoin has massive capacity, a respected team and a clear new focus on paid deals with Onchain Cloud. but real demand is still small, supply keeps growing and centralized clouds are easier. a middle score.",
+        "choice": true
+      }
+    ],
+    "vechain": [
+      {
+        "author": 61,
+        "date": "2026-12-07T09:45:14.000Z",
+        "score": 5,
+        "title": "Enterprise story, new staking model",
+        "body": "VeChain has pitched supply chain and sustainability use for years, and in December 2025 the Hayabusa upgrade moved it to delegated staking where holders must stake to earn VTHO. it is also MiCA listed in the EU. but big partnerships have rarely turned into large on chain activity.",
+        "community": true
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T01:20:01.000Z",
+        "score": 7,
+        "title": "Bull case: VeBetter drives real activity",
+        "body": "VeBetter rewards real world sustainable actions and generates lots of transactions. Hayabusa ties staking rewards to that activity and fee burns. if more brands join VeBetter, staking yields come from real use, which is rare in crypto."
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T03:00:47.000Z",
+        "score": 3,
+        "title": "How it fails: partnerships stay PR",
+        "body": "VeChain has announced many enterprise partners since 2017, but on chain usage stayed modest. if VeBetter growth slows, staking rewards shrink and holders lose the main reason to stake. old patterns of hype without usage could repeat."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T00:19:40.000Z",
+        "score": 6,
+        "title": "Hayabusa is a real upgrade",
+        "body": "Moving to delegated Proof of Stake with StarGate NFTs and paying rewards for active staking modernizes the network. validators run the chain more openly than before."
+      },
+      {
+        "author": 390,
+        "date": "2026-12-07T09:58:06.000Z",
+        "score": 5,
+        "title": "MiCA listing helps in Europe",
+        "body": "Having whitepapers in the ESMA MiCA register makes VeChain easier for EU firms and exchanges to work with. it is a compliance plus few chains have. Other regions still matter."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T00:10:51.000Z",
+        "score": 4,
+        "title": "lots of paid content",
+        "body": "many articles about Hayabusa are paid or from vechain itself. hard to judge independently. on chain data is the better check. Staking numbers and VeBetter activity data tell the real story."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T05:30:11.000Z",
+        "score": 5,
+        "title": "Balanced view: modern staking, usage questions",
+        "body": "VeChain has a new staking model, MiCA compliance and a real app in VeBetter. but past partnerships did not bring big usage, coverage is often paid and DeFi is small. a middle score.",
+        "choice": true
+      }
+    ],
+    "flare": [
+      {
+        "author": 68,
+        "date": "2026-12-07T08:16:41.000Z",
+        "score": 6,
+        "title": "XRP's DeFi home",
+        "body": "Flare gave XRP holders a way into DeFi with FXRP in September 2025, and reports say nearly 90% of FXRP was put to work in DeFi. built in price feeds and cross chain data are real tech. FLR still carries inflation and depends on XRP holders staying interested.",
+        "community": true
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T05:48:27.000Z",
+        "score": 7,
+        "title": "Bull case: XRPFi grows big",
+        "body": "XRP has a huge community with little DeFi so far. if a small share moves into FXRP lending and trading, Flare's DeFi could grow fast and FLR is needed as collateral and gas. FAssets for BTC and DOGE could add even more."
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T09:05:47.000Z",
+        "score": 3,
+        "title": "How it fails: collateral breaks",
+        "body": "FAssets rely on agents holding collateral. a sharp crash in FLR or XRP could leave FXRP under backed and shake trust. if XRP holders lose interest, the main use case fades while FLR inflation keeps adding supply."
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T07:11:29.000Z",
+        "score": 6,
+        "title": "Built in data protocols",
+        "body": "FTSO price feeds and FDC cross chain data are part of the chain itself. developers dont need outside oracles for basic data. that is a technical edge."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T06:21:54.000Z",
+        "score": 5,
+        "title": "Inflation cut reported",
+        "body": "A 2026 change reportedly cut FLR inflation to 3%, with about half of FLR staked or delegated. lower inflation helps, but supply still grows. Couldnt confirm it with a second source yet."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T02:14:16.000Z",
+        "score": 5,
+        "title": "audits exist",
+        "body": "FAssets were reviewed by firms like Coinspect and Zellic. contract checks pass on chain. the system is complex though, so risk is not zero. Agents and liquidations need to hold up in a crash."
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T01:40:50.000Z",
+        "score": 6,
+        "title": "Balanced view: clear niche, dependent token",
+        "body": "Flare has a clear role as XRP's DeFi layer, built in data feeds and audited FAssets. but it depends heavily on XRP holders, FAssets carry collateral risk and FLR still inflates. a middle score.",
+        "choice": true
+      }
     ]
   }
 }

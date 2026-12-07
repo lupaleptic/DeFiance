@@ -3575,6 +3575,251 @@
         "https://www.kucoin.com/news/flash/shiba-inu-announces-2026-privacy-upgrade-and-ai-gaming-partnership-for-shibarium",
         "https://coingape.com/shiba-inu-launches-major-shibarium-privacy-upgrade-following-new-ai-gaming-deal"
       ]
+    },
+    "aave": {
+      "researchedAt": "2026-12-07T10:18:54.586Z",
+      "tagline": "The largest decentralized lending protocol, where people lend and borrow crypto against collateral.",
+      "bio": "Aave is a lending protocol: users deposit crypto to earn interest, and others borrow against their own collateral. If a borrower's collateral falls too far, it is liquidated automatically. Aave also issues the GHO stablecoin.\n\nAave V4 launched on Ethereum in March 2026 with a 'hub and spoke' design that pools liquidity in a hub and lets specialised markets connect to it. The vote that approved it was split, about 60% for and 40% against, after months of disputes that led BGD Labs and the Aave Chan Initiative to leave.\n\nThe DAO buys back AAVE with protocol revenue; a $50 million a year program was proposed in October 2025, and buybacks were paused around an rsETH incident in April 2026.",
+      "launched": "2017-11",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Stani Kulechov as ETHLend; Aave Labs builds the protocol and the Aave DAO governs it.",
+        "people": [
+          {
+            "name": "Stani Kulechov",
+            "role": "Founder and CEO, Aave Labs"
+          }
+        ]
+      },
+      "organization": "Aave Labs and the Aave DAO",
+      "tokenUse": [
+        "Governance votes",
+        "Staking in the Safety Module to backstop losses",
+        "Buybacks funded by protocol revenue"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 16 million AAVE, about 15.4 million circulating; the DAO buys back tokens with revenue.",
+        "distribution": [],
+        "concentration": "Governance votes have been decided by a small number of large holders and delegates."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-03",
+          "goal": "Launch Aave V4 on Ethereum with a hub and spoke design",
+          "status": "delivered"
+        }
+      ],
+      "risks": [
+        "Governance has been divisive: V4 passed with about 40% against and two major contributors left.",
+        "Lending depends on price oracles and collateral; a bad feed or a failing collateral asset can cause losses.",
+        "Buybacks were paused in April 2026, so the token's revenue link is not guaranteed.",
+        "Aave Labs has strong influence over the product, which caused conflict with the DAO."
+      ],
+      "sources": [
+        "https://aave.com/",
+        "https://www.theblock.co/news/defi/2026-03-30-aave-v4-launches-ethereum-mainnet-395617",
+        "https://cointelegraph.com/news/aave-launches-v4-ethereum-after-onchain-vote-split-support",
+        "https://governance.aave.com/t/restart-aave-buy-backs/24936",
+        "https://cointelegraph.com/news/aave-dao-50m-annual-buyback-proposal"
+      ]
+    },
+    "ethena": {
+      "researchedAt": "2026-12-07T10:18:54.586Z",
+      "tagline": "Issuer of USDe, a synthetic dollar backed by crypto and offsetting short futures positions.",
+      "bio": "Ethena issues USDe, a dollar token backed by crypto collateral such as ETH and BTC, hedged with short futures positions so the value stays near one dollar. Holders who stake USDe receive yield from staking rewards and futures funding payments.\n\nUSDe supply peaked near $15 billion in October 2025 and fell to about $4.9 billion by November 2026. ENA is the governance token.\n\nIn 2026 Ethena overhauled ENA's tokenomics: it bought out some early investors, ended monthly investor unlocks, and in September 2026 holders approved a fee switch sending 95% of net revenue to ENA buybacks once USDe supply averages $7.5 billion. That threshold had not been reached.",
+      "launched": "2024-02",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Guy Young; Ethena Labs builds the protocol and the Ethena Foundation supports governance.",
+        "people": [
+          {
+            "name": "Guy Young",
+            "role": "Founder"
+          }
+        ]
+      },
+      "organization": "Ethena Labs and the Ethena Foundation",
+      "tokenUse": [
+        "Governance",
+        "Future revenue buybacks via the fee switch",
+        "Rewards and incentives"
+      ],
+      "supply": {
+        "summary": "Total supply is 15 billion ENA, about 13.6 billion circulating; monthly investor unlocks were ended in 2026.",
+        "distribution": [
+          {
+            "group": "Core contributors",
+            "percent": 30
+          },
+          {
+            "group": "Ecosystem development and airdrops",
+            "percent": 28
+          },
+          {
+            "group": "Investors",
+            "percent": 25
+          },
+          {
+            "group": "Foundation",
+            "percent": 15
+          },
+          {
+            "group": "Binance Launchpool",
+            "percent": 2
+          }
+        ],
+        "concentration": "Core contributors, investors and the foundation received 70% of supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "",
+          "goal": "Turn on the ENA fee switch once USDe supply averages $7.5B",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "USDe's yield depends on futures funding rates, which can turn negative for long periods.",
+        "Hedges sit on centralised exchanges, so an exchange failure could hit the backing.",
+        "USDe supply fell by about two thirds from its peak, which cuts the revenue the token depends on.",
+        "Insiders and investors received a large share of ENA."
+      ],
+      "sources": [
+        "https://www.ethena.fi/",
+        "https://theblock.co/news/ecosystems/2026-08-27-ethena-foundation-proposes-fee-switch-ena-token-buybacks-other-updates-412951",
+        "https://www.kucoin.com/blog/ethena-ena-tokenomics-buyback-vc-unlocks",
+        "https://defillama.com/research/spotlight/ethena-expansion-playbook-payment-basis-trading-wallstreet-ena-bet"
+      ]
+    },
+    "just": {
+      "researchedAt": "2026-12-07T10:18:54.586Z",
+      "tagline": "The governance token of JUST, a group of DeFi apps on TRON including the JustLend lending market.",
+      "bio": "JUST is a DeFi ecosystem on TRON, closely linked to Justin Sun. Its best known product is JustLend, a lending market, alongside the USDD stablecoin and other TRON services.\n\nJST is the governance token. Since late 2025 the JUST DAO (formerly JustLend DAO) has used protocol revenue to buy back and burn JST in rounds; by October 2026 about 1.88 billion JST had been burned over a year, and the program moved to continuous buybacks with periodic burns.\n\nGasFree revenue was scheduled to start funding buybacks in Q4 2026.",
+      "launched": "2020-05",
+      "team": {
+        "anonymous": false,
+        "summary": "Part of the TRON ecosystem founded by Justin Sun; governed by the JUST DAO.",
+        "people": [
+          {
+            "name": "Justin Sun",
+            "role": "TRON founder"
+          }
+        ]
+      },
+      "organization": "JUST DAO (TRON ecosystem)",
+      "tokenUse": [
+        "Governance of JustLend and JUST products",
+        "Buyback and burn funded by protocol revenue"
+      ],
+      "supply": {
+        "summary": "Maximum supply was 9.9 billion JST; about 8 billion remain after buyback and burn rounds removed nearly 1.9 billion.",
+        "distribution": [],
+        "concentration": "Large holders tied to the TRON ecosystem are believed to hold a big share; no reliable figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "Q4 2026",
+          "goal": "Start funding buybacks with GasFree revenue",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "The ecosystem depends heavily on Justin Sun and TRON, so trouble there would hit JST.",
+        "Revenue comes partly from USDD and other related products, which links risks together.",
+        "Buyback figures come mostly from the project and outlets it works with, and sources disagree on totals.",
+        "Governance is concentrated among large holders."
+      ],
+      "sources": [
+        "https://www.just.network/",
+        "https://cryptoslate.com/just-completes-5th-jst-buyback-burn-over-170m-tokens-23-53m-burned-ahead-of-major-deflationary-upgrade/",
+        "https://crypto.news/justlend-dao-takes-jst-burn-to-13-7-of-supply-with-21-3m-q1-destroy/",
+        "https://www.benzinga.com/content/49984753/justlend-dao-completes-second-jst-buyback-and-burn-removing-nearly-11-of-total-supply"
+      ]
+    },
+    "pepe": {
+      "researchedAt": "2026-12-07T10:18:54.586Z",
+      "tagline": "A frog themed meme token on Ethereum with no product, launched in 2023 without a presale or tax.",
+      "bio": "PEPE is a meme token based on the Pepe the Frog meme, launched on Ethereum in April 2023. It has no product, team roadmap or utility; the project describes itself as a pure meme.\n\nAll 420.69 trillion tokens exist and there are no taxes on transfers. The launch was presented as 'stealth' with no presale, but Bubblemaps found that about 30% of the starting supply was bundled under one entity that sold about $2 million the day after launch.\n\nLarge holders move the market: in late 2026 one wallet held more than 1% of the supply and was still buying, while other whales had been selling since mid 2026.",
+      "launched": "2023-04",
+      "team": {
+        "anonymous": true,
+        "summary": "Created and run by anonymous developers.",
+        "people": []
+      },
+      "organization": "",
+      "tokenUse": [
+        "Trading",
+        "Community meme culture"
+      ],
+      "supply": {
+        "summary": "Fixed supply of 420.69 trillion PEPE, all in circulation, with no tax and no further minting.",
+        "distribution": [],
+        "concentration": "Large wallets and exchanges hold big shares; one wallet held over 1% of supply in late 2026, and about 30% of starting supply was bundled under one entity at launch."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "It is a meme with no product, so demand depends entirely on attention.",
+        "The team is anonymous and the 'stealth launch' was contradicted by on chain analysis of insider supply.",
+        "A few large wallets can move the market by buying or selling.",
+        "Many copycat PEPE tokens exist on other chains."
+      ],
+      "sources": [
+        "https://www.pepe.vip/",
+        "https://cryptonews.com/news/pepe-fair-launch-insider-supply-allegations/",
+        "https://www.mitrade.com/insights/news/live-news/article-3-2280498-20261127",
+        "https://www.fxstreet.com/cryptocurrencies/news/pepe-price-forecast-whale-distribution-mixed-derivatives-cap-recovery-202609100754"
+      ]
+    },
+    "rain": {
+      "researchedAt": "2026-12-07T10:18:54.586Z",
+      "tagline": "A prediction market and options protocol on Arbitrum where anyone can create markets.",
+      "bio": "Rain is a protocol on Arbitrum that lets anyone create and trade prediction markets and custom options. Each market charges a fee on trading volume that is shared between participants, market creators and the protocol.\n\nIn 2026 the project announced a $100 million liquidity commitment and a $200 million ecosystem commitment ahead of a Version 2 launch with order books, AMMs and AI assisted market resolution, and an SDK for developers and automated agents.\n\nThe project's claims of being a top prediction market by TVL conflict with DefiLlama, which showed only about $9,000 locked in early December 2026. In June 2026 the investigator ZachXBT publicly warned traders to avoid Rain over suspected price manipulation.",
+      "launched": "",
+      "team": {
+        "anonymous": true,
+        "summary": "No verified named leadership was found; the project says it has its own management team and governance.",
+        "people": []
+      },
+      "organization": "",
+      "tokenUse": [
+        "Governance",
+        "Market fees and rewards",
+        "Creating markets"
+      ],
+      "supply": {
+        "summary": "Maximum supply is about 1.15 trillion RAIN, of which roughly 714 billion circulate.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [
+        {
+          "firm": "Hacken",
+          "date": "2025-08"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Launch Version 2 with order books, AMMs and AI resolution",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Claimed liquidity and market position don't match DefiLlama, which showed about $9,000 locked in December 2026.",
+        "ZachXBT warned traders in June 2026 about suspected price manipulation and links to controversial figures.",
+        "No verified team members are publicly named.",
+        "Much of the coverage is press releases paid for or issued by the project."
+      ],
+      "sources": [
+        "https://rain.one/",
+        "https://defillama.com/protocol/rain",
+        "https://www.theblock.co/press-releases/403859/rain-highlights-200m-ecosystem-commitment-100m-liquidity-expansion-and-world-cup-growth-strategy-ahead-of-version-2-launch",
+        "https://coinmarketcap.com/cmc-ai/rain/latest-updates/",
+        "https://hacken.io/audits/rain/sca-rain-token-aug2025/"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

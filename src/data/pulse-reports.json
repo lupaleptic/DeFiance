@@ -5695,6 +5695,551 @@
         "body": "OKB has one of the cleanest supply setups among exchange tokens after the burn to 21 million, plus a real role as gas on X Layer. But OKX controls the token, the chain and most holdings, and carries all the regulatory risk. Useful for OKX users, dependent for everyone.",
         "choice": true
       }
+    ],
+    "rain": [
+      {
+        "author": 377,
+        "date": "2026-12-07T01:55:57.000Z",
+        "score": 1.2,
+        "title": "$9K locked, claims top 3",
+        "body": "the press releases say rain is the third largest prediction market by tvl and committed $100 million in liquidity. defillama showed about $8,978 locked in early december 2026. thats not a typo. nine thousand. when the marketing and the data are this far apart, believe the data",
+        "community": true
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T03:28:38.000Z",
+        "score": 1.6,
+        "title": "zachxbt said stay away",
+        "body": "in june 2026 zachxbt publicly told traders to avoid rain, citing suspected price manipulation and a team linked to controversial figures. hes not always right, but his record on this stuff is very good. that warning alone should stop most people"
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T02:38:05.000Z",
+        "score": 3.8,
+        "title": "The idea is fine, the execution isn't",
+        "body": "Permissionless prediction markets with order books, AMMs and AI assisted resolution is a reasonable product idea, and Version 2 promises all of that. But without real liquidity, a named team or independent usage data, it's impossible to judge whether anything works."
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T08:12:06.000Z",
+        "score": 2.4,
+        "title": "who runs this?",
+        "body": "no verified team names. a dune page lists some handles i couldnt verify. the project says it has 'its own management team'. ok, who? for a market where people bet money, anonymous operators deciding outcomes is a big problem"
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T04:07:11.000Z",
+        "score": 6.2,
+        "title": "prediction markets are a real trend",
+        "body": "polymarket and others proved people want to bet on events on chain. rain going permissionless with an sdk for agents is a fair angle. if v2 ships and real volume shows up, i would look again. right now its a concept with a token"
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T02:20:08.000Z",
+        "score": 2,
+        "title": "press releases are not adoption",
+        "body": "almost every positive story about rain is a press release from rain. $200M ecosystem commitment, $100M liquidity, world cup strategy. none of it shows up on chain. paid headlines dont make a protocol"
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T06:41:13.000Z",
+        "score": 3.2,
+        "title": "Supply is huge and mostly unexplained",
+        "body": "About 1.15 trillion RAIN exist, with roughly 714 billion circulating. There's no clear public breakdown of who holds the rest or how it unlocks. With a huge supply and no distribution data, buyers can't judge dilution."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T06:14:28.000Z",
+        "score": 1,
+        "title": "How Rain ends",
+        "body": "Version 2 slips, liquidity claims stay unverified, the token gets dumped by whoever holds the unexplained supply, and the anonymous team goes quiet. The pattern is common for projects that announce big numbers before showing usage."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T03:42:09.000Z",
+        "score": 4.4,
+        "title": "one audit, of the token only",
+        "body": "hacken audited the rain token in august 2025. thats the token contract, not the full market system. for a protocol resolving bets with ai oracles you want the markets audited too"
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T06:11:01.000Z",
+        "score": 5,
+        "title": "ai resolution sounds cool but",
+        "body": "using ai to decide who wins a bet is new. who controls the model? what if it gets it wrong? disputes in prediction markets are the hardest part. i want to see how they handle that before trusting it"
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T01:27:16.000Z",
+        "score": 2.8,
+        "title": "dont confuse it with rain cards",
+        "body": "rain also has a card business which gets mixed up in search results. make sure you know which rain you are reading about. this score is for the prediction market token"
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T04:49:39.000Z",
+        "score": 7,
+        "title": "permissionless markets is the future",
+        "body": "anyone creating markets on anything, with order books and agents trading. if it works, its bigger than polymarket. early and risky, but i like the direction. small bag only"
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T07:24:23.000Z",
+        "score": 1.8,
+        "title": "the numbers dont add up anywhere",
+        "body": "tvl claims vs defillama. price data varies a lot between sites. team unverified. a warning from zachxbt. too many things wrong at once. pass i'd rather miss a pump than lose to a rug."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T07:18:25.000Z",
+        "score": 3,
+        "title": "5% fee per market is high",
+        "body": "one source says markets charge 5% on trading volume. thats a lot for traders. high fees plus thin liquidity means bad prices. users go where it's cheap and deep"
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T08:14:53.000Z",
+        "score": 2.2,
+        "title": "Big claims, no evidence",
+        "body": "Rain describes a large, growing prediction market with major liquidity commitments. The verifiable data shows almost nothing locked, no named team, a token only audit and a public warning from a well known investigator. Until usage is proven, this is a high risk token.",
+        "choice": true
+      }
+    ],
+    "pepe": [
+      {
+        "author": 401,
+        "date": "2026-12-07T00:58:24.000Z",
+        "score": 4.8,
+        "title": "the frog is famous, thats the product",
+        "body": "pepe is a pure meme. no roadmap, no utility, says so itself. what it has is one of the most recognised memes on the internet and listings everywhere. thats something, but meme with no use scores low on pulse unless it becomes important like doge. pepe is close but not there",
+        "community": true
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T07:34:51.000Z",
+        "score": 1.8,
+        "title": "stealth launch wasnt stealth",
+        "body": "they said no presale, fair stealth launch. bubblemaps found about 30% of the starting supply bundled under one entity that sold about $2 million the day after launch. so insiders were there from day one. fair launch story is broken"
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T04:56:43.000Z",
+        "score": 3.6,
+        "title": "Whales move this market",
+        "body": "In late 2026 one wallet held more than 1% of PEPE's supply and was still adding, while other large holders had been selling since mid 2026. When a few wallets drive the flows, smaller holders are mostly reacting to them."
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T01:03:33.000Z",
+        "score": 8,
+        "title": "no tax, no team bag, pure meme",
+        "body": "420.69 trillion tokens all out, no tax on transfers, no vesting, no roadmap promises to break. its honest about being a meme. compared to memes pretending to have utility, i respect that"
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T04:53:05.000Z",
+        "score": 2.4,
+        "title": "anon devs, no plan",
+        "body": "anonymous developers, no plans, no accountability. if you lose money there is nobody to point at. thats the deal with memes, just make sure you know you signed up for it"
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T06:50:19.000Z",
+        "score": 6,
+        "title": "liquidity is the real feature",
+        "body": "pepe is on every big exchange and ethereum dexes with deep liquidity. you can get in and out easily. most memes trap you in one thin pool. that matters"
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T04:57:04.000Z",
+        "score": 3,
+        "title": "fake pepes everywhere",
+        "body": "every chain has pepe copies. pepe on bnb, on solana, pepe 2.0, pepe this pepe that. the real one is on ethereum. check the contract or you will buy a copy"
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T02:51:18.000Z",
+        "score": 4.2,
+        "title": "Meme rules apply",
+        "body": "PEPE has no product, so its value rests on attention. That can last a long time for a top meme, but there's nothing underneath when attention moves. The supply is fixed and fully circulating, which at least removes unlock risk."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T08:31:34.000Z",
+        "score": 9,
+        "title": "top frog forever 🐸",
+        "body": "pepe outlived thousands of memes since 2023 and still top 50. the culture is real, the meme is eternal. its the internet's frog, not a startup zero roadmap means zero broken promises lol."
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T08:21:27.000Z",
+        "score": 2,
+        "title": "How PEPE fades",
+        "body": "Big wallets keep distributing, new memes take the attention, and with no product there's no reason to hold through quiet periods. Exchange listings keep it alive, but slowly bleeding interest is the usual end for memes without use."
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T09:35:03.000Z",
+        "score": 5.4,
+        "title": "fair for what it is",
+        "body": "as a meme its one of the better ones: deep liquidity, no tax, everywhere. as a project there is nothing. i land in the middle if you buy, buy with fun money and the real contract."
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T09:20:41.000Z",
+        "score": 3.4,
+        "title": "insider supply question never answered",
+        "body": "after the bubblemaps findings, the team never gave a full explanation of that 30% cluster. anon team, unanswered questions, whales in charge. not a great combination"
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T05:37:41.000Z",
+        "score": 7.2,
+        "title": "the meme with staying power",
+        "body": "most of 2023's memes are dead. pepe still trades billions on good days. you dont have to like it, but the community clearly isnt going anywhere that counts for something in this market."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T06:44:00.000Z",
+        "score": 4.6,
+        "title": "big supply math for beginners",
+        "body": "420.69 trillion tokens means a tiny price per coin. that doesnt make it cheap. look at market cap. people buy 'a million pepe' and think they have a lot. its the same trap as shib"
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T02:10:02.000Z",
+        "score": 3.8,
+        "title": "Famous meme, insider questions",
+        "body": "PEPE is one of the best known memes, with deep liquidity, no tax and no unlocks. Against it: no product, an anonymous team, a disputed launch where one entity held about 30% of starting supply, and markets driven by whales.",
+        "choice": true
+      }
+    ],
+    "aave": [
+      {
+        "author": 362,
+        "date": "2026-12-07T07:57:50.000Z",
+        "score": 8.8,
+        "title": "the bank of defi",
+        "body": "aave is the biggest lending protocol. deposit to earn, borrow against collateral, liquidations automatic. its been running since 2020 through every crash and never lost user funds at protocol level. most defi uses aave somewhere",
+        "community": true
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T00:50:28.000Z",
+        "score": 3.6,
+        "title": "governance war is not over",
+        "body": "v4 passed with about 40% voting against. bgd labs and the aave chan initiative, two of the biggest contributors, left. buybacks got paused in april 2026. when your core builders walk out over disputes, thats a real warning sign"
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T01:09:24.000Z",
+        "score": 7,
+        "title": "V4 explained: hub and spoke",
+        "body": "Aave V4 pools liquidity in a central hub and lets specialised markets (spokes) connect to it, instead of separate markets on many chains. That should make liquidity more efficient and new markets cheaper to launch. It launched on Ethereum in March 2026."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T01:27:45.000Z",
+        "score": 9.2,
+        "title": "the most battle tested defi code",
+        "body": "years of audits, bug bounties, a safety module, billions borrowed. v4 had a $1.5M audit program before launch. if you want to borrow on chain, this is the safest place i know"
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T07:30:31.000Z",
+        "score": 4.8,
+        "title": "buybacks paused, token link weakens",
+        "body": "the dao proposed $50M a year in buybacks in october 2025. then they paused around the rseth incident in april 2026. the revenue to token story depends on buybacks actually running"
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T03:31:36.000Z",
+        "score": 6.4,
+        "title": "Collateral risk is shared risk",
+        "body": "Aave's safety depends on its oracles and the collateral it accepts. When a collateral asset has problems, as in the April 2026 rsETH incident, the protocol and its users feel it. The Safety Module backstops losses, but listing decisions matter a lot."
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T04:57:43.000Z",
+        "score": 8.2,
+        "title": "gho gives it more revenue",
+        "body": "aave has its own stablecoin gho, which earns the dao interest directly. plus v4, plus buybacks when running. aave has real revenue, which most governance tokens dont"
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T00:20:57.000Z",
+        "score": 3,
+        "title": "labs vs dao is the real risk",
+        "body": "aave labs controls the product direction, the dao controls the treasury, and they fought over it all of 2025 and into 2026. split decisions, contributors leaving. the code is good, the politics are bad"
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T09:02:52.000Z",
+        "score": 7.6,
+        "title": "16 million cap, buyback when running",
+        "body": "max 16 million aave, about 15.4 million circulating. small, mostly distributed supply, plus buybacks with revenue. tokenomics are among the cleanest in defi"
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T09:01:39.000Z",
+        "score": 2.6,
+        "title": "How Aave breaks: one bad collateral",
+        "body": "A widely used collateral asset fails or its oracle misprices during a crash. Liquidations can't keep up, bad debt builds, the Safety Module gets drained, and the governance fights make the response slow. Rare, but that's the path."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T06:19:43.000Z",
+        "score": 8.6,
+        "title": "stani built something huge",
+        "body": "from ethlend in 2017 to the biggest lending protocol in crypto. public founder, public team, years of delivery. thats a track record builders like that are rare in this space."
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T03:29:09.000Z",
+        "score": 5.6,
+        "title": "Voting power is concentrated",
+        "body": "Major Aave votes, including V4, have been decided by a small number of large holders and delegates. A 60/40 split means the minority is large, but a few addresses can still tip outcomes."
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T03:34:04.000Z",
+        "score": 7.2,
+        "title": "learn liquidations before borrowing",
+        "body": "if you borrow on aave and your collateral drops, you get liquidated and lose part of it. watch your health factor. aave works perfectly, people just borrow too much and forget"
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T00:02:36.000Z",
+        "score": 9,
+        "title": "still the defi blue chip",
+        "body": "every cycle people say aave is done. every cycle it comes back bigger. v4 is live, revenue is real, the code holds. politics will sort itself out i keep my lending here and sleep fine."
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T10:03:48.000Z",
+        "score": 7,
+        "title": "Excellent protocol, messy governance",
+        "body": "Aave has the strongest lending record in DeFi, real revenue and a clean 16 million supply, with V4 now live. The concerns are governance: a divisive V4 vote, key contributors leaving, buybacks paused, and collateral risk shared across users.",
+        "choice": true
+      }
+    ],
+    "ethena": [
+      {
+        "author": 243,
+        "date": "2026-12-07T00:39:44.000Z",
+        "score": 7.4,
+        "title": "a dollar that pays you",
+        "body": "usde is backed by crypto plus short futures so it stays near a dollar, and stakers earn from staking rewards and funding payments. at its peak in october 2025 it was near $15 billion. it showed a new way to build a stablecoin and people clearly wanted it",
+        "community": true
+      },
+      {
+        "author": 184,
+        "date": "2026-12-07T06:57:48.000Z",
+        "score": 2.8,
+        "title": "supply down two thirds",
+        "body": "usde went from about $15 billion in october 2025 to about $4.9 billion by november 2026. ena's whole value story is revenue from usde. less usde means less revenue. and the fee switch only starts at $7.5 billion average supply. so right now holders get nothing"
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T08:06:32.000Z",
+        "score": 5.8,
+        "title": "How USDe stays at $1",
+        "body": "Ethena holds crypto like ETH and BTC and opens equal short futures positions. If prices fall, the shorts gain; if prices rise, the collateral gains. Together the value stays near one dollar. The yield comes from staking and from futures funding payments."
+      },
+      {
+        "author": 390,
+        "date": "2026-12-07T00:15:34.000Z",
+        "score": 8.6,
+        "title": "fixing tokenomics took guts",
+        "body": "they bought out early investors and ended monthly vc unlocks in 2026. then holders approved a fee switch: 95% of net revenue to ena buybacks once usde hits $7.5B. most projects never fix their bad tokenomics. ethena did"
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T00:19:05.000Z",
+        "score": 3.6,
+        "title": "funding can go negative",
+        "body": "yield comes from futures funding. when markets turn bearish for a long time, funding goes negative and the protocol pays instead of earning. the reserve fund helps, but long bad periods are the main risk"
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T01:39:38.000Z",
+        "score": 6.6,
+        "title": "Insider share is big",
+        "body": "At launch 30% of ENA went to core contributors, 25% to investors and 15% to the foundation: 70% to insiders and the organisation. The 2026 buyouts and the end of monthly investor unlocks reduce the selling pressure, but the initial split was heavy."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T05:20:11.000Z",
+        "score": 4.4,
+        "title": "exchange custody risk",
+        "body": "the hedges sit on centralized exchanges through custodians. if a big exchange fails, part of the backing is stuck. ethena spreads it, but you're trusting exchanges more than you think with a 'decentralized dollar'"
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T06:55:29.000Z",
+        "score": 7.8,
+        "title": "guy young and team ship",
+        "body": "public founder, launched 2024, grew to billions in a year, then adapted when things slowed. they reacted to problems instead of hiding them. good sign"
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T05:11:47.000Z",
+        "score": 2.4,
+        "title": "How it fails: a long bear funding market",
+        "body": "Funding stays negative for months, the reserve drains, yields disappear and USDe holders leave. Supply shrinks below the fee switch threshold permanently, and ENA becomes a governance token for a shrinking product."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T00:55:44.000Z",
+        "score": 5.2,
+        "title": "fee switch on paper only",
+        "body": "approved in september 2026, but needs $7.5B average usde. supply is around $4.9B. so the buyback is a promise waiting on growth that went the other way. nice to have, not real yet"
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T07:24:05.000Z",
+        "score": 8.2,
+        "title": "most innovative stablecoin design",
+        "body": "no bank accounts, no treasury bills, just crypto and hedges. its the most crypto native dollar there is. it'll come back when markets heat up the dip in supply is cyclical imo."
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T03:24:02.000Z",
+        "score": 3.2,
+        "title": "complicated for normal users",
+        "body": "most people buying usde dont understand basis trades or funding rates. they see a yield and think its safe like a bank. its not. its a strategy wrapped as a stablecoin"
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T04:44:43.000Z",
+        "score": 6.8,
+        "title": "reserve fund is there for a reason",
+        "body": "ethena keeps a reserve fund for bad funding periods. its not infinite, but it shows they planned for the obvious risk. read its size before staking big"
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T06:12:56.000Z",
+        "score": 4.6,
+        "title": "Good design, shrinking business",
+        "body": "The idea is clever and the 2026 tokenomics changes were good for holders. But usage fell sharply, the revenue sharing depends on growth that hasn't returned, and the model carries exchange and funding risk that most users don't understand."
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T00:34:53.000Z",
+        "score": 6,
+        "title": "Smart product, waiting on demand",
+        "body": "Ethena built a new kind of dollar, fixed its token unlocks and approved a strong fee switch. The open questions: USDe supply fell by two thirds, the buyback threshold is far away, funding can turn negative, and hedges rely on centralised exchanges.",
+        "choice": true
+      }
+    ],
+    "just": [
+      {
+        "author": 168,
+        "date": "2026-12-07T01:36:36.000Z",
+        "score": 5.6,
+        "title": "burns are real at least",
+        "body": "just dao has done five buyback and burn rounds since late 2025. about 1.88 billion jst burned in a year per one report, paid from justlend revenue and others. thats actual revenue going to the token, more than most defi tokens can say",
+        "community": true
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T00:02:48.000Z",
+        "score": 2.4,
+        "title": "its justin sun's ecosystem",
+        "body": "justlend, usdd, just dao, all tron, all sun. the risks pile on each other. if tron or sun has trouble, all of these products feel it at once. diversification inside one family isnt diversification"
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T00:15:40.000Z",
+        "score": 4.6,
+        "title": "Numbers disagree",
+        "body": "Reports give different totals for JST burns: 1.71 billion in one, 1.88 billion in another, depending on which rounds are counted. Most come from the project or outlets it works with. Check the burn transactions on chain before trusting any total."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T10:11:15.000Z",
+        "score": 7,
+        "title": "justlend is used a lot on tron",
+        "body": "if you're on tron, justlend is the main place to lend and borrow. real users, real revenue. the token has a reason to exist because the product does that's more than most governance tokens."
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T07:43:22.000Z",
+        "score": 3.4,
+        "title": "usdd link worries me",
+        "body": "part of the buyback money comes from usdd and related products. usdd has had stability questions in the past. tying jst value to usdd revenue links two risks together"
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T04:57:22.000Z",
+        "score": 6.2,
+        "title": "continuous buybacks now",
+        "body": "after round five they moved to continuous buyback, periodic burn, with gasfree revenue starting Q4 2026. more sources of revenue going to burns. structurally it keeps getting better"
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T09:57:50.000Z",
+        "score": 2.8,
+        "title": "governance is the whales",
+        "body": "big tron holders decide just dao votes. small holders dont change anything. its governance in name, a few wallets in practice check the vote history yourself, its obvious."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T04:58:14.000Z",
+        "score": 5,
+        "title": "Supply after burns",
+        "body": "JST started with a maximum of 9.9 billion. Burns have removed close to 1.9 billion, leaving about 8 billion. That's a real reduction, though the effect depends on whether revenue keeps funding buybacks."
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T02:50:10.000Z",
+        "score": 3.8,
+        "title": "PR heavy project",
+        "body": "a lot of just news reads like press releases: record milestones, extreme deflation phase, value appreciation. i prefer data over adjectives. the burns are real, the hype language is a lot"
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T02:53:17.000Z",
+        "score": 7.4,
+        "title": "tron defi backbone",
+        "body": "justlend, swaps, stablecoins, gasfree. most tron defi runs through just products. if you believe in tron, jst is the defi side of that bet just know its the same bet twice."
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T00:41:25.000Z",
+        "score": 2.2,
+        "title": "How JST fails",
+        "body": "TRON activity slows, USDD hits trouble, revenue drops, and buybacks shrink to nothing. With governance in a few hands and the whole ecosystem tied to one founder, there's no independent support left for the token."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T06:32:00.000Z",
+        "score": 4.2,
+        "title": "fine product, concentrated everything",
+        "body": "i like justlend as a product. i dont like that every risk leads back to one person. middle low score if the founder risk ever spreads out, the score goes up. for now its stuck around the middle."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T00:30:16.000Z",
+        "score": 6.6,
+        "title": "revenue buybacks beat promises",
+        "body": "many tokens promise value someday. jst burns tokens every quarter from earnings. you can check it on chain. that puts it above most governance tokens credit where its due."
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T09:42:47.000Z",
+        "score": 3,
+        "title": "transparency could be better",
+        "body": "who holds the biggest jst bags? no reliable figure. what exactly is in the revenue split each round? scattered across posts. for a dao that burns this much, a clear dashboard would help"
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T10:03:36.000Z",
+        "score": 4.8,
+        "title": "Real revenue, single family",
+        "body": "JUST has working products on TRON and has used revenue to burn close to a fifth of JST's original supply. The weak side: everything depends on TRON and Justin Sun, USDD is part of the revenue, totals vary by source and governance sits with large holders.",
+        "choice": true
+      }
     ]
   }
 }

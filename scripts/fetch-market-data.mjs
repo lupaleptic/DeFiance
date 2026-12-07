@@ -84,6 +84,7 @@ const NOT_A_PROJECT = [
   "Wrapped-Tokens",
   "Bridged-Tokens",
   "Liquid Staking Tokens",
+  "Yield-Bearing Tokens",
 ];
 
 const looksLikeAsset = (c) => {
@@ -105,7 +106,8 @@ function plainLink(u) {
   }
 }
 
-const isProject = (detail) => !detail.categories?.some((cat) => NOT_A_PROJECT.includes(cat));
+const isProject = (detail) =>
+  !detail.categories?.some((cat) => NOT_A_PROJECT.includes(cat)) && !/\bvault\b/i.test(detail.name ?? "");
 const isDefi = (detail) =>
   detail.categories?.some((cat) =>
     /Decentralized Finance|Decentralized Exchange|Lending|Derivatives|Liquid Staking Governance|Yield|Oracle|Perpetuals|Automated Market Maker|Restaking/i.test(cat),

@@ -1,47 +1,20 @@
 {
-  "checkedAt": "2026-12-06T16:15:29.380Z",
-  "total": 211,
+  "checkedAt": "2026-12-07T15:50:01.874Z",
+  "total": 1184,
   "count": {
-    "ok": 126,
-    "broken": 7,
-    "blocked": 78,
+    "ok": 812,
+    "broken": 17,
+    "blocked": 355,
     "error": 0
   },
   "problems": [
     {
-      "url": "https://moonriver.moonscan.io/address/0x8b12ac23bfe11cab03a634c1f117d64a7f2cfd3e",
+      "url": "https://money.yeezy.com/",
       "status": 0,
       "result": "broken",
       "reason": "ENOTFOUND",
       "where": [
-        "explorer › chainlink › moonriver"
-      ]
-    },
-    {
-      "url": "https://moonscan.io/address/0x012414a392f9fa442a3109f1320c439c45518ac3",
-      "status": 0,
-      "result": "broken",
-      "reason": "ENOTFOUND",
-      "where": [
-        "explorer › chainlink › moonbeam"
-      ]
-    },
-    {
-      "url": "https://opbnb.bscscan.com/address/0x2779106e4f4a8a28d77a24c18283651a2ae22d1c",
-      "status": 0,
-      "result": "broken",
-      "reason": "ENOTFOUND",
-      "where": [
-        "explorer › pancakeswap › opbnb"
-      ]
-    },
-    {
-      "url": "https://opbnb.bscscan.com/address/0x99f0d88b81b758ab07e22c7aba00e0121a882dea",
-      "status": 0,
-      "result": "broken",
-      "reason": "ENOTFOUND",
-      "where": [
-        "explorer › chainlink › opbnb"
+        "account › yzy › website"
       ]
     },
     {
@@ -53,21 +26,125 @@
       ]
     },
     {
-      "url": "https://zkevm.polygonscan.com/address/0x0d1e753a25ebda689453309112904807625befbe",
+      "url": "https://river.inc/",
       "status": 0,
       "result": "broken",
       "reason": "ENOTFOUND",
       "where": [
-        "explorer › pancakeswap › polygon-zkevm"
+        "account › river › website"
       ]
     },
     {
-      "url": "https://zkevm.polygonscan.com/address/0xdb7a504cf869484dd6ac5faf925c8386cbf7573d",
-      "status": 0,
+      "url": "https://www.youtube.com/@Morpho-Labs",
+      "status": 404,
       "result": "broken",
-      "reason": "ENOTFOUND",
       "where": [
-        "explorer › chainlink › polygon-zkevm"
+        "account › morpho › youtube"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/@OKXCryptoExchange",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › okb › youtube"
+      ]
+    },
+    {
+      "url": "https://x.com/aeyakovenko",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "team › solana › Anatoly Yakovenko"
+      ]
+    },
+    {
+      "url": "https://x.com/AskVenice",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › diem › x",
+        "account › venice-token › x"
+      ]
+    },
+    {
+      "url": "https://x.com/bitgetglobal",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › bitget-token › x"
+      ]
+    },
+    {
+      "url": "https://x.com/cronos_chain",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › cronos › x"
+      ]
+    },
+    {
+      "url": "https://x.com/eigenlayer",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › eigencloud-prev-eigenlayer › x"
+      ]
+    },
+    {
+      "url": "https://x.com/ethena_labs",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › ethena › x"
+      ]
+    },
+    {
+      "url": "https://x.com/FalconStable",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › falcon-finance › x"
+      ]
+    },
+    {
+      "url": "https://x.com/Gomining_token",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › gomining-token › x"
+      ]
+    },
+    {
+      "url": "https://x.com/iSafePal",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › safepal › x"
+      ]
+    },
+    {
+      "url": "https://x.com/MEXC_Official",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › mx › x"
+      ]
+    },
+    {
+      "url": "https://x.com/pancakeswap",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › pancakeswap › x"
+      ]
+    },
+    {
+      "url": "https://x.com/pumpdotfun",
+      "status": 404,
+      "result": "broken",
+      "where": [
+        "account › pump-fun › x"
       ]
     },
     {
@@ -79,11 +156,139 @@
       ]
     },
     {
+      "url": "https://aptosfoundation.org/",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "account › aptos › website"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x09199d9a5f4448d0848e4395d065e1ad9c4a1f74",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bonk › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x0c880f6761f1af8d9aa9c466984b80dab9a8c9e8",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pendle › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x11cdb42b0eb46d95f990bedd4695a6e3fa034978",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › curve-dao › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x12c2de43878fb1a06c1ead481f11e0c693a719c7",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › dgrid-ai › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x13ad51ed4f1b7e9dc168d8a00cb3f4ddd85efa60",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › lido-dao › arbitrum"
+      ]
+    },
+    {
       "url": "https://arbiscan.io/address/0x1b896893dfc86bb67cf57767298b9073d2c1ba2c",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › pancakeswap › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x25118290e6a5f4139381d072181157035864099d",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › rain › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x25d887ce7a35172c62febfd67a1856f20faebb00",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pepe › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x354a6da3fcde098f8389cad84b0182725c6c91de",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › compound › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x3b8db18e69d6686ad9371a423afe3dd1065c94f1",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › espresso › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x40bd670a58238e6e230c430bbb5ce6ec0d40df48",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › morpho › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x58538e6a46e07434d7e7375bc268d3cb839c0133",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ethena › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x61e030a56d33e8260fdd81f03b162a79fe3449cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › fluid › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x6314c31a7a1652ce482cffe247e9cb7c3f4bb9af",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › 1inch › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › layerzero › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x6fbbbd8bfb1cd3986b1d05e7861a0f62f87db74b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › vision › arbitrum"
       ]
     },
     {
@@ -103,6 +308,38 @@
       ]
     },
     {
+      "url": "https://arbiscan.io/address/0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › arbitrum › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0x9623063377ad1b27544c965ccd7342f7ea7e88c7",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › the-graph › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0xa0b862f60edef4452f25b4160f177db44deb6cf1",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › gnosis › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0xba5ddd1f9d7f570dc94a51479a000e3bce967196",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aave › arbitrum"
+      ]
+    },
+    {
       "url": "https://arbiscan.io/address/0xf0cb2dc0db5e6c66b9a70ac27b06b878da017028",
       "status": 403,
       "result": "blocked",
@@ -119,11 +356,91 @@
       ]
     },
     {
+      "url": "https://arbiscan.io/address/0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › uniswap › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbiscan.io/address/0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › gmx › arbitrum"
+      ]
+    },
+    {
+      "url": "https://arbitrum.io/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › arbitrum › website"
+      ]
+    },
+    {
+      "url": "https://axieinfinity.com/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › axie-infinity › website"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x00f3c42833c3170159af4e92dbb451fb3f708917",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › internet-computer › base"
+      ]
+    },
+    {
       "url": "https://basescan.org/address/0x060cb087a9730e13aa191f31a6d86bff8dfcdcc0",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › olympus › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x0b3e328455c4059eeb9e3f84b5543f74e24e7e1b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › virtuals-protocol › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › o1-exchange › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x1b4617734c43f6159f3a70b7e06d883647512778",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › awe-network › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x2081ab0d9ec9e4303234ab26d86b20b3367946ee",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › eigencloud-prev-eigenlayer › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x2a66d51407b84b82b5aff3dec4d49f72cbcd322a",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › beam › base"
       ]
     },
     {
@@ -143,11 +460,67 @@
       ]
     },
     {
+      "url": "https://basescan.org/address/0x58538e6a46e07434d7e7375bc268d3cb839c0133",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ethena › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x61e030a56d33e8260fdd81f03b162a79fe3449cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › fluid › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x624e2e7fdc8903165f64891672267ab0fcb98831",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › sosovalue › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x63706e401c06ac8513145b7687a14804d17f814b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aave › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x688aee022aa544f150678b8e5720b6b96a9e9a2f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › maple-finance › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › layerzero › base"
+      ]
+    },
+    {
       "url": "https://basescan.org/address/0x6c240dda6b5c336df09a4d011139beaaa1ea2aa2",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › ether-fi › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x70c8392de9b39a1e48d12a70af6ff4be25d6d0a2",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › chiliz › base"
       ]
     },
     {
@@ -167,11 +540,147 @@
       ]
     },
     {
+      "url": "https://basescan.org/address/0x8ee73c484a26e0a5df2ee2a4960b789967dd0415",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › curve-dao › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x9c632e6aaa3ea73f91554f8a3cb2ed2f29605e0c",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › onyxcoin › base"
+      ]
+    },
+    {
       "url": "https://basescan.org/address/0x9d0e8f5b25384c7310cb8c6ae32c8fbeb645d083",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › derive › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0x9e1028f5f1d5ede59748ffcee5532509976840e0",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › compound › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xa81a52b4dda010896cdd386c7fbdc5cdc835ba23",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › origintrail › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xa99f6e6785da0f5d6fb42495fe424bce029eeb3e",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pendle › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xac531eb26ca1d21b85126de8fb87e80e09002dcf",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › the-sandbox › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › venice-token › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xb166e8b140d35d9d8226e40c09f757bac5a4d87d",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › non-playable-coin › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xb80194e3868511b8f43e1d5d6e255cd9e7c3e7dd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › kinetiq › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xb9e1fd5a02d3a33b25a14d661414e6ed6954a721",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › soon › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xbaa5cc21fd487b8fcc2f632f3f4e8d37262a0842",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › morpho › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xc3de830ea07524a0761646a6a4e4be0e114a3c83",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › uniswap › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xc5fecc3a29fb57b5024eec8a2239d4621e111cbe",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › 1inch › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xcb7787e319691e0993103929cf7199bf9dfa4ec8",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › hastra-auto › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xd6122ddada244913521f3d62006eaf756c157660",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bedrock › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xda7ad9dea9397cffddae2f8a052b82f1484252b3",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › river › base"
+      ]
+    },
+    {
+      "url": "https://basescan.org/address/0xf4d97f2da56e8c3098f3a8d538db630a2606a024",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › diem › base"
       ]
     },
     {
@@ -191,6 +700,22 @@
       ]
     },
     {
+      "url": "https://berascan.com/address/0xd352dc6e5f0c45e2f2b38eb5565eb286a1ea4087",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bedrock › berachain"
+      ]
+    },
+    {
+      "url": "https://berascan.com/address/0xff9c599d51c407a45d631c6e89cb047efb88aef6",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pendle › berachain"
+      ]
+    },
+    {
       "url": "https://bitway.com/",
       "status": 403,
       "result": "blocked",
@@ -199,11 +724,51 @@
       ]
     },
     {
-      "url": "https://blastscan.io/address/0x93202ec683288a9ea75bb829c6bacfb2bfea9013",
+      "url": "https://bscscan.com/address/0x0000028a2eb8346cd5c0267856ab7594b7a55308",
       "status": 403,
       "result": "blocked",
       "where": [
-        "explorer › chainlink › blast"
+        "explorer › zetachain › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x000ae314e2a2172a039b26378814c252734f556a",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aster › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x011ebe7d75e2c9d1e0bd0be0bef5c36f0a90075f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › stable › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x031b41e504677879370e9dbcf937283a8691fa7f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › artificial-superintelligence-alliance › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x06e8bde95be4ce5cb1134bd47ad18a79ffb35822",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › uniswap › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x0df0587216a4a1bb7d5082fdc491d93d2dd4b413",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › cheems-token › bnb"
       ]
     },
     {
@@ -215,11 +780,275 @@
       ]
     },
     {
+      "url": "https://bscscan.com/address/0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pieverse › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x0eb3a705fc54725037cc9e008bdede697f62f335",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › cosmos-hub › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x10d4183389e99233db3cc981c43443ebd28ebd5e",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › dgrid-ai › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x111111111117dc0aa78b770fa6a738034120c302",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › 1inch › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x1f12b85aac097e43aa1555b2881e98a51090e9a6",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › genius › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x20ee7b720f4e4c4ffcb00c4065cdae55271aecca",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ainft › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x22b1458e780f8fa71e2f84502cee8b5a3cc731fa",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › memecore › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x25d887ce7a35172c62febfd67a1856f20faebb00",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pepe › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x33d08d8c7a168333a85285a68c0042b39fc3741d",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aioz-network › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x352cb5e19b12fc216548a2677bd0fce83bae434b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bittorrent › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x40b8129b786d766267a7a118cf8c07e31cdb6fde",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › unibase › bnb"
+      ]
+    },
+    {
       "url": "https://bscscan.com/address/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › bitway › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x47474747477b199288bf72a1d702f7fe0fb1deea",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › world-liberty-financial › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x4b0f1812e5df2a09796481ff14017e6005508003",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › trust-wallet › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › o1-exchange › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x52ce071bd9b1c4b00a0b92d298c512478cad67e8",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › compound › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x5668a83b46016b494a30dd14066a451e5417a8b8",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ultima › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x61ec85ab89377db65762e234c946b5c25a56e99e",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › htx-dao › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › beam › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x6418c0dd099a9fda397c766304cdd918233e8847",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pudgy-penguins › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x6907a5986c4950bdaf2f81828ec0737ce787519f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › zama › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › layerzero › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x6bdcce4a559076e37755a78ce0c06214e59e4444",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › buildon › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x715d400f88c167884bbcc41c5fea407ed4d2f8a0",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › axie-infinity › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x7324c7c0d95cebc73eea7e85cbaac0dbdf88a05b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › onyxcoin › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x76a797a59ba2c17726896976b7b3747bfd1d220f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › gram › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x7ddc52c4de30e94be3a6a0a2b259b2850f421989",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › gomining-token › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x80f1ff15b887cb19295d88c8c16f89d47f6d8888",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › coco › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x904567252d8f48555b7447c67dca23f0372e16be",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › kite › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x924fa68a0fc644485b8df8abfa0a41c2e7744444",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › binancelife › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x99991c6aabba5a096f24f250b73580f5179b9999",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › cap › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0x9d10a1ec41fe7878429bb457e31f9b050d38c633",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › beldex › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xa2b726b1145a4773f68593cf171187d8ebe4d495",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › injective › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xa697e272a73744b343528c3bc4702f2565b2f422",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bonk › bnb"
       ]
     },
     {
@@ -231,6 +1060,78 @@
       ]
     },
     {
+      "url": "https://bscscan.com/address/0xaf53d56ff99f1322515e54fdde93ff8b3b7dafd5",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › prom › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xb3ed0a426155b79b898849803e3b36552f7ed507",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pendle › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xb9e1fd5a02d3a33b25a14d661414e6ed6954a721",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › soon › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xba38b3c706f7a515ff7c8db04daa0a134ec46d2b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › useless-coin › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xc07e1300dc138601fa6b0b59f8d0fa477e690589",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › quack-ai › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xd41fdb03ba84762dd66a0af1a6c8540ff1ba5dfb",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › safepal › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xda7ad9dea9397cffddae2f8a052b82f1484252b3",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › river › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xe6df05ce8c8301223373cf5b969afcb1498c5528",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › koge › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xf4c8e32eadec4bfe97e0f595add0f4450a863a11",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › thena › bnb"
+      ]
+    },
+    {
       "url": "https://bscscan.com/address/0xf8a0bf9cf54bb92f17374d9e9a321e6a111a51bd",
       "status": 403,
       "result": "blocked",
@@ -239,115 +1140,435 @@
       ]
     },
     {
-      "url": "https://celoscan.io/address/0xd07294e6e917e07dfdcee882dd1e2565085c2ae0",
+      "url": "https://bscscan.com/address/0xfb5b838b6cfeedc2873ab27866079ac55363d37e",
       "status": 403,
       "result": "blocked",
       "where": [
-        "explorer › chainlink › celo"
+        "explorer › floki › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xfb6115445bff7b52feb98650c87f44907e58f802",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aave › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xfe930c2d63aed9b82fc4dbc801920dd2c1a3224f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › midnight › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xfebfa339e44c28e2aa9e62ea1027c9cb4e378605",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › non-playable-coin › bnb"
+      ]
+    },
+    {
+      "url": "https://bscscan.com/address/0xff7d6a96ae471bbcd7713af9cb1feeb16cf56b41",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bedrock › bnb"
+      ]
+    },
+    {
+      "url": "https://cardanoscan.io/address/0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › midnight › cardano"
+      ]
+    },
+    {
+      "url": "https://cardanoscan.io/address/e824c0011176f0926ad51f492bcc63ac6a03a589653520839dc7e3d9464554",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › artificial-superintelligence-alliance › cardano"
+      ]
+    },
+    {
+      "url": "https://docs.midnight.network/",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "account › midnight › website"
+      ]
+    },
+    {
+      "url": "https://dogwifcoin.org/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › dogwifhat › website"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x031de51f3e8016514bd0963d0b2ab825a591db9a",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › espresso › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › decentraland › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x111111111117dc0aa78b770fa6a738034120c302",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › 1inch › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x1151cb3d861920e07a38e03eead12c32178567f6",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › bonk › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x11eef04c884e24d9b7b4760e7476d06ddf797f36",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › mx › ethereum"
       ]
     },
     {
       "url": "https://etherscan.io/address/0x152649ea73beab28c5b49b26eb48f7ead6d4c898",
-      "status": 403,
+      "status": 429,
       "result": "blocked",
       "where": [
         "explorer › pancakeswap › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x2af5d2ad76741191d15dfe7bf6ac92d4bd912ca3",
-      "status": 403,
+      "url": "https://etherscan.io/address/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › leo-token › ethereum"
+        "explorer › lighter › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x3a63de3572c69a1307ff08394f3ee7702c16d25d",
-      "status": 403,
+      "url": "https://etherscan.io/address/0x3506424f91fd33084466f402d5d97f05f8e3b4af",
+      "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › bitway › ethereum"
+        "explorer › chiliz › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x514910771af9ca656af840dff83e8264ecf986ca",
-      "status": 403,
+      "url": "https://etherscan.io/address/0x3845badade8e6dff049820680d1f14bd3903a5d0",
+      "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › chainlink › ethereum"
+        "explorer › the-sandbox › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x44ff8620b8ca30902395a7bd3f2407e1a091bf73",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › virtuals-protocol › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x455e53cbb86018ac2b8092fdcd39d8444affc3f6",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › pol-ex-matic › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › sentient › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › beam › ethereum"
       ]
     },
     {
       "url": "https://etherscan.io/address/0x64aa3364f17a4d01c6f1751fd97c2bd3d7e7f1d5",
-      "status": 403,
+      "status": 429,
       "result": "blocked",
       "where": [
         "explorer › olympus › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x925206b8a707096ed26ae47c84747fe0bb734f59",
-      "status": 403,
+      "url": "https://etherscan.io/address/0x666d875c600aa06ac1cf15641361dec3b00432ef",
+      "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › whitebit-coin › ethereum"
+        "explorer › btse-token › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x6810e776880c02933d47db1b9fc05908e5386b96",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › gnosis › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › layerzero › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › render › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x6f40d4a6237c257fff2db00fa0510deeecd303eb",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › fluid › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › jasmycoin › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x76a0e27618462bdac7a29104bdcfff4e6bfcea2d",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › sosovalue › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x7dd9c5cba05e151c895fde1cf355c9a1d5da6429",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › golem › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x7ddc52c4de30e94be3a6a0a2b259b2850f421989",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › gomining-token › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x808507121b80c02388fad14726482e061b8da827",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › pendle › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x8881562783028f5c1bcb985d2283d5e170d88888",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › shuffle › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x8ed97a637a790be1feff5e888d43629dc05408f6",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › non-playable-coin › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x99991c6aabba5a096f24f250b73580f5179b9999",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › cap › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x9b61879e91a0b1322f3d61c23aaf936231882096",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › bedrock › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xa12cc123ba206d4031d1c7f6223d1c2ec249f4f3",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › zama › ethereum"
       ]
     },
     {
       "url": "https://etherscan.io/address/0xa1313eb9f3a445606d9583bcac3ebeb56a858279",
-      "status": 403,
+      "status": 429,
       "result": "blocked",
       "where": [
         "explorer › tacit-token › ethereum"
       ]
     },
     {
+      "url": "https://etherscan.io/address/0xaa7a9ca87d3694b5755f213b5d04094b8d0f0a6f",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › origintrail › ethereum"
+      ]
+    },
+    {
       "url": "https://etherscan.io/address/0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be",
-      "status": 403,
+      "status": 429,
       "result": "blocked",
       "where": [
         "explorer › derive › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0xb8c77482e45f1f44de1745f52c74426c631bdd52",
-      "status": 403,
+      "url": "https://etherscan.io/address/0xb62132e35a6c13ee1ee0f84dc5d40bad8d815206",
+      "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › bnb › ethereum"
+        "explorer › nexo › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xc669928185dbce49d2230cc9b0979be6dc797957",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › bittorrent › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xcf0c122c6b73ff809c693db761e7baebe62b6a2e",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › floki › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › curve-dao › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xd7c49cee7e9188cca6ad8ff264c1da2e69d4cf3b",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › nexus-mutual › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › world-liberty-financial › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xda7ad9dea9397cffddae2f8a052b82f1484252b3",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › river › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xe28b3b32b6c345a34ff64674606124dd5aceca30",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › injective › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xe66747a101bff2dba3697199dcce5b743b454759",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › gate › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xec53bf9167f50cdeb3ae105f56099aaab9061f83",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › eigencloud-prev-eigenlayer › ethereum"
       ]
     },
     {
       "url": "https://etherscan.io/address/0xfa1c09fc8b491b6a4d3ff53a10cad29381b3f949",
-      "status": 403,
+      "status": 429,
       "result": "blocked",
       "where": [
         "explorer › falcon-finance › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb",
+      "url": "https://kamino.com/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "explorer › ether-fi › ethereum"
+        "account › kamino › website"
       ]
     },
     {
-      "url": "https://lineascan.build/address/0x0d1e753a25ebda689453309112904807625befbe",
+      "url": "https://monadscan.com/address/0x5e49e1f85813f2b65858860a3fa231b4186f2e0e",
       "status": 403,
       "result": "blocked",
       "where": [
-        "explorer › pancakeswap › linea"
-      ]
-    },
-    {
-      "url": "https://lineascan.build/address/0xa18152629128738a5c081eb226335fed4b9c95e9",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "explorer › chainlink › linea"
+        "explorer › pendle › monad"
       ]
     },
     {
@@ -367,6 +1588,14 @@
       ]
     },
     {
+      "url": "https://optimistic.etherscan.io/address/0x0994206dfe8de6ec6920ff4d779b0d950605fb53",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › curve-dao › optimism"
+      ]
+    },
+    {
       "url": "https://optimistic.etherscan.io/address/0x33800de7e817a70a694f31476313a7c572bba100",
       "status": 403,
       "result": "blocked",
@@ -383,6 +1612,126 @@
       ]
     },
     {
+      "url": "https://optimistic.etherscan.io/address/0x4200000000000000000000000000000000000042",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › optimism › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0x58538e6a46e07434d7e7375bc268d3cb839c0133",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ethena › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › layerzero › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0x6fd9d7ad17242c41f7131d257212c54a0e816691",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › uniswap › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0x76fb31fb4af56892a25e32cfc43de717950c9278",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aave › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0xad42d013ac31486b73b6b059e748172994736426",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › 1inch › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0xbc7b1ff1c6989f006a1185318ed4e7b5796e66e1",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pendle › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › worldcoin › optimism"
+      ]
+    },
+    {
+      "url": "https://optimistic.etherscan.io/address/0xfdb794692724153d1488ccdbe0c56c252596735f",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › lido-dao › optimism"
+      ]
+    },
+    {
+      "url": "https://pengu.pudgypenguins.com/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › pudgy-penguins › website"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x0000000000000000000000000000000000001010",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pol-ex-matic › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x06e8bde95be4ce5cb1134bd47ad18a79ffb35822",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › uniswap › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x172370d5cd63279efa6d502dab29171933a610af",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › curve-dao › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x3cef98bb43d732e2f285ee605a8158cde967d219",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › basic-attention › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x41b3966b4ff7b427969ddf5da3627d6aeae9a48e",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › nexo › polygon"
+      ]
+    },
+    {
       "url": "https://polygonscan.com/address/0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39",
       "status": 403,
       "result": "blocked",
@@ -391,11 +1740,123 @@
       ]
     },
     {
+      "url": "https://polygonscan.com/address/0x5fe2b58c013d7601147dcdd68c143a77499f5531",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › the-graph › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › layerzero › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0x8505b9d2254a7ae468c0e9dd10ccea3a837aef5c",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › compound › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xa1c57f48f0deb89f569dfbe6e2b7f46d33606fd4",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › decentraland › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xa3f751662e282e83ec3cbc387d225ca56dd63d3a",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ape-and-pepe › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xac0f66379a6d7801d7726d5a943356a172549adb",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › geodnet › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xbbba073c31bf03b8acf7c28ef0738decf3695683",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › the-sandbox › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xc3c7d422809852031b44ab29eec9f1eff2a58756",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › lido-dao › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xd6df932a45c0f255f85145f286ea0b292b21c90b",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aave › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xe5b49820e5a1063f6f4ddf851327b5e8b2301048",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bonk › polygon"
+      ]
+    },
+    {
+      "url": "https://polygonscan.com/address/0xf50d05a1402d0adafa880d36050736f9f6ee7dee",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › fluid › polygon"
+      ]
+    },
+    {
+      "url": "https://pump.fun/board",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › pump-fun › website"
+      ]
+    },
+    {
+      "url": "https://rollbit.com/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › rollbit-coin › website"
+      ]
+    },
+    {
       "url": "https://solana.com/",
       "status": 429,
       "result": "blocked",
       "where": [
         "account › solana › website"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › injective › solana"
       ]
     },
     {
@@ -415,11 +1876,51 @@
       ]
     },
     {
+      "url": "https://solscan.io/account/2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pudgy-penguins › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/3dQTr7ror2QPKQ3GbBCokJUmjErGg8kTJzdnYjNfvi3Z",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › swissborg › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/3iQL8BFS2vE7mww4ehAqQHAsbmRNCrPxizWAT2Zfyr9y",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › virtuals-protocol › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/3KzAE8dPyJRgZ36Eh81v7WPwi6dm7bDhdMb8EAus2RAf",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › gomining-token › solana"
+      ]
+    },
+    {
       "url": "https://solscan.io/account/4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › ni-hao-cat › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › soon › solana"
       ]
     },
     {
@@ -439,11 +1940,51 @@
       ]
     },
     {
+      "url": "https://solscan.io/account/4Zp52aF4hZi9fzH19xpbWKYKQvgLyCN67KFbrQDqeTKh",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › zama › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/6eftxVbSAunVEoxUWdGhPdxg5UdsJ8Wkwy5w5YFuxouw",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › chiliz › solana"
+      ]
+    },
+    {
       "url": "https://solscan.io/account/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › stonk › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › official-trump › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ethena › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › geodnet › solana"
       ]
     },
     {
@@ -463,11 +2004,35 @@
       ]
     },
     {
+      "url": "https://solscan.io/account/AavE1kKKnesPw4MuRJmJ9jZs9QzEE8CPxQ3ViczUDfc1",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › aave › solana"
+      ]
+    },
+    {
       "url": "https://solscan.io/account/B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › fiona-the-hippo › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bcgame-coin › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/BeGY8KqKxboEwRbJd1q9H2K829jS4Rc5dEyNMYXCbV5p",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › non-playable-coin › solana"
       ]
     },
     {
@@ -479,11 +2044,115 @@
       ]
     },
     {
+      "url": "https://solscan.io/account/BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ozapay › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › backpack › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › collector-crypt › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › debridge › solana"
+      ]
+    },
+    {
       "url": "https://solscan.io/account/DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › super-inu › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bonk › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › yzy › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/DuEy8wWrzCUun5ZbbG9hkVqXqqicpTQw8gB7nEAzpCHQ",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › fluid › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › useless-coin › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › dogwifhat › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › basic-attention › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › hastra-auto › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › grass › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › starknet › solana"
       ]
     },
     {
@@ -495,11 +2164,131 @@
       ]
     },
     {
+      "url": "https://solscan.io/account/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › doublezero › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › jito › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › jupiter › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › kamino › solana"
+      ]
+    },
+    {
       "url": "https://solscan.io/account/LinkhB3afbBKb2EQQu7s7umdZceV3wcvAUJhQAfQ23L",
       "status": 403,
       "result": "blocked",
       "where": [
         "explorer › chainlink › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › meteora › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › pump-fun › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › render › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › world-liberty-financial › solana"
+      ]
+    },
+    {
+      "url": "https://solscan.io/account/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › zebec-network › solana"
+      ]
+    },
+    {
+      "url": "https://sosovalue.com/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › sosovalue › website"
+      ]
+    },
+    {
+      "url": "https://suivision.xyz/coin/0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › sui › sui"
+      ]
+    },
+    {
+      "url": "https://thena.fi/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › thena › website"
+      ]
+    },
+    {
+      "url": "https://tronscan.org/#/address/TAFjULxiVgT4qWk6UZwjqwZXTSaGaqnVp4",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › bittorrent › tron"
+      ]
+    },
+    {
+      "url": "https://tronscan.org/#/address/TCFLL5dx5ZJdKnWuesXxi1VPwjLVmWZZy9",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › just › tron"
+      ]
+    },
+    {
+      "url": "https://tronscan.org/#/address/TFczxzPhnThNSqr5by8tvxsdCFRRz6cPNq",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › ainft › tron"
       ]
     },
     {
@@ -519,6 +2308,30 @@
       ]
     },
     {
+      "url": "https://tronscan.org/#/address/TUPM7K8REVzD2UdV4R5fe5M8XbnR2DdoJ6",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › htx-dao › tron"
+      ]
+    },
+    {
+      "url": "https://voyager.online/contract/0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › starknet › starknet"
+      ]
+    },
+    {
+      "url": "https://voyager.online/contract/0x060f47b96b525c1014fed595e87e98edc3ce0731627a0670e1804ee1a3ca0ee9",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "explorer › chainlink › starknet"
+      ]
+    },
+    {
       "url": "https://whitebit.com/wbt",
       "status": 403,
       "result": "blocked",
@@ -527,11 +2340,11 @@
       ]
     },
     {
-      "url": "https://worldscan.org/address/0x915b648e994d5f31059b38223b9fbe98ae185473",
+      "url": "https://www.cap.app/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "explorer › chainlink › world-chain"
+        "account › cap › website"
       ]
     },
     {
@@ -540,6 +2353,102 @@
       "result": "blocked",
       "where": [
         "account › ether-fi › website"
+      ]
+    },
+    {
+      "url": "https://www.jito.network/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › jito › website"
+      ]
+    },
+    {
+      "url": "https://www.mexc.com/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › mx › website"
+      ]
+    },
+    {
+      "url": "https://www.quant.network/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › quant › website"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/0xPolygon/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › pol-ex-matic › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/0xSonic",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › sonic › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/1inch/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › 1inch › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Aave_Official",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › aave › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/akashnetwork/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › akash-network › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/AlgorandOfficial/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › algorand › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Avax",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › avalanche › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Backpack_official/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › backpack › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/BATProject",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › basic-attention › reddit"
       ]
     },
     {
@@ -567,11 +2476,35 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/BitgetReddit",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › bitget-token › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Bittorrent/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › bittorrent › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/btc",
       "status": 403,
       "result": "blocked",
       "where": [
         "account › bitcoin-cash › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/btsecom/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › btse-token › reddit"
       ]
     },
     {
@@ -591,11 +2524,67 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/Conflux_Network/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › conflux › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/cosmosnetwork",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › cosmos-hub › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/dashpay",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › dash › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/decentraland",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › decentraland › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/decred",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › decred › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/dogecoin/",
       "status": 403,
       "result": "blocked",
       "where": [
         "account › dogecoin › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/dogwifhat",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › dogwifhat › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/ecash/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › ecash › reddit"
       ]
     },
     {
@@ -607,11 +2596,131 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/EthereumClassic",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › ethereum-classic › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/FetchAI_Community/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › artificial-superintelligence-alliance › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/FlareNetworks",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › flare › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/gnosisPM",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › gnosis › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/GolemProject",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › golem › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/GoMiningToken/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › gomining-token › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Hedera/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › hedera › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/ImmutableX/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › immutable › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/injective/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › injective › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Iota",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › iota › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Kaspa",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › kaspa › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/kucoin",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › kucoin › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/lidofinance",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › lido-dao › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/litecoin/",
       "status": 403,
       "result": "blocked",
       "where": [
         "account › litecoin › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/MEXC_official",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › mx › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/mimblewimblecoin",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › mimblewimblecoin › reddit"
       ]
     },
     {
@@ -623,11 +2732,51 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/NEO",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › neo › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/NervosNetwork/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › nervos-network › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Nexo/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › nexo › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/OKX/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › okb › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/olympusdao/",
       "status": 403,
       "result": "blocked",
       "where": [
         "account › olympus › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/origintrail",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › origintrail › reddit"
       ]
     },
     {
@@ -639,11 +2788,51 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/Polkadot",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › polkadot › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/qrl",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › quantum-resistant-ledger › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/QuantNetwork/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › quant › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Rendernetwork",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › render › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/ripple",
       "status": 403,
       "result": "blocked",
       "where": [
         "account › xrp › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/saga_xyz/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › saga › reddit"
       ]
     },
     {
@@ -655,11 +2844,27 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/SHIBArmy/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › shiba-inu › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/solana",
       "status": 403,
       "result": "blocked",
       "where": [
         "account › solana › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/stacks",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › stacks › reddit"
       ]
     },
     {
@@ -671,6 +2876,54 @@
       ]
     },
     {
+      "url": "https://www.reddit.com/r/swissborg/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › swissborg › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/terraluna/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › terra-luna-classic › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/tezos",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › tezos › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/thegraph",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › the-graph › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/theta_network/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › theta-network › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/THORChain/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › thorchain › reddit"
+      ]
+    },
+    {
       "url": "https://www.reddit.com/r/Tronix",
       "status": 403,
       "result": "blocked",
@@ -679,19 +2932,59 @@
       ]
     },
     {
-      "url": "https://x.com/FalconStable",
+      "url": "https://www.reddit.com/r/trustapp/",
       "status": 403,
       "result": "blocked",
       "where": [
-        "account › falcon-finance › x"
+        "account › trust-wallet › reddit"
       ]
     },
     {
-      "url": "https://x.com/pancakeswap",
+      "url": "https://www.reddit.com/r/Uniswap",
       "status": 403,
       "result": "blocked",
       "where": [
-        "account › pancakeswap › x"
+        "account › uniswap › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/Vechain",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › vechain › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/xinfin/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › xdc-network › reddit"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/zama/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › zama › reddit"
+      ]
+    },
+    {
+      "url": "https://www.sandbox.game/en/",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › the-sandbox › website"
+      ]
+    },
+    {
+      "url": "https://www.tradegenius.com/home",
+      "status": 403,
+      "result": "blocked",
+      "where": [
+        "account › genius › website"
       ]
     }
   ]

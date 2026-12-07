@@ -4075,6 +4075,279 @@
         "https://decrypt.co/378840/what-is-vvv-privacy-ai-token-up-3000-percent-2026",
         "https://www.tapbit.com/en/learn/article/venice-token-vvv-burn-deflationary-supply-20261120"
       ]
+    },
+    "aster": {
+      "researchedAt": "2026-12-07T10:24:33.354Z",
+      "tagline": "A perpetuals exchange on BNB Chain that sends most of its fees to ASTER buybacks.",
+      "bio": "Aster is a decentralized perpetual futures exchange formed from the late 2024 merger of Astherus and APX Finance. It offers leveraged trading with features such as hidden orders and runs mainly on BNB Chain.\n\nThe token launched in September 2025 and drew attention after CZ, Binance's founder, disclosed buying about $2 million of ASTER. Buybacks passed $214 million by November 2025. In June 2026 Aster moved to using 99% of daily platform fees for buybacks, matched by burns from reserves, until supply falls to 3 billion.\n\nThe exchange has also faced claims of wash trading, and the team has denied insider trading claims.",
+      "launched": "2025-09",
+      "team": {
+        "anonymous": false,
+        "summary": "Led by CEO Leonard; the project is closely linked to the YZi Labs and Binance ecosystem.",
+        "people": [
+          {
+            "name": "Leonard",
+            "role": "CEO"
+          }
+        ]
+      },
+      "organization": "Aster",
+      "tokenUse": [
+        "Fee buybacks and burns",
+        "Trading discounts",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 8 billion ASTER, with about 2.6 billion circulating; burns aim to cut supply to 3 billion.",
+        "distribution": [],
+        "concentration": "A large share of supply sits in ecosystem and team allocations still to unlock."
+      },
+      "audits": [
+        {
+          "firm": "Salus",
+          "date": "2025"
+        },
+        {
+          "firm": "PeckShield",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Fee funded buybacks and reserve burns down to 3 billion supply",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Trading volume has faced wash trading claims, which would overstate fees.",
+        "About two thirds of max supply is not yet circulating.",
+        "Close ties to CZ and Binance concentrate reputational risk.",
+        "Perpetual exchanges are exposed to oracle attacks and liquidation cascades."
+      ],
+      "sources": [
+        "https://www.asterdex.com/",
+        "https://cryptorank.io/news/feed/3c8d0-aster-dex-completes-214-m-buybacks",
+        "https://invezz.com/au/news/2026/06/17/aster-price-explodes-as-the-dex-directs-99percent-of-platform-fees-to-token-buybacks/",
+        "https://defillama.com/protocol/aster",
+        "https://beincrypto.com/aster-token-buyback-program-price/"
+      ]
+    },
+    "bitget-token": {
+      "researchedAt": "2026-12-07T10:24:33.354Z",
+      "tagline": "Bitget's exchange token, now also the gas and governance token of the Morph chain.",
+      "bio": "BGB began as the utility token of the Bitget exchange, giving fee discounts, launchpad access and other perks. In September 2025 Bitget moved 440 million BGB to the Morph Foundation: half was burned at once and half was locked, with 2% released each month.\n\nSince then BGB is the gas and governance token of Morph, a Layer 2 network, and the Morph Foundation manages its supply and burns. The long term goal is to cut total supply from about 1.1 billion to 100 million, with burns linked to on chain activity.\n\nBitget remains a large centralized exchange, so most demand for BGB still comes from exchange users.",
+      "launched": "2021-07",
+      "team": {
+        "anonymous": false,
+        "summary": "Bitget is led by CEO Gracy Chen; the Morph Foundation now manages BGB's roadmap and burns.",
+        "people": [
+          {
+            "name": "Gracy Chen",
+            "role": "CEO, Bitget"
+          }
+        ]
+      },
+      "organization": "Bitget and Morph Foundation",
+      "tokenUse": [
+        "Exchange fee discounts",
+        "Gas on Morph",
+        "Governance on Morph",
+        "Launchpad access"
+      ],
+      "supply": {
+        "summary": "About 908 million BGB exist after the 2025 burn, of which about 700 million circulate.",
+        "distribution": [],
+        "concentration": "A large share was held by Bitget and is now held or locked by the Morph Foundation."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2025-09",
+          "goal": "Move 440 million BGB to Morph and burn 220 million",
+          "status": "done"
+        },
+        {
+          "period": "Long term",
+          "goal": "Reduce total supply to 100 million",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "Demand depends mainly on one exchange.",
+        "Morph usage is small, so activity linked burns may stay low.",
+        "Reports conflict on whether quarterly burns still happen.",
+        "Centralized exchanges face regulatory and security risks."
+      ],
+      "sources": [
+        "https://www.bitget.com/blog/articles/bitget-bgb-morph-foundation-migration",
+        "https://www.theblock.co/post/369033/bitget-to-upgrade-bgb-on-morph-blockchain-as-native-gas-and-governance-token",
+        "https://coinmarketcap.com/cmc-ai/bitget-token-new/what-is/",
+        "https://www.morph.network/"
+      ]
+    },
+    "mantle": {
+      "researchedAt": "2026-12-07T10:24:33.354Z",
+      "tagline": "An Ethereum Layer 2 and ecosystem backed by a large community treasury and closely tied to Bybit.",
+      "bio": "Mantle grew out of BitDAO and runs Mantle Network, an Ethereum Layer 2, plus products such as mETH liquid staking, FBTC wrapped bitcoin and the Mantle Index Four (MI4) fund. MNT is used for gas, governance and as a core asset on Bybit.\n\nMessari described a community treasury worth about $4.2 billion at the end of 2025, which moved into active deployment, including about $173 million placed in MI4.\n\nIn early 2026 Mantle and Bybit launched the Mantle Super Portal, bringing MNT to Solana, and announced an Aave integration with 8 million MNT in incentives.",
+      "launched": "2023-07",
+      "team": {
+        "anonymous": false,
+        "summary": "Run by Mantle contributors with strong backing from Bybit; Ben Zhou of Bybit has been a key adviser.",
+        "people": [
+          {
+            "name": "Ben Zhou",
+            "role": "Adviser, co-founder of Bybit"
+          }
+        ]
+      },
+      "organization": "Mantle (formerly BitDAO)",
+      "tokenUse": [
+        "Gas fees",
+        "Governance",
+        "Bybit platform perks",
+        "Treasury backing"
+      ],
+      "supply": {
+        "summary": "Total supply is about 6.22 billion MNT, of which about 3.31 billion circulate; much of the rest sits in the treasury.",
+        "distribution": [],
+        "concentration": "The treasury holds a large part of the supply."
+      },
+      "audits": [
+        {
+          "firm": "OpenZeppelin",
+          "date": "2023"
+        },
+        {
+          "firm": "Secure3",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Expand MNT to Solana and grow DeFi such as Aave on Mantle",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Close ties to Bybit, which suffered a large hack in 2025.",
+        "The treasury holds much of the supply, and its use is decided by governance.",
+        "The Layer 2 competes with many others for users.",
+        "Bridge contracts hold large value and are a target."
+      ],
+      "sources": [
+        "https://www.mantle.xyz/",
+        "https://www.bolsamania.com/nota-de-prensa_print/mercados/mantles-evolution-into-an-institutional-distribution-layer-for-onchain-finance-marked-by-37-qoq-tvl-growth-in-messari-report--21616435.html",
+        "https://www.bybit.com/en/press/post/bybit-mantle-and-byreal-partner-to-extend-cedefi-access-for-mnt-on-solana-via-mantle-super-portal-blt1dd4942d22423bc4",
+        "https://www.aap.com.au/aapreleases/cision20260211ae85869",
+        "https://defillama.com/chain/Mantle"
+      ]
+    },
+    "pieverse": {
+      "researchedAt": "2026-12-07T10:24:33.354Z",
+      "tagline": "A platform for personal AI agents in messaging apps, with agent payments over its x402b system.",
+      "bio": "Pieverse builds AI agents that users can set up and deploy into messaging apps such as Telegram, LINE, KakaoTalk and WhatsApp. A Skill Store adds abilities, and agents can pay each other through x402b without holding a gas token.\n\nThe Purr-Fect Claw agent platform launched in early 2026, and a Confidential Agents feature opened to invited users in November 2026. The company moved into payment compliance in 2025.\n\nThe PIEVERSE token runs on BNB Chain and Ethereum and is used for staking, service payments and DAO votes. Only about 27% of the 1 billion supply circulates.",
+      "launched": "2025",
+      "team": {
+        "anonymous": true,
+        "summary": "No widely verified named leadership was found in independent sources.",
+        "people": []
+      },
+      "organization": "Pieverse",
+      "tokenUse": [
+        "Paying for agent services",
+        "Staking rewards",
+        "DAO governance"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 1 billion PIEVERSE, of which about 275 million circulate.",
+        "distribution": [],
+        "concentration": "Most supply is still locked for team, investors and ecosystem."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-Q2",
+          "goal": "DAO governance and Ethereum Layer 2 expansion",
+          "status": "planned"
+        },
+        {
+          "period": "2026-11",
+          "goal": "Confidential Agents for invited users",
+          "status": "done"
+        }
+      ],
+      "risks": [
+        "About 73% of supply is still to unlock.",
+        "No public usage or revenue figures were found.",
+        "Most coverage is exchange blogs and explainers, not independent reporting.",
+        "AI agent tokens have often been driven by short narratives."
+      ],
+      "sources": [
+        "https://www.pieverse.io/",
+        "https://www.datawallet.com/crypto/pieverse-explained",
+        "https://coinmarketcap.com/cmc-ai/pieverse/what-is",
+        "https://www.kucoin.com/blog/ai-narrative-returns-what-s-driving-pieverse",
+        "https://www.coingecko.com/en/coins/pieverse"
+      ]
+    },
+    "sky": {
+      "researchedAt": "2026-12-07T10:24:33.354Z",
+      "tagline": "The rebranded MakerDAO: issuer of the USDS and DAI stablecoins, with SKY as its governance and buyback token.",
+      "bio": "Sky is the 2024 rebrand and upgrade of the Maker Protocol, the system behind DAI. It now issues USDS alongside DAI, and MKR holders could convert to SKY at 24,000 SKY per MKR.\n\nThe protocol earns interest from loans, Treasuries and other reserves. In June 2026 the Sky Frontier Foundation reported a record annualized gross revenue run rate of about $419 million. A large share of profit has funded SKY buybacks, with about 1.83 billion SKY bought back for roughly $114.5 million. In March 2026 a proposal sought to cut the buyback share for a few months to build capital.\n\nAbout two thirds of SKY is staked. In February 2026 governance reduced staking emissions, and USDS went native on Avalanche in April 2026.",
+      "launched": "2024-09",
+      "team": {
+        "anonymous": false,
+        "summary": "Governed by SKY holders; Rune Christensen, the original MakerDAO founder, leads the ecosystem vision.",
+        "people": [
+          {
+            "name": "Rune Christensen",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Sky Frontier Foundation and Sky governance",
+      "tokenUse": [
+        "Governance",
+        "Staking rewards",
+        "Protocol profit buybacks"
+      ],
+      "supply": {
+        "summary": "About 23.5 billion SKY exist and nearly all circulate.",
+        "distribution": [],
+        "concentration": "About 67% of SKY is staked, according to protocol figures."
+      },
+      "audits": [
+        {
+          "firm": "ChainSecurity",
+          "date": "2024"
+        },
+        {
+          "firm": "Cantina",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Expand USDS to more chains and grow revenue",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Revenue depends on interest rates and on reserves that include real world assets.",
+        "Buyback levels can be cut by governance, as proposed in March 2026.",
+        "Stablecoin rules in the US and EU could affect USDS.",
+        "Some reserves rely on off chain partners and custodians."
+      ],
+      "sources": [
+        "https://sky.money/",
+        "https://rwatimes.substack.com/p/sky-protocol-prints-record-419mln",
+        "https://www.kucoin.com/news/flash/sky-protocol-proposes-lowering-token-buyback-ratio-to-strengthen-capital-base",
+        "https://messari.io/asset/sky-protocol",
+        "https://defillama.com/protocol/sky"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

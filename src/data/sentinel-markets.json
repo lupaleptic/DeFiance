@@ -1,0 +1,195 @@
+{
+  "syncedAt": null,
+  "source": "https://raw.githubusercontent.com/lupaleptic/sentinel/main/lib/config.ts",
+  "markets": [
+    {
+      "symbol": "BTCUSDT",
+      "name": "Bitcoin",
+      "ticker": "BTC",
+      "coingeckoId": "bitcoin",
+      "slug": "bitcoin"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "name": "Ethereum",
+      "ticker": "ETH",
+      "coingeckoId": "ethereum",
+      "slug": "ethereum"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "name": "Solana",
+      "ticker": "SOL",
+      "coingeckoId": "solana",
+      "slug": "solana"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "name": "BNB",
+      "ticker": "BNB",
+      "coingeckoId": "binancecoin",
+      "slug": "bnb"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "name": "XRP",
+      "ticker": "XRP",
+      "coingeckoId": "ripple",
+      "slug": "xrp"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "name": "Dogecoin",
+      "ticker": "DOGE",
+      "coingeckoId": "dogecoin",
+      "slug": "dogecoin"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "name": "Cardano",
+      "ticker": "ADA",
+      "coingeckoId": "cardano",
+      "slug": "cardano"
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "name": "Avalanche",
+      "ticker": "AVAX",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "LINKUSDT",
+      "name": "Chainlink",
+      "ticker": "LINK",
+      "coingeckoId": "chainlink",
+      "slug": "chainlink"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "name": "Sui",
+      "ticker": "SUI",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "TRXUSDT",
+      "name": "TRON",
+      "ticker": "TRX",
+      "coingeckoId": "tron",
+      "slug": "tron"
+    },
+    {
+      "symbol": "DOTUSDT",
+      "name": "Polkadot",
+      "ticker": "DOT",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "LTCUSDT",
+      "name": "Litecoin",
+      "ticker": "LTC",
+      "coingeckoId": "litecoin",
+      "slug": "litecoin"
+    },
+    {
+      "symbol": "BCHUSDT",
+      "name": "Bitcoin Cash",
+      "ticker": "BCH",
+      "coingeckoId": "bitcoin-cash",
+      "slug": "bitcoin-cash"
+    },
+    {
+      "symbol": "NEARUSDT",
+      "name": "NEAR",
+      "ticker": "NEAR",
+      "coingeckoId": "near",
+      "slug": "near-protocol"
+    },
+    {
+      "symbol": "APTUSDT",
+      "name": "Aptos",
+      "ticker": "APT",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "name": "Pepe",
+      "ticker": "PEPE",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "ICPUSDT",
+      "name": "Internet Computer",
+      "ticker": "ICP",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "UNIUSDT",
+      "name": "Uniswap",
+      "ticker": "UNI",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "name": "Aave",
+      "ticker": "AAVE",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "TONUSDT",
+      "name": "Toncoin",
+      "ticker": "TON",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "SHIBUSDT",
+      "name": "Shiba Inu",
+      "ticker": "SHIB",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "FILUSDT",
+      "name": "Filecoin",
+      "ticker": "FIL",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "ARBUSDT",
+      "name": "Arbitrum",
+      "ticker": "ARB",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "DOGSUSDT",
+      "name": "Dogs",
+      "ticker": "DOGS",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "SAGAUSDT",
+      "name": "Saga",
+      "ticker": "SAGA",
+      "coingeckoId": null,
+      "slug": null
+    },
+    {
+      "symbol": "THEUSDT",
+      "name": "THENA",
+      "ticker": "THE",
+      "coingeckoId": null,
+      "slug": null
+    }
+  ]
+}

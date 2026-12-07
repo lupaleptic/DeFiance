@@ -14,6 +14,7 @@
     "data:research": "node scripts/research-projects.mjs",
     "data:profiles": "node scripts/research-profiles.mjs",
     "data:validate": "node scripts/validate-data.mjs",
+    "data:sentinel": "node scripts/sync-sentinel.mjs",
     "links:check": "node scripts/check-links.mjs"
   },
   "dependencies": {

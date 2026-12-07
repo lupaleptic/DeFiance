@@ -17,6 +17,8 @@
  * EARLY_ONLY=1 keeps the top and mid groups from the existing snapshot and
  * refreshes only the early group (CoinGecko's rate limit makes a full run slow).
  * TOP_ONLY=1 refreshes only the top group and keeps mid and early as they are.
+ * ADD_IDS=id1,id2 adds those CoinGecko projects to the existing snapshot
+ * (used by sync-sentinel.mjs when Sentinel lists a market DeFiance doesn't).
  *
  * Sources: CoinGecko (markets, details, price history), GeckoTerminal
  * (trending pools, token info, OHLCV), DefiLlama (TVL). Everything the
@@ -418,6 +420,7 @@ async function main() {
   if (process.env.EARLY_ONLY) return refreshEarly();
   if (process.env.META_ONLY) return refreshMeta();
   if (process.env.TOP_ONLY) return refreshTop();
+  if (process.env.ADD_IDS) return addProjects(process.env.ADD_IDS.split(",").filter(Boolean));
   console.log("DefiLlama protocols…");
   const llama = await llamaTvl();
 
@@ -458,6 +461,23 @@ async function main() {
   const taken = new Set(markets.map((m) => m.symbol.toUpperCase()));
   projects.push(...(await pickEarly(projects, taken)));
   await save({ fetchedAt: new Date().toISOString(), sources: ["CoinGecko", "GeckoTerminal", "DefiLlama"], projects });
+}
+
+/** Add projects by CoinGecko id, keeping everything already in the snapshot. */
+async function addProjects(ids) {
+  const old = JSON.parse(await readFile(OUT, "utf8"));
+  const llama = await llamaTvl();
+  const markets = await get(`${CG}/coins/markets?vs_currency=usd&ids=${ids.join(",")}&price_change_percentage=7d`, { cg: true });
+  for (const m of markets) {
+    if (old.projects.some((p) => p.coingeckoId === m.id)) continue;
+    const cohort = m.market_cap_rank && m.market_cap_rank <= TOP ? "top" : "mid";
+    const { build } = await fromCoinGecko(m, cohort, llama);
+    const p = await build();
+    if (old.projects.some((x) => x.slug === p.slug)) p.slug = `${p.slug}-${p.ticker.toLowerCase()}`;
+    console.log(`  added ${cohort} #${m.market_cap_rank ?? "?"} ${m.id}`);
+    old.projects.push(p);
+  }
+  await save(old);
 }
 
 /** Refresh the top group only; mid and early projects keep their entries (and their slugs). */

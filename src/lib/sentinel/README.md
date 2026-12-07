@@ -22,6 +22,6 @@ same market and timeframe on Sentinel.
 
 When Sentinel changes its rule (a new version id) or adds a market, bring the
 change here too. Markets are matched to DeFiance projects by slug in
-`config.ts` (`SENTINEL_BY_SLUG`), never by ticker.
+`src/data/sentinel-markets.json` (synced by `scripts/sync-sentinel.mjs`), never by ticker.
 
 Like Sentinel, the UI never names the exchange the candles come from.

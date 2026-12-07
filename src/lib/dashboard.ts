@@ -45,6 +45,7 @@ const ACCOUNT_NAMES: Record<string, string> = {
   youtube: "YouTube",
   github: "GitHub",
   docs: "Docs",
+  reddit: "Reddit",
 };
 
 export function buildQueue(projects: Project[]): QueueProject[] {

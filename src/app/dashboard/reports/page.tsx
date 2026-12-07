@@ -7,11 +7,9 @@ import {
   ReportVoting,
   type VoteProject,
 } from "@/components/dashboard/report-voting";
-import type { ReportItem } from "@/lib/types";
+import { voteProject } from "@/lib/report-votes";
 
 export const metadata: Metadata = { title: "Pulse Reports" };
-
-const excerpt = (b: string) => (b.length > 160 ? `${b.slice(0, 157).trimEnd()}…` : b);
 
 export default async function ReportsPage() {
   const projects = (await getProjects()).filter((p) => !p.demo);
@@ -20,22 +18,7 @@ export default async function ReportsPage() {
     name: p.name,
     ticker: p.ticker,
   }));
-  const voting: VoteProject[] = projects.map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    ticker: p.ticker,
-    reports: p.feed
-      .filter((i): i is ReportItem => i.type === "report")
-      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-      .map((r) => ({
-        id: r.id,
-        title: r.title,
-        excerpt: excerpt(r.body ?? ""),
-        score: r.score,
-        author: r.author.handle,
-        choice: Boolean(r.choice),
-      })),
-  }));
+  const voting: VoteProject[] = projects.map(voteProject);
   return (
     <>
       <PageHeader eyebrow="Rank 2+" title="Pulse Reports">

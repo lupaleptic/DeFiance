@@ -112,7 +112,6 @@ function ProjectBox({ t, onFlag }: { t: ProjectTasks; onFlag: () => void }) {
     t.accountsLeft && `${t.accountsLeft} account${t.accountsLeft === 1 ? "" : "s"}`,
     t.reportDue && "a Pulse Report",
   ].filter(Boolean);
-  const link = "text-ink/80 hover:text-ink";
 
   return (
     <article className={`flex min-w-0 flex-col border bg-panel p-5 sm:p-7 ${p.isNew ? "border-new/50" : "border-line"}`}>
@@ -124,7 +123,7 @@ function ProjectBox({ t, onFlag }: { t: ProjectTasks; onFlag: () => void }) {
           <span className="h-10 w-10 shrink-0 rounded-full bg-line" />
         )}
         <div className="min-w-0 flex-1">
-          <Link href={`/projects/${p.slug}`} className="block truncate text-lg font-light uppercase tracking-wide hover:underline">
+          <Link href={`/dashboard/project/${p.slug}`} className="block truncate text-lg font-light uppercase tracking-wide hover:underline">
             {p.name}
           </Link>
           <div className="text-xs text-muted">
@@ -145,21 +144,9 @@ function ProjectBox({ t, onFlag }: { t: ProjectTasks; onFlag: () => void }) {
       <p className="mt-3 text-xs text-muted">{complete ? "Nothing left. Anything new on it brings it back to pending." : `Left: ${parts.join(", ")}`}</p>
 
       <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs">
-        {t.contractsLeft > 0 && (
-          <Link href={`/dashboard/contracts?project=${p.slug}`} className={link}>
-            Check contracts
-          </Link>
-        )}
-        {t.accountsLeft > 0 && (
-          <Link href={`/dashboard/socials?project=${p.slug}`} className={link}>
-            Check accounts
-          </Link>
-        )}
-        {t.reportDue && (
-          <Link href={`/dashboard/reports?project=${p.slug}`} className={link}>
-            Write report
-          </Link>
-        )}
+        <Link href={`/dashboard/project/${p.slug}`} className="text-ink hover:underline">
+          {complete ? "Open" : "Open tasks →"}
+        </Link>
         <button type="button" onClick={onFlag} className="ml-auto text-down/90 hover:text-down">
           Flag a risk{t.risks ? ` (${t.risks})` : ""}
         </button>
@@ -168,7 +155,7 @@ function ProjectBox({ t, onFlag }: { t: ProjectTasks; onFlag: () => void }) {
   );
 }
 
-function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
+export function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
   const { risks } = useDashboard();
   const [category, setCategory] = useState<RiskCategory | null>(null);
   const [note, setNote] = useState("");

@@ -6,7 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { Meter } from "@/components/ui";
 import type { QueueItem, QueueKind, QueueProject } from "@/lib/dashboard";
 import { useQueue } from "./queue-context";
-import { setCheck, useDashboard, type Check, type Verdict } from "./store";
+import { AccountRows, ContractRows, host } from "./check-rows";
+import { setCheck, useDashboard, type Verdict } from "./store";
 
 type Item = QueueItem & { project: QueueProject };
 
@@ -18,14 +19,6 @@ const RESULT: Record<Verdict, { text: string; cls: string }> = {
   mismatch: { text: "No match", cls: "text-down" },
   rejected: { text: "Marked wrong", cls: "text-down" },
   unsure: { text: "Couldn't tell", cls: "text-muted" },
-};
-
-const host = (u: string) => {
-  try {
-    return new URL(u).host.replace(/^www\./, "");
-  } catch {
-    return u;
-  }
 };
 
 /**
@@ -129,19 +122,17 @@ export function CheckFlow({ kind }: { kind: QueueKind }) {
                 <span className={projectLeft ? "text-warn" : "text-up"}>{projectLeft ? `${projectLeft} left` : "All checked"}</span>
               </div>
             </div>
-            <Link href={`/projects/${project.slug}`} className="shrink-0 text-xs text-muted hover:text-ink">
-              Project page ↗
+            <Link href={`/dashboard/project/${project.slug}`} className="shrink-0 text-xs text-muted hover:text-ink">
+              All tasks on {project.name} →
             </Link>
           </div>
 
-          {/* One box per account or contract */}
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
-            {items.map((item) =>
-              kind === "contract" ? (
-                <ContractBox key={item.id} item={item} check={checks[item.id]} />
-              ) : (
-                <AccountBox key={item.id} item={item} check={checks[item.id]} />
-              ),
+          {/* Every account or contract on the project, one row each */}
+          <div className="mt-6">
+            {kind === "contract" ? (
+              <ContractRows items={items} site={project.items.find((i) => i.platform === "website")?.value} />
+            ) : (
+              <AccountRows items={items} />
             )}
           </div>
 
@@ -190,183 +181,5 @@ export function CheckFlow({ kind }: { kind: QueueKind }) {
         </details>
       )}
     </div>
-  );
-}
-
-/** The box around one item: what it is on top, where it came from, and the check below. */
-function Box({ item, check, children }: { item: Item; check?: Check; children: React.ReactNode }) {
-  return (
-    <article className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${check ? "opacity-80" : ""}`}>
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-lg font-light uppercase tracking-wide">{item.label}</h3>
-        {check ? (
-          <span className={`text-xs ${RESULT[check.verdict].cls}`}>{RESULT[check.verdict].text}</span>
-        ) : (
-          item.sourceName && <span className="text-xs text-faint">from {item.sourceName}</span>
-        )}
-      </div>
-      {children}
-    </article>
-  );
-}
-
-const btn = "rounded-md px-4 py-2 text-sm";
-
-function Undo({ id }: { id: string }) {
-  return (
-    <button type="button" onClick={() => setCheck(id, null)} className="text-xs text-faint hover:text-ink">
-      Undo
-    </button>
-  );
-}
-
-function ContractBox({ item, check }: { item: Item; check?: Check }) {
-  const [value, setValue] = useState("");
-  const submit = () => {
-    const entered = value.trim();
-    if (!entered) return;
-    const match = entered.toLowerCase() === item.value.toLowerCase();
-    setCheck(item.id, { verdict: match ? "match" : "mismatch", at: new Date().toISOString(), entered });
-  };
-
-  if (check) {
-    const match = check.verdict === "match";
-    return (
-      <Box item={item} check={check}>
-        <p className={`text-sm ${match ? "text-up" : "text-down"}`}>
-          {match ? "You found the same address." : "Different address. It goes to review."}
-        </p>
-        <dl className="mb-5 mt-4 space-y-2 font-mono text-xs">
-          <div>
-            <dt className="text-faint">You found</dt>
-            <dd className="break-all text-ink/90">{check.entered}</dd>
-          </div>
-          <div>
-            <dt className="text-faint">Collected</dt>
-            <dd className="break-all text-ink/90">{item.value}</dd>
-          </div>
-        </dl>
-        <div className="mt-auto flex items-center gap-4 border-t border-line pt-4 text-xs">
-          {item.explorerUrl && (
-            <a href={item.explorerUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink">
-              Explorer ↗
-            </a>
-          )}
-          <span className="ml-auto">
-            <Undo id={item.id} />
-          </span>
-        </div>
-      </Box>
-    );
-  }
-
-  return (
-    <Box item={item}>
-      <p className="text-sm leading-relaxed text-ink/75">
-        Find this contract on the official site or docs and paste it. You see ours after you submit.
-      </p>
-      {item.checkUrl && (
-        <a href={item.checkUrl} target="_blank" rel="noopener noreferrer" className="mt-3 self-start text-sm text-[#d68cff] hover:underline">
-          Open {host(item.checkUrl)} ↗
-        </a>
-      )}
-      <div className="mt-auto flex gap-2 pt-5">
-        <input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && submit()}
-          placeholder="Paste the address you found"
-          aria-label={`Address you found for ${item.label}`}
-          spellCheck={false}
-          autoComplete="off"
-          className="min-w-0 flex-1 rounded-md border border-line bg-bg px-3 py-2 font-mono text-xs text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
-        />
-        <button type="button" onClick={submit} disabled={!value.trim()} className={`${btn} bg-ink text-bg hover:bg-ink/90 disabled:opacity-40`}>
-          Submit
-        </button>
-      </div>
-    </Box>
-  );
-}
-
-const PLATFORM: Record<string, string> = {
-  website: "website",
-  docs: "docs",
-  x: "X",
-  telegram: "Telegram",
-  discord: "Discord",
-  github: "GitHub",
-  youtube: "YouTube",
-};
-
-/**
- * The account itself is the main link (GitHub opens GitHub). The official
- * website is only the cross-check: it has to link to this same account.
- */
-function AccountBox({ item, check }: { item: Item; check?: Check }) {
-  const platform = item.platform ?? "website";
-  const name = PLATFORM[platform] ?? platform;
-  const site = item.checkUrl && item.checkUrl !== item.value ? item.checkUrl : null;
-  const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-  const sameAsSite = platform === "docs" && item.checkUrl && bare(item.checkUrl) === bare(item.value);
-  const open = platform === "website" ? "Open the website" : platform === "docs" ? "Open the docs" : `Open on ${name}`;
-  const verdict = (v: "confirmed" | "rejected" | "unsure") => setCheck(item.id, { verdict: v, at: new Date().toISOString() });
-  const siteLink = site && (
-    <a href={site} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
-      {host(site)}
-    </a>
-  );
-
-  return (
-    <Box item={item} check={check}>
-      <div className="break-all text-2xl font-light">{item.detail || host(item.value)}</div>
-      <div className="mt-1 break-all font-mono text-xs text-faint">{item.value}</div>
-      <a
-        href={item.value}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 self-start rounded-md border border-line-strong px-4 py-2 text-sm text-ink hover:border-ink"
-      >
-        {open} ↗
-      </a>
-
-      {!check && (
-        <p className="mb-5 mt-4 text-xs leading-relaxed text-ink/65">
-          {platform === "website" ? (
-            <>Make sure it&apos;s the real project, not a copy with a similar address, and that its X account and docs point here.</>
-          ) : platform === "docs" ? (
-            <>
-              Make sure the docs belong to this project and the official website{site && <> ({siteLink})</>} links to them.
-              {sameAsSite && <span className="text-warn"> Same address as the website: wrong if the project has separate docs.</span>}
-            </>
-          ) : (
-            <>
-              Make sure it&apos;s the real {name} account, not a lookalike, and the official website{site && <> ({siteLink})</>} links to
-              exactly this account.
-            </>
-          )}
-        </p>
-      )}
-
-      <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
-        {check ? (
-          <span className="ml-auto">
-            <Undo id={item.id} />
-          </span>
-        ) : (
-          <>
-            <button type="button" onClick={() => verdict("confirmed")} className={`${btn} border border-up/40 text-up hover:bg-up/10`}>
-              Confirm
-            </button>
-            <button type="button" onClick={() => verdict("rejected")} className={`${btn} border border-down/40 text-down hover:bg-down/10`}>
-              Wrong
-            </button>
-            <button type="button" onClick={() => verdict("unsure")} className={`${btn} bg-chip text-ink/70 hover:bg-line`}>
-              Can&apos;t tell
-            </button>
-          </>
-        )}
-      </div>
-    </Box>
   );
 }

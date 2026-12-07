@@ -17,6 +17,8 @@
  * EARLY_ONLY=1 keeps the top and mid groups from the existing snapshot and
  * refreshes only the early group (CoinGecko's rate limit makes a full run slow).
  * TOP_ONLY=1 refreshes only the top group and keeps mid and early as they are.
+ * ADD_NEXT=100 adds the next 100 projects by market cap that aren't listed yet,
+ * with the same filters as the top group (cohort "mid").
  * ADD_IDS=id1,id2 adds those CoinGecko projects to the existing snapshot
  * (used by sync-sentinel.mjs when Sentinel lists a market DeFiance doesn't).
  *
@@ -420,6 +422,7 @@ async function main() {
   if (process.env.EARLY_ONLY) return refreshEarly();
   if (process.env.META_ONLY) return refreshMeta();
   if (process.env.TOP_ONLY) return refreshTop();
+  if (process.env.ADD_NEXT) return addNext(Number(process.env.ADD_NEXT));
   if (process.env.ADD_IDS) return addProjects(process.env.ADD_IDS.split(",").filter(Boolean));
   console.log("DefiLlama protocols…");
   const llama = await llamaTvl();
@@ -476,6 +479,33 @@ async function addProjects(ids) {
     if (old.projects.some((x) => x.slug === p.slug)) p.slug = `${p.slug}-${p.ticker.toLowerCase()}`;
     console.log(`  added ${cohort} #${m.market_cap_rank ?? "?"} ${m.id}`);
     old.projects.push(p);
+  }
+  await save(old);
+}
+
+/** Add the next n projects by market cap that aren't listed yet, keeping everything already in the snapshot. */
+async function addNext(n) {
+  const old = JSON.parse(await readFile(OUT, "utf8"));
+  const listed = new Set(old.projects.map((p) => p.coingeckoId).filter(Boolean));
+  const llama = await llamaTvl();
+  const markets = [];
+  for (const page of [1, 2])
+    markets.push(
+      ...(await get(`${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=${page}&price_change_percentage=7d`, { cg: true })),
+    );
+  let added = 0;
+  for (const m of markets) {
+    if (added >= n) break;
+    if (listed.has(m.id) || !m.market_cap_rank || looksLikeAsset(m)) continue;
+    const { d, build } = await fromCoinGecko(m, "mid", llama);
+    if (!isProject(d)) continue;
+    const p = await build();
+    if (old.projects.some((x) => x.slug === p.slug)) p.slug = `${p.slug}-${p.ticker.toLowerCase()}`;
+    old.projects.push(p);
+    added++;
+    console.log(`  added ${added}/${n} #${m.market_cap_rank} ${m.id}`);
+    // Save as we go: a full run takes a while under CoinGecko's rate limit.
+    if (added % 10 === 0) await save(old);
   }
   await save(old);
 }

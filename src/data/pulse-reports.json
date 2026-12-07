@@ -8420,6 +8420,551 @@
         "body": "Kaspa has a fair launch, fast Proof of Work, strong research and new native contracts. but the features are untested, development is small, mining is concentrated and no audit was found for the new parts. a good middle score.",
         "choice": true
       }
+    ],
+    "jupiter": [
+      {
+        "author": 401,
+        "date": "2026-12-07T00:42:54.000Z",
+        "score": 7,
+        "title": "Core Solana app with real buybacks",
+        "body": "Jupiter is how most people swap on Solana, and it also runs perps, limit orders and a launchpad. half of revenue goes to Litterbox buybacks, about $70 million in 2025. in 2026 the DAO paused new emissions too, which is a strong move for holders who were tired of dilution.",
+        "community": true
+      },
+      {
+        "author": 427,
+        "date": "2026-12-07T08:45:22.000Z",
+        "score": 8,
+        "title": "Bull case: zero emissions plus buybacks",
+        "body": "With net new emissions paused and a proposal to raise buybacks to 70% of revenue, JUP could finally see supply pressure fall while a top Solana app keeps earning. if Solana activity stays high, this is one of the best cash backed setups in DeFi."
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T02:25:11.000Z",
+        "score": 3,
+        "title": "How it fails: locked tokens come back",
+        "body": "About 700 million JUP moved into a community cold wallet and large team amounts are still locked. if governance later releases them or buybacks get paused again, supply floods back. the token already fell about 89% from its peak despite buybacks."
+      },
+      {
+        "author": 184,
+        "date": "2026-12-07T09:06:39.000Z",
+        "score": 6,
+        "title": "Policy keeps changing",
+        "body": "Buybacks at 50%, then talk of pausing them, then a 70% proposal, plus emissions paused and Jupuary delayed. the direction is good but the constant changes make it hard to plan. holders want rules that stay put for a while."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T10:28:04.000Z",
+        "score": 7,
+        "title": "Best product on Solana",
+        "body": "Jupiter's routing gives the best prices across Solana DEXs and the app is fast and simple. that is why it keeps a huge share of swap volume. product quality is the strongest part of the case here."
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T08:44:48.000Z",
+        "score": 5,
+        "title": "anon founder",
+        "body": "Meow is pseudonymous. the team has delivered for years so trust is earned, but legally holders cant hold anyone accountable. Siong is public at least."
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T03:00:36.000Z",
+        "score": 6,
+        "title": "Perps add revenue and risk",
+        "body": "Jupiter Perps earn a lot of fees but carry oracle and liquidation risk like every perp exchange. a bad event there could hit the treasury and buybacks. so far it has run well."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T06:51:30.000Z",
+        "score": 6,
+        "title": "Audits are solid",
+        "body": "Jupiter contracts were audited by OtterSec, Offside Labs and others. contract checks pass on chain. code risk looks low for an app this size.  Bug bounties add another layer."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T01:19:18.000Z",
+        "score": 4,
+        "title": "Big locked supply",
+        "body": "Only about 3.3 billion of 10 billion JUP circulate. the rest is team, treasury and community reserves. even with emissions paused, that overhang matters long term."
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T08:33:18.000Z",
+        "score": 7,
+        "title": "Strong community governance",
+        "body": "The 2026 vote to pause emissions passed with about 75% support. Jupiter DAO is one of the more active DAOs on Solana. holders actually shape the token."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T03:17:39.000Z",
+        "score": 5,
+        "title": "Depends on Solana",
+        "body": "If Solana activity drops or users move to other chains, Jupiter revenue drops with it. it is a pure bet on Solana DeFi staying strong.  So far Solana has stayed busy, which keeps fees flowing."
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T07:32:04.000Z",
+        "score": 4,
+        "title": "Competition in aggregation",
+        "body": "Wallets and other apps now route swaps themselves, sometimes cutting out Jupiter. fees could get squeezed if big wallets build their own routers.  The brand still helps."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T09:40:58.000Z",
+        "score": 7,
+        "title": "Revenue is real",
+        "body": "Jupiter earns large fees from swaps and perps every day. few DeFi apps have that kind of steady income. it funds both buybacks and growth.  That is more than most tokens can say."
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T03:09:39.000Z",
+        "score": 3,
+        "title": "price history hurts trust",
+        "body": "down about 89% from the top even with buybacks. many holders lost faith. buybacks alone didnt stop the slide, supply mattered more.  the emissions pause is the right fix, it just came late."
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T01:41:50.000Z",
+        "score": 6,
+        "title": "Balanced view: great app, shifting token rules",
+        "body": "Jupiter has top products, real revenue, audits and active governance, and it paused new emissions in 2026. but large locked supply, changing buyback rules and dependence on Solana keep risk high. a solid middle score.",
+        "choice": true
+      }
+    ],
+    "pol-ex-matic": [
+      {
+        "author": 390,
+        "date": "2026-12-07T04:36:54.000Z",
+        "score": 6,
+        "title": "Payments pivot is real, token link is weak",
+        "body": "Polygon has real payment partners like Revolut, Stripe and Flutterwave, and the Rio upgrade made the chain faster. it even bought Coinme and Sequence for about $250 million. but POL has no cap, about 2% yearly issuance, and payment revenue goes to Polygon Labs, not holders.",
+        "community": true
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T04:47:34.000Z",
+        "score": 7,
+        "title": "Bull case: the chain for payments",
+        "body": "If stablecoin payments keep growing, Polygon's cheap fast chain and big partners put it in a strong spot. Agglayer could tie many chains together with POL at the center for staking. that would give POL a real job beyond gas."
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T01:47:03.000Z",
+        "score": 3,
+        "title": "How it fails: inflation without demand",
+        "body": "POL keeps issuing about 2% a year with no cap. if payment apps grow but gas fees stay tiny, demand for POL stays low while supply grows. holders slowly lose value even as Polygon the company does well."
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T03:27:58.000Z",
+        "score": 7,
+        "title": "Rio made the chain faster",
+        "body": "The Rio upgrade in October 2025 brought faster finality and removed reorg risk, aiming for about 5,000 transactions per second. that fixes old complaints about Polygon reliability. good engineering work."
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T05:35:20.000Z",
+        "score": 5,
+        "title": "too many pivots",
+        "body": "plasma, PoS, zkEVM, CDK, Agglayer, now payments. polygon changes focus a lot. some of it worked, some was dropped. hard to know what the long term plan is."
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T03:00:08.000Z",
+        "score": 6,
+        "title": "Big partner list",
+        "body": "Revolut, Stripe, Mastercard, Polymarket and others use Polygon. that is one of the best partner lists in crypto. real usage comes with that.  Most of them use it for stablecoin flows."
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T06:10:50.000Z",
+        "score": 4,
+        "title": "No supply cap",
+        "body": "POL has no maximum supply. inflation funds validators and a community treasury. some holders push to cut it and a review was reported, but nothing confirmed.  Clear supply reporting would help rebuild trust after the incident."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T03:18:56.000Z",
+        "score": 6,
+        "title": "Audits and long history",
+        "body": "Polygon contracts were audited by firms like ChainSecurity and the PoS chain has run since 2020. contract checks pass. the bridge holds about $2 billion, which is a big target."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T02:06:38.000Z",
+        "score": 5,
+        "title": "Agglayer still maturing",
+        "body": "Agglayer is meant to connect chains with shared liquidity. full maturity is a 2026 goal. if it lands, POL becomes more useful, if not, the token's story weakens."
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T02:21:07.000Z",
+        "score": 6,
+        "title": "Strong founder presence",
+        "body": "Sandeep Nailwal is very active and well known. leadership is public and accountable. the team has stayed through many market cycles.  He also backs many ecosystem projects, which helps reach."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T01:15:45.000Z",
+        "score": 4,
+        "title": "Competition for payments",
+        "body": "Solana, Base, Tron, Stellar and new stablecoin chains all want payments. many have lower fees or bigger stablecoin volume. Polygon must keep its edge."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T10:25:04.000Z",
+        "score": 6,
+        "title": "Polymarket helps activity",
+        "body": "Polymarket runs on Polygon and drives a lot of transactions and attention. one big app can change a chain's numbers fast.  It also means some activity rises and falls with election and sports seasons."
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T09:33:36.000Z",
+        "score": 3,
+        "title": "token doesnt capture payments",
+        "body": "payments revenue goes to the company. gas fees are tiny by design. so POL gains little from the very thing polygon is now about.  a fee share or burn change would fix this."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T08:16:55.000Z",
+        "score": 5,
+        "title": "Burns are small",
+        "body": "Some POL is burned through fees, about 1.25 million early in 2026 by one report, but that is tiny next to yearly issuance.  Burns would need to grow many times to offset new supply each year."
+      },
+      {
+        "author": 474,
+        "date": "2026-12-07T09:01:45.000Z",
+        "score": 6,
+        "title": "Balanced view: real usage, loose token value",
+        "body": "Polygon has real payment partners, a faster chain after Rio, a long history and a known team. but POL has no cap, issuance outweighs burns and most payment value goes to the company. a middle score.",
+        "choice": true
+      }
+    ],
+    "kucoin": [
+      {
+        "author": 191,
+        "date": "2026-12-07T01:45:28.000Z",
+        "score": 4,
+        "title": "Exchange token after a guilty plea",
+        "body": "KCS gives fee discounts and a daily bonus, and KuCoin burns some KCS from profits. but KuCoin pleaded guilty in the US in 2025, paid about $300 million and left the US market. in 2026 EU regulators paused new customer signups too. regulatory risk is the main story here.",
+        "community": true
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T07:20:46.000Z",
+        "score": 6,
+        "title": "Bull case: cleaned up and growing",
+        "body": "The founders stepped back, US charges against them were moved to dismissal in 2026, and the CFTC case closed. if KuCoin keeps fixing compliance and wins back licenses, it can grow again with a cleaner image, and KCS burns and bonuses would benefit."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T08:53:51.000Z",
+        "score": 2,
+        "title": "How it fails: regulators keep closing doors",
+        "body": "Already out of the US and blocked from new EU users, KuCoin could lose more markets. each lost market cuts volume, profit and burns. KCS has no value outside the exchange, so a shrinking KuCoin means a shrinking token."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T00:35:21.000Z",
+        "score": 6,
+        "title": "Holder bonus is unique",
+        "body": "KCS holders get a daily share of trading fees. few exchange tokens pay holders directly like this. it gives a reason to hold beyond discounts.  It shrinks when volume drops."
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T06:22:23.000Z",
+        "score": 5,
+        "title": "burn details unclear",
+        "body": "some sources say 10% of quarterly profit goes to burns, others say monthly buybacks. couldnt confirm current details. supply does fall slowly over time."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T06:34:22.000Z",
+        "score": 3,
+        "title": "Past hack",
+        "body": "KuCoin lost about $280 million in a 2020 hack. it covered users, but it shows the risk. exchange security is never guaranteed.  Security has improved since then, but users remember."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T01:19:00.000Z",
+        "score": 5,
+        "title": "Settlement was a turning point",
+        "body": "Paying the fine and pleading guilty ended the uncertainty. markets even rose after. the cost was high but it let KuCoin move on.  Paying it also drained cash that could have gone to growth."
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T04:54:52.000Z",
+        "score": 4,
+        "title": "EU setback",
+        "body": "Getting a MiCA license in Austria then being barred from new EU customers months later due to compliance staff gaps is a bad sign. it suggests the compliance work is still not solid."
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T07:29:55.000Z",
+        "score": 6,
+        "title": "Large global user base",
+        "body": "KuCoin still serves millions of users in Asia and elsewhere. strong altcoin listings keep traders coming. that base keeps KCS in demand.  Asia is its core market."
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T01:28:21.000Z",
+        "score": 5,
+        "title": "no audit found",
+        "body": "couldnt find an audit for KCS contracts. the token is mostly used on the exchange so contract risk is small, the real risk is the company.  An external review of the chain and bridge should be a top priority now."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T09:04:16.000Z",
+        "score": 5,
+        "title": "New leadership",
+        "body": "BC Wong took over as CEO and the founders left management. new leadership can fix culture, but it is still early to judge.  Results over the next year will show if the change is real."
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T03:10:57.000Z",
+        "score": 4,
+        "title": "Competition is strong",
+        "body": "Binance, OKX, Bybit and Bitget are bigger. KuCoin lost ground during its legal troubles. winning it back is hard.  Fees and listings are the main battle, and the bigger rivals have more money."
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T03:01:33.000Z",
+        "score": 6,
+        "title": "Supply is small and shrinking",
+        "body": "About 140 million KCS circulate and burns keep reducing it. low supply makes each burn count more.  Burn size depends on profit, which depends on staying open in key markets."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T10:08:22.000Z",
+        "score": 3,
+        "title": "trust issue",
+        "body": "guilty plea plus EU block plus past hack. hard to trust an exchange with that history even if it is improving.  needs a few clean years before people forget all that history."
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T00:23:32.000Z",
+        "score": 5,
+        "title": "Balanced view: real perks, heavy legal baggage",
+        "body": "KCS has a holder bonus, burns and a large user base, and KuCoin has new leadership. but the US guilty plea, the EU block, a past hack and strong rivals weigh on it. a cautious middle score.",
+        "choice": true
+      }
+    ],
+    "render": [
+      {
+        "author": 61,
+        "date": "2026-12-07T06:26:26.000Z",
+        "score": 6,
+        "title": "Real GPU network, small revenue",
+        "body": "Render has a working GPU marketplace used by artists for years, and in 2026 AI made up about 35% to 40% of activity. the network even ran short of GPUs for the first time. but on chain customer payments were only about $2.6 million in a year, small next to the token's value.",
+        "community": true
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T05:52:56.000Z",
+        "score": 8,
+        "title": "Bull case: AI demand fills the network",
+        "body": "If Dispersed and the Salad GPUs bring steady AI work, burns rise with real usage. RNP-023 passed with about 99% support to add around 60,000 GPUs. Render could become a real alternative for AI compute at lower prices than big clouds."
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T03:50:08.000Z",
+        "score": 3,
+        "title": "How it fails: clouds win AI",
+        "body": "Big cloud providers and specialist GPU clouds dominate AI. enterprises want compliant data centers. if Render only gets small jobs, burns stay low while minting continues on schedule, and the token keeps getting diluted."
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T05:23:50.000Z",
+        "score": 7,
+        "title": "Burn and mint model is sound",
+        "body": "Users pay in RENDER which is burned, operators get new tokens. if usage grows past emissions, supply shrinks. October 2026 saw the most burns on record according to one guide."
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T06:00:12.000Z",
+        "score": 5,
+        "title": "minting ignores demand",
+        "body": "new tokens are minted on a fixed schedule not tied to burns. so even busy months can be inflationary. the model only works once usage is big.  Governance could change this."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T06:52:36.000Z",
+        "score": 7,
+        "title": "Strong roots with OTOY",
+        "body": "Render came from OTOY and OctaneRender, tools used in real film and design work. the link to real creative users is a big advantage over newer GPU projects."
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T01:52:00.000Z",
+        "score": 6,
+        "title": "GPU shortage is a good problem",
+        "body": "Running out of GPUs means demand is there. adding Salad GPUs should help. it shows the network is used, not just speculated on.  Adding supply fast enough is the new challenge for the team."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T07:31:04.000Z",
+        "score": 4,
+        "title": "Revenue is tiny",
+        "body": "About $2.6 million in on chain payments in a year is small. the token's value implies much bigger future demand. that gap is the main risk.  Watch the burn numbers."
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T06:30:00.000Z",
+        "score": 5,
+        "title": "no audit found",
+        "body": "couldnt find a public audit for the Solana RENDER contracts or burn mint system. code is simple but should be reviewed.  An external review of the chain and bridge should be a top priority now."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T02:02:27.000Z",
+        "score": 6,
+        "title": "Moved to Solana well",
+        "body": "The migration from Ethereum to Solana in 2023 went smoothly and cut costs. that helps small payments on the network.  Low fees matter when jobs are small and paid often."
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T07:08:08.000Z",
+        "score": 5,
+        "title": "Competition in DePIN compute",
+        "body": "Akash, io.net and others also offer decentralized GPUs. prices compete. Render's brand helps, but it is not alone.  Price and reliability will decide who wins the most AI jobs."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T01:49:58.000Z",
+        "score": 7,
+        "title": "Founder with long vision",
+        "body": "Jules Urbach has pushed this idea for years and OTOY keeps building. leadership is steady and public.  OTOY's industry ties with studios and tool makers give Render real reach."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T06:42:41.000Z",
+        "score": 4,
+        "title": "AI narrative swings",
+        "body": "Much of the token's moves follow the AI trend. when AI hype cools, RENDER drops fast. real usage needs to catch up.  Usage numbers are the thing to watch, not headlines."
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T03:06:26.000Z",
+        "score": 6,
+        "title": "Supply mostly circulating",
+        "body": "About 557 million of 644 million RENDER circulate. remaining supply comes slowly through emissions.  No big unlock cliff is ahead, which is a quiet plus for the token."
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T09:51:33.000Z",
+        "score": 6,
+        "title": "Balanced view: real network, revenue gap",
+        "body": "Render has a working GPU network, strong creative roots, a sound burn model and growing AI demand. but revenue is small, minting runs on a fixed schedule, there is heavy competition and no audit was found. a middle score.",
+        "choice": true
+      }
+    ],
+    "beldex": [
+      {
+        "author": 168,
+        "date": "2026-12-07T04:09:05.000Z",
+        "score": 4,
+        "title": "Privacy suite with a bridge scare",
+        "body": "Beldex offers private payments, BelNet VPN and BChat messaging, all run by masternodes. it keeps shipping, like the .bdx name market in 2026. but in June 2026 a bridge issue allowed unauthorized minting of BDX on BNB Chain, which is a serious security failure.",
+        "community": true
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T08:16:45.000Z",
+        "score": 2,
+        "title": "How it fails: bridge and delistings",
+        "body": "A bridge mint bug damages trust, and privacy coins already face delistings. if exchanges drop BDX or another exploit hits, liquidity dries up fast. with most coverage coming from paid or exchange content, real support is hard to measure."
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T02:17:21.000Z",
+        "score": 6,
+        "title": "Bull case: privacy apps people use",
+        "body": "A VPN, messenger and private payments in one system is a real product set. if privacy demand grows and EVM support lands in late 2026, Beldex could pull in users who want simple privacy tools, not just a coin."
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T05:42:21.000Z",
+        "score": 5,
+        "title": "Masternodes lock supply",
+        "body": "Masternodes need 10,000 BDX each and counts were reported from about 2,500 to 3,200. that locks a lot of supply and secures the network.  Rewards keep them running."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T07:09:40.000Z",
+        "score": 3,
+        "title": "Bridge minting incident",
+        "body": "Unauthorized minting from a bridge issue in June 2026 is one of the worst things that can happen to a token. even if fixed, it raises questions about security practices."
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T06:35:17.000Z",
+        "score": 4,
+        "title": "coverage mostly paid",
+        "body": "most articles are exchange blogs or press releases. hard to find independent reviews. take the growth claims with care.  Independent data would help a lot."
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T06:41:47.000Z",
+        "score": 5,
+        "title": "BelNet is a real product",
+        "body": "BelNet routes traffic through masternodes with exit nodes worldwide, and new nodes were added in 2026. a working decentralized VPN is rare.  Usage numbers are not public."
+      },
+      {
+        "author": 474,
+        "date": "2026-12-07T09:13:51.000Z",
+        "score": 4,
+        "title": "No supply cap",
+        "body": "BDX has no max supply. emissions go to masternodes. combined with the bridge mint, supply is hard to trust right now.  Clear supply reporting would help rebuild trust after the incident."
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T06:29:26.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a public audit for Beldex or its bridge. after the bridge incident that is a big gap.  An external review of the chain and bridge should be a top priority now."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T04:05:34.000Z",
+        "score": 5,
+        "title": "Research work",
+        "body": "Beldex Research Labs published work on zero knowledge age checks. that shows technical effort beyond marketing.  Turning research into shipped features is the next step for the team."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T06:47:43.000Z",
+        "score": 4,
+        "title": "Privacy regulation",
+        "body": "Privacy coins face bans and delistings in many regions. BDX could lose exchange access. this risk is ongoing.  Some big exchanges already removed privacy coins in certain regions."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T07:25:47.000Z",
+        "score": 5,
+        "title": "Grants program",
+        "body": "A $1 million grants program in September 2026 aims to bring builders. small but useful if it funds real apps.  Results will depend on who gets funded and what they actually ship."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T08:23:50.000Z",
+        "score": 4,
+        "title": "Team not widely known",
+        "body": "No well known leaders confirmed in independent sources. for privacy software, trust in the team matters.  More public faces and clear leadership would help users trust the project."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T07:20:13.000Z",
+        "score": 5,
+        "title": "Keeps shipping",
+        "body": "Name marketplace, app updates, new exit nodes. the team is active. delivery is steady even if small.  Steady releases are a good sign, but they need users to matter for the token."
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T04:47:49.000Z",
+        "score": 4,
+        "title": "Balanced view: active team, trust damaged",
+        "body": "Beldex has real privacy products, active development and many masternodes. but the bridge minting incident, no audit, no supply cap, regulatory pressure and mostly paid coverage keep this a low score.",
+        "choice": true
+      }
     ]
   }
 }

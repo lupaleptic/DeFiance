@@ -4902,6 +4902,268 @@
         "https://hackernoon.com/midnight-opens-redemptions-for-45b-night-tokens-after-record-breaking-distribution-event",
         "https://stocktwits.com/news-articles/markets/cryptocurrency/cardano-ada-night-dust/chmJldmRREK"
       ]
+    },
+    "beldex": {
+      "researchedAt": "2026-12-07T10:31:30.969Z",
+      "tagline": "A privacy chain with masternodes, a decentralized VPN called BelNet and private messaging.",
+      "bio": "Beldex is a privacy focused blockchain that launched in 2018, based on Monero style privacy. Masternodes, which stake 10,000 BDX, secure the chain and run BelNet, a decentralized VPN, and the BChat messenger.\n\nIn 2026 Beldex launched a marketplace for .bdx names, added BelNet exit nodes and published research on zero knowledge age checks. It announced a $1 million grants program in September 2026 and plans EVM support. Masternode counts were reported between about 2,500 and 3,200.\n\nIn June 2026 Beldex reported unauthorized minting of BDX tokens on BNB Chain caused by a bridge issue.",
+      "launched": "2018",
+      "team": {
+        "anonymous": false,
+        "summary": "Developed by the Beldex team; no widely known individual leaders were confirmed in independent sources.",
+        "people": []
+      },
+      "organization": "Beldex",
+      "tokenUse": [
+        "Private transactions",
+        "Masternode staking",
+        "Paying for BelNet and BNS names"
+      ],
+      "supply": {
+        "summary": "About 7.87 billion BDX circulate out of about 9.94 billion, with no maximum supply.",
+        "distribution": [],
+        "concentration": "Masternodes lock large amounts of BDX."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-H2",
+          "goal": "EVM compatibility and encrypted calls",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "A bridge issue in June 2026 allowed unauthorized BDX minting on BNB Chain.",
+        "Privacy coins face delistings and regulatory pressure.",
+        "Most coverage comes from exchange blogs and press releases.",
+        "No public audit was found."
+      ],
+      "sources": [
+        "https://www.beldex.io/",
+        "https://www.kucoin.com/blog/en-beldex-bdx-q1-2026-network-ecosystem-growth-report",
+        "https://coinmarketcap.com/cmc-ai/beldex/latest-updates/",
+        "https://thedefiant.io/news/defi/how-beldex-is-building-the-internet-s-privacy-layer",
+        "https://www.investegate.co.uk/crypto-news/629"
+      ]
+    },
+    "jupiter": {
+      "researchedAt": "2026-12-07T10:31:30.969Z",
+      "tagline": "Solana's main swap aggregator and perps exchange, sending half its fees to JUP buybacks.",
+      "bio": "Jupiter routes trades across Solana DEXs to find the best price and also runs limit orders, DCA, a perpetual futures exchange and a launchpad. It is one of the most used apps on Solana.\n\nSince January 2025 the Litterbox program has used half of protocol revenue to buy and lock JUP; about $70 million was spent in 2025. In February 2026 the DAO voted, with about 75% support, to pause new JUP emissions and delay the Jupuary airdrop, moving about 700 million JUP into a community cold wallet. A later proposal suggested raising the buyback share to 70%.\n\nThe team is led by the pseudonymous founder Meow, with Siong as co-founder.",
+      "launched": "2024-01",
+      "team": {
+        "anonymous": true,
+        "summary": "Led by the pseudonymous founder Meow and co-founder Siong.",
+        "people": [
+          {
+            "name": "Meow",
+            "role": "Founder (pseudonymous)"
+          },
+          {
+            "name": "Siong Ong",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Jupiter DAO and Jupiter team",
+      "tokenUse": [
+        "Governance",
+        "Revenue buybacks",
+        "Staking for votes and airdrops"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion JUP, of which about 3.3 billion circulate; new emissions were paused in 2026.",
+        "distribution": [],
+        "concentration": "Team and treasury hold large locked amounts."
+      },
+      "audits": [
+        {
+          "firm": "OtterSec",
+          "date": "2024"
+        },
+        {
+          "firm": "Offside Labs",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Pause net new emissions and adjust buybacks",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Large locked team and treasury amounts can still come to market.",
+        "Buyback policy has changed several times.",
+        "Revenue depends on Solana trading activity.",
+        "Perpetuals add oracle and liquidation risk."
+      ],
+      "sources": [
+        "https://jup.ag/",
+        "https://thedefiant.io/jupiter-cuts-token-emissions-to-zero",
+        "https://www.theblock.co/post/337071/jupiter-spikes-40-as-founder-says-50-of-fees-will-go-to-token-buybacks",
+        "https://stocktwits.com/news-articles/markets/cryptocurrency/jupiter-ticks-higher-as-ceo-weighs-pausing-buybacks-after-70-m-spent-in-2025/cmxo41nR4Gj",
+        "https://defillama.com/protocol/jupiter"
+      ]
+    },
+    "kucoin": {
+      "researchedAt": "2026-12-07T10:31:30.969Z",
+      "tagline": "The token of the KuCoin exchange, with buyback burns and bonuses for holders.",
+      "bio": "KCS is the platform token of KuCoin, an exchange launched in 2017. Holders get fee discounts and a daily bonus from trading fees, and KuCoin uses part of its profit to buy back and burn KCS.\n\nIn January 2025 KuCoin's operator pleaded guilty in the US to running an unlicensed money transmitting business and agreed to pay about $300 million and leave the US market for at least two years. Co-founders Chun Gan and Ke Tang stepped away from management, and US charges against them were moved to dismissal in August 2026. A CFTC case ended in March 2026 with a $500,000 penalty.\n\nKuCoin won an EU MiCA license in Austria in November 2025, but was barred from adding new EU customers in February 2026.",
+      "launched": "2017-08",
+      "team": {
+        "anonymous": false,
+        "summary": "KuCoin is led by CEO BC Wong; the co-founders left management after the 2025 settlement.",
+        "people": [
+          {
+            "name": "BC Wong",
+            "role": "CEO"
+          }
+        ]
+      },
+      "organization": "KuCoin (PEKEN Global, Seychelles)",
+      "tokenUse": [
+        "Fee discounts",
+        "Daily holder bonus",
+        "Buyback burns"
+      ],
+      "supply": {
+        "summary": "About 140 million KCS circulate, with burns slowly reducing supply.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Rebuild licensing after the US settlement",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "KuCoin pleaded guilty to US charges in 2025 and left the US.",
+        "EU regulators paused new customer onboarding in 2026.",
+        "Value depends on one exchange.",
+        "KuCoin suffered a large hack in 2020."
+      ],
+      "sources": [
+        "https://www.kucoin.com/",
+        "https://cryptoslate.com/kucoin-exits-us-market-pays-300m-fine-for-unlicensed-operations/",
+        "https://www.theblock.co/post/395839/kucoin-ordered-block-us-traders",
+        "https://www.mlex.com/articles/2515567/us-moves-to-dismiss-charges-on-kucoin-co-founders-after-compliance-with-agreement",
+        "https://cointelegraph.com/news/kucoin-pleads-guilty-us-charges-300-million-fine"
+      ]
+    },
+    "pol-ex-matic": {
+      "researchedAt": "2026-12-07T10:31:30.969Z",
+      "tagline": "The token of Polygon's network, which has refocused on payments and connecting chains with Agglayer.",
+      "bio": "POL replaced MATIC in 2024 as the token for Polygon PoS gas and staking, and it is meant to secure Agglayer, which links many chains. Polygon was founded in 2017 by Sandeep Nailwal, Jaynti Kanani and Anurag Arjun.\n\nPolygon has turned toward payments. The Rio upgrade in October 2025 brought faster finality and higher throughput, and in 2026 Polygon agreed to buy Coinme and Sequence for about $250 million. Partners include Revolut, Stripe, Flutterwave and Polymarket.\n\nPOL has no maximum supply and about 2% yearly issuance for validators and the community treasury, which some holders criticize.",
+      "launched": "2024-09",
+      "team": {
+        "anonymous": false,
+        "summary": "Polygon Labs, with co-founder Sandeep Nailwal leading the Polygon Foundation.",
+        "people": [
+          {
+            "name": "Sandeep Nailwal",
+            "role": "Co-founder, CEO of Polygon Foundation"
+          }
+        ]
+      },
+      "organization": "Polygon Labs and Polygon Foundation",
+      "tokenUse": [
+        "Gas on Polygon PoS",
+        "Staking",
+        "Securing Agglayer"
+      ],
+      "supply": {
+        "summary": "About 10.66 billion POL circulate, with no cap and roughly 2% yearly issuance.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [
+        {
+          "firm": "ChainSecurity",
+          "date": "2023"
+        },
+        {
+          "firm": "Hexens",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2025-10",
+          "goal": "Rio upgrade for faster payments",
+          "status": "done"
+        },
+        {
+          "period": "2026",
+          "goal": "Agglayer maturity and payments growth",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "No supply cap, with ongoing issuance.",
+        "Payments revenue goes to Polygon Labs, not directly to POL holders.",
+        "Strong competition from other payment focused chains.",
+        "Agglayer is still maturing."
+      ],
+      "sources": [
+        "https://polygon.technology/",
+        "https://www.theblock.co/post/373811/polygon-activates-rio-upgrade-to-revamp-block-production-speed-up-network",
+        "https://polygon.technology/blog/2025-in-review-a-year-of-real-payments-usage-on-polygon",
+        "https://www.kucoin.com/news/flash/polygon-acquires-coinme-and-sequence-for-250m-aims-to-build-global-payment-infrastructure",
+        "https://defillama.com/chain/Polygon"
+      ]
+    },
+    "render": {
+      "researchedAt": "2026-12-07T10:31:30.969Z",
+      "tagline": "A decentralized GPU network for 3D rendering and AI work, using a burn and mint token model.",
+      "bio": "Render Network connects people who need GPU power with node operators who rent out idle GPUs. It started with 3D rendering through OTOY's OctaneRender and now also serves AI work through Dispersed, launched in December 2025.\n\nUsers pay for jobs in RENDER, which is burned, and node operators get newly minted RENDER on a fixed schedule. AI work made up about 35% to 40% of activity in 2026. Proposal RNP-023, approved by about 99% of votes, brings in about 60,000 GPUs from Salad, and the network ran short of GPUs for the first time in 2026.\n\nThe token moved from Ethereum to Solana in 2023. On chain customer payments were about $2.6 million in the year to November 2026.",
+      "launched": "2017-10",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Jules Urbach, CEO of OTOY; the Render Network Foundation governs it.",
+        "people": [
+          {
+            "name": "Jules Urbach",
+            "role": "Founder"
+          }
+        ]
+      },
+      "organization": "Render Network Foundation and OTOY",
+      "tokenUse": [
+        "Paying for GPU jobs (burned)",
+        "Node operator rewards",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 557 million RENDER circulate under a cap of about 644 million.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Grow AI compute through Dispersed and add Salad GPUs",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Customer payments are small next to the token's value.",
+        "Minting runs on a schedule, not on demand.",
+        "Big cloud providers dominate AI compute.",
+        "Enterprise clients prefer compliant data centers."
+      ],
+      "sources": [
+        "https://rendernetwork.com/",
+        "https://cryptobriefing.com/render-network-negative-gpu-supply-2026/",
+        "https://coinpaprika.com/education/render-network",
+        "https://www.gate.com/blog/render-network-how-ai-workloads-reshape-render-token-deflationary-value-model",
+        "https://defillama.com/protocol/render-network"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

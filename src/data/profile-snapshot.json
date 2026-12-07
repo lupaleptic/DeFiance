@@ -5433,6 +5433,208 @@
         "https://beincrypto.com/pi-network-kyc-update-pioneer-backlash/",
         "https://www.gate.com/news/detail/18983121"
       ]
+    },
+    "binancelife": {
+      "researchedAt": "2026-12-07T10:36:30.472Z",
+      "tagline": "A Chinese meme coin on BNB Chain that grew from a joke reply by a Binance co-founder.",
+      "bio": "币安人生 (BinanceLife) is a meme coin on BNB Chain whose name means roughly \"Binance life\". It took off after Binance co-founder He Yi replied to a parody post on X, and the community built around the phrase.\n\nThe full supply of 1 billion tokens is circulating, with no team allocation and no transaction tax, according to sources. Binance listed it on its spot exchange on January 7, 2026, after it appeared on Binance Alpha, and it also trades on PancakeSwap and MEXC.\n\nIt has no product or utility. Its value rests only on community interest and its link to Binance culture.",
+      "launched": "2025-10",
+      "team": {
+        "anonymous": true,
+        "summary": "Community run meme coin with no known team.",
+        "people": []
+      },
+      "organization": "",
+      "tokenUse": [
+        "Meme and community token"
+      ],
+      "supply": {
+        "summary": "All 1 billion tokens are circulating.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "No utility or product.",
+        "Value depends on Binance related hype.",
+        "Meme coins often lose most of their value after the hype fades.",
+        "Prices reported across sources conflict widely."
+      ],
+      "sources": [
+        "https://coinmarketcap.com/cmc-ai/bianrensheng/what-is/",
+        "https://www.coingecko.com/en/coins/bianrensheng",
+        "https://www.coinex.com/en/academy/detail/7254-price-prediction"
+      ]
+    },
+    "lighter": {
+      "researchedAt": "2026-12-07T10:36:30.473Z",
+      "tagline": "A zero knowledge perpetuals exchange on Ethereum with verifiable order matching and liquidations.",
+      "bio": "Lighter is a perpetual futures exchange that runs as a custom zero knowledge rollup on Ethereum. It says every order match and liquidation can be proven correct, while trading feels as fast as a centralized exchange. Most trading is free for regular users, and fees come from faster accounts and market makers.\n\nThe LIT token launched at the end of December 2025 with 1 billion supply; half went to the ecosystem, including a 25% airdrop to points users. Lighter began buybacks in January 2026, about $14.6 million in Q1 and $7 million in Q2 according to DefiLlama, and from mid January users had to stake LIT to use its liquidity pool.\n\nThe founder said LIT represents all of Lighter's equity. Critics point to limited token utility and heavy competition.",
+      "launched": "2025-12",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Vladimir Novakovski, formerly of Citadel and Lunchclub.",
+        "people": [
+          {
+            "name": "Vladimir Novakovski",
+            "role": "Founder and CEO"
+          }
+        ]
+      },
+      "organization": "Lighter",
+      "tokenUse": [
+        "Staking to access the liquidity pool",
+        "Buybacks",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 1 billion LIT, of which 250 million circulate.",
+        "distribution": [
+          {
+            "group": "Ecosystem and airdrops",
+            "percent": 50
+          },
+          {
+            "group": "Team and investors",
+            "percent": 50
+          }
+        ],
+        "concentration": "Half of supply is held by the team and investors under vesting."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Buybacks and LIT staking for liquidity access",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "75% of supply is not yet circulating.",
+        "Buybacks fell sharply after Q1 2026.",
+        "Perpetual exchanges face oracle and liquidation risks.",
+        "Hyperliquid and others compete hard for the same traders."
+      ],
+      "sources": [
+        "https://lighter.xyz/",
+        "https://www.theblock.co/post/383940/lighter-native-token-lit",
+        "https://www.theblock.co/post/384399/lighter-lit-buyback",
+        "https://www.theblock.co/post/385696/lighter-lit-staking",
+        "https://defillama.com/protocol/token-rights/lighter"
+      ]
+    },
+    "starknet": {
+      "researchedAt": "2026-12-07T10:36:30.473Z",
+      "tagline": "A zero knowledge rollup on Ethereum built by StarkWare, now staking both STRK and bitcoin.",
+      "bio": "Starknet is an Ethereum Layer 2 that uses STARK proofs, created by StarkWare, whose co-founder Eli Ben-Sasson co-invented STARKs. Apps are written in Cairo, and the network has native account abstraction.\n\nSTRK staking started in 2024, and bitcoin staking went live in late 2025, with wrapped BTC allowed up to 25% of consensus power. The Grinta upgrade added multiple sequencers, and the v0.14.3 upgrade in June 2026 tied fees to STRK. Liquid staking launched in July 2026, and a privacy standard and strkBTC bridge were planned for late 2026.\n\nSTRK unlocks monthly to early investors and contributors, about 127 million STRK in July 2026.",
+      "launched": "2024-02",
+      "team": {
+        "anonymous": false,
+        "summary": "Built by StarkWare, co-founded by Eli Ben-Sasson and Uri Kolodny; the Starknet Foundation governs the token.",
+        "people": [
+          {
+            "name": "Eli Ben-Sasson",
+            "role": "Co-founder and CEO, StarkWare"
+          },
+          {
+            "name": "Uri Kolodny",
+            "role": "Co-founder, StarkWare"
+          }
+        ]
+      },
+      "organization": "Starknet Foundation and StarkWare",
+      "tokenUse": [
+        "Fees",
+        "Staking and consensus",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 7.9 billion STRK circulate out of about 10.2 billion, with ongoing staking issuance.",
+        "distribution": [],
+        "concentration": "StarkWare, investors and the foundation hold large shares under monthly vesting."
+      },
+      "audits": [
+        {
+          "firm": "ChainSecurity",
+          "date": "2024"
+        },
+        {
+          "firm": "Nethermind",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Decentralized validators, liquid staking and strkBTC",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Monthly unlocks keep adding supply.",
+        "Value locked and usage are small for a major Layer 2.",
+        "Cairo is a less common language, which limits developers.",
+        "Wrapped BTC used for staking carries bridge trust risk."
+      ],
+      "sources": [
+        "https://www.starknet.io/",
+        "https://www.theblock.co/post/372720/starknet-bitcoin-staking-100m-strk-incentives-re7-btc-yield",
+        "https://www.blockworks.co/news/starknet-making-btc-productive",
+        "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
+        "https://www.starknet.io/blog/starknet-2025-year-in-review/"
+      ]
+    },
+    "xdc-network": {
+      "researchedAt": "2026-12-07T10:36:30.473Z",
+      "tagline": "An enterprise focused Layer 1 for trade finance and real world assets.",
+      "bio": "XDC Network is a hybrid Layer 1 launched in 2019 by Atul Khekade and Ritesh Kakkad, aimed at international trade and finance. It uses delegated Proof of Stake with masternodes and is compatible with Ethereum tools.\n\nXDC bought the trade finance platform Contour Network in 2025, which is backed by many banks, and reported more than $717 million in tokenized real world assets by the end of 2025. In 2026 it integrated Circle's USDC and CCTP, added BitGo custody and saw Brazilian asset issuance on the chain. A trade finance fund registered in Bermuda in February 2026 finances deals on the XDC Trade Network.\n\nMuch of the coverage is sponsored or comes from the project, and DeFi on the chain is very small.",
+      "launched": "2019-06",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Atul Khekade and Ritesh Kakkad; the XDC Foundation supports the network.",
+        "people": [
+          {
+            "name": "Atul Khekade",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Ritesh Kakkad",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "XDC Foundation",
+      "tokenUse": [
+        "Transaction fees",
+        "Masternode staking"
+      ],
+      "supply": {
+        "summary": "About 19.9 billion XDC circulate out of about 38 billion, with no hard cap.",
+        "distribution": [],
+        "concentration": "The foundation and early holders hold a large share of the non circulating supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Trade finance tokenization with USDC settlement",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Most growth figures are company reported or sponsored.",
+        "DeFi and retail use on the chain are very small.",
+        "About half of total supply is not circulating.",
+        "Enterprise adoption is slow and hard to verify."
+      ],
+      "sources": [
+        "https://xdc.org/",
+        "https://www.kucoin.com/news/flash/xdc-network-targets-15t-trade-finance-market-with-blockchain-solutions",
+        "https://cointelegraph.com/news/usdc-integration-completes-the-puzzle-for-a-tokenized-cross-border-trade-finance-ecosystem",
+        "https://www.gtreview.com/news/sponsored-content/trade-finance-as-an-asset-class-how-can-institutional-investors-and-asset-managers-benefit/",
+        "https://beincrypto.com/brazil-rwa-tokenization-liqi-xdc-100m"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

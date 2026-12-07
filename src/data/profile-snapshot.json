@@ -6619,6 +6619,278 @@
         "https://coinranking.com/coin/HmSNnBeOo+unibase-ub/about",
         "https://medium.com/@unibase/ub-introduction-e1e0e0e91116"
       ]
+    },
+    "artificial-superintelligence-alliance": {
+      "researchedAt": "2026-12-07T10:45:23.886Z",
+      "tagline": "The merged AI token of Fetch.ai and SingularityNET, hit by Ocean Protocol's exit and a token dispute.",
+      "bio": "The Artificial Superintelligence Alliance formed in 2024 when Fetch.ai, SingularityNET and Ocean Protocol agreed to merge their tokens into FET. Fetch.ai builds tools for autonomous AI agents, and SingularityNET runs an AI services marketplace.\n\nIn October 2025 Ocean Protocol left the alliance. Fetch.ai accused Ocean of converting 661 million OCEAN into about 286 million FET without consent and selling about 263 million of them, and Fetch.ai's CEO said he would fund a class action. Fetch.ai later offered to drop claims if the tokens were returned; no settlement was confirmed.\n\nFET fell more than 90% from its 2024 peak.",
+      "launched": "2019-02",
+      "team": {
+        "anonymous": false,
+        "summary": "Led by Humayun Sheikh of Fetch.ai, with Ben Goertzel of SingularityNET.",
+        "people": [
+          {
+            "name": "Humayun Sheikh",
+            "role": "CEO, Fetch.ai and Chair of ASI Alliance"
+          },
+          {
+            "name": "Ben Goertzel",
+            "role": "CEO, SingularityNET"
+          }
+        ]
+      },
+      "organization": "ASI Alliance (Fetch.ai and SingularityNET)",
+      "tokenUse": [
+        "Paying for AI agent services",
+        "Staking",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 2.31 billion FET circulate under a cap of about 2.71 billion.",
+        "distribution": [],
+        "concentration": "Large amounts were held by alliance foundations; about 263 million FET were reportedly sold by Ocean."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "Ocean's exit and the token dispute damaged trust.",
+        "Large token sales by a former partner hit the market.",
+        "Legal claims between partners remain unresolved.",
+        "AI token demand is driven by narratives."
+      ],
+      "sources": [
+        "https://superintelligence.io/",
+        "https://www.theblock.co/post/373977/ocean-protocol-withdraws-from-artificial-superintelligence-alliance",
+        "https://cryptoslate.com/cryptos-flagship-ai-pact-fracture-fetch-sues-ocean-over-263m-fet-community-sales/",
+        "https://cointelegraph.com/news/fet-ocean-protocol-return-120m-legal-battle",
+        "https://cryptonews.com/news/fetch-ai-and-ocean-end-120m-token-feud-fet-holders-still-reeling-from-93-crash/"
+      ]
+    },
+    "dogs": {
+      "researchedAt": "2026-12-07T10:45:23.887Z",
+      "tagline": "A Telegram community meme coin on TON, airdropped in 2024 based on account age and activity.",
+      "bio": "DOGS is a meme coin on TON inspired by Spotty, a dog drawn by Telegram founder Pavel Durov. It launched in 2024 through one of the largest Telegram airdrops, with tokens given out based on how old and active users' Telegram accounts were.\n\nIt has little built in utility, and its price tends to follow news about Telegram and TON. In May 2026 DOGS jumped sharply after Durov announced lower TON fees and Telegram becoming TON's largest validator.\n\nAbout 517 billion of 550 billion DOGS circulate. DOGS is tracked by Sentinel.",
+      "launched": "2024-08",
+      "team": {
+        "anonymous": true,
+        "summary": "Community project linked to the Telegram and TON ecosystem; no formal team is named.",
+        "people": []
+      },
+      "organization": "",
+      "tokenUse": [
+        "Meme and community token"
+      ],
+      "supply": {
+        "summary": "About 517 billion of 550 billion DOGS circulate.",
+        "distribution": [],
+        "concentration": "Widely airdropped, but exchanges and large wallets hold big shares."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "Little utility beyond community and memes.",
+        "Price depends on Telegram and TON news.",
+        "Many airdrop recipients sell.",
+        "Meme coins often lose most of their value."
+      ],
+      "sources": [
+        "https://coinmarketcap.com/cmc-ai/dogs/what-is/",
+        "https://coinmarketcap.com/cmc-ai/dogs/latest-updates",
+        "https://yellow.com/news/telegram-meme-tokens-dogs-92-percent-daily-volume",
+        "https://dev.to/ton-adoption/dogs-retrospective-the-biggest-telegram-drop-of-2024-nc7"
+      ]
+    },
+    "gnosis": {
+      "researchedAt": "2026-12-07T10:45:23.887Z",
+      "tagline": "One of Ethereum's oldest projects, running Gnosis Chain, Safe's roots and the Gnosis Pay card.",
+      "bio": "Gnosis started in 2015 as a prediction market project and created tools used across Ethereum, including the Safe multisig wallet (now its own company) and CoW Protocol. Today GnosisDAO runs Gnosis Chain, an EVM chain secured by GNO staking, and Gnosis Pay, a Visa debit card linked to a self custody Safe wallet.\n\nIn December 2025 Gnosis Chain ran a hard fork to recover funds frozen after the November Balancer exploit, which drew criticism about setting a precedent. On June 1, 2026 Gnosis Pay suffered a $1.8 million exploit through a Zodiac module flaw; Gnosis said it would cover all losses, and reports say all 5,281 affected wallets were refunded.\n\nGNO has a fixed supply of 3 million, and the DAO holds a large treasury.",
+      "launched": "2017-04",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Martin Köppelmann and Stefan George; GnosisDAO governs the ecosystem.",
+        "people": [
+          {
+            "name": "Martin Köppelmann",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Stefan George",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "GnosisDAO",
+      "tokenUse": [
+        "Staking to secure Gnosis Chain",
+        "Governance",
+        "Gnosis Pay perks"
+      ],
+      "supply": {
+        "summary": "Supply is fixed at 3 million GNO, of which about 2.64 million circulate.",
+        "distribution": [],
+        "concentration": "The GnosisDAO treasury holds a meaningful share."
+      },
+      "audits": [
+        {
+          "firm": "G0 Group",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Grow Gnosis Pay and Gnosis Chain",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Gnosis Pay suffered a $1.8 million exploit in June 2026.",
+        "The 2025 recovery hard fork raised concerns about chain neutrality.",
+        "Gnosis Chain activity is small next to major chains.",
+        "The card business depends on payment partners and regulation."
+      ],
+      "sources": [
+        "https://www.gnosis.io/",
+        "https://www.theblock.co/post/403147/gnosis-will-cover-all-user-losses-amid-exploit-related-to-gnosis-pay-co-founder-koppelmann-says",
+        "https://cointelegraph.com/news/gnosis-hard-fork-balancer-exploit",
+        "https://coingape.com/gnosis-pay-refunds-100-of-user-funds-following-1-8m-crypto-attack-heres-all/",
+        "https://defillama.com/chain/Gnosis"
+      ]
+    },
+    "river": {
+      "researchedAt": "2026-12-07T10:45:23.887Z",
+      "tagline": "A chain abstraction stablecoin protocol that lets users mint satUSD on one chain against collateral on another.",
+      "bio": "River lets users deposit collateral on one blockchain and mint its overcollateralized stablecoin, satUSD, on another without bridging. It uses LayerZero's OFT standard, and staked satUSD becomes satUSD+, which earns yield from fees and strategies.\n\nRIVER is the governance and utility token, and part of protocol revenue goes to RIVER stakers. The project was backed by Arthur Hayes's Maelstrom Fund and reportedly received an $8 million investment from Justin Sun in January 2026. It aims to put satUSD on 15 or more chains in 2026.\n\nRIVER faces daily linear unlocks, and only about 41% of its 100 million supply circulates. River is tracked by Sentinel.",
+      "launched": "2025",
+      "team": {
+        "anonymous": false,
+        "summary": "Built by the team formerly known as Satoshi Protocol; no widely known individual leaders were confirmed.",
+        "people": []
+      },
+      "organization": "River",
+      "tokenUse": [
+        "Governance",
+        "Staking for a share of revenue"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 100 million RIVER, of which about 41 million circulate.",
+        "distribution": [],
+        "concentration": "Team, investors and ecosystem pools hold most of the locked supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Deploy satUSD on 15 or more chains",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Daily unlocks add steady supply.",
+        "Cross chain minting relies on LayerZero and complex code.",
+        "TVL and adoption figures are company reported.",
+        "Prices reported across sources conflict sharply."
+      ],
+      "sources": [
+        "https://river.inc/",
+        "https://www.coinex.com/en/academy/detail/3596-what-is-river-chainabstraction-protocol-with-satusd-overcollateralized-stablecoin",
+        "https://www.theblock.co/press-releases/366900/river-launches-chain-abstraction-stablecoin-system-connecting-liquidity-across-ecosystems",
+        "https://coinmarketcap.com/cmc-ai/river/what-is/",
+        "https://www.okx.com/en-ae/learn/omni-cdp-layerzero-river-stablecoins"
+      ]
+    },
+    "saga": {
+      "researchedAt": "2026-12-07T10:45:23.887Z",
+      "tagline": "A Layer 1 that launches app specific chains, called chainlets, hit by a $7 million exploit in 2026.",
+      "bio": "Saga lets developers launch their own chains, called chainlets, with shared security from Saga validators. It was built by Rebecca Liao and Jin Kwon, and the SAGA token pays for chainlets and secures the network.\n\nOn January 21, 2026 an attacker drained about $7 million from SagaEVM, a gasless EVM chainlet, by tricking bridge logic into minting uncollateralized stablecoins. Saga paused SagaEVM, its dollar stablecoin dropped to about $0.75, and total value locked fell about 55% in a day. Saga said the main chain and other chainlets were not affected.\n\nSAGA has no maximum supply, and only about 417 million of 1.1 billion circulate. Saga is tracked by Sentinel.",
+      "launched": "2024-04",
+      "team": {
+        "anonymous": false,
+        "summary": "Led by CEO Rebecca Liao, co-founded with Jin Kwon.",
+        "people": [
+          {
+            "name": "Rebecca Liao",
+            "role": "Co-founder and CEO"
+          },
+          {
+            "name": "Jin Kwon",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Saga",
+      "tokenUse": [
+        "Paying for chainlets",
+        "Staking and security",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 417 million SAGA circulate out of about 1.1 billion, with no maximum supply.",
+        "distribution": [],
+        "concentration": "Team, investors and the foundation hold most of the remaining supply."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "A $7 million exploit in January 2026 drained SagaEVM.",
+        "Its stablecoin lost its peg after the hack.",
+        "Value locked fell sharply.",
+        "No maximum supply."
+      ],
+      "sources": [
+        "https://www.saga.xyz/",
+        "https://cointelegraph.com/news/saga-pauses-sagaevm-after-7m-exploit",
+        "https://www.theblock.co/post/386638/sagaevm-suffers-exploit",
+        "https://newsletter.rekt.news/p/saga-rekt",
+        "https://forklog.com/en/saga-blockchain-hacked-7-million-stolen-stablecoins-depegged/"
+      ]
+    },
+    "thena": {
+      "researchedAt": "2026-12-07T10:45:23.887Z",
+      "tagline": "A ve(3,3) DEX on BNB Chain that added perpetuals and is voting on a THENA 2.0 overhaul.",
+      "bio": "THENA is a decentralized exchange on BNB Chain using the ve(3,3) model, where holders lock THE as veTHE to vote on which pools get rewards and earn fees. It was backed by Binance Labs and later added ALPHA, a perpetuals exchange, plus stop loss and take profit orders through Orbs.\n\nIn March 2026 a price manipulation incident involving THE left Venus Protocol with about $2.15 million in bad debt. THENA put a THENA 2.0 strategic overhaul to a veTHE vote. Its value locked fell over 2026 to a few million dollars.\n\nAbout 139 million of a 360 million maximum supply circulate. THENA is tracked by Sentinel.",
+      "launched": "2023-01",
+      "team": {
+        "anonymous": true,
+        "summary": "Pseudonymous core team; backed by Binance Labs.",
+        "people": []
+      },
+      "organization": "THENA",
+      "tokenUse": [
+        "Locking as veTHE for votes and fees",
+        "Liquidity rewards"
+      ],
+      "supply": {
+        "summary": "About 139 million THE circulate under a cap of about 360 million.",
+        "distribution": [],
+        "concentration": "Much of the circulating supply is locked as veTHE."
+      },
+      "audits": [
+        {
+          "firm": "PeckShield",
+          "date": "2023"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "THENA 2.0 overhaul vote",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "Value locked fell sharply in 2026.",
+        "THE was used in a price manipulation that left Venus with bad debt.",
+        "Emissions dilute holders who don't lock.",
+        "Competition from PancakeSwap is intense."
+      ],
+      "sources": [
+        "https://thena.fi/",
+        "https://defillama.com/protocol/thena",
+        "https://cryptobriefing.com/thena-2-governance-vote-bnb-chain/",
+        "https://www.theblock.co/press-releases/380323/thena-integrates-orbs-dsltp-to-deliver-stop-loss-and-take-profit-orders-on-bnb-chain",
+        "https://coinmarketcap.com/cmc-ai/thena/latest-updates/"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

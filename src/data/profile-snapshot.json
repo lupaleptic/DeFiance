@@ -3820,6 +3820,261 @@
         "https://coinmarketcap.com/cmc-ai/rain/latest-updates/",
         "https://hacken.io/audits/rain/sca-rain-token-aug2025/"
       ]
+    },
+    "algorand": {
+      "researchedAt": "2026-12-07T10:22:17.733Z",
+      "tagline": "A Pure Proof of Stake Layer 1 with fast finality, aimed at payments, tokenization and post quantum security.",
+      "bio": "Algorand is a Layer 1 blockchain created by MIT professor Silvio Micali that launched its mainnet in 2019. It uses Pure Proof of Stake, finalizes blocks in a few seconds and has never forked.\n\nIn 2026 the Algorand Foundation focused on tokenized assets, payments, agent payments and AlgoKit 4.0. In June it published a roadmap for broad quantum resilience by the end of 2027 and shipped the first part in Q3. ALGO staking also went live on Revolut in March 2026.\n\nAbout 9.06 billion of the 10 billion ALGO were circulating at the end of September 2026. Reports also mention that the Foundation cut 25% of staff during a market slump.",
+      "launched": "2019-06",
+      "team": {
+        "anonymous": false,
+        "summary": "Created by Turing Award winner Silvio Micali; the Algorand Foundation leads development and grants.",
+        "people": [
+          {
+            "name": "Silvio Micali",
+            "role": "Founder"
+          },
+          {
+            "name": "Staci Warden",
+            "role": "CEO, Algorand Foundation"
+          }
+        ]
+      },
+      "organization": "Algorand Foundation (Singapore)",
+      "tokenUse": [
+        "Transaction fees",
+        "Staking and consensus",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion ALGO, of which about 9.06 billion circulate.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "AlgoKit 4.0, Rocca wallet and new board",
+          "status": "in-progress"
+        },
+        {
+          "period": "2027",
+          "goal": "Broad post quantum resilience across the protocol",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "On chain activity and DeFi deposits are small compared with rival Layer 1s.",
+        "The Foundation cut staff during the market slump, according to reports.",
+        "Nearly all supply is already circulating, so staking rewards must come from fees or reserves.",
+        "Adoption depends heavily on partnerships announced by the Foundation."
+      ],
+      "sources": [
+        "https://algorand.co/",
+        "https://blockworks.com/api/investor-report/algorand-token-holder-report-q3-2026/pdf",
+        "https://www.gate.com/news/detail/17515742",
+        "https://tools.prnewswire.com/en-us/live/20813/release/20260618EN87050",
+        "https://defillama.com/chain/Algorand"
+      ]
+    },
+    "htx-dao": {
+      "researchedAt": "2026-12-07T10:22:17.734Z",
+      "tagline": "The governance token tied to the HTX exchange, burned with part of the exchange's revenue.",
+      "bio": "HTX DAO is the token and governance project linked to HTX, the exchange formerly called Huobi. The DAO says it puts 50% of HTX's quarterly revenue into HTX token burns, and it reported burning over $32 million of tokens in the first half of 2026.\n\nDAO staking with about 5% yearly rewards entered public beta in March 2026. Holder counts are reported at 720,000 to 800,000 addresses.\n\nThe DAO is not a legal entity and depends on the exchange. Justin Sun is closely associated with HTX and appears at its events, and the governance committee includes HTX leadership and early supporters.",
+      "launched": "2024-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Run by a committee that includes HTX exchange leadership and supporters such as Justin Sun.",
+        "people": [
+          {
+            "name": "Justin Sun",
+            "role": "Adviser and backer"
+          }
+        ]
+      },
+      "organization": "HTX DAO (no legal entity)",
+      "tokenUse": [
+        "Governance",
+        "Staking",
+        "Exchange revenue burns"
+      ],
+      "supply": {
+        "summary": "Supply is about 999 trillion HTX, and it falls slowly through quarterly burns.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Quarterly burns from exchange revenue and DAO staking",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Value depends entirely on one exchange and its revenue.",
+        "Burn and holder figures come from the DAO's own press releases.",
+        "The DAO has no legal form and a committee appointed by insiders.",
+        "HTX has had security incidents and regulatory pressure in the past."
+      ],
+      "sources": [
+        "https://www.htxdao.com/",
+        "https://www.wboc.com/online_features/press_releases/htx-dao-burns-over-32-82-million-worth-of-htx-in-h1-2026-highlighting-strong/article_c8b87cbd-5770-567d-83f0-f106a170ca06.html",
+        "https://blockworks.com/token-transparency/filing/htx-dao",
+        "https://blockchain.news/flashnews/htx-governance-platform-launches-with-dao-staking-and-5-apy-incentives",
+        "https://coinmarketcap.com/cmc-ai/htx/latest-updates/"
+      ]
+    },
+    "memecore": {
+      "researchedAt": "2026-12-07T10:22:17.734Z",
+      "tagline": "An EVM Layer 1 built around meme coins, where meme tokens can be delegated to secure the network.",
+      "bio": "MemeCore is an EVM compatible Layer 1 launched in September 2025 that calls itself a home for \"Meme 2.0\". Its Proof of Meme consensus lets meme tokens be delegated to validators, and rewards are shared between M stakers, meme token delegators and block proposers.\n\nValidators must self stake 7 million M. A hard fork with account abstraction went live in March 2026.\n\nThe M token has been very unstable: it crashed by about 75% in a day in 2026, and reports blamed thin trading and concentrated supply. The project later announced a $10 million buyback.",
+      "launched": "2025-09",
+      "team": {
+        "anonymous": true,
+        "summary": "No widely verified named leadership was found in public sources.",
+        "people": []
+      },
+      "organization": "MemeCore",
+      "tokenUse": [
+        "Gas fees",
+        "Validator staking",
+        "Staking rewards"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion M, of which about 2.3 billion circulate.",
+        "distribution": [],
+        "concentration": "Coverage of 2026 crashes points to concentrated ownership, but no exact figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-03",
+          "goal": "Hard fork adding account abstraction",
+          "status": "done"
+        }
+      ],
+      "risks": [
+        "The token crashed by about 75% in a day in 2026, linked to thin liquidity and concentrated supply.",
+        "Most circulating value sits with a few holders, according to market coverage.",
+        "The chain's main use is meme coins, which is a fragile source of demand.",
+        "No verified team or public audit was found."
+      ],
+      "sources": [
+        "https://www.memecore.com/",
+        "https://www.theblock.co/press-releases/369977/memecore-launches-layer-1-blockchain-to-structure-the-meme-coin-economy",
+        "https://messari.io/asset/memecore",
+        "https://coinmarketcap.com/cmc-ai/memecore/what-is",
+        "https://invezz.com/markets/crypto/m/"
+      ]
+    },
+    "ondo": {
+      "researchedAt": "2026-12-07T10:22:17.734Z",
+      "tagline": "A leader in tokenized Treasuries and US stocks, with ONDO as the governance token of its ecosystem.",
+      "bio": "Ondo Finance issues tokenized real world assets, mainly US Treasury products such as USDY and OUSG, and tokenized US stocks and ETFs through Ondo Global Markets. The ONDO token governs the Ondo DAO and is managed by the Ondo Foundation.\n\nOndo Global Markets passed $1 billion in value locked in May 2026 and later reached about $1.26 billion, with more than 260 stocks and ETFs on Solana, Ethereum and BNB Chain. Ondo says it has approval to serve 30 European countries and has confidentially filed with the SEC.\n\nThe ONDO token does not give rights to Ondo Finance's revenue, so its value depends on governance and future decisions.",
+      "launched": "2024-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Ondo Finance was founded by Nathan Allman, formerly of Goldman Sachs; Ian De Bode is president.",
+        "people": [
+          {
+            "name": "Nathan Allman",
+            "role": "Founder and CEO"
+          },
+          {
+            "name": "Ian De Bode",
+            "role": "President"
+          }
+        ]
+      },
+      "organization": "Ondo Finance Inc. and Ondo Foundation (Cayman Islands)",
+      "tokenUse": [
+        "Governance of the Ondo DAO"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion ONDO, of which about 4.87 billion circulate; the rest unlocks over time.",
+        "distribution": [],
+        "concentration": "A large share is still held by the foundation, team and investors under vesting."
+      },
+      "audits": [
+        {
+          "firm": "Code4rena",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Grow tokenized stocks and seek SEC registration",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "The token has no direct claim on company revenue.",
+        "About half the supply is still to unlock.",
+        "Tokenized securities depend on regulators in each country.",
+        "The products rely on custodians and off chain legal structures."
+      ],
+      "sources": [
+        "https://ondo.finance/",
+        "https://finance.yahoo.com/markets/crypto/articles/ondo-global-markets-tops-1b-103215556.html",
+        "https://cryptobriefing.com/ondo-finance-tokenized-stocks-record-tvl/",
+        "https://defillama.com/protocol/ondo-finance",
+        "https://solana.com/news/ondo-global-markets-tokenized-stocks-etfs-solana"
+      ]
+    },
+    "venice-token": {
+      "researchedAt": "2026-12-07T10:22:17.734Z",
+      "tagline": "A private, uncensored AI app whose VVV token is staked for API access and partly burned from revenue.",
+      "bio": "Venice is an AI chat and API platform that says it does not store user prompts or responses. Users can pay normally or stake VVV, which gives a share of daily API capacity, and the DIEM token represents tradable compute credits.\n\nVenice was founded in 2024 by Erik Voorhees and Teana Baker-Taylor, and VVV launched on Base in January 2025. In 2026 the team cut yearly emissions several times, down to about 2 million VVV from October, and started burning tokens with platform revenue; the largest burn was about 21,657 VVV in November 2026.\n\nReports say Venice raised a $65 million Series A led by Dragonfly in July 2026. Analysts note that burns still cover only part of new issuance, so supply is not yet shrinking.",
+      "launched": "2025-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Erik Voorhees, known for ShapeShift, with Teana Baker-Taylor.",
+        "people": [
+          {
+            "name": "Erik Voorhees",
+            "role": "Founder"
+          },
+          {
+            "name": "Teana Baker-Taylor",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Venice.ai",
+      "tokenUse": [
+        "Staking for API capacity",
+        "Minting DIEM compute credits",
+        "Staking rewards"
+      ],
+      "supply": {
+        "summary": "About 81 million VVV exist, of which about 49 million circulate; there is no hard cap, with issuance cut to about 2 million a year from October 2026.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Cut emissions and fund buybacks and burns from revenue",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Supply still grows because burns cover only part of yearly issuance.",
+        "Token value depends on demand for one company's AI service.",
+        "Uncensored AI could attract regulatory pressure.",
+        "No public smart contract audit was found."
+      ],
+      "sources": [
+        "https://venice.ai/",
+        "https://cryptobriefing.com/venice-cuts-vvv-emissions-2-million/",
+        "https://coinranking.com/news/venice-burns-record-458000-vvv-monthly-burns-nearly-triple",
+        "https://decrypt.co/378840/what-is-vvv-privacy-ai-token-up-3000-percent-2026",
+        "https://www.tapbit.com/en/learn/article/venice-token-vvv-burn-deflationary-supply-20261120"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

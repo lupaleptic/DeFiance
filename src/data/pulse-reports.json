@@ -6240,6 +6240,551 @@
         "body": "JUST has working products on TRON and has used revenue to burn close to a fifth of JST's original supply. The weak side: everything depends on TRON and Justin Sun, USDD is part of the revenue, totals vary by source and governance sits with large holders.",
         "choice": true
       }
+    ],
+    "venice-token": [
+      {
+        "author": 259,
+        "date": "2026-12-07T08:24:36.000Z",
+        "score": 7,
+        "title": "Real product, supply still leaking",
+        "body": "Venice is one of the few AI tokens where you can actually use the product today, chat and API both work and the private angle is clear. the catch is supply. emissions were cut to about 2 million a year but burns only cover part of that so the float still grows.",
+        "community": true
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T08:24:09.000Z",
+        "score": 8,
+        "title": "Bull case: revenue funded burns",
+        "body": "Every paid signup and API credit sale feeds burns now, and the November burn of about 21,657 VVV was the biggest yet. if usage keeps growing the burns can overtake issuance and VVV turns into a token with a real sink tied to real customers, which is rare in this sector."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T06:58:10.000Z",
+        "score": 3,
+        "title": "How it fails: one company, one service",
+        "body": "Strip the narrative away and VVV is a claim on capacity at a single private AI company. if a bigger lab ships a private mode, or Venice changes the staking model, the token has nothing else to fall back on. holders have no rights to the company or its revenue beyond what the team decides."
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T07:20:10.000Z",
+        "score": 6,
+        "title": "Emission cuts are a good sign",
+        "body": "The team cut yearly emissions three times in 2026 and issuance is down around 86% since launch. that shows they listen to holders. still, cutting emissions mostly helps the token after the fact, early stakers already got the big rewards and later buyers carry the dilution."
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T00:38:36.000Z",
+        "score": 7,
+        "title": "Staking for API access makes sense",
+        "body": "Staking VVV gives you a share of daily API capacity, and DIEM turns that into tradable compute credits. this is a cleaner design than most AI tokens which just promise future utility. developers who need private inference have a reason to hold it."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T02:21:20.000Z",
+        "score": 5,
+        "title": "no audit found",
+        "body": "couldnt find a public smart contract audit for VVV or the DIEM contracts. the token is simple ERC20 on Base so risk is lower, but staking and minting DIEM adds logic that should be reviewed. would like to see a named audit before calling it safe."
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T09:34:28.000Z",
+        "score": 6,
+        "title": "Strong founder, real funding",
+        "body": "Erik Voorhees has a long record from ShapeShift and the reported $65 million Series A led by Dragonfly means the company has runway. that lowers the chance the team disappears, but equity investors and token holders do not always want the same things."
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T09:54:24.000Z",
+        "score": 4,
+        "title": "Regulation is a quiet risk",
+        "body": "Uncensored AI is the selling point but also a target. if regulators in the US or EU push rules on AI output, Venice could be forced to change policies or block regions. the token would take that hit directly since demand is tied to the one app."
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T06:58:04.000Z",
+        "score": 7,
+        "title": "Base chain choice is fine",
+        "body": "Running on Base keeps fees low and gives easy access to Coinbase users. contract checks pass on chain. there is no bridge mess with many chains which is a plus. liquidity is concentrated on Base DEXs and a few exchanges."
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T00:26:58.000Z",
+        "score": 5,
+        "title": "Hype moved faster than usage",
+        "body": "The token ran up a lot in 2026 on burns and listings, faster than any public usage numbers I could check. Venice doesnt publish detailed user or revenue data, so its hard to judge if burns will scale. treat the growth story as unproven for now."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T01:28:30.000Z",
+        "score": 6,
+        "title": "good privacy design",
+        "body": "prompts are not stored on Venice servers according to the team, and the app runs open models. that is a real difference from big AI apps. its a trust claim though, nobody outside can fully verify what happens on the backend."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T00:00:56.000Z",
+        "score": 2,
+        "title": "Inflation math does not work yet",
+        "body": "An analyst estimate put the November burn at about 13% of monthly issuance. so even the record burn is small next to new supply. until that ratio flips, every holder who does not stake is being diluted month after month, and that is the core weakness here."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T03:56:31.000Z",
+        "score": 8,
+        "title": "Rare AI token with users",
+        "body": "Most AI coins are stories with no customers. Venice has a working app, paying users, an API and a clear link between usage and the token. thats why I rate it high even with the dilution problem, the base is real and the team keeps tightening the model."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T06:13:01.000Z",
+        "score": 6,
+        "title": "Concentration unclear",
+        "body": "Couldnt find reliable holder concentration data. about 49 million of 81 million VVV circulate, and the rest sits in staking and team or treasury pools. without clear numbers on who holds what, a large unlock or sale is hard to predict."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T04:31:11.000Z",
+        "score": 6,
+        "title": "Balanced view: real product, unfinished tokenomics",
+        "body": "Venice has a working private AI product, a known founder and revenue that now funds burns. the weak side is that VVV still inflates, depends on one company and has no public audit. a solid middle score, it gets better if burns catch up with issuance.",
+        "choice": true
+      }
+    ],
+    "memecore": [
+      {
+        "author": 80,
+        "date": "2026-12-07T03:28:58.000Z",
+        "score": 3,
+        "title": "Thin market behind a big valuation",
+        "body": "MemeCore built a working EVM chain, but the M token is the problem. it crashed about 75% in a single day in 2026 and coverage pointed at thin liquidity and concentrated supply. a chain whose main use is meme coins and whose token can drop that fast is very high risk.",
+        "community": true
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T03:53:46.000Z",
+        "score": 2,
+        "title": "How it fails: holders exit at once",
+        "body": "If a few large wallets hold most of the circulating M, as reports suggest, the whole market depends on them not selling. we already saw what happens when they do. a second crash like that with no real usage to catch it could finish the project."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T00:59:41.000Z",
+        "score": 6,
+        "title": "Bull case: a chain for memes",
+        "body": "Memes are the one thing retail keeps coming back to, and MemeCore is betting on owning that flow. Proof of Meme lets meme tokens be delegated to validators, which is new. if a few popular memes launch there it could get real traffic and fees."
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T05:24:10.000Z",
+        "score": 4,
+        "title": "Proof of Meme is clever but unproven",
+        "body": "Letting meme tokens help secure the network sounds fun but meme tokens are volatile and often abandoned. using them in consensus adds risk if their value collapses. there is little public data on how much security this actually adds."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T05:16:43.000Z",
+        "score": 5,
+        "title": "hard fork shipped",
+        "body": "the account abstraction hard fork went live in march 2026 so the dev side is moving. thats more than many meme projects do. but i couldnt find good numbers for daily users or apps building on the chain."
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T02:48:35.000Z",
+        "score": 3,
+        "title": "Team is not clearly public",
+        "body": "Could not find well known named leaders behind MemeCore in independent sources. press releases describe the project but not who controls the treasury and validator set. for a Layer 1 that is a serious gap in accountability."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T05:29:06.000Z",
+        "score": 4,
+        "title": "Buyback does not fix the base",
+        "body": "The $10 million buyback after the crash helped sentiment, but buybacks with treasury money just move value around. the real issue is that only about 2.3 billion of 10 billion M circulate and the rest will come out over time."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T06:19:00.000Z",
+        "score": 5,
+        "title": "Validator stake is high",
+        "body": "Validators must self stake 7 million M. that keeps out low effort validators, but also means only large holders can run one. the network ends up controlled by the same few wallets that hold most of the supply."
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T06:44:38.000Z",
+        "score": 1,
+        "title": "Meme chain with meme risk",
+        "body": "no utility beyond memes, concentrated supply, unknown team and a 75% crash in one day. i dont see why this deserves a high valuation. memes can run but this structure hurts late buyers the most."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T04:47:04.000Z",
+        "score": 4,
+        "title": "Low liquidity on exchanges",
+        "body": "Trading volume is low for the size of the market cap. that is why moves are so violent in both directions. anyone trying to sell a large amount would move the price a lot."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T09:15:44.000Z",
+        "score": 5,
+        "title": "Rebounds show interest",
+        "body": "After the crash M bounced hard, including a rally of about 150% in a week. that shows there is a speculative community around it. speculation is not the same as usage but it does keep the project alive while they build."
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T04:30:28.000Z",
+        "score": 3,
+        "title": "No audit found",
+        "body": "Couldnt find a public audit for the MemeCore chain or its staking logic. a new Layer 1 with custom consensus really needs one. without it users are trusting unknown code with their funds."
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T00:26:25.000Z",
+        "score": 6,
+        "title": "EVM makes building easy",
+        "body": "Being EVM compatible means wallets and tools just work, and developers from Ethereum can deploy fast. that lowers the barrier for meme launchers. the tech choice is reasonable, the token structure is the weak part."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T06:45:01.000Z",
+        "score": 4,
+        "title": "Supply unlocks ahead",
+        "body": "With less than a quarter of the max supply circulating, future unlocks are a constant pressure. no clear public schedule was found. that uncertainty alone keeps me cautious."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T03:10:49.000Z",
+        "score": 4,
+        "title": "Balanced view: working chain, fragile token",
+        "body": "MemeCore has a live EVM chain and a new idea in Proof of Meme. but the token is concentrated, thinly traded, mostly unissued and has already crashed hard, and the team is not clearly public. it is a speculation on meme culture, not a solid base layer yet.",
+        "choice": true
+      }
+    ],
+    "htx-dao": [
+      {
+        "author": 150,
+        "date": "2026-12-07T02:49:49.000Z",
+        "score": 5,
+        "title": "Burns are real, control is not",
+        "body": "HTX DAO puts half of HTX quarterly revenue into burns and reported over $32 million burned in the first half of 2026. thats real money. but the DAO has no legal form, insiders sit on the committee, and you are trusting the exchange to keep reporting honestly.",
+        "community": true
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T00:06:39.000Z",
+        "score": 2,
+        "title": "How it fails: the exchange stumbles",
+        "body": "Everything here depends on HTX the exchange. if it gets hacked again, loses a license or volume drops, the burns stop and the token has nothing else. holders have no legal claim on the exchange so there is no protection if it goes wrong."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T07:57:57.000Z",
+        "score": 7,
+        "title": "Bull case: a steady burn machine",
+        "body": "A big exchange sending half its revenue to burns every quarter is a strong setup. supply falls each quarter and staking now pays around 5%. if HTX keeps growing in Asia this could keep shrinking supply for years."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T06:56:07.000Z",
+        "score": 4,
+        "title": "Numbers come from press releases",
+        "body": "The burn totals and holder counts come from the DAO's own releases. I could not find an independent breakdown that matches them to on chain burns. on chain burn transactions exist but tying them to exact revenue is not possible from outside."
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T06:31:45.000Z",
+        "score": 3,
+        "title": "Governance is mostly for show",
+        "body": "The committee includes HTX leadership and early supporters. governance features were reported as not active at launch back in 2024. a DAO where the exchange picks the committee is not much of a DAO."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T10:08:56.000Z",
+        "score": 6,
+        "title": "Staking is a plus",
+        "body": "DAO staking with about 5% rewards started in march 2026. it gives holders a reason to lock tokens and reduces sell pressure. rewards come from somewhere though, likely exchange money, so it depends on HTX again."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T09:42:23.000Z",
+        "score": 4,
+        "title": "Justin Sun factor",
+        "body": "Justin Sun is closely tied to HTX and gives keynotes at its events. his projects get attention but also a lot of controversy. that link brings both marketing reach and reputational risk to the token."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T09:50:06.000Z",
+        "score": 5,
+        "title": "Huge holder base",
+        "body": "Between 720,000 and 800,000 holder addresses are claimed. that is a large community, mostly from exchange users. a big base can help stability but many addresses hold dust amounts."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T07:04:41.000Z",
+        "score": 3,
+        "title": "exchange history",
+        "body": "huobi then HTX had hacks and regulatory trouble in past years. even with burns i cant ignore that history. one more incident and the token takes it fully."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T01:21:04.000Z",
+        "score": 6,
+        "title": "Contract checks pass",
+        "body": "The token contracts on Tron, Ethereum and BNB check out on chain. supply is enormous, around 999 trillion, which makes the unit price look tiny but that doesnt matter for value. the cross chain setup adds bridge risk."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T09:24:19.000Z",
+        "score": 5,
+        "title": "Hackathon and fund show effort",
+        "body": "The Genesis Hackathon with a $10 million ecosystem fund shows the DAO is trying to grow beyond burns. its early and most of these programs produce little. still better than doing nothing."
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T06:57:18.000Z",
+        "score": 4,
+        "title": "Not a legal entity",
+        "body": "Reviews point out HTX DAO is not a legal entity and has no published operating budget. so there is nobody to hold responsible in court. holders rely fully on goodwill."
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T06:14:42.000Z",
+        "score": 7,
+        "title": "Exchange tokens have a track record",
+        "body": "Exchange tokens with regular burns have often held up better than random projects because there is real revenue behind them. HTX is a major exchange, so this one has a real engine, even if the structure is weaker than some."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T06:43:24.000Z",
+        "score": 3,
+        "title": "Quiet dependence on one region",
+        "body": "Most HTX users are in Asia and some markets restrict it. regulatory moves in one or two countries could cut volume and burns. thats concentrated risk."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T09:27:32.000Z",
+        "score": 5,
+        "title": "Balanced view: real burns, weak structure",
+        "body": "HTX DAO has a real revenue link through quarterly burns and new staking. but the DAO is controlled by exchange insiders, has no legal form and lives or dies with one exchange that has a rough history. middle score, good mechanics on top of a fragile base.",
+        "choice": true
+      }
+    ],
+    "algorand": [
+      {
+        "author": 390,
+        "date": "2026-12-07T02:41:06.000Z",
+        "score": 7,
+        "title": "Solid tech, slow adoption",
+        "body": "Algorand has done the hard part well, it has never forked, finality is a few seconds and fees are tiny. the problem is that usage and DeFi deposits stay small next to rivals. great engineering that the market hasnt picked up at scale.",
+        "community": true
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T10:18:56.000Z",
+        "score": 8,
+        "title": "Bull case: quantum ready first",
+        "body": "Algorand published a roadmap for broad quantum resilience by end of 2027 and shipped the first piece in Q3 2026. if quantum risk becomes a real topic, being early could make it the go to chain for institutions that need long term security."
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T06:31:36.000Z",
+        "score": 3,
+        "title": "How it fails: nobody shows up",
+        "body": "The chain works, but if developers and users keep choosing Ethereum, Solana and others, Algorand slowly fades. staff cuts at the Foundation make that path more likely. good tech without users is not enough."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T04:12:44.000Z",
+        "score": 7,
+        "title": "Pure Proof of Stake works",
+        "body": "Pure Proof of Stake picks block proposers randomly from all stakers, so no one needs huge hardware. it has run since 2019 with no forks. that track record matters for payments and tokenized assets."
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T00:19:21.000Z",
+        "score": 5,
+        "title": "staff cuts worry me",
+        "body": "reports say the Foundation cut about 25% of staff. understandable in a slump but it slows grants and marketing. the chain needs more builders not fewer."
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T08:59:33.000Z",
+        "score": 6,
+        "title": "Revolut staking helps reach",
+        "body": "ALGO staking went live on Revolut in March 2026. that puts it in front of millions of regular users. it brings holders but not necessarily on chain activity."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T09:17:03.000Z",
+        "score": 6,
+        "title": "Almost fully circulating",
+        "body": "About 9.06 billion of 10 billion ALGO circulate, so unlock risk is low. the flip side is that staking rewards must come from fees or remaining reserves, which are limited."
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T05:28:53.000Z",
+        "score": 7,
+        "title": "Good for tokenization",
+        "body": "Algorand has standard asset tools, low fees and fast finality, which fit tokenized debt and payments well. the Foundation is pushing these use cases in 2026. real world deals are slow but this is the right focus."
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T01:36:15.000Z",
+        "score": 4,
+        "title": "DeFi is small",
+        "body": "DefiLlama shows Algorand DeFi value small compared with top chains. few big protocols, low liquidity. that limits what users can do and keeps activity low."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T05:43:21.000Z",
+        "score": 8,
+        "title": "Strong founder and research",
+        "body": "Silvio Micali is a Turing Award winner and the protocol came from serious research. that gives it credibility with institutions. few chains have that background."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T03:51:58.000Z",
+        "score": 5,
+        "title": "Marketing heavy on partnerships",
+        "body": "Lots of announced partnerships over the years and fewer that turned into large usage. treat new announcements carefully until there are numbers.  the chain needs usage data, not logos."
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T00:53:22.000Z",
+        "score": 6,
+        "title": "AlgoKit 4.0 for developers",
+        "body": "AlgoKit 4.0 and the Rocca wallet are on the 2026 list. better tools could help bring builders, which is the main thing missing. execution will decide."
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T07:48:28.000Z",
+        "score": 7,
+        "title": "Low risk of chain failure",
+        "body": "No forks or major outages in years, simple consensus and a clear foundation. the base layer itself is about as stable as they come. risk here is adoption, not tech."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T01:18:30.000Z",
+        "score": 4,
+        "title": "Long decline in interest",
+        "body": "Algorand was a top project years ago and has slid down the rankings. turning around a narrative is hard. the community is smaller than it was.  new users rarely look at older chains first."
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T06:12:44.000Z",
+        "score": 6,
+        "title": "Balanced view: strong base, weak traction",
+        "body": "Algorand is well built, stable and ahead on quantum security, with almost all supply already out. but adoption and DeFi are small, the Foundation is cutting staff and many partnerships have not scaled. a fair score for a solid chain still looking for its users.",
+        "choice": true
+      }
+    ],
+    "ondo": [
+      {
+        "author": 184,
+        "date": "2026-12-07T07:27:12.000Z",
+        "score": 8,
+        "title": "Leader in tokenized assets",
+        "body": "Ondo is the clear leader in tokenized US stocks with over $1 billion locked in Global Markets and a large share of the market. it also runs major tokenized Treasury products. the real world asset trend is real and Ondo is in front of it.",
+        "community": true
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T03:04:13.000Z",
+        "score": 8,
+        "title": "Bull case: SEC path opens it up",
+        "body": "Ondo has confidentially filed with the SEC and has approval for 30 European countries. if registration goes through, it becomes a regulated issuer of transferable tokenized stocks, which could pull in serious institutional money."
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T06:54:00.000Z",
+        "score": 3,
+        "title": "How it fails: token holders get nothing",
+        "body": "ONDO is a governance token and gives no direct right to Ondo Finance revenue. the company can grow a lot while the token just sits there. if regulators restrict tokenized securities or the company keeps value in equity, token holders lose out."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T09:24:09.000Z",
+        "score": 5,
+        "title": "Unlocks are a big overhang",
+        "body": "About 4.87 billion of 10 billion ONDO circulate. the rest unlocks over time to team, investors and ecosystem. even with a strong business, that supply has to be absorbed."
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T06:57:52.000Z",
+        "score": 7,
+        "title": "Real assets, real custody",
+        "body": "Ondo products are backed by Treasuries and actual stocks held with custodians. that is better than synthetic exposure. but it also means trust in off chain custody and legal setups."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T05:27:27.000Z",
+        "score": 6,
+        "title": "good multichain reach",
+        "body": "global markets runs on solana, ethereum and bnb chain with 260+ stocks and ETFs. wide reach helps. multichain also means more bridges and more places for things to go wrong."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T00:31:16.000Z",
+        "score": 7,
+        "title": "Experienced team",
+        "body": "Nathan Allman came from Goldman Sachs and the team understands both finance and crypto. that helps with regulators and partners. it is one of the more professional teams in crypto."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T10:08:43.000Z",
+        "score": 4,
+        "title": "Regulation can cut both ways",
+        "body": "Tokenized stocks need approval in every country. a negative ruling in the US or EU could shut down products fast. the business is exposed to regulators by design."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T04:32:42.000Z",
+        "score": 6,
+        "title": "Audited contracts",
+        "body": "Ondo contracts have been through public audit contests and reviews. contract checks pass on chain. code risk looks lower than average for DeFi.  custody and legal risk remain off chain though."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T03:19:04.000Z",
+        "score": 5,
+        "title": "Competition is coming",
+        "body": "Big banks, exchanges and brokers are all moving into tokenized stocks. Ondo is early, but larger players could take share fast once rules are clear.  fees could drop for everyone."
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T06:59:22.000Z",
+        "score": 7,
+        "title": "TVL keeps growing",
+        "body": "Global Markets went from launch to over $1 billion in about eight months and later hit about $1.26 billion. that is strong growth for a new product type."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T02:03:33.000Z",
+        "score": 4,
+        "title": "Governance is limited",
+        "body": "ONDO votes on DAO matters, but the core business decisions sit with Ondo Finance the company. so the token's influence is limited to the edges.  holders should know that going in."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T02:15:34.000Z",
+        "score": 8,
+        "title": "Best positioned RWA project",
+        "body": "Among real world asset projects, Ondo has the biggest products, a pro team and regulatory progress. if one RWA token is going to matter long term, this is a strong candidate."
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T04:47:14.000Z",
+        "score": 5,
+        "title": "value capture still unclear",
+        "body": "nobody really knows how the token will capture value from the business. maybe fee sharing later, maybe not. until thats clear its a bet on future decisions."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T03:44:54.000Z",
+        "score": 6,
+        "title": "Balanced view: great business, loose token link",
+        "body": "Ondo leads tokenized Treasuries and stocks, has a strong team and is moving through regulation. but the ONDO token has no revenue rights, half the supply is still to unlock and regulators can change everything. strong project, the token is the weaker part.",
+        "choice": true
+      }
     ]
   }
 }

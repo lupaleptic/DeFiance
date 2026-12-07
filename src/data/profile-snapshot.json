@@ -4635,6 +4635,273 @@
         "https://coinmarketcap.com/cmc-ai/worldcoin-org/latest-updates",
         "https://plisio.net/crypto/worldcoin"
       ]
+    },
+    "arbitrum": {
+      "researchedAt": "2026-12-07T10:29:15.855Z",
+      "tagline": "The largest optimistic rollup on Ethereum, governed by the Arbitrum DAO and ARB holders.",
+      "bio": "Arbitrum One is an Ethereum Layer 2 built by Offchain Labs that runs Ethereum apps with lower fees. It is an optimistic rollup, and Arbitrum Nova and the Orbit stack let others launch their own chains.\n\nThe ARB token launched in March 2023 and governs the Arbitrum DAO, which holds a large treasury and earns sequencer fees. Offchain Labs started buying ARB for its own treasury in 2025, and Arbitrum passed $20 billion in total value secured that December. About 92.65 million ARB unlocked to the team and investors in April 2026.\n\nARB does not pay fees to holders. Its value rests on governance over the DAO treasury and the network.",
+      "launched": "2023-03",
+      "team": {
+        "anonymous": false,
+        "summary": "Built by Offchain Labs, founded by Steven Goldfeder, Ed Felten and Harry Kalodner.",
+        "people": [
+          {
+            "name": "Steven Goldfeder",
+            "role": "Co-founder and CEO, Offchain Labs"
+          },
+          {
+            "name": "Ed Felten",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Harry Kalodner",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Arbitrum Foundation (Cayman Islands) and Offchain Labs",
+      "tokenUse": [
+        "DAO governance"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion ARB, of which about 7 billion circulate.",
+        "distribution": [],
+        "concentration": "The DAO treasury, team and investors hold large shares."
+      },
+      "audits": [
+        {
+          "firm": "Trail of Bits",
+          "date": "2022"
+        },
+        {
+          "firm": "ChainSecurity",
+          "date": "2023"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Growth of Orbit chains and decentralizing the sequencer",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "ARB holders get no share of fees.",
+        "Monthly unlocks to team and investors add supply.",
+        "Many Layer 2s compete, and Base has grown fast.",
+        "The sequencer is still run centrally."
+      ],
+      "sources": [
+        "https://arbitrum.io/",
+        "https://cointelegraph.com/news/offchain-labs-buys-arb-arbitrum-20b-value-secured",
+        "https://www.theblock.co/post/345602/offchain-labs-arbitrum-token",
+        "https://www.kucoin.com/blog/in-arbitrum-arb-token-unlock-april-2026",
+        "https://defillama.com/chain/Arbitrum"
+      ]
+    },
+    "ethereum-classic": {
+      "researchedAt": "2026-12-07T10:29:15.855Z",
+      "tagline": "The original Ethereum chain that kept Proof of Work after the 2016 DAO fork.",
+      "bio": "Ethereum Classic continues the original Ethereum history from before the 2016 fork that reversed the DAO hack. It keeps Proof of Work and a fixed supply cap of about 210.7 million ETC, with block rewards cut by 20% every 5 million blocks.\n\nIn 2026 the network worked on the Olympia upgrade, which was reported to burn most of the base fee, send the rest to a treasury and add an on chain DAO for funding. Developer updates in April and May 2026 described final testing across three clients. A block reward cut, called the fifthening, was expected in mid 2026.\n\nETC has suffered several 51% attacks in the past, and DeFi on the chain is small.",
+      "launched": "2015-07",
+      "team": {
+        "anonymous": false,
+        "summary": "No single company leads; ETC Cooperative and Grayscale have funded development, along with community client teams.",
+        "people": []
+      },
+      "organization": "ETC Cooperative and community",
+      "tokenUse": [
+        "Transaction fees",
+        "Mining rewards"
+      ],
+      "supply": {
+        "summary": "About 159 million ETC circulate under a cap of about 210.7 million.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Olympia upgrade with fee burn and on chain treasury",
+          "status": "in-progress"
+        },
+        {
+          "period": "2026",
+          "goal": "Fifthening block reward cut",
+          "status": "done"
+        }
+      ],
+      "risks": [
+        "The chain suffered 51% attacks in 2019 and 2020.",
+        "Development funding and teams are small.",
+        "DeFi and app activity are low.",
+        "Mining rewards keep falling, which may reduce security."
+      ],
+      "sources": [
+        "https://ethereumclassic.org/",
+        "https://coinmarketcap.com/cmc-ai/ethereum-classic/latest-updates",
+        "https://coinmarketcap.com/community/post/376231217",
+        "https://www.boerse-express.com/news/articles/ethereum-classic-fifthening-zwischen-august-und-oktober-2026-901282",
+        "https://www.kucoin.com/knowledge-base/Concepts/what-is-ethereum-classic-etc"
+      ]
+    },
+    "gate": {
+      "researchedAt": "2026-12-07T10:29:15.855Z",
+      "tagline": "The token of the Gate exchange, burned every quarter and used as gas on Gate Layer.",
+      "bio": "GT is the platform token of Gate, a centralized exchange running since 2013. It gives fee discounts and access to launch events, and it powers GateChain and Gate Layer, an OP Stack rollup launched in September 2025.\n\nGate burns GT every quarter. It reported burning about 2.56 million GT in Q1 2026, 2.57 million in Q2 and close to 2 million in Q3, and it says about 187 million GT have been burned since 2019. Gate Perp DEX, Gate Fun and Meme Go run on Gate Layer.\n\nThe burn figures are self reported by Gate.",
+      "launched": "2019-04",
+      "team": {
+        "anonymous": false,
+        "summary": "Gate was founded by Lin Han, who remains its leader.",
+        "people": [
+          {
+            "name": "Lin Han",
+            "role": "Founder and CEO"
+          }
+        ]
+      },
+      "organization": "Gate Group",
+      "tokenUse": [
+        "Exchange fee discounts",
+        "Gas on Gate Layer and GateChain",
+        "Launch event access"
+      ],
+      "supply": {
+        "summary": "About 117 million GT circulate, after about 187 million burned since 2019.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Quarterly burns and growth of Gate Layer apps",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Value depends on one exchange.",
+        "Burn data comes from Gate's own reports.",
+        "Centralized exchanges face regulatory and security risks.",
+        "Gate Layer usage is still small."
+      ],
+      "sources": [
+        "https://www.gate.com/",
+        "https://www.gate.com/blog/gatetoken-gt-burns-2557729-tokens-in-q1-2026-deflationary-mechanism-and-multi-dimensional-ecosystem-drive-continuous-value-foundation",
+        "https://www.gate.com/blog/gatetoken-gt-burns-nearly-2-million-tokens-in-q3-2026-further-strengthening-its-long-term-value-foundation",
+        "https://coinmarketcap.com/cmc-ai/gatetoken/latest-updates/",
+        "https://defillama.com/cex/gate"
+      ]
+    },
+    "kaspa": {
+      "researchedAt": "2026-12-07T10:29:15.855Z",
+      "tagline": "A fair launched Proof of Work BlockDAG with fast blocks, now adding native smart contracts.",
+      "bio": "Kaspa launched in November 2021 with no premine, presale or team allocation. It uses the GHOSTDAG protocol, a BlockDAG that lets many blocks be made in parallel, and the Crescendo upgrade in 2025 raised it to 10 blocks per second.\n\nIn 2026 the Toccata hard fork, reported live in late June, added covenants, native KRC20 tokens and zero knowledge verification, with SilverScript as a language for contracts. Igra, a separate EVM layer on top of Kaspa, launched its public mainnet in March 2026.\n\nKaspa is run by its community and volunteer core developers rather than a company. Its supply schedule halves smoothly every year.",
+      "launched": "2021-11",
+      "team": {
+        "anonymous": false,
+        "summary": "Community led, with core researchers such as Yonatan Sompolinsky and Michael Sutton.",
+        "people": [
+          {
+            "name": "Yonatan Sompolinsky",
+            "role": "Researcher, GHOSTDAG co-author"
+          },
+          {
+            "name": "Michael Sutton",
+            "role": "Core developer"
+          }
+        ]
+      },
+      "organization": "Community (Kaspa Ecosystem Foundation)",
+      "tokenUse": [
+        "Transaction fees",
+        "Mining rewards",
+        "Gas on Igra as iKAS"
+      ],
+      "supply": {
+        "summary": "About 27.8 billion KAS circulate under a cap of about 28.7 billion.",
+        "distribution": [],
+        "concentration": "Fair launch with no team allocation; large holdings sit with exchanges and miners."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Toccata hard fork with covenants and native tokens",
+          "status": "done"
+        },
+        {
+          "period": "Later",
+          "goal": "vProgs and DAGKnight research",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "Smart contract features are brand new and untested at scale.",
+        "Development depends on a small group of volunteers.",
+        "Mining is concentrated in a few large pools.",
+        "Timelines have slipped before."
+      ],
+      "sources": [
+        "https://kaspa.org/",
+        "https://medium.com/@michaelsuttonil/kaspa-covenants-toccata-hard-fork-outlook-a4d81a40900c",
+        "https://www.tradingview.com/news/chainwire:48fbb241f094b:0-igra-network-launches-public-mainnet-as-decentralized-evm-layer-on-kaspa-s-proof-of-work-blockdag/",
+        "https://buttondown.com/kaspalytics/archive/issue-1-toccata-live-covenant-usage-a-block/",
+        "https://coinmarketcap.com/cmc-ai/kaspa/latest-updates/"
+      ]
+    },
+    "midnight": {
+      "researchedAt": "2026-12-07T10:29:15.855Z",
+      "tagline": "A privacy blockchain from the Cardano family that uses zero knowledge proofs and selective disclosure.",
+      "bio": "Midnight is a privacy focused blockchain created by Input Output, the company behind Cardano. Apps can keep data private with zero knowledge proofs but still prove facts to regulators or partners through selective disclosure.\n\nThe NIGHT token launched on Cardano in December 2025 after the Glacier Drop and Scavenger Mine, which offered tokens to holders across eight blockchains; more than 4.5 billion NIGHT were claimed. Holding NIGHT generates DUST, a shielded resource that pays for private transactions and decays over time, so NIGHT itself is not spent as gas.\n\nThe 2026 roadmap planned privacy apps going live in its Kūkolu phase in Q1, followed by the Mohalu phase. Airdropped tokens thaw in quarterly steps.",
+      "launched": "2025-12",
+      "team": {
+        "anonymous": false,
+        "summary": "Built by Input Output, led by Charles Hoskinson, with the Midnight Foundation.",
+        "people": [
+          {
+            "name": "Charles Hoskinson",
+            "role": "Founder, Input Output"
+          }
+        ]
+      },
+      "organization": "Midnight Foundation and Input Output",
+      "tokenUse": [
+        "Generating DUST for private transactions",
+        "Governance",
+        "Block producer rewards"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 24 billion NIGHT, of which about 16.6 billion circulate; airdropped tokens thaw quarterly.",
+        "distribution": [],
+        "concentration": "A large part of supply went out through broad airdrops; the rest sits with the foundation and reserve."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-Q1",
+          "goal": "Kūkolu phase: privacy apps go live",
+          "status": "in-progress"
+        },
+        {
+          "period": "2026-Q2",
+          "goal": "Mohalu phase",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "Privacy chains face extra regulatory scrutiny.",
+        "Thawing airdrop tokens add steady selling pressure.",
+        "Public data on mainnet usage was not found.",
+        "The DUST model is new and untested at scale."
+      ],
+      "sources": [
+        "https://midnight.network/",
+        "https://www.binance.com/research/projects/midnight",
+        "https://hackernoon.com/midnight-opens-redemptions-for-45b-night-tokens-after-record-breaking-distribution-event",
+        "https://stocktwits.com/news-articles/markets/cryptocurrency/cardano-ada-night-dust/chmJldmRREK"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

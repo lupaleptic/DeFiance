@@ -7875,6 +7875,551 @@
         "body": "World tackles a real problem with strong backers and growing reach in the US, UK and Japan. but regulators keep pushing back, biometric privacy worries people, most supply is still to come and token demand is unclear. a middle score.",
         "choice": true
       }
+    ],
+    "midnight": [
+      {
+        "author": 282,
+        "date": "2026-12-07T09:11:06.000Z",
+        "score": 6,
+        "title": "Smart privacy design, early days",
+        "body": "Midnight tries to do privacy in a way regulators can live with, private by default but able to prove facts through selective disclosure. the NIGHT and DUST split is clever because holders dont spend NIGHT as gas. its still very early and I couldnt find solid mainnet usage numbers yet.",
+        "community": true
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T03:02:54.000Z",
+        "score": 8,
+        "title": "Bull case: compliant privacy wins",
+        "body": "Businesses want privacy but cant use chains that regulators see as mixers. if Midnight becomes the place for private but auditable apps, like payroll, health data or identity, it fills a gap nobody else covers well. Input Output's reach in Cardano gives it a ready community."
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T07:03:47.000Z",
+        "score": 3,
+        "title": "How it fails: thaw meets no demand",
+        "body": "Airdropped NIGHT thaws in quarterly steps, so new supply keeps hitting the market. if privacy apps dont show up fast enough, there is no demand to absorb it. a privacy chain with no apps and steady selling would slide for a long time."
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T06:40:29.000Z",
+        "score": 7,
+        "title": "Broad airdrop was well done",
+        "body": "The Glacier Drop targeted wallets across eight chains and more than 4.5 billion NIGHT were claimed. that spread tokens widely instead of only to insiders. broad ownership is healthier long term than a tight VC heavy launch."
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T01:59:43.000Z",
+        "score": 6,
+        "title": "DUST model is new",
+        "body": "NIGHT generates DUST, a shielded resource that decays, and DUST pays for private transactions. it separates usage cost from token price, which is smart. but nobody knows how it behaves at scale, so treat it as an experiment for now."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T08:15:38.000Z",
+        "score": 4,
+        "title": "regulators dont love privacy",
+        "body": "even with selective disclosure, privacy chains get extra attention from regulators. exchanges sometimes delist privacy coins. Midnight says its built for compliance, we will see if regulators agree in practice."
+      },
+      {
+        "author": 390,
+        "date": "2026-12-07T06:16:17.000Z",
+        "score": 7,
+        "title": "Input Output has deep research",
+        "body": "The team behind Cardano is known for peer reviewed research and careful engineering. that gives Midnight strong technical foundations. the downside is that Cardano style development is often slow and misses market windows."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T06:40:49.000Z",
+        "score": 5,
+        "title": "Roadmap names but little data",
+        "body": "The roadmap lists phases like Kūkolu and Mohalu with apps going live in 2026. I couldnt confirm what shipped or how many apps are live. until real usage data appears its hard to rate the progress honestly."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T07:06:29.000Z",
+        "score": 5,
+        "title": "Large circulating share",
+        "body": "About 16.6 billion of 24 billion NIGHT circulate already. that is a big share, but thawing tokens still add supply. the remaining tokens sit with the foundation and reserves, which governance will decide on later."
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T04:06:08.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a public audit of the Midnight chain or its zk circuits. zero knowledge code is hard to get right and bugs can be invisible. for a privacy chain an external review is very important.  Testnets ran for months, which helps."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T03:41:58.000Z",
+        "score": 6,
+        "title": "Cardano link brings users",
+        "body": "Launching NIGHT on Cardano gave it a home with an active community from day one. Cardano users have shown they support ecosystem projects. that is a head start most new chains dont get."
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T01:19:08.000Z",
+        "score": 4,
+        "title": "Privacy competition",
+        "body": "Zcash, Monero, Aztec, Aleo and others all fight in privacy. some are much older, some have more funding. Midnight needs its compliance angle to stand out clearly or it gets lost in the crowd."
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T07:29:24.000Z",
+        "score": 6,
+        "title": "Contract checks pass",
+        "body": "NIGHT on Cardano and BNB Chain checks out on chain. the token side looks clean. the main risk is whether the privacy network itself gets used, not fake tokens.  Supply changes from burns are visible on chain too."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T03:24:52.000Z",
+        "score": 5,
+        "title": "Slow and steady style",
+        "body": "Cardano family projects tend to move carefully and slowly. that reduces bugs but can lose attention. in a market driven by hype, slow releases can hurt the token even if the tech is good."
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T07:35:00.000Z",
+        "score": 6,
+        "title": "Balanced view: strong idea, unproven network",
+        "body": "Midnight has a smart privacy design, a broad airdrop and a strong research team behind it. but usage data is missing, no audit was found, airdropped tokens keep thawing and regulators remain a question. a middle score until the network shows real apps.",
+        "choice": true
+      }
+    ],
+    "arbitrum": [
+      {
+        "author": 259,
+        "date": "2026-12-07T08:27:00.000Z",
+        "score": 6,
+        "title": "Top Layer 2, weak token value",
+        "body": "Arbitrum is one of the biggest Ethereum Layer 2s with over $20 billion in value secured and a huge app ecosystem. the network is a success. ARB is the weak part, it only governs and holders get no share of fees, so the token has not tracked the network's growth.",
+        "community": true
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T07:52:07.000Z",
+        "score": 7,
+        "title": "Bull case: DAO turns on value",
+        "body": "The DAO holds a large treasury and earns sequencer fees. if holders vote for buybacks or fee sharing, ARB could finally capture value from a very busy network. Offchain Labs buying ARB for its own treasury shows the builders believe in it too."
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T05:13:53.000Z",
+        "score": 3,
+        "title": "How it fails: Base eats its lunch",
+        "body": "Base has grown fast with Coinbase behind it, and dozens of other Layer 2s compete. if Arbitrum keeps losing users and fees while unlocks keep coming, ARB holders face dilution with nothing to show. governance alone does not hold value."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T04:21:45.000Z",
+        "score": 7,
+        "title": "Strong tech and team",
+        "body": "Offchain Labs is led by respected researchers from Princeton, and Arbitrum's fraud proofs are among the most mature. audits from top firms back it. the tech side is about as solid as Layer 2s get."
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T04:13:32.000Z",
+        "score": 4,
+        "title": "Unlocks keep coming",
+        "body": "About 92.65 million ARB unlocked in April 2026 to team and investors, and monthly unlocks continue. about 30% of supply is still to come. constant new supply weighs on a token that has no cash flow."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T04:12:10.000Z",
+        "score": 6,
+        "title": "Orbit chains extend reach",
+        "body": "The Orbit stack lets projects launch their own chains on Arbitrum tech. that spreads the ecosystem and could bring fees back to the DAO. many Orbit chains are small though, so the impact is still limited."
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T02:47:50.000Z",
+        "score": 5,
+        "title": "sequencer still central",
+        "body": "like most Layer 2s the sequencer is run by one party. they talk about decentralizing it but its slow. that means a single point of failure for transaction ordering."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T09:38:09.000Z",
+        "score": 7,
+        "title": "Huge DeFi ecosystem",
+        "body": "GMX, Aave, Uniswap, Pendle and many others run big markets on Arbitrum. that depth of apps keeps users around. few chains outside Ethereum itself have this much DeFi."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T09:48:27.000Z",
+        "score": 4,
+        "title": "DAO spending is messy",
+        "body": "The DAO has spent a lot on incentive programs with mixed results. some grants felt wasted. big treasury plus messy spending is a risk to long term value."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T04:42:17.000Z",
+        "score": 6,
+        "title": "Offchain Labs buying is a signal",
+        "body": "Offchain Labs started buying ARB through a strategic plan. insiders buying is a good sign, but it is their corporate treasury, not a buyback for holders. still shows confidence."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T02:30:29.000Z",
+        "score": 5,
+        "title": "Price far below launch",
+        "body": "ARB fell over 85% from its peak at one point. holders who bought early lost a lot. a weak token can hurt community energy even when the network does well."
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T01:37:42.000Z",
+        "score": 7,
+        "title": "Proven security record",
+        "body": "Arbitrum has run since 2021 without a major loss of user funds on the core rollup. bugs were found and fixed through bounties. that track record matters for a chain holding billions."
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T03:53:21.000Z",
+        "score": 3,
+        "title": "governance only token",
+        "body": "no fees, no burns, no staking yield. ARB just votes. until that changes the token is weak no matter how good the network is.  the DAO could fix it with one vote, it just hasnt yet."
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T08:03:58.000Z",
+        "score": 6,
+        "title": "Stylus adds languages",
+        "body": "Stylus lets developers write contracts in Rust and C alongside Solidity. that opens Arbitrum to more developers. adoption is early but it is a real technical edge."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T01:39:27.000Z",
+        "score": 6,
+        "title": "Balanced view: great network, governance only token",
+        "body": "Arbitrum has top tech, a huge DeFi ecosystem and a strong security record. but ARB has no fee share, unlocks continue, competition from Base is strong and the sequencer is central. a middle score driven by token design, not the network.",
+        "choice": true
+      }
+    ],
+    "gate": [
+      {
+        "author": 152,
+        "date": "2026-12-07T03:03:34.000Z",
+        "score": 6,
+        "title": "Steady burns from a long running exchange",
+        "body": "Gate has run since 2013 and burns GT every quarter, about 2.5 million GT in each of the first two quarters of 2026. around 187 million GT have been burned since 2019. that is a real and consistent supply cut, but all of it depends on one exchange and its own reports.",
+        "community": true
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T00:57:10.000Z",
+        "score": 7,
+        "title": "Bull case: shrinking supply plus Gate Layer",
+        "body": "Circulating GT keeps falling while Gate Layer adds new uses as gas for apps like Gate Perp DEX and Gate Fun. if the exchange keeps growing and Gate Layer gets traction, demand rises while supply shrinks, a strong combo."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T03:28:51.000Z",
+        "score": 2,
+        "title": "How it fails: the exchange gets hit",
+        "body": "GT has nothing without Gate. a hack, a regulatory ban in key markets or a loss of users would stop burns and remove the main reason to hold. exchange tokens fall hard when their exchange has trouble, as FTT showed."
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T09:13:41.000Z",
+        "score": 7,
+        "title": "Long track record",
+        "body": "Gate has survived many market cycles and still operates globally. that history counts for something in a sector where many exchanges collapsed. it holds billions in user assets according to DefiLlama's CEX data."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T07:32:24.000Z",
+        "score": 5,
+        "title": "burn numbers are self reported",
+        "body": "Gate reports its own burns and dollar values differ between posts. on chain burns can be checked, but the link to revenue is not public. trust but verify."
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T06:50:01.000Z",
+        "score": 5,
+        "title": "Gate Layer is new",
+        "body": "Gate Layer launched in September 2025 on the OP Stack. it gives GT gas use, but usage is still small. it needs real apps beyond Gate's own products.  Early signs are modest."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T08:51:29.000Z",
+        "score": 6,
+        "title": "Clear utility",
+        "body": "Fee discounts, launch access and gas on two chains give GT more uses than many tokens. utility keeps demand steady among exchange users.  Most of it only matters to people already trading on Gate."
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T03:14:32.000Z",
+        "score": 4,
+        "title": "Regulatory risk",
+        "body": "Gate is not licensed in some major markets and has faced regulator warnings. that limits growth and adds risk of sudden restrictions.  Users in some countries cant even sign up."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T07:46:41.000Z",
+        "score": 6,
+        "title": "Contract checks pass",
+        "body": "GT on Ethereum checks out on chain. the token itself is straightforward. risks are in the exchange, not the contract.  Supply changes from burns are visible on chain too."
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T05:11:18.000Z",
+        "score": 3,
+        "title": "no audit found for gate layer",
+        "body": "couldnt find a public audit for Gate Layer contracts or GateChain. OP Stack is well reviewed, but custom parts should be checked too.  Bridges to it are another point."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T03:51:49.000Z",
+        "score": 5,
+        "title": "Founder led",
+        "body": "Lin Han founded and still leads Gate. that gives continuity but also concentrates control in one person. there is little outside governance.  Fast decisions, less oversight."
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T04:18:34.000Z",
+        "score": 6,
+        "title": "Low supply makes burns matter",
+        "body": "With only about 117 million GT circulating, burning 2.5 million a quarter is a meaningful share. few exchange tokens cut supply this fast.  The effect adds up each year."
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T01:20:47.000Z",
+        "score": 4,
+        "title": "Competition from bigger exchanges",
+        "body": "Binance, OKX, Bybit and Bitget compete hard for the same users. Gate is mid sized and needs to keep incentives high.  Margins get thinner when everyone fights for the same traders."
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T06:10:22.000Z",
+        "score": 6,
+        "title": "Survived where others failed",
+        "body": "Many exchanges from 2013 are gone. Gate is still here and growing. that resilience is part of the case for GT.  Survival alone is not growth, but it does build trust."
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T09:50:38.000Z",
+        "score": 6,
+        "title": "Balanced view: solid burns, single point of failure",
+        "body": "GT has steady quarterly burns, real utility and a long running exchange behind it. but everything depends on Gate, burn data is self reported and regulators are a risk. a fair middle score.",
+        "choice": true
+      }
+    ],
+    "ethereum-classic": [
+      {
+        "author": 320,
+        "date": "2026-12-07T07:28:45.000Z",
+        "score": 5,
+        "title": "Old chain, slow progress",
+        "body": "Ethereum Classic keeps the original Ethereum history and Proof of Work with a fixed supply cap. it has a loyal community and a simple story. but development is small, DeFi is tiny and the chain has suffered several 51% attacks in the past.",
+        "community": true
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T03:10:57.000Z",
+        "score": 6,
+        "title": "Bull case: fixed supply Proof of Work",
+        "body": "ETC is one of the few smart contract chains with Proof of Work and a hard cap of about 210.7 million coins. if the Olympia fee burn goes live and miners stay, ETC can pitch itself as sound money with smart contracts, a niche some investors like."
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T07:26:18.000Z",
+        "score": 2,
+        "title": "How it fails: security drops with rewards",
+        "body": "Block rewards fall 20% every 5 million blocks. if fees stay low, miners earn less and hashrate falls. lower hashrate makes 51% attacks cheaper, and ETC has already been attacked several times. that is a real path to failure."
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T10:18:15.000Z",
+        "score": 6,
+        "title": "Olympia could help",
+        "body": "The Olympia upgrade was reported to burn most of the base fee and fund a treasury with an on chain DAO. developer updates showed testing across three clients. if done well, it gives ETC a funding source and a supply sink."
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T09:23:01.000Z",
+        "score": 3,
+        "title": "51% attacks in history",
+        "body": "ETC was attacked in 2019 and twice in 2020, with millions double spent. exchanges raised confirmation times after that. trust took a big hit and it lingers."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T05:56:42.000Z",
+        "score": 5,
+        "title": "low activity",
+        "body": "DeFi and apps on ETC are small. most activity is moving coins and mining payouts. without apps, fees stay low.  Even simple apps like DEXs see thin volume on this chain compared with others."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T06:18:22.000Z",
+        "score": 6,
+        "title": "Simple and predictable",
+        "body": "The monetary policy is clear and has not changed. no team allocations or unlock schedules. predictability is a plus in a market full of surprises.  It is easy to model."
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T05:45:22.000Z",
+        "score": 4,
+        "title": "Small dev funding",
+        "body": "No big company funds ETC. ETC Cooperative and a few teams do most work. that limits how fast it can improve.  Olympia's treasury is meant to change this, if it gets approved and used well."
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T06:45:21.000Z",
+        "score": 6,
+        "title": "Listed everywhere",
+        "body": "ETC is on nearly every major exchange and has deep liquidity. that makes it easy to buy and sell. it is also one of few Proof of Work coins with ETF style products."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T09:41:39.000Z",
+        "score": 4,
+        "title": "Hashrate depends on GPU miners",
+        "body": "After the Ethereum Merge many GPU miners came to ETC, but they move to whatever pays best. hashrate can leave quickly if another coin pays more.  Loyalty is low."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T10:08:39.000Z",
+        "score": 5,
+        "title": "Brand confusion",
+        "body": "Many new users confuse ETC with ETH. that helps visibility but also creates a reputation as the old copy. hard to build a fresh story.  ETH gets most of the attention."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T07:51:17.000Z",
+        "score": 6,
+        "title": "Long running chain",
+        "body": "ETC has run since 2015. the code is mostly shared with Ethereum's old design, which is well understood. no audit list found, but the base is mature.  Old code can hide old bugs though."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T03:12:27.000Z",
+        "score": 3,
+        "title": "nothing new here",
+        "body": "its basically old Ethereum with fewer users. no clear reason to build here vs ethereum or a Layer 2. hard to see growth.  Olympia is the one thing that could change this view."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T03:53:40.000Z",
+        "score": 5,
+        "title": "Fifthening cuts supply growth",
+        "body": "The 2026 block reward cut lowers new supply by 20%. good for scarcity, hard on miners. net effect depends on fees.  If fees dont rise, miners will feel it first and hashrate may drop."
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T08:46:29.000Z",
+        "score": 5,
+        "title": "Balanced view: principled but stagnant",
+        "body": "Ethereum Classic has a fixed supply, simple rules, deep liquidity and a long history. but it has been attacked before, development and apps are small and falling rewards could weaken security. a middle score with real risks.",
+        "choice": true
+      }
+    ],
+    "kaspa": [
+      {
+        "author": 392,
+        "date": "2026-12-07T09:00:00.000Z",
+        "score": 7,
+        "title": "Fair launch and fast Proof of Work",
+        "body": "Kaspa launched with no premine or team tokens, and its BlockDAG runs 10 blocks per second after Crescendo. that is fast for Proof of Work. in 2026 it added native contracts with Toccata, so it is moving beyond payments. the community is strong and the tech is real.",
+        "community": true
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T00:19:19.000Z",
+        "score": 8,
+        "title": "Bull case: programmable PoW chain",
+        "body": "With covenants, native tokens and zero knowledge verification live after Toccata, plus Igra as an EVM layer, Kaspa can host DeFi on a fast Proof of Work base. if builders come, it could be the leading programmable Proof of Work chain, a rare position."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T01:06:16.000Z",
+        "score": 3,
+        "title": "How it fails: features nobody uses",
+        "body": "New contract features need developers and apps. if builders stay on Ethereum and Solana, Kaspa stays a payments chain with falling block rewards. a small volunteer team may struggle to keep up and timelines have slipped before."
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T06:24:22.000Z",
+        "score": 7,
+        "title": "Fair launch matters",
+        "body": "No premine, no presale and no team allocation means no insider unlocks. supply follows a smooth yearly halving. that is one of the cleanest token setups in crypto."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T07:23:04.000Z",
+        "score": 6,
+        "title": "Toccata brings contracts",
+        "body": "Toccata added covenants, KRC20 tokens and SilverScript in mid 2026. it turns Kaspa into a programmable chain. very new, so expect bugs and slow early usage."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T02:44:51.000Z",
+        "score": 6,
+        "title": "Igra adds EVM",
+        "body": "Igra launched its EVM mainnet in March 2026 with iKAS as gas through a bridge to locked KAS. that lets Ethereum style apps run on Kaspa. bridges add risk though."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T09:04:11.000Z",
+        "score": 5,
+        "title": "volunteer devs",
+        "body": "core development is mostly volunteers and a few funded people. passionate but small. big upgrades take time.  The Kaspa Ecosystem Foundation helps with funding, but resources stay small."
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T00:09:48.000Z",
+        "score": 4,
+        "title": "Mining pool concentration",
+        "body": "A few large pools produce most blocks. that is common in Proof of Work but it concentrates power. ASIC miners also dominate now.  Pools can switch quickly if one gets too big."
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T06:51:11.000Z",
+        "score": 7,
+        "title": "Strong research base",
+        "body": "GHOSTDAG comes from serious academic research by Yonatan Sompolinsky and others. DAGKnight and vProgs are being researched too. the science behind Kaspa is solid."
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T10:28:47.000Z",
+        "score": 5,
+        "title": "Timelines slip",
+        "body": "The covenants fork moved from May to late June 2026. delays are normal but they happen often here. holders should expect plans to take longer.  Patience is needed."
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T02:05:53.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a public audit of Toccata or Igra bridge. new contract features and bridges should be reviewed. until then, risk is higher.  Testnets ran for months, which helps."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T09:57:40.000Z",
+        "score": 6,
+        "title": "Most supply already out",
+        "body": "About 27.8 billion of 28.7 billion KAS circulate. almost no new supply is left. miners will rely more on fees over time.  Fee markets on Kaspa are still thin, which is a long term question."
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T10:16:45.000Z",
+        "score": 6,
+        "title": "Loyal community",
+        "body": "Kaspa has one of the most active grassroots communities. that keeps attention and funds development through donations. it also means some hype.  Good energy overall."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T05:10:01.000Z",
+        "score": 4,
+        "title": "Low DeFi so far",
+        "body": "There is little value locked in apps on Kaspa yet. contracts just arrived so this could change, but today usage is mostly payments and trading.  Watch the next year."
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T02:26:14.000Z",
+        "score": 6,
+        "title": "Balanced view: clean base, new features",
+        "body": "Kaspa has a fair launch, fast Proof of Work, strong research and new native contracts. but the features are untested, development is small, mining is concentrated and no audit was found for the new parts. a good middle score.",
+        "choice": true
+      }
     ]
   }
 }

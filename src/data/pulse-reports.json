@@ -5150,6 +5150,551 @@
         "body": "Hedera is fast, cheap, predictable and governed by a growing council of well known companies. The trade offs: permissioned nodes, a treasury that controls billions of HBAR, and corporate members who may not be heavy users.",
         "choice": true
       }
+    ],
+    "shiba-inu": [
+      {
+        "author": 313,
+        "date": "2026-12-07T10:11:56.000Z",
+        "score": 5.8,
+        "title": "a meme that tried to grow up",
+        "body": "shib started as a joke dog token in 2020 and then built shibaswap, bone, leash and shibarium. more than most memes ever do. but if you strip away the brand, how many people use shibarium for anything real? the ecosystem exists, the usage is the question i cant answer with confidence",
+        "community": true
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T01:53:11.000Z",
+        "score": 1.8,
+        "title": "589 trillion tokens and the burns are dust",
+        "body": "theres about 589 trillion SHIB. burns happen every week and they barely move it, even a february 2026 piece said burns havent changed supply in any real way. people celebrate burning a few billion like its news. at this size its rounding error. dont buy the burn story"
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T06:06:44.000Z",
+        "score": 4.2,
+        "title": "Who is accountable here?",
+        "body": "The founder, Ryoshi, was pseudonymous and stepped away. The current lead, Shytoshi Kusama, is also pseudonymous. For a token held by millions, there is no named person responsible if something goes wrong. That matters more than the branding."
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T06:06:11.000Z",
+        "score": 7.4,
+        "title": "the community is genuinely massive",
+        "body": "shib army is one of the biggest communities in crypto. millions of holders, every exchange lists it, people actually know the name. for a meme thats the asset. doge did it first, shib is the closest thing to a second"
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T00:32:36.000Z",
+        "score": 2.6,
+        "title": "shibarium got exploited",
+        "body": "the shibarium bridge was exploited in 2025. thats the one piece of 'real infrastructure' the project points to. a layer 2 with a hacked bridge and low activity doesnt change the fact this is a meme coin"
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T02:39:45.000Z",
+        "score": 6.2,
+        "title": "Vitalik's burn explained",
+        "body": "At launch, half the supply was sent to Vitalik Buterin's wallet. He burned most of it and donated the rest to charity, which is why the burn address holds such a big share. It's a fun story, and it also means a large part of the 'concentration' you see on chain is just dead tokens."
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T08:19:01.000Z",
+        "score": 3.4,
+        "title": "privacy upgrade, did it ship?",
+        "body": "they announced shibarium privacy with zama fhe for Q2 2026. i couldnt find anything confirming it actually launched. lots of announcements over the years, delivery is always the part that goes quiet"
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T10:12:58.000Z",
+        "score": 8.2,
+        "title": "shib is the people's second meme",
+        "body": "no vc, no presale, community grew it from nothing to a top 50 coin. say what you want, it lasted 6 years. most meme coins die in 6 weeks. that staying power deserves respect"
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T04:07:25.000Z",
+        "score": 3.8,
+        "title": "meme score: utility is thin",
+        "body": "pulse rule of thumb: memes without real use score low unless they become important like doge. shib is famous, yes. but compared to doge it has less use as payment and more complexity with multiple tokens. somewhere in between, closer to low"
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T00:18:52.000Z",
+        "score": 5,
+        "title": "Three tokens, one ecosystem",
+        "body": "SHIB, BONE and LEASH each play a role: SHIB is the main token, BONE pays gas on Shibarium and is used for governance, LEASH is a small supply token for perks. Newcomers often buy SHIB thinking they own the ecosystem; the gas token is actually BONE."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T00:33:20.000Z",
+        "score": 2.2,
+        "title": "How SHIB fades",
+        "body": "Attention moves on, Shibarium stays quiet, burns stay too small to matter, and the anonymous leadership slowly goes silent. Millions of holders keep the name alive on exchanges, but nothing pulls new users in. That's the most likely ending for most memes."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T08:21:38.000Z",
+        "score": 6.8,
+        "title": "biggest meme on ethereum",
+        "body": "shib lives on ethereum which gives it real liquidity and every wallet supports it. for a meme thats a big plus vs pump.fun tokens that live in one pool"
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T05:31:51.000Z",
+        "score": 4.6,
+        "title": "learning lesson for beginners",
+        "body": "shib is a good example of how supply numbers trick people. low price per token doesnt mean cheap. 589 trillion tokens means it would need absurd demand to move. always look at market cap, not price per coin"
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T04:15:12.000Z",
+        "score": 7,
+        "title": "it keeps building at least",
+        "body": "shibarium, swap, privacy plans, games. team is anon but keeps shipping or at least trying. many memes have literally zero development. shib isnt one of those"
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T01:05:27.000Z",
+        "score": 4.4,
+        "title": "Famous meme, thin substance",
+        "body": "Shiba Inu has a huge community, wide listings and an ecosystem that goes beyond a single token. But leaders are pseudonymous, burns barely affect a gigantic supply, Shibarium's bridge was exploited, and planned upgrades are unconfirmed. Popular, with little underneath.",
+        "choice": true
+      }
+    ],
+    "bittensor": [
+      {
+        "author": 390,
+        "date": "2026-12-07T03:38:21.000Z",
+        "score": 8.8,
+        "title": "an actual market for ai work",
+        "body": "bittensor pays TAO to subnets that produce useful machine learning output, scored by validators. with dynamic tao the market decides which subnets get emissions. 128 subnets doing different jobs. its the most serious attempt at decentralized ai i know",
+        "community": true
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T00:27:09.000Z",
+        "score": 3.2,
+        "title": "the foundation can still stop the chain",
+        "body": "in 2024 after a wallet hack, the opentensor foundation halted the network. so the 'decentralized ai network' has an off switch held by a foundation. they say full decentralized governance by end of 2026. until then its a foundation chain"
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T01:57:13.000Z",
+        "score": 6.6,
+        "title": "Bitcoin style supply",
+        "body": "TAO has a 21 million cap and no premine; it was fairly launched in 2021. The first halving in December 2025 cut daily issuance from 7,200 to 3,600 TAO. The next is expected around 2029. Few projects in AI have a supply this clean."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T04:25:14.000Z",
+        "score": 9.2,
+        "title": "fair launch + real ai = rare",
+        "body": "no vc premine, 21M cap, halving done, real subnets running real models. this is how a crypto ai project should look. everyone else in ai crypto is a token on top of an api"
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T03:15:25.000Z",
+        "score": 3.6,
+        "title": "covenant leaving hurt",
+        "body": "covenant, the lab running several top subnets, left in april 2026. when your best teams can just walk away with the subnets that matter, the network is weaker than it looks. depends on a few strong teams"
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T06:15:47.000Z",
+        "score": 5.4,
+        "title": "Do subnets produce real value?",
+        "body": "Subnet quality varies a lot. Some produce useful models and data, others mainly compete for emissions. Validators are supposed to score real usefulness, but measuring that is hard. Look at what a subnet actually delivers before staking into it."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T02:18:45.000Z",
+        "score": 7.8,
+        "title": "dtao was a smart change",
+        "body": "before dtao, a small group of validators decided which subnets got rewards. now each subnet has its own token and stakers choose. not perfect but way more open. subnet tokens hit about $1.5B combined in early 2026"
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T06:28:46.000Z",
+        "score": 4,
+        "title": "stake sits with big validators",
+        "body": "about half of TAO was staked to the root network in may 2026, and big validators attract most of it. they influence which subnets do well. its a new kind of concentration, same old problem"
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T00:12:36.000Z",
+        "score": 8,
+        "title": "the halving matters",
+        "body": "issuance cut in half in december 2025. miners and validators earn less TAO per day now. pure bitcoin model on an ai network. i like the discipline less new supply every day while the network keeps growing."
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T06:32:31.000Z",
+        "score": 2.8,
+        "title": "How Bittensor fails: emissions without output",
+        "body": "Subnets learn to game validator scoring and collect emissions while producing little anyone uses. Top labs leave for better funded paths. The token keeps rewarding activity, not usefulness, and the 'decentralized AI' story outlives the actual AI."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T09:33:55.000Z",
+        "score": 6,
+        "title": "complicated for newcomers",
+        "body": "root network, subnets, alpha tokens, validators, miners. its a lot to learn. if you stake without understanding where your TAO goes, you are guessing. read the docs before you touch it"
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T03:07:12.000Z",
+        "score": 9,
+        "title": "most ambitious project on this list",
+        "body": "open market for intelligence. thats the vision. it might not work, but its trying something nobody else is doing at this scale. i'd rather back that than another fork"
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T04:14:27.000Z",
+        "score": 5,
+        "title": "Governance still centralised",
+        "body": "The Opentensor Foundation leads development and has used its control to halt the chain once. The plan is fully decentralised governance by the end of 2026. Whether it happens on time is the big thing to watch this year."
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T09:10:07.000Z",
+        "score": 7.2,
+        "title": "real research community",
+        "body": "lots of ml researchers and labs build here, not just crypto people. you can see actual models and papers come out of subnets. thats a different crowd than most chains"
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T03:19:31.000Z",
+        "score": 6.8,
+        "title": "Original idea, maturing network",
+        "body": "Bittensor has a fair launch, a fixed cap with its first halving done, and a working market for AI work across 128 subnets. Concerns: foundation control, uneven subnet quality, stake concentration in big validators, and reliance on a few strong teams.",
+        "choice": true
+      }
+    ],
+    "cronos": [
+      {
+        "author": 132,
+        "date": "2026-12-07T05:42:36.000Z",
+        "score": 6,
+        "title": "useful if you live in crypto.com",
+        "body": "cro gives you card rewards, fee discounts and pays gas on cronos. if you use crypto.com every day, it has a real job. if you dont, the token has very little reason to exist for you",
+        "community": true
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T09:39:21.000Z",
+        "score": 1.6,
+        "title": "they un burned 70 billion tokens",
+        "body": "in 2021 they burned 70 billion cro and celebrated it. in 2025 a proposal reissued those 70 billion into a strategic reserve vesting over ten years, and the community hated it. if burns can be reversed, every promise on supply is worthless. thats the lesson here"
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T05:23:57.000Z",
+        "score": 4.4,
+        "title": "Crypto.com controls the supply",
+        "body": "Max supply is 100 billion CRO and about 52 billion circulate. Most of the rest, including the reissued reserve, sits with Crypto.com. When one company holds this much, it decides when tokens reach the market."
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T01:05:07.000Z",
+        "score": 7.4,
+        "title": "big exchange, big distribution",
+        "body": "crypto.com has millions of users, sports sponsorships, a card people actually use. that gives cro a reach most chain tokens dont have. the roadmap goal of 20 million users by end of 2026 is big but not crazy for them"
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T01:20:08.000Z",
+        "score": 2.8,
+        "title": "chain usage is tiny",
+        "body": "cronos chain activity is small compared to the token's size. defi swap tvl looks like about $1M on defillama. the chain is not where the value comes from, the exchange is"
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T04:22:23.000Z",
+        "score": 5.6,
+        "title": "Roadmap goals for 2026",
+        "body": "Cronos set end of 2026 goals: $10 billion in tokenised assets, 20 million users and a tokenisation platform. These are measurable targets, which is good. It will be easy to check at the end of the year whether they were met."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T09:46:21.000Z",
+        "score": 3.4,
+        "title": "a company token wearing a chain costume",
+        "body": "cronos is ethereum compatible, built with cosmos tools, ok. but crypto.com runs it, holds the supply, sets the direction. decentralized in name only use it for perks, dont expect more."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T03:27:39.000Z",
+        "score": 8,
+        "title": "card perks are real",
+        "body": "i use the crypto.com card and staking cro gives better rewards. thats concrete value every month. a lot of tokens promise utility, this one i actually feel"
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T08:14:50.000Z",
+        "score": 4,
+        "title": "regulatory risk is the exchange's",
+        "body": "anything that hits crypto.com legally hits cro. exchange tokens are on regulators radar in many countries. you are betting on one company staying in good standing"
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T00:26:21.000Z",
+        "score": 6.6,
+        "title": "ETF talk is interesting",
+        "body": "there were plans for cro based ETFs in the US and EU around 2026. i couldnt confirm launch. if it happens, it brings a new kind of buyer. but plans are not products"
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T09:19:18.000Z",
+        "score": 2.4,
+        "title": "How CRO fails: one more supply decision",
+        "body": "Crypto.com decides it needs more tokens for a new reserve or partnership and changes the supply rules again, the way it did with the 70 billion reissue. Holders have no way to stop it. Trust drains, and the token stays tied to an exchange that can rewrite it."
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T08:23:25.000Z",
+        "score": 5,
+        "title": "fine perk token, bad investment logic",
+        "body": "as a perk token for crypto.com users, it works. as a investment, you hold something whose supply the issuer already changed once against the community. both are true at the same time"
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T04:29:58.000Z",
+        "score": 7,
+        "title": "tokenisation push could matter",
+        "body": "if cronos actually gets $10B in tokenised assets on chain, that changes the picture. crypto.com has the licences and partners to do it. watch the number at end of year"
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T08:53:12.000Z",
+        "score": 3.6,
+        "title": "governance vote that didn't count",
+        "body": "a secondary source says 87% of the community opposed the reissue and it went through anyway. i couldnt confirm the final vote officially. either way, community opinion clearly wasnt the deciding factor"
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T02:26:54.000Z",
+        "score": 4.8,
+        "title": "Big brand, company controlled",
+        "body": "CRO has real perks for Crypto.com users and a roadmap with measurable 2026 targets. Against that: Crypto.com controls most of the supply, reversed a burn of 70 billion tokens, and the Cronos chain itself sees little use. A perk token with trust issues.",
+        "choice": true
+      }
+    ],
+    "quant": [
+      {
+        "author": 150,
+        "date": "2026-12-07T04:04:34.000Z",
+        "score": 6.8,
+        "title": "interoperability for banks",
+        "body": "quant builds overledger so banks and businesses can connect to many blockchains without rebuilding everything. worked with the bank of england on blockchain payments. thats a real niche with serious customers, not degens",
+        "community": true
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T02:44:10.000Z",
+        "score": 2.8,
+        "title": "a private company with a public token",
+        "body": "quant network is a private uk company. software mostly closed source. no staking, no governance. the token holders own nothing of the company. you are betting a firm's sales somehow flow into qnt demand, and that link is not clear"
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T00:42:18.000Z",
+        "score": 5.6,
+        "title": "How QNT is used",
+        "body": "QNT has a fixed supply of about 14.6 million and almost all is circulating. Businesses pay license and usage fees for Overledger, and QNT is used inside the system. There is no staking and no on chain governance. Demand depends on Quant's commercial success."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T07:51:07.000Z",
+        "score": 8.2,
+        "title": "fixed supply and real clients",
+        "body": "14.6 million qnt, no inflation, no unlocks left. enterprise and government work. fusion as a layer 2.5. quant does the boring compliance stuff that big money actually needs"
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T04:21:22.000Z",
+        "score": 3.6,
+        "title": "pilots are not production",
+        "body": "bank pilots and 'institutional interest' get announced a lot. how many run in production at scale? hard to find numbers. i've seen many enterprise blockchain pilots quietly die"
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T09:11:55.000Z",
+        "score": 6.2,
+        "title": "Fusion and Flow",
+        "body": "Quant Fusion is presented as a 'Layer 2.5' that connects institutions to public chains, and Quant Flow handles programmable payments with the PayScript language. Both target real enterprise needs. Public details on adoption are limited."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T02:00:27.000Z",
+        "score": 4.4,
+        "title": "closed source is a red flag for me",
+        "body": "in crypto you trust code you can read. overledger is mostly closed. for enterprise clients thats normal. for token holders it means you cant check what you are investing in"
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T09:29:25.000Z",
+        "score": 7.6,
+        "title": "ceo with real background",
+        "body": "gilbert verdian has a security and government background. the company is public about its leadership. compared to anon teams, thats a big plus for institutions"
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T04:34:20.000Z",
+        "score": 3,
+        "title": "How QNT fails: the clients pay in pounds",
+        "body": "Banks pay Quant in regular currency, Quant handles the token side internally, and actual market demand for QNT stays small. The company can grow while the token just drifts. Enterprise success doesn't automatically become token demand."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T06:31:19.000Z",
+        "score": 5,
+        "title": "no roadmap with dates",
+        "body": "i couldnt find a public roadmap with dates. fusion announced, flow expanding, but when what? for a token, holders deserve a timeline even a rough one with quarters would help a lot."
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T06:26:07.000Z",
+        "score": 8.6,
+        "title": "the institutional dark horse",
+        "body": "while everyone chases memes, quant sits with central banks and enterprises. if tokenised finance takes off, interoperability is needed everywhere. qnt has the supply and the clients"
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T05:43:36.000Z",
+        "score": 4.8,
+        "title": "Concentration unknown",
+        "body": "Quant Network and large holders are believed to control a big share of QNT, but no reliable figure was found. With a small supply and thin public data, it's hard to judge how spread out holdings really are."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T00:13:43.000Z",
+        "score": 6,
+        "title": "good business, unclear token",
+        "body": "i think quant the company is doing fine work. i'm just not sure the token is the best way to own that. middle score for an honest gap if they ever explain how sales turn into qnt demand, i'll update."
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T02:01:18.000Z",
+        "score": 7,
+        "title": "small supply makes it easy to understand",
+        "body": "no inflation, no staking games, no unlock calendar. what you see is the supply. for a beginner that's refreshingly simple compared to most projects the hard part is the business, not the token."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T04:38:34.000Z",
+        "score": 5.4,
+        "title": "Serious company, weak token link",
+        "body": "Quant has a clear enterprise niche, a public leader, institutional work with the Bank of England, and a fixed supply. But it's a private company with mostly closed software, no staking or governance, no dated roadmap and an unclear link between sales and QNT demand.",
+        "choice": true
+      }
+    ],
+    "okb": [
+      {
+        "author": 97,
+        "date": "2026-12-07T04:43:20.000Z",
+        "score": 6.8,
+        "title": "the burn to 21 million was bold",
+        "body": "okx burned about 65 million okb in august 2025 from buybacks and reserves and fixed supply at 21 million. no more manual burns, no surprise inflation. for a exchange token thats about as clean as supply gets",
+        "community": true
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T07:52:21.000Z",
+        "score": 2.6,
+        "title": "okx is the only thing holding it up",
+        "body": "okb exists because okx exists. fee discounts, launchpad access, gas on okx's own chain. every single use goes back to one exchange. if okx has a bad day legally or financially, okb has the same day"
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T05:52:28.000Z",
+        "score": 5.2,
+        "title": "X Layer explained",
+        "body": "X Layer is OKX's own blockchain, and OKB is its gas token. The older OKTChain was shut down at the start of 2026, leaving X Layer as the main network. It had more than 2 million unique addresses by the end of 2025. OKX runs its key infrastructure."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T09:52:07.000Z",
+        "score": 8,
+        "title": "real perks for millions of users",
+        "body": "okx is a top exchange. fee discounts and launch access are worth real money to active traders. demand comes from people who actually use the product every day"
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T01:43:05.000Z",
+        "score": 3.4,
+        "title": "x layer is a company chain",
+        "body": "okx runs the key parts of x layer. its fast and cheap because one company controls it. dont confuse it with a decentralized network fine for cheap transactions, just know who controls it."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T01:42:03.000Z",
+        "score": 6,
+        "title": "Fixed supply, central control",
+        "body": "With 21 million OKB and no ongoing manual burns, the supply story is simple. But OKX and users' exchange accounts hold most of it, so the 'holders' are mostly the exchange itself. A clean cap doesn't change who is in control."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T03:27:01.000Z",
+        "score": 4,
+        "title": "exchange tokens + regulators",
+        "body": "exchange tokens get looked at as securities in some places, and okx has dealt with regulators before. that risk is permanent with this kind of token price that in."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T09:59:24.000Z",
+        "score": 7.4,
+        "title": "x layer could give it a second life",
+        "body": "gas token for a chain with millions of addresses is more than a discount coupon. if x layer keeps growing, okb has a use outside the exchange UI. big if, but a real path"
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T09:45:37.000Z",
+        "score": 2.2,
+        "title": "How OKB fails",
+        "body": "A regulatory action or business setback forces OKX to cut services in major markets. Trading perks shrink, X Layer loses users who came through the exchange, and the token has nothing else holding it up. Everything depends on one company."
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T07:57:34.000Z",
+        "score": 5.6,
+        "title": "good for okx users, pass for others",
+        "body": "if you trade on okx a lot, okb saves you fees. if not, theres no reason to hold it. dont buy it because 21 million sounds like bitcoin its a coupon with a nice cap, thats all."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T06:36:24.000Z",
+        "score": 8.4,
+        "title": "best exchange token tokenomics imo",
+        "body": "fixed 21m, done with burns, gas token for a real chain. compared to cro reissuing burned tokens, okx did the opposite. respect still an exchange token though, so the score has a ceiling."
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T04:19:55.000Z",
+        "score": 4.6,
+        "title": "supply story ≠ value story",
+        "body": "fixed supply is nice, but a fixed supply of a token with one issuer is still a company product. scarcity doesnt fix dependence look at the issuer first, the supply second, always."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T03:22:57.000Z",
+        "score": 6.4,
+        "title": "OKTChain shutdown done cleanly",
+        "body": "OKX said it would discontinue OKTChain by January 1, 2026 and consolidate on X Layer, and it followed through. Clear migration steps and a hard date are better than leaving old chains half alive."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T06:33:58.000Z",
+        "score": 3,
+        "title": "volume mostly on okx",
+        "body": "most okb trading happens on okx itself. so price and volume reflect the exchange's own market. thin outside of that if you need to exit big outside okx, the market is not that deep. keep that in mind."
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T04:02:22.000Z",
+        "score": 5.8,
+        "title": "Clean supply, single issuer",
+        "body": "OKB has one of the cleanest supply setups among exchange tokens after the burn to 21 million, plus a real role as gas on X Layer. But OKX controls the token, the chain and most holdings, and carries all the regulatory risk. Useful for OKX users, dependent for everyone.",
+        "choice": true
+      }
     ]
   }
 }

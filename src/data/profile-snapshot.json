@@ -3340,6 +3340,241 @@
         "https://www.kucoin.com/news/flash/uniswap-activates-protocol-fees-on-v4-pools-generates-325k-daily-revenue",
         "https://www.theblock.co/post/390456/"
       ]
+    },
+    "bittensor": {
+      "researchedAt": "2026-12-07T10:16:26.586Z",
+      "tagline": "A network that pays TAO to machine learning work across specialised subnets, with a Bitcoin style 21 million cap.",
+      "bio": "Bittensor is a blockchain that rewards useful machine learning work. Each subnet focuses on one task, such as text generation or data scraping; miners produce results, validators score them, and TAO emissions are split by those scores.\n\nDynamic TAO, launched in February 2025, gave each subnet its own token and lets holders stake into subnets directly, so the market decides where emissions go. There are about 128 subnets.\n\nThe first halving in December 2025 cut daily issuance from 7,200 to 3,600 TAO. In April 2026 Covenant, the lab behind several top subnets, left the network. The project aims for fully decentralised governance by the end of 2026.",
+      "launched": "2021-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Jacob Steeves and Ala Shaabana; the Opentensor Foundation leads core development.",
+        "people": [
+          {
+            "name": "Jacob Steeves",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Ala Shaabana",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Opentensor Foundation",
+      "tokenUse": [
+        "Rewards for miners and validators",
+        "Staking into subnets and the root network",
+        "Registering subnets"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 21 million TAO with no premine; issuance halves roughly every four years, the first time in December 2025.",
+        "distribution": [],
+        "concentration": "As of May 2026 about 49.6% of TAO was staked to the root network and 21.3% to subnets; large validators attract much of the stake."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Move to fully decentralised governance",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "The Opentensor Foundation still holds strong control over the chain, which it used to halt the network after a 2024 wallet hack.",
+        "Subnet quality varies and some may earn emissions without producing much useful work.",
+        "Top teams can leave, as Covenant did in April 2026, taking important subnets with them.",
+        "Large validators attract much of the stake, which concentrates influence over rewards."
+      ],
+      "sources": [
+        "https://bittensor.com/",
+        "https://www.theblock.co/post/392351/dcg-yuma-bittensor-report",
+        "https://www.falconx.io/newsroom/state-of-bittensor-subnet-adoption-trends-network-mechanics-and-covenants-departure",
+        "https://research.grayscale.com/reports/bittensor-on-the-eve-of-the-first-halving-research"
+      ]
+    },
+    "cronos": {
+      "researchedAt": "2026-12-07T10:16:26.587Z",
+      "tagline": "The token of Crypto.com and its Cronos blockchains, an Ethereum compatible chain built with Cosmos tools.",
+      "bio": "CRO is the token behind Crypto.com's ecosystem. It pays fees on the Cronos blockchains (an Ethereum compatible chain and a Cosmos based chain) and unlocks perks such as card rewards and fee discounts on Crypto.com.\n\nCronos's 2025 to 2026 roadmap targets tokenisation, AI integration and wider distribution, with goals for the end of 2026 of $10 billion in tokenised assets and 20 million users.\n\nIn 2025 a proposal to reissue 70 billion CRO that had been burned in 2021 into a strategic reserve, vesting over ten years, drew strong criticism from the community.",
+      "launched": "2018-11",
+      "team": {
+        "anonymous": false,
+        "summary": "Developed and run by Crypto.com, led by Kris Marszalek.",
+        "people": [
+          {
+            "name": "Kris Marszalek",
+            "role": "Co-founder and CEO, Crypto.com"
+          }
+        ]
+      },
+      "organization": "Crypto.com (Foris DAX)",
+      "tokenUse": [
+        "Gas fees on Cronos",
+        "Staking on Cronos",
+        "Crypto.com card and exchange perks"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 100 billion CRO; about 52 billion circulate after the 70 billion reissue went into a reserve vesting over ten years.",
+        "distribution": [],
+        "concentration": "Crypto.com controls a very large share of supply, including the reissued reserve."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "$10B in tokenised assets and 20M users across Crypto.com and Cronos",
+          "status": "in-progress"
+        },
+        {
+          "period": "2026",
+          "goal": "Launch a tokenisation platform",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "Crypto.com controls most of the supply and the direction of the chain.",
+        "Reissuing 70 billion previously burned tokens showed that supply rules can be changed after the fact.",
+        "The token's value depends on Crypto.com's business and legal standing.",
+        "Usage of the Cronos chains is small compared with the token's size."
+      ],
+      "sources": [
+        "https://cronos.org/",
+        "https://www.theblock.co/amp/post/344141/crypto-coms-cronos-blockchain-considers-proposal-to-reissue-70-billion-previously-burned-tokens",
+        "https://crypto.news/cronos-unveils-plans-to-launch-a-tokenization-platform-in-newly-released-roadmap/",
+        "https://coinmarketcap.com/cmc-ai/cronos/latest-updates/"
+      ]
+    },
+    "okb": {
+      "researchedAt": "2026-12-07T10:16:26.587Z",
+      "tagline": "The exchange token of OKX and the gas token of X Layer, with supply fixed at 21 million after a large burn.",
+      "bio": "OKB is the utility token of OKX, one of the largest crypto exchanges. Holders get trading fee discounts and access to token launches on the exchange.\n\nIn August 2025 OKX burned about 65 million OKB from past buybacks and reserves, fixing total supply at 21 million; regular manual burns ended. OKB became the gas token of X Layer, OKX's own blockchain, and the older OKTChain was shut down at the start of 2026.\n\nBy the end of 2025 X Layer had more than 2 million unique addresses.",
+      "launched": "2018-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Issued and controlled by OKX, led by founder Star Xu.",
+        "people": [
+          {
+            "name": "Star Xu",
+            "role": "Founder and CEO, OKX"
+          }
+        ]
+      },
+      "organization": "OKX",
+      "tokenUse": [
+        "Trading fee discounts on OKX",
+        "Gas on X Layer",
+        "Access to OKX token launches"
+      ],
+      "supply": {
+        "summary": "Total supply is fixed at 21 million OKB after the August 2025 burn; tokens sent to the burn address are destroyed.",
+        "distribution": [],
+        "concentration": "OKX and its users' exchange accounts hold most OKB."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-01",
+          "goal": "Shut down OKTChain and move fully to X Layer",
+          "status": "delivered"
+        }
+      ],
+      "risks": [
+        "OKB depends entirely on OKX; legal or business trouble at the exchange would hit the token directly.",
+        "OKX runs X Layer's key infrastructure, so the chain is centralised.",
+        "Exchange tokens face regulatory risk in many countries.",
+        "Most demand comes from exchange perks rather than independent use."
+      ],
+      "sources": [
+        "https://www.okx.com/help/x-layer-okt-okb",
+        "https://www.theblock.co/amp/post/367090/okx-okb-token-burn",
+        "https://cryptoslate.com/okb-price-explodes-over-170-after-okx-wipes-65-million-tokens-from-supply/"
+      ]
+    },
+    "quant": {
+      "researchedAt": "2026-12-07T10:16:26.587Z",
+      "tagline": "Interoperability software (Overledger) that connects banks and businesses to multiple blockchains.",
+      "bio": "Quant Network is a London based company that builds Overledger, software that lets businesses connect to several blockchains and build apps across them. Its customers are mostly financial institutions and enterprises.\n\nQuant Flow, built around its PayScript language, handles programmable payments, and Quant Fusion is presented as a 'Layer 2.5' that connects institutions with public chains. Quant has worked with the Bank of England on bridging blockchain and traditional payments.\n\nQNT has a fixed supply of about 14.6 million and no staking. Businesses pay license fees, and QNT is used inside the Overledger system.",
+      "launched": "2018-06",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded and led by Gilbert Verdian; run as a private company.",
+        "people": [
+          {
+            "name": "Gilbert Verdian",
+            "role": "Founder and CEO"
+          }
+        ]
+      },
+      "organization": "Quant Network Ltd (United Kingdom)",
+      "tokenUse": [
+        "Overledger license and usage fees",
+        "Access to Quant's network services"
+      ],
+      "supply": {
+        "summary": "Total supply is fixed at about 14.6 million QNT, almost all circulating; there is no staking.",
+        "distribution": [],
+        "concentration": "Quant Network and large holders are believed to control a big share; no reliable figure was found."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "Quant is a private company, so the token's value depends on one firm's sales and decisions.",
+        "Much of the software is closed source, so outsiders can't review it like an open protocol.",
+        "Bank pilots don't always turn into production use, and the link between enterprise deals and QNT demand is unclear.",
+        "No detailed public roadmap with dates was found."
+      ],
+      "sources": [
+        "https://www.quant.network/",
+        "https://messari.io/project/quant-network-2/profile",
+        "https://coinmarketcap.com/cmc-ai/quant/latest-updates/",
+        "https://beincrypto.com/?p=704187"
+      ]
+    },
+    "shiba-inu": {
+      "researchedAt": "2026-12-07T10:16:26.587Z",
+      "tagline": "A dog themed meme token on Ethereum that grew a wider ecosystem, including its own Shibarium layer 2.",
+      "bio": "Shiba Inu launched in 2020 as a meme token on Ethereum, created by a pseudonymous founder called Ryoshi. Half the supply was sent to Vitalik Buterin, who burned most of it and donated the rest.\n\nThe ecosystem added the ShibaSwap exchange, the BONE and LEASH tokens, and Shibarium, a layer 2 network where BONE pays gas and part of fees is used to burn SHIB. Shibarium's bridge was exploited in 2025.\n\nPlans announced for 2026 included privacy features on Shibarium using Zama's encryption technology, targeted for Q2 2026; no confirmation that it shipped was found.",
+      "launched": "2020-08",
+      "team": {
+        "anonymous": true,
+        "summary": "Created by the pseudonymous Ryoshi, who later stepped away; the project is led by the pseudonymous Shytoshi Kusama and a team of contributors.",
+        "people": [
+          {
+            "name": "Shytoshi Kusama",
+            "role": "Lead developer (pseudonymous)"
+          }
+        ]
+      },
+      "organization": "",
+      "tokenUse": [
+        "Trading and payments",
+        "Burns funded by Shibarium fees",
+        "Ecosystem rewards and community governance"
+      ],
+      "supply": {
+        "summary": "About 589 trillion SHIB exist with no maximum stated; a large share of the original 1 quadrillion was burned, and small burns continue.",
+        "distribution": [],
+        "concentration": "Large exchange wallets and a burn address hold big shares; the effect of ongoing burns on supply has been small."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "Q2 2026",
+          "goal": "Privacy features on Shibarium using Zama FHE",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "It began as a meme and most demand still comes from attention rather than product use.",
+        "Leaders are pseudonymous, so there is no named person accountable.",
+        "Shibarium's bridge was exploited in 2025, showing the risk of its newer infrastructure.",
+        "Burns are tiny compared with the huge supply, so they barely change it."
+      ],
+      "sources": [
+        "https://shibatoken.com/",
+        "https://www.kucoin.com/news/flash/shiba-inu-announces-2026-privacy-upgrade-and-ai-gaming-partnership-for-shibarium",
+        "https://coingape.com/shiba-inu-launches-major-shibarium-privacy-upgrade-following-new-ai-gaming-deal"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

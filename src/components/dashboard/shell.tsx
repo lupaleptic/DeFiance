@@ -46,9 +46,11 @@ function Sidebar() {
   const tasks = useProjectTasks();
   const pendingProjects = tasks.filter((t) => t.pending > 0).length;
 
-  const groups: { title: string; god?: boolean; items: NavItem[] }[] = [
+  const groups: { title: string; heading?: boolean; god?: boolean; items: NavItem[] }[] = [
     {
       title: "My work",
+      // Overview and Task center sit at the top without a heading.
+      heading: false,
       items: [
         { href: "/dashboard", label: "Overview" },
         { href: "/dashboard/tasks", label: "Task center", count: pendingProjects },
@@ -105,9 +107,11 @@ function Sidebar() {
         <div className="hidden space-y-7 lg:block">
           {groups.map((g) => (
             <div key={g.title}>
-              <div className={`mb-2 px-3 text-[11px] uppercase tracking-[0.18em] ${g.god ? "text-[#c056ff]" : "text-faint"}`}>
-                {g.title}
-              </div>
+              {g.heading !== false && (
+                <div className={`mb-2 px-3 text-[11px] uppercase tracking-[0.18em] ${g.god ? "text-[#c056ff]" : "text-faint"}`}>
+                  {g.title}
+                </div>
+              )}
               <ul className="space-y-0.5">
                 {g.items.map((item) => {
                   const active = pathname === item.href;

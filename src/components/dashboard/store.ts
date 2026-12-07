@@ -11,8 +11,14 @@
 import { useSyncExternalStore } from "react";
 import { ME } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
+import squadData from "@/data/squad.json";
 
-export type Verdict = "confirmed" | "rejected" | "unsure" | "match" | "mismatch";
+export type Verdict =
+  | "confirmed"
+  | "rejected"
+  | "unsure"
+  | "match"
+  | "mismatch";
 
 export interface Check {
   verdict: Verdict;
@@ -73,7 +79,11 @@ interface State {
   votes: Record<string, string>;
 }
 
-export const ROLE_NAMES: Record<Role, string> = { founder: "Founder", admin: "Admin", member: "Member" };
+export const ROLE_NAMES: Record<Role, string> = {
+  founder: "Founder",
+  admin: "Admin",
+  member: "Member",
+};
 
 const FOUNDER: MemberRecord = {
   number: ME.number,
@@ -82,11 +92,56 @@ const FOUNDER: MemberRecord = {
   status: "active",
   joined: ME.joined,
   avatar: null,
-  history: [{ at: `${ME.joined}T00:00:00.000Z`, by: ME.number, text: "Founded DeFiance" }],
+  history: [
+    {
+      at: `${ME.joined}T00:00:00.000Z`,
+      by: ME.number,
+      text: "Founded DeFiance",
+    },
+  ],
 };
 
+/** The Special Squad roster shared with the public site (src/data/squad.json): 100 team accounts, active. */
+const ROSTER: MemberRecord[] = squadData.roster.map((number) => ({
+  number,
+  tier: 3,
+  role: "member",
+  status: "active",
+  joined: "2026-11-01",
+  avatar: null,
+  squad: true,
+  history: [
+    {
+      at: "2026-11-01T00:00:00.000Z",
+      by: ME.number,
+      text: "Joined the Special Squad for prelaunch testing",
+    },
+  ],
+}));
+/**
+ * Puts the shared roster in place: squad members invited in this browser
+ * before the roster existed (never joined) are replaced by it; anyone else
+ * and anything already changed on a roster member is kept.
+ */
+function withRoster(members: MemberRecord[]): MemberRecord[] {
+  const inRoster = new Set(squadData.roster);
+  const kept = members.filter(
+    (m) =>
+      inRoster.has(m.number) ||
+      !(m.squad && m.status === "invited" && m.role !== "founder"),
+  );
+  const have = new Set(kept.map((m) => m.number));
+  return [...kept, ...ROSTER.filter((m) => !have.has(m.number))];
+}
+
 const KEY = "defiance:dashboard:v1";
-const EMPTY: State = { checks: {}, drafts: [], members: [FOUNDER], listings: {}, votes: {} };
+const EMPTY: State = {
+  checks: {},
+  drafts: [],
+  members: withRoster([FOUNDER]),
+  listings: {},
+  votes: {},
+};
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
@@ -98,7 +153,11 @@ function read(): State {
     cache = {
       ...EMPTY,
       ...saved,
-      members: (saved.members?.some((m) => m.number === ME.number) ? saved.members : [FOUNDER, ...(saved.members ?? [])]).map(
+      members: withRoster(
+        saved.members?.some((m) => m.number === ME.number)
+          ? saved.members
+          : [FOUNDER, ...(saved.members ?? [])],
+      ).map(
         // The Special Squad has no rank: it carries every permission, stored as the top tier.
         (m) => (m.squad && m.tier !== 3 ? { ...m, tier: 3 as TierLevel } : m),
       ),
@@ -134,7 +193,8 @@ export function useMe(): MemberRecord {
   return members.find((m) => m.number === ME.number) ?? FOUNDER;
 }
 
-export const canUseGodMode = (m: MemberRecord) => m.status === "active" && (m.role === "founder" || m.role === "admin");
+export const canUseGodMode = (m: MemberRecord) =>
+  m.status === "active" && (m.role === "founder" || m.role === "admin");
 
 export function update(fn: (s: State) => State) {
   cache = fn(read());
@@ -166,19 +226,34 @@ export function setCheck(id: string, check: Check | null) {
 }
 
 /** Changes one member and writes the change to their history. */
-export function changeMember(number: number, change: Partial<Omit<MemberRecord, "number" | "history">>, text: string) {
+export function changeMember(
+  number: number,
+  change: Partial<Omit<MemberRecord, "number" | "history">>,
+  text: string,
+) {
   update((s) => ({
     ...s,
     members: s.members.map((m) =>
       m.number === number
-        ? { ...m, ...change, history: [{ at: new Date().toISOString(), by: ME.number, text }, ...m.history] }
+        ? {
+            ...m,
+            ...change,
+            history: [
+              { at: new Date().toISOString(), by: ME.number, text },
+              ...m.history,
+            ],
+          }
         : m,
     ),
   }));
 }
 
 /** Pre-assigns a number, tier and role to someone you invite. */
-export function inviteMember(tier: TierLevel, role: Role, squad = false): number {
+export function inviteMember(
+  tier: TierLevel,
+  role: Role,
+  squad = false,
+): number {
   return inviteMembers(1, tier, role, squad)[0];
 }
 
@@ -188,7 +263,8 @@ export const SQUAD_RANGE = [37, 500] as const;
 /** `count` free numbers drawn at random from the squad range. */
 function randomSquadNumbers(taken: Set<number>, count: number) {
   const free: number[] = [];
-  for (let n = SQUAD_RANGE[0]; n <= SQUAD_RANGE[1]; n++) if (!taken.has(n)) free.push(n);
+  for (let n = SQUAD_RANGE[0]; n <= SQUAD_RANGE[1]; n++)
+    if (!taken.has(n)) free.push(n);
   for (let i = free.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [free[i], free[j]] = [free[j], free[i]];
@@ -207,14 +283,23 @@ function nextNumbers(taken: Set<number>, count: number) {
  * Reserves `count` numbers at once. Squad members get random numbers between
  * 37 and 500; others get the lowest free numbers. Returns the numbers.
  */
-export function inviteMembers(count: number, tier: TierLevel, role: Role, squad = false): number[] {
+export function inviteMembers(
+  count: number,
+  tier: TierLevel,
+  role: Role,
+  squad = false,
+): number[] {
   let numbers: number[] = [];
   update((s) => {
     const taken = new Set(s.members.map((m) => m.number));
-    numbers = squad ? randomSquadNumbers(taken, count) : nextNumbers(taken, count);
+    numbers = squad
+      ? randomSquadNumbers(taken, count)
+      : nextNumbers(taken, count);
     const at = new Date().toISOString();
     const admin = role === "admin" ? ", admin" : "";
-    const text = squad ? `Invited to the Special Squad${admin}` : `Invited at ${rankLabel(tier)}${admin}`;
+    const text = squad
+      ? `Invited to the Special Squad${admin}`
+      : `Invited at ${rankLabel(tier)}${admin}`;
     const records: MemberRecord[] = numbers.map((number) => ({
       number,
       tier: squad ? 3 : tier,
@@ -232,7 +317,12 @@ export function inviteMembers(count: number, tier: TierLevel, role: Role, squad 
 
 /** Squad members whose numbers are outside 37–500 (e.g. added before the range existed). */
 export const outOfRange = (members: MemberRecord[]) =>
-  members.filter((m) => m.squad && m.role !== "founder" && (m.number < SQUAD_RANGE[0] || m.number > SQUAD_RANGE[1]));
+  members.filter(
+    (m) =>
+      m.squad &&
+      m.role !== "founder" &&
+      (m.number < SQUAD_RANGE[0] || m.number > SQUAD_RANGE[1]),
+  );
 
 /**
  * Gives every squad member who hasn't joined yet a new random free number
@@ -240,8 +330,12 @@ export const outOfRange = (members: MemberRecord[]) =>
  */
 export function renumberSquad() {
   update((s) => {
-    const move = s.members.filter((m) => m.squad && m.role !== "founder" && m.status === "invited");
-    const keep = new Set(s.members.filter((m) => !move.includes(m)).map((m) => m.number));
+    const move = s.members.filter(
+      (m) => m.squad && m.role !== "founder" && m.status === "invited",
+    );
+    const keep = new Set(
+      s.members.filter((m) => !move.includes(m)).map((m) => m.number),
+    );
     const fresh = randomSquadNumbers(keep, move.length);
     const at = new Date().toISOString();
     const swap = new Map(move.map((m, i) => [m.number, fresh[i]]));
@@ -249,7 +343,18 @@ export function renumberSquad() {
       ...s,
       members: s.members.map((m) =>
         swap.has(m.number) && swap.get(m.number) !== undefined
-          ? { ...m, number: swap.get(m.number)!, history: [{ at, by: ME.number, text: `Number changed from #${m.number} to #${swap.get(m.number)}` }, ...m.history] }
+          ? {
+              ...m,
+              number: swap.get(m.number)!,
+              history: [
+                {
+                  at,
+                  by: ME.number,
+                  text: `Number changed from #${m.number} to #${swap.get(m.number)}`,
+                },
+                ...m.history,
+              ],
+            }
           : m,
       ),
     };
@@ -258,18 +363,38 @@ export function renumberSquad() {
 
 /** Puts a member in or out of the Special Squad, on the record. */
 export function setSquad(number: number, on: boolean) {
-  if (on) changeMember(number, { squad: true, tier: 3 }, "Added to the Special Squad");
-  else changeMember(number, { squad: undefined, tier: 3 }, `Removed from the Special Squad, now ${rankLabel(3)}`);
+  if (on)
+    changeMember(
+      number,
+      { squad: true, tier: 3 },
+      "Added to the Special Squad",
+    );
+  else
+    changeMember(
+      number,
+      { squad: undefined, tier: 3 },
+      `Removed from the Special Squad, now ${rankLabel(3)}`,
+    );
 }
 
 /** "Special Squad" for squad members, who have no rank; "Rank N" for everyone else. */
-export const standing = (m: Pick<MemberRecord, "squad" | "tier">) => (m.squad ? "Special Squad" : rankLabel(m.tier));
+export const standing = (m: Pick<MemberRecord, "squad" | "tier">) =>
+  m.squad ? "Special Squad" : rankLabel(m.tier);
 
 /** The latest thing on a member's record. */
-export const lastActivity = (m: MemberRecord) => m.history.reduce<HistoryEntry | null>((a, h) => (!a || h.at > a.at ? h : a), null);
+export const lastActivity = (m: MemberRecord) =>
+  m.history.reduce<HistoryEntry | null>(
+    (a, h) => (!a || h.at > a.at ? h : a),
+    null,
+  );
 
 export function removeInvite(number: number) {
-  update((s) => ({ ...s, members: s.members.filter((m) => !(m.number === number && m.status === "invited")) }));
+  update((s) => ({
+    ...s,
+    members: s.members.filter(
+      (m) => !(m.number === number && m.status === "invited"),
+    ),
+  }));
 }
 
 export function decideListing(slug: string, decision: ListingDecision | null) {

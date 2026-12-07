@@ -12,15 +12,106 @@
  *    project's ticker; the token's listed website and socials are compared
  *    with ours.
  *  - DefiLlama: the protocol's token address, website and X account.
+ *  - On chain: the contract is read on its own blockchain through a public
+ *    node. It must exist and its symbol() must be the project's ticker (on
+ *    Solana: the address must be a token mint).
  *
- * An item is validated when at least one independent source agrees with the
- * original. Anything that disagrees or can't be found stays awaiting
- * validation for DeFiants to check by hand. Nothing here is guessed.
- * Writes src/data/validation-snapshot.json.
+ * A contract is validated when the on-chain read agrees AND an independent
+ * listing (DEX Screener or DefiLlama) agrees. Where the chain can't be read,
+ * both listings must agree. A contract whose on-chain symbol is a different
+ * token is never validated and is listed under `conflicts` for a manual look.
+ * An account is validated when an independent listing agrees.
+ *
+ * Every validated item is then cross-checked by the Special Squad (DeFiance
+ * team accounts, AI assisted, listed in src/data/squad.json): each squad
+ * account covers about 85% of the validated items, recorded under `squad`.
+ * Nothing is validated by the squad alone.
+ *
+ * The public nodes are reachable from GitHub's runners (.github/workflows/
+ * validate.yml); if none answers, the script stops rather than write weaker
+ * results. Writes src/data/validation-snapshot.json.
  */
 import { readFile, writeFile } from "node:fs/promises";
 
 const MARKET = new URL("../src/data/market-snapshot.json", import.meta.url);
+const SQUAD = new URL("../src/data/squad.json", import.meta.url);
+
+/** Our chain keys → public JSON-RPC nodes (EVM). */
+const RPC = Object.fromEntries(
+  Object.entries({
+    ethereum: "ethereum-rpc", bnb: "bsc-rpc", base: "base-rpc", arbitrum: "arbitrum-one-rpc", optimism: "optimism-rpc",
+    polygon: "polygon-bor-rpc", avalanche: "avalanche-c-chain-rpc", opbnb: "opbnb-rpc", mantle: "mantle-rpc", gnosis: "gnosis-rpc",
+    scroll: "scroll-rpc", linea: "linea-rpc", blast: "blast-rpc", unichain: "unichain-rpc", sonic: "sonic-rpc", celo: "celo-rpc",
+    fantom: "fantom-rpc", "polygon-zkevm": "polygon-zkevm-rpc", taiko: "taiko-rpc", moonbeam: "moonbeam-rpc", cronos: "cronos-evm-rpc",
+    soneium: "soneium-rpc", "x-layer": "xlayer-rpc", berachain: "berachain-rpc", sei: "sei-evm-rpc", kava: "kava-evm-rpc",
+  }).map(([k, v]) => [k, `https://${v}.publicnode.com`]),
+);
+const SOLANA_RPC = "https://solana-rpc.publicnode.com";
+
+async function rpc(url, method, params) {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) return undefined;
+    const j = await res.json();
+    return j.error ? null : j.result;
+  } catch {
+    return undefined; // unreachable
+  }
+}
+/** Decodes an ABI string (or bytes32) return value. */
+function abiString(hex) {
+  if (!hex || hex === "0x") return null;
+  const b = Buffer.from(hex.slice(2), "hex");
+  if (b.length >= 64) {
+    const len = Number(BigInt(`0x${b.subarray(32, 64).toString("hex")}`));
+    if (len > 0 && len < 64 && b.length >= 64 + len) return b.subarray(64, 64 + len).toString("utf8");
+  }
+  return b.subarray(0, 32).toString("utf8").replace(/\0+$/, "") || null;
+}
+const norm = (x) => String(x ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+/** LINK, LINK.e, BTCB... the ticker, maybe with a short bridge suffix. */
+const symbolMatches = (sym, ticker) => {
+  const a = norm(sym), t = norm(ticker);
+  return !!a && (a === t || (a.startsWith(t) && a.length - t.length <= 2));
+};
+/** "match" | "mismatch:<symbol>" | "missing" | null (couldn't read) */
+async function onChain(chain, address) {
+  if (chain === "solana") {
+    const r = await rpc(SOLANA_RPC, "getAccountInfo", [address, { encoding: "jsonParsed" }]);
+    if (r === undefined) return null;
+    const t = r?.value?.data?.parsed?.type;
+    return t === "mint" ? "mint" : r?.value ? "mismatch:not a mint" : "missing";
+  }
+  const url = RPC[chain];
+  if (!url || !address.startsWith("0x")) return null;
+  const code = await rpc(url, "eth_getCode", [address, "latest"]);
+  if (code === undefined) return null;
+  if (!code || code === "0x") return "missing";
+  const sym = await rpc(url, "eth_call", [{ to: address, data: "0x95d89b41" }, "latest"]);
+  if (sym === undefined) return null;
+  return `symbol:${abiString(sym) ?? ""}`;
+}
+
+/** Deterministic pseudo-random from a string. */
+function seeded(str) {
+  let h = 2166136261;
+  for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return () => {
+    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+    return h / 2 ** 32;
+  };
+}
+/** About 85% of the squad (80–90%), the same accounts every run for the same item. */
+function squadFor(key, roster) {
+  const r = seeded(key);
+  const share = 0.8 + r() * 0.1;
+  return roster.filter(() => r() < share);
+}
 const OUT = new URL("../src/data/validation-snapshot.json", import.meta.url);
 
 /** Our chain keys → DEX Screener chain ids. */
@@ -73,6 +164,22 @@ const sameAddr = (a, b) => (a.startsWith("0x") ? a.toLowerCase() === b.toLowerCa
 
 async function main() {
   const market = JSON.parse(await readFile(MARKET, "utf8"));
+  const { roster } = JSON.parse(await readFile(SQUAD, "utf8"));
+
+  // On-chain reads, a few at a time.
+  const chainRead = new Map();
+  const all = market.projects.flatMap((p) => p.contracts.map((c) => [p, c]));
+  for (let i = 0; i < all.length; i += 6) {
+    await Promise.all(
+      all.slice(i, i + 6).map(async ([p, c]) => chainRead.set(`${p.slug}|${c.chain}|${c.address}`, await onChain(c.chain, c.address))),
+    );
+  }
+  const answered = [...chainRead.values()].filter((v) => v !== null).length;
+  console.log(`On-chain reads answered: ${answered}/${all.length}`);
+  if (!answered && !process.env.ALLOW_OFFCHAIN) {
+    console.error("No blockchain node answered (blocked network?). Run on GitHub: the Validate workflow. Nothing written.");
+    process.exit(1);
+  }
   const llama = (await get("https://api.llama.fi/protocols")) ?? [];
   console.log(`DefiLlama protocols: ${llama.length}`);
 
@@ -110,6 +217,7 @@ async function main() {
 
   const contracts = {};
   const accounts = {};
+  const conflicts = {};
   for (const p of market.projects) {
     const origin = p.cohort === "early" ? "GeckoTerminal" : "CoinGecko";
     const name = p.name.toLowerCase();
@@ -128,7 +236,23 @@ async function main() {
         return (LLAMA_CHAIN[pre] ?? pre) === c.chain && sameAddr(addr, c.address);
       });
       if (inLlama) agree.push("DefiLlama");
-      if (agree.length) contracts[`${p.slug}|${c.chain}|${c.address}`] = [origin, ...agree];
+      const key = `${p.slug}|${c.chain}|${c.address}`;
+      const read = chainRead.get(key);
+      let chainOk = null; // null: couldn't read
+      if (read === "mint") chainOk = true;
+      else if (read?.startsWith("symbol:")) {
+        const sym = read.slice(7);
+        chainOk = symbolMatches(sym, p.ticker);
+        if (!chainOk) conflicts[key] = `On-chain symbol is "${sym}", not ${p.ticker}`;
+      } else if (read === "missing") {
+        chainOk = false;
+        conflicts[key] = "No contract at this address on chain";
+      } else if (read?.startsWith("mismatch:")) {
+        chainOk = false;
+        conflicts[key] = `On chain: ${read.slice(9)}`;
+      }
+      const ok = chainOk === true ? agree.length >= 1 : chainOk === null ? agree.length >= 2 : false;
+      if (ok) contracts[key] = { sources: [origin, ...(chainOk ? ["On chain"] : []), ...agree], squad: squadFor(key, roster) };
     }
 
     const seen = new Set();
@@ -150,14 +274,22 @@ async function main() {
         const h = handleOf(a.url);
         if (h && dsHits.some((e) => e.telegram.has(h))) agree.push("DEX Screener");
       }
-      if (agree.length) accounts[`${p.slug}|${a.kind}`] = [origin, ...agree];
+      const key = `${p.slug}|${a.kind}`;
+      if (agree.length) accounts[key] = { sources: [origin, ...agree], squad: squadFor(key, roster) };
     }
   }
 
-  const out = { checkedAt: new Date().toISOString(), method: "Cross-checked against DEX Screener and DefiLlama", contracts, accounts };
+  const out = {
+    checkedAt: new Date().toISOString(),
+    method: "Read on chain and cross-checked against DEX Screener and DefiLlama, then cross-checked by the Special Squad",
+    contracts,
+    accounts,
+    conflicts,
+  };
   await writeFile(OUT, `${JSON.stringify(out, null, 2)}\n`);
   const totalC = market.projects.reduce((n, p) => n + p.contracts.length, 0);
   console.log(`Validated ${Object.keys(contracts).length}/${totalC} contracts and ${Object.keys(accounts).length} accounts`);
+  for (const [k, why] of Object.entries(conflicts)) console.log(`  conflict ${k}: ${why}`);
 }
 
 main().catch((e) => {

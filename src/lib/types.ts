@@ -42,6 +42,8 @@ export interface Verification {
    * Collected items start at 0 confirmations; members still have to confirm them.
    */
   source?: string;
+  /** Special Squad accounts (DeFiance team, AI assisted) that cross-checked a validated item. */
+  squad?: number;
 }
 
 /** Chain key, e.g. "ethereum", "solana". Unknown chains fall back to a generic style. */

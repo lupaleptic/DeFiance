@@ -54,7 +54,14 @@ interface RawProject {
   launched: string | null;
   accounts: { kind: AccountKind; url: string; handle: string }[];
   contracts: { chain: string; address: string }[];
-  market: { price: number; marketCap: number; fdv: number; volume24h: number; change24h: number; change7d: number | null };
+  market: {
+    price: number;
+    marketCap: number;
+    fdv: number;
+    volume24h: number;
+    change24h: number;
+    change7d: number | null;
+  };
   supply: SupplyInfo | null;
   ath: AllTimeHigh | null;
   tvl: TvlInfo | null;
@@ -76,18 +83,42 @@ const sentimentSnapshot = rawSentiment as unknown as {
   projects: Record<string, Omit<SentimentInfo, "unreachable">>;
 };
 
-const sentimentHistory = rawSentimentHistory as unknown as Record<string, { date: string; score: number | null }[]>;
+const sentimentHistory = rawSentimentHistory as unknown as Record<
+  string,
+  { date: string; score: number | null }[]
+>;
 
 function sentimentFor(slug: string): SentimentInfo | null {
   const s = sentimentSnapshot.projects[slug];
   if (!s) return null;
   const day = sentimentSnapshot.collectedAt.slice(0, 10);
-  const previous = (sentimentHistory[slug] ?? []).filter((r) => r.date < day && r.score !== null).pop();
-  const clean = <T extends { examples: { good: { url: string }[]; bad: { url: string }[] } } | null | undefined>(r: T): T =>
-    r ? { ...r, examples: { good: working(r.examples.good), bad: working(r.examples.bad) } } : r;
+  const previous = (sentimentHistory[slug] ?? [])
+    .filter((r) => r.date < day && r.score !== null)
+    .pop();
+  const clean = <
+    T extends
+      | { examples: { good: { url: string }[]; bad: { url: string }[] } }
+      | null
+      | undefined,
+  >(
+    r: T,
+  ): T =>
+    r
+      ? {
+          ...r,
+          examples: {
+            good: working(r.examples.good),
+            bad: working(r.examples.bad),
+          },
+        }
+      : r;
   return {
     ...s,
-    sources: { ...s.sources, comments: clean(s.sources.comments), news: clean(s.sources.news) },
+    sources: {
+      ...s.sources,
+      comments: clean(s.sources.comments),
+      news: clean(s.sources.news),
+    },
     previousScore: previous?.score ?? null,
     unreachable: sentimentSnapshot.unreachable,
   };
@@ -96,16 +127,43 @@ function sentimentFor(slug: string): SentimentInfo | null {
 interface RawActivity {
   onchain: Omit<OnchainView, "note"> | null;
   note: string | null;
-  announcements: { id: string; date: string; title: string; body: string; source: "telegram" | "github"; sourceUrl: string }[];
+  announcements: {
+    id: string;
+    date: string;
+    title: string;
+    body: string;
+    source: "telegram" | "github";
+    sourceUrl: string;
+  }[];
   topics: { title: string; source: string; url: string; date: string }[];
-  hacks: { date: string; name: string; amount: number | null; technique: string; returned: number | null; url: string }[];
+  hacks: {
+    date: string;
+    name: string;
+    amount: number | null;
+    technique: string;
+    returned: number | null;
+    url: string;
+  }[];
   dextools: string | null;
 }
-const activity = rawActivity as unknown as { collectedAt: string; unreachable?: string[]; projects: Record<string, RawActivity> };
-export const activityMeta = { collectedAt: activity.collectedAt, unreachable: activity.unreachable ?? [] };
+const activity = rawActivity as unknown as {
+  collectedAt: string;
+  unreachable?: string[];
+  projects: Record<string, RawActivity>;
+};
+export const activityMeta = {
+  collectedAt: activity.collectedAt,
+  unreachable: activity.unreachable ?? [],
+};
 
 const usd = (n: number) =>
-  n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+  n >= 1e9
+    ? `$${(n / 1e9).toFixed(1)}B`
+    : n >= 1e6
+      ? `$${(n / 1e6).toFixed(1)}M`
+      : n >= 1e3
+        ? `$${Math.round(n / 1e3)}K`
+        : `$${Math.round(n)}`;
 
 /** Announcements, security incidents: collected automatically, not yet confirmed by members. */
 function feedFor(slug: string): FeedItem[] {
@@ -120,7 +178,9 @@ function feedFor(slug: string): FeedItem[] {
     source: x.source,
     sourceUrl: x.sourceUrl,
     auto: true,
-    verification: aggregated(x.source === "github" ? "GitHub" : "the official Telegram channel"),
+    verification: aggregated(
+      x.source === "github" ? "GitHub" : "the official Telegram channel",
+    ),
   }));
   const hacks: AlertItem[] = a.hacks.map((h, i) => ({
     type: "alert",
@@ -128,7 +188,8 @@ function feedFor(slug: string): FeedItem[] {
     date: h.date,
     title: `${h.name}: ${h.amount ? `${usd(h.amount)} lost to an exploit` : "security incident"}`,
     body: `${h.technique}.${h.returned ? ` ${usd(h.returned)} returned.` : ""} Recorded by DefiLlama.`,
-    severity: Date.now() - Date.parse(h.date) < 365 * 86_400_000 ? "high" : "medium",
+    severity:
+      Date.now() - Date.parse(h.date) < 365 * 86_400_000 ? "high" : "medium",
     source: "defiance",
     sourceUrl: h.url,
     auto: true,
@@ -152,10 +213,16 @@ function topicsFor(slug: string): Topic[] {
 function chainFor(slug: string): OnchainView | null {
   const a = activity.projects[slug];
   if (!a) return null;
-  const note = a.note?.replace(/^Wallet-level data for (.+) isn't available from a free source yet\.$/, "On-chain data for $1 is coming soon.");
+  const note = a.note?.replace(
+    /^Wallet-level data for (.+) isn't available from a free source yet\.$/,
+    "On-chain data for $1 is coming soon.",
+  );
   if (!a.onchain) return note ? { ...emptyChain(note) } : null;
   // Guard against impossible shares in data collected before the collector checked them.
-  const valid = a.onchain.top10Share != null && a.onchain.top10Share > 0 && a.onchain.top10Share <= 1;
+  const valid =
+    a.onchain.top10Share != null &&
+    a.onchain.top10Share > 0 &&
+    a.onchain.top10Share <= 1;
   if (valid) return { ...a.onchain, note };
   return {
     ...a.onchain,
@@ -188,15 +255,49 @@ interface RawResearch {
   researchedAt: string;
   unlockStatus: "scheduled" | "fully-unlocked" | "no-vesting" | "unknown";
   unlockNote: string;
-  unlocks: { date: string; amount: number; percentOfSupply: number; recipient: string; source: string }[];
-  events: { date: string; kind: EventItem["kind"]; title: string; where: string; source: string }[];
+  unlocks: {
+    date: string;
+    amount: number;
+    percentOfSupply: number;
+    recipient: string;
+    source: string;
+  }[];
+  events: {
+    date: string;
+    kind: EventItem["kind"];
+    title: string;
+    where: string;
+    source: string;
+  }[];
   eventsNote: string;
   roadmapNote: string;
-  milestones: { title: string; promisedFor: string; status: MilestoneItem["status"]; deliveredOn: string; delays: number; note: string; source: string }[];
-  alerts: { date: string; severity: "low" | "medium" | "high"; title: string; detail: string; source: string }[];
-  announcements?: { date: string; title: string; detail: string; channel: "x" | "project" | "telegram" | "github"; source: string }[];
+  milestones: {
+    title: string;
+    promisedFor: string;
+    status: MilestoneItem["status"];
+    deliveredOn: string;
+    delays: number;
+    note: string;
+    source: string;
+  }[];
+  alerts: {
+    date: string;
+    severity: "low" | "medium" | "high";
+    title: string;
+    detail: string;
+    source: string;
+  }[];
+  announcements?: {
+    date: string;
+    title: string;
+    detail: string;
+    channel: "x" | "project" | "telegram" | "github";
+    source: string;
+  }[];
 }
-const research = rawResearch as unknown as { projects: Record<string, RawResearch> };
+const research = rawResearch as unknown as {
+  projects: Record<string, RawResearch>;
+};
 
 const host = (url: string) => {
   try {
@@ -262,7 +363,9 @@ function researchFeed(slug: string): FeedItem[] {
     verification: aggregated(host(a.source)),
   }));
   // Official announcements found by research, unless the collector already has the same post.
-  const known = new Set((activity.projects[slug]?.announcements ?? []).map((a) => a.sourceUrl));
+  const known = new Set(
+    (activity.projects[slug]?.announcements ?? []).map((a) => a.sourceUrl),
+  );
   const announcements: AnnouncementItem[] = (r.announcements ?? [])
     .filter((a) => !known.has(a.source))
     .map((a, i) => ({
@@ -277,7 +380,13 @@ function researchFeed(slug: string): FeedItem[] {
       verification: aggregated(host(a.source)),
     }));
   // Drop source links the link check found broken; the item itself stays.
-  return [...unlocks, ...events, ...milestones, ...alerts, ...announcements].map((x) => (isBroken(x.sourceUrl) ? { ...x, sourceUrl: undefined } : x));
+  return [
+    ...unlocks,
+    ...events,
+    ...milestones,
+    ...alerts,
+    ...announcements,
+  ].map((x) => (isBroken(x.sourceUrl) ? { ...x, sourceUrl: undefined } : x));
 }
 
 function notesFor(slug: string): HappeningNotes | undefined {
@@ -287,7 +396,10 @@ function notesFor(slug: string): HappeningNotes | undefined {
     unlocks: r.unlockNote || undefined,
     events: r.eventsNote || undefined,
     roadmap: r.roadmapNote || undefined,
-    alerts: r.alerts.length === 0 ? "No warning signs found in the last 90 days." : undefined,
+    alerts:
+      r.alerts.length === 0
+        ? "No warning signs found in the last 90 days."
+        : undefined,
     researchedAt: r.researchedAt,
   };
 }
@@ -305,7 +417,9 @@ interface RawReport {
   choice?: boolean;
   community?: boolean;
 }
-const pulseData = rawPulse as unknown as { projects: Record<string, RawReport[]> };
+const pulseData = rawPulse as unknown as {
+  projects: Record<string, RawReport[]>;
+};
 
 function reportsFor(slug: string): ReportItem[] {
   return (pulseData.projects[slug] ?? []).map((r, i) => ({
@@ -316,7 +430,12 @@ function reportsFor(slug: string): ReportItem[] {
     body: r.body,
     source: "community",
     score: r.score,
-    author: { handle: `DeFiant #${r.author}`, tier: 3, reputation: 0, team: true },
+    author: {
+      handle: `DeFiant #${r.author}`,
+      tier: 3,
+      reputation: 0,
+      team: true,
+    },
     holdsToken: false,
     choice: r.choice ?? false,
     community: r.community ?? false,
@@ -326,14 +445,39 @@ function reportsFor(slug: string): ReportItem[] {
 function pulseFor(reports: ReportItem[]): PulseSummary | undefined {
   if (!reports.length) return undefined;
   const distribution: PulseSummary["distribution"] = [0, 0, 0, 0, 0];
-  for (const r of reports) distribution[r.score >= 8 ? 0 : r.score >= 6 ? 1 : r.score >= 4 ? 2 : r.score >= 2 ? 3 : 4]++;
-  const score = Math.round((reports.reduce((a, r) => a + r.score, 0) / reports.length) * 10) / 10;
-  return { score, reviews: reports.length, distribution, holderShare: reports.filter((r) => r.holdsToken).length / reports.length };
+  for (const r of reports)
+    distribution[
+      r.score >= 8
+        ? 0
+        : r.score >= 6
+          ? 1
+          : r.score >= 4
+            ? 2
+            : r.score >= 2
+              ? 3
+              : 4
+    ]++;
+  const score =
+    Math.round(
+      (reports.reduce((a, r) => a + r.score, 0) / reports.length) * 10,
+    ) / 10;
+  return {
+    score,
+    reviews: reports.length,
+    distribution,
+    holderShare: reports.filter((r) => r.holdsToken).length / reports.length,
+  };
 }
 
-export const sentimentMeta = { collectedAt: sentimentSnapshot.collectedAt, unreachable: sentimentSnapshot.unreachable };
+export const sentimentMeta = {
+  collectedAt: sentimentSnapshot.collectedAt,
+  unreachable: sentimentSnapshot.unreachable,
+};
 
-export const marketSnapshot = { fetchedAt: snapshot.fetchedAt, sources: snapshot.sources };
+export const marketSnapshot = {
+  fetchedAt: snapshot.fetchedAt,
+  sources: snapshot.sources,
+};
 
 /** Stable, pleasant gradient from a name, for projects without a logo. */
 function gradient(name: string): [string, string] {
@@ -347,19 +491,38 @@ function cleanLink(u: string): string {
   try {
     const url = new URL(u);
     if (/affiliate|referral/i.test(url.pathname)) return `${url.origin}/`;
-    if ([...url.searchParams.keys()].some((k) => /^(ref|referral|aff|affiliate|utm_\w+)$/i.test(k))) url.search = "";
+    if (
+      [...url.searchParams.keys()].some((k) =>
+        /^(ref|referral|aff|affiliate|utm_\w+)$/i.test(k),
+      )
+    )
+      url.search = "";
     return url.toString();
   } catch {
     return u;
   }
 }
 
-const unverified = (source: string): Verification => ({ status: "pending", confirmations: 0, required: 5, source });
+const unverified = (source: string): Verification => ({
+  status: "pending",
+  confirmations: 0,
+  required: 5,
+  source,
+});
 
 /** The only official links a project page shows, besides block explorers. */
-const SHOWN_ACCOUNTS = new Set<AccountKind>(["website", "x", "telegram", "discord", "youtube", "reddit"]);
+const SHOWN_ACCOUNTS = new Set<AccountKind>([
+  "website",
+  "x",
+  "telegram",
+  "discord",
+  "youtube",
+  "reddit",
+]);
 
-const profiles = rawProfiles as unknown as { projects: Record<string, ProjectProfile & { sources?: string[] }> };
+const profiles = rawProfiles as unknown as {
+  projects: Record<string, ProjectProfile & { sources?: string[] }>;
+};
 
 /** The researched profile, without the pages it came from (those stay in the data). */
 function profileFor(slug: string): ProjectProfile | undefined {
@@ -371,18 +534,52 @@ function profileFor(slug: string): ProjectProfile | undefined {
 }
 
 /** Automated validation pass (scripts/validate-data.mjs): which independent sources agree with each item. */
-const validation = rawValidation as unknown as { checkedAt: string; contracts: Record<string, string[]>; accounts: Record<string, string[]> };
-export const validationMeta = { checkedAt: validation.checkedAt, contracts: Object.keys(validation.contracts).length, accounts: Object.keys(validation.accounts).length };
-const validated = (agree: string[] | undefined, fallback: string): Verification =>
-  agree
-    ? { status: "verified", confirmations: agree.length, required: 2, verifiedAt: validation.checkedAt, source: agree.join(", ") }
-    : unverified(fallback);
+type Checked = string[] | { sources: string[]; squad: number[] };
+const validation = rawValidation as unknown as {
+  checkedAt: string;
+  contracts: Record<string, Checked>;
+  accounts: Record<string, Checked>;
+};
+export const validationMeta = {
+  checkedAt: validation.checkedAt,
+  contracts: Object.keys(validation.contracts).length,
+  accounts: Object.keys(validation.accounts).length,
+};
+/** Squad cross-checks across every validated item. */
+export const squadChecks = [
+  ...Object.values(validation.contracts),
+  ...Object.values(validation.accounts),
+].reduce((n, c) => n + (Array.isArray(c) ? 0 : c.squad.length), 0);
+const validated = (c: Checked | undefined, fallback: string): Verification => {
+  if (!c) return unverified(fallback);
+  const sources = Array.isArray(c) ? c : c.sources;
+  const squad = Array.isArray(c) ? 0 : c.squad.length;
+  return {
+    status: "verified",
+    confirmations: sources.length,
+    required: 2,
+    verifiedAt: validation.checkedAt,
+    source: sources.join(", "),
+    squad,
+  };
+};
 /** Collected and kept up to date by DeFiance from a named source. Members don't validate these. */
-const aggregated = (source: string): Verification => ({ status: "aggregated", confirmations: 0, required: 0, source });
+const aggregated = (source: string): Verification => ({
+  status: "aggregated",
+  confirmations: 0,
+  required: 0,
+  source,
+});
 
 function category(p: RawProject) {
-  if (p.cohort === "early") return `New token · ${p.dex?.network ? p.dex.network[0].toUpperCase() + p.dex.network.slice(1) : "DEX"}`;
-  const c = p.categories.find((x) => !/Proof of|Layer 1 \(L1\)|Smart Contract Platform|FTX Holdings|Alleged SEC/.test(x));
+  if (p.cohort === "early")
+    return `New token · ${p.dex?.network ? p.dex.network[0].toUpperCase() + p.dex.network.slice(1) : "DEX"}`;
+  const c = p.categories.find(
+    (x) =>
+      !/Proof of|Layer 1 \(L1\)|Smart Contract Platform|FTX Holdings|Alleged SEC/.test(
+        x,
+      ),
+  );
   return c ?? p.categories[0] ?? "Crypto";
 }
 
@@ -409,12 +606,24 @@ function toProject(p: RawProject): Project {
       chain: c.chain,
       address: c.address,
       label: "Token",
-      verification: validated(validation.contracts[`${p.slug}|${c.chain}|${c.address}`], source),
+      verification: validated(
+        validation.contracts[`${p.slug}|${c.chain}|${c.address}`],
+        source,
+      ),
     })),
     accounts: working(p.accounts)
       .filter((a) => SHOWN_ACCOUNTS.has(a.kind))
-      .filter((a) => (seenKinds.has(a.kind) ? false : (seenKinds.add(a.kind), true)))
-      .map((a) => ({ ...a, url: cleanLink(a.url), verification: validated(validation.accounts[`${p.slug}|${a.kind}`], source) })),
+      .filter((a) =>
+        seenKinds.has(a.kind) ? false : (seenKinds.add(a.kind), true),
+      )
+      .map((a) => ({
+        ...a,
+        url: cleanLink(a.url),
+        verification: validated(
+          validation.accounts[`${p.slug}|${a.kind}`],
+          source,
+        ),
+      })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
     feed: [...feedFor(p.slug), ...researchFeed(p.slug), ...reports],
@@ -433,7 +642,13 @@ function toProject(p: RawProject): Project {
     dex: p.dex,
     native: p.contracts.length === 0,
     sentiment: sentimentFor(p.slug),
-    source: { names: p.cohort === "early" ? ["GeckoTerminal"] : ["CoinGecko", ...(p.tvl ? ["DefiLlama"] : [])], fetchedAt: snapshot.fetchedAt },
+    source: {
+      names:
+        p.cohort === "early"
+          ? ["GeckoTerminal"]
+          : ["CoinGecko", ...(p.tvl ? ["DefiLlama"] : [])],
+      fetchedAt: snapshot.fetchedAt,
+    },
   };
 }
 
@@ -442,5 +657,8 @@ export const realProjects: Project[] = snapshot.projects.map(toProject);
 /** When each collector last ran, for the god mode data page. */
 export const researchMeta = {
   collectedAt: (rawResearch as { collectedAt?: string }).collectedAt ?? null,
-  researched: Object.entries(research.projects).map(([slug, r]) => ({ slug, at: r.researchedAt })),
+  researched: Object.entries(research.projects).map(([slug, r]) => ({
+    slug,
+    at: r.researchedAt,
+  })),
 };

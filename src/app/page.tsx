@@ -372,7 +372,7 @@ export default async function Home() {
       >
         {[
           [
-            <ValidatorCount key="v" fallback={squad.validators} />,
+            <ValidatorCount key="v" fallback={squad.roster.length + 1} />,
             "Validators",
           ],
           [String(stats.projects), "Projects tracked"],

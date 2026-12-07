@@ -2,7 +2,8 @@
 # on-chain data and tracked wallets (GeckoTerminal, Blockscout, Blockchair),
 # project updates (official Telegram channels, GitHub releases), hacks
 # (DefiLlama) and news (Google News RSS), then cross-checks addresses and
-# accounts (DEX Screener, DefiLlama). Commits the data and redeploys.
+# accounts (read on chain, DEX Screener, DefiLlama; then the Special Squad).
+# Commits the data and redeploys.
 name: Activity
 
 on:

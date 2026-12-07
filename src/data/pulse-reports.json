@@ -3,7 +3,7 @@
   "projects": {
     "bitcoin": [
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-05T18:28:00.000Z",
         "score": 8.4,
         "title": "Seventeen years without a manager",
@@ -54,7 +54,7 @@
         "body": "Many government hold bitcoin from seizure, US, China, UK and more. when they decide to sell it is big news and nobody know the timing before. this is not problem of the network itself, network continue fine. but holder should know these big wallet exist and they can move any day. i think still bitcoin is most simple coin for understand, one rule for supply and no company behind."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T20:17:00.000Z",
         "score": 7.8,
         "title": "trying to understand why mining matters",
@@ -84,14 +84,14 @@
         "body": "every stablecoin that matters, every big rwa pilot, every serious defi protocol touches ethereum somewhere. when blackrock wants to tokenize a fund they dont pick some fast chain with 20 validators, they pick eth. more devs than anywhere else, more audited code, more tooling. other chains are faster sure but nobody else has this depth. eth being default isnt luck its earned and people keep underrating that"
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-06T06:20:00.000Z",
         "score": 7.8,
         "title": "The old city",
         "body": "Ethereum is an old city with expensive rent downtown. The young moved to the suburbs, the rollups, but they still drive into the center to settle their deals and register their deeds. The roads are slow to rebuild, the council argues forever, and every few years someone predicts the city is finished. Still, when people want an address that everyone recognizes, this is where they buy."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T17:49:00.000Z",
         "score": 7.4,
         "title": "what is a rollup in simple words",
@@ -142,7 +142,7 @@
         "body": "Glamsterdam (ePBS, block level access lists, gas repricing) was targeted for first half 2026, it's now Q1 2027. Then Hegota got cut to a minimal fork mostly about post quantum groundwork. what ships is solid, I'll give them that, client diversity is decent and upgrades rarely break things. but the roadmap should be written in pencil. if you're planning around a date from the Ethereum roadmap, add six months."
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-02T21:11:00.000Z",
         "score": 7,
         "title": "your approvals are the real attack surface",
@@ -151,7 +151,7 @@
     ],
     "bnb": [
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-05T23:19:00.000Z",
         "score": 6.2,
         "title": "The company town",
@@ -188,7 +188,7 @@
         "choice": true
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T19:46:00.000Z",
         "score": 6.4,
         "title": "why is bnb a token and also a chain",
@@ -262,7 +262,7 @@
         "body": "XRP transfer finish in few second and fee is very very small. for moving money between exchange it is very good, i think one of best. this part work well for many year. but price and use by bank is different story, most bank partnership not use XRP token directly from what i read."
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-04T14:45:00.000Z",
         "score": 6,
         "title": "The bridge without the traffic",
@@ -283,7 +283,7 @@
         "body": "say what you want but nobody has a community like this one. they stuck through the whole SEC case for years and the ledger kept running perfectly the whole time 🙌 fast, cheap, reliable, and the lending features coming this quarter could finally give XRP real onchain use. I genuinely think people underestimate how much of this is built and working already 🔥"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T22:30:00.000Z",
         "score": 6.4,
         "title": "what does escrow mean for xrp",
@@ -299,7 +299,7 @@
     ],
     "solana": [
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T11:22:00.000Z",
         "score": 7.2,
         "title": "no rollups? how does that work",
@@ -335,7 +335,7 @@
         "community": true
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-03T07:51:00.000Z",
         "score": 6.6,
         "title": "drainers love fast chains",
@@ -388,7 +388,7 @@
         "choice": true
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-04T14:30:00.000Z",
         "score": 5.6,
         "title": "The king's road",
@@ -438,7 +438,7 @@
         "body": "TRON moves an insane amount of USDT every day and the uptime has been rock solid for years 👍 low fees, works on every exchange, people in Africa, Asia, Latin America rely on it. whatever drama the founder causes on twitter, the chain itself just keeps doing its job day after day and I respect that a lot 🙌"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T08:36:00.000Z",
         "score": 6,
         "title": "why is usdt on tron so popular",
@@ -454,7 +454,7 @@
         "body": "March 2025. a market gets manipulated and the validators just VOTE to delist it and pick the price themselves. great for the HLP vault that was losing money. horrible for anyone who thought the code was the rule. 27 validators decided the outcome of a market. remember that next time someone says decentralised exchange to you."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T00:48:00.000Z",
         "score": 6.8,
         "title": "what are perps exactly",
@@ -475,7 +475,7 @@
         "body": "hyperliquid didnt take vc money and gave a massive airdrop to the people who actually used it. compare that to every other project on this list with seed rounds dumping on launch day. revenue is real, buybacks are real, product is insane. thats why people actually love it instead of just holding it"
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-04T04:47:00.000Z",
         "score": 6.4,
         "title": "one bridge, a lot of eggs",
@@ -490,7 +490,7 @@
         "choice": true
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-03T10:31:00.000Z",
         "score": 7.2,
         "title": "The trading floor that built a city",
@@ -528,7 +528,7 @@
         "body": "everyone wrote zcash off for years. slow, stuck, drama. then 2026 happens and they retire the old node, ship nu7, cut block times to 25 seconds. devs said they would do it and they did it. shielded pools growing too. respect"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T15:09:00.000Z",
         "score": 7.2,
         "title": "transparent vs shielded explained",
@@ -558,7 +558,7 @@
         "community": true
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-03T19:11:00.000Z",
         "score": 7.6,
         "title": "The ghost learned to walk faster",
@@ -586,7 +586,7 @@
         "body": "Some exchange remove privacy coin in Europe and other place. this make ZEC more hard to buy in some country. technology is good and team deliver this year, but if people cannot buy easy, growth is limited."
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-01T20:37:00.000Z",
         "score": 7.6,
         "title": "the zk stack is in its best shape",
@@ -602,7 +602,7 @@
         "body": "LEO give discount on Bitfinex fee and some other benefit there. outside Bitfinex it have no use at all. if you not use Bitfinex, there is no reason to hold. and all control is one company."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-06T01:24:00.000Z",
         "score": 5.4,
         "title": "what even is an exchange token",
@@ -669,7 +669,7 @@
         "body": "13 years. started as a joke and outlived thousands of serious projects with whitepapers and VCs 😂 ETFs now, merchants accept it, Such wallet coming from House of Doge. everyone knows Doge, even people who never touched crypto. the community is the most wholesome in the space and that's worth more than people think 🙌🐶"
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-05T14:02:00.000Z",
         "score": 6.6,
         "title": "fake doge tokens everywhere",
@@ -699,7 +699,7 @@
         "community": true
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T22:23:00.000Z",
         "score": 7,
         "title": "why no supply cap on doge",
@@ -736,7 +736,7 @@
         "body": "link staking only secures a limited set of services right now, mostly eth price feeds. so 'stake link to secure the whole oracle network' is more of a direction then a fact today. still good, just not as big as the marketing makes it sound"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-04T01:36:00.000Z",
         "score": 7.4,
         "title": "what does an oracle actually do",
@@ -817,7 +817,7 @@
         "body": "if you actually trade on whitebit the discounts are a real benefit, thats the only reason to hold it imo. outside whitebit theres basically nothing. and 97% sitting in ten wallets means the company can do whatever it wants with supply"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T19:43:00.000Z",
         "score": 3.6,
         "title": "why is concentration so crazy here",
@@ -877,7 +877,7 @@
         "body": "Monero launched in 2014 with no premine and no team allocation. holdings can't be measured because balances are hidden, so nobody can show you a whale chart, but nobody can prove there isn't one either. clean launch, opaque present, by design."
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-05T15:13:00.000Z",
         "score": 7.4,
         "title": "The last cash",
@@ -995,7 +995,7 @@
         "body": "research paper after research paper and actual usage is still tiny. upgrades late, again and again. at some point 'methodical' stops being a virtue and becomes an excuse. IO, ship something people use instead of another paper."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T08:28:00.000Z",
         "score": 7,
         "title": "whats a drep",
@@ -1040,7 +1040,7 @@
         "body": "XLM is only needed in tiny amounts for fees and account minimums. so the network can process billions while barely needing XLM. volume about $253M a day on a $4.1B cap. network growth and token value just aren't the same chart here, and people mix them up constantly."
       },
       {
-        "author": 618,
+        "author": 474,
         "date": "2026-12-04T01:31:00.000Z",
         "score": 7,
         "title": "A steady bridge",
@@ -1076,7 +1076,7 @@
         "choice": true
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T02:32:00.000Z",
         "score": 6.6,
         "title": "does usage create demand for xlm?",
@@ -1106,7 +1106,7 @@
         "body": "NEAR Intents now carries most of the network's activity: you say what you want and solvers fill it across chains 🙌 chain signatures let NEAR accounts control BTC and ETH without bridges. vesting is done since October 2025. this is one of the busiest, most creative dev teams in crypto and it's fucking exciting to watch 💚"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T08:10:00.000Z",
         "score": 7,
         "title": "what are intents",
@@ -1188,7 +1188,7 @@
         "choice": true
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T06:00:00.000Z",
         "score": 6.8,
         "title": "why does bch even exist",
@@ -1270,7 +1270,7 @@
         "body": "DTCC is moving tokenized Treasury work on Canton from pilot to production, with equities and funds next 🙌 DTCC is the plumbing of US markets. no other chain on DeFiance has a partner that size. privacy between parties is exactly what banks need, and Canton built it from day one 💪"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-03T04:25:00.000Z",
         "score": 6.4,
         "title": "what is a super validator",
@@ -1286,7 +1286,7 @@
         "body": "everyone wants yield on their btc without trusting some sketchy bridge. bitway is going straight at that. yes mainnet has no date yet, but the idea is massive and the community is already big. early is early"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-04T11:58:00.000Z",
         "score": 3.6,
         "title": "why locked tokens matter so much",
@@ -1339,7 +1339,7 @@
     ],
     "litecoin": [
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-05T22:59:00.000Z",
         "score": 6.2,
         "title": "needs a disclosure policy",
@@ -1390,7 +1390,7 @@
         "body": "one bad month in 15 years. thats it. most chains on this list didnt exist 5 years ago and half of them already had worse problems. litvm coming could finally give it smart contracts. ltc is like a reliable old car, not sexy but always starts"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-02T21:20:00.000Z",
         "score": 6.8,
         "title": "what is mweb",
@@ -1406,7 +1406,7 @@
     ],
     "pancakeswap": [
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-06T08:40:00.000Z",
         "score": 7,
         "title": "what is liquidity providing",
@@ -1450,7 +1450,7 @@
         "body": "farm emissions gone, veCAKE gone, revenue goes into weekly buy and burn 🔥 max supply cut to 400M, net supply down about 8% in 2025, and almost all supply already circulates. nearly 1.9 million holders, cross chain routing and perps coming. one of the OG DEXes that actually keeps getting better 🙌"
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-03T12:17:00.000Z",
         "score": 6.6,
         "title": "fake pancake sites everywhere",
@@ -1494,7 +1494,7 @@
         "body": "Derive has meaningful options volume and protocol revenue funds weekly DRV buybacks. It competes with Deribit, much bigger, so it needs its onchain advantages, self custody and composability, to matter to traders."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T16:46:00.000Z",
         "score": 6.4,
         "title": "what are options",
@@ -1540,7 +1540,7 @@
         "body": "With ether.fi you can stake, spend and invest in one place. for normal user this is easy, but more feature also mean more risk in one app."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T11:17:00.000Z",
         "score": 6.6,
         "title": "what is restaking",
@@ -1643,7 +1643,7 @@
         "body": "you charge for something that used to be free and expect everyone to stay?? some will, many will move. bold bet. and Douro Labs does most of the building, so its really their bet, token holders just ride along."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-02T10:49:00.000Z",
         "score": 6.8,
         "title": "pyth vs chainlink",
@@ -1675,7 +1675,7 @@
         "body": "Only 3.75B of 10B FF circulate. market cap ~$299M vs FDV ~$798M. unlocks around 200M FF at the end of each month, team and early contributors hold 20%. daily volume is thin, about $6M."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-04T01:43:00.000Z",
         "score": 5.4,
         "title": "whats a synthetic dollar",
@@ -1727,7 +1727,7 @@
         "body": "new solana tokens still launch and trade on raydium. launchlab printed fees this year. no team unlocks left. its part of the furniture of solana at this point"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T09:22:00.000Z",
         "score": 6.6,
         "title": "what is launchlab",
@@ -1780,7 +1780,7 @@
         "body": "Most people on Base use Aerodrome for swap. it is main DEX there. but TVL go down after merger, so need to see if user stay."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-04T22:28:00.000Z",
         "score": 6.4,
         "title": "what is ve(3,3)",
@@ -1840,7 +1840,7 @@
         "body": "no public holder breakdown at all. no concentration figure. for a token tied to one founder thats a big blind spot"
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-04T23:04:00.000Z",
         "score": 5.4,
         "title": "what is sunpump",
@@ -1902,7 +1902,7 @@
         "choice": true
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T08:26:00.000Z",
         "score": 5.4,
         "title": "what does backed mean here",
@@ -1968,7 +1968,7 @@
         "body": "About 3.3B SEI unlocking until 2031. insiders got about half the supply. it's scheduled and public, but it's steady supply for five more years."
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-02T22:31:00.000Z",
         "score": 6.2,
         "title": "what is parallel execution",
@@ -1999,7 +1999,7 @@
     ],
     "dogwifjob": [
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T12:03:00.000Z",
         "score": 2.6,
         "title": "what does a project with nothing look like",
@@ -2038,7 +2038,7 @@
     ],
     "quantus": [
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T18:00:00.000Z",
         "score": 5.6,
         "title": "why post quantum matters",
@@ -2162,7 +2162,7 @@
     ],
     "super-inu": [
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T22:19:00.000Z",
         "score": 3.2,
         "title": "why does nvidia move this coin",
@@ -2280,7 +2280,7 @@
         "community": true
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-02T19:07:00.000Z",
         "score": 1.4,
         "title": "exploited, unaudited, closing",
@@ -2337,7 +2337,7 @@
         "community": true
       },
       {
-        "author": 577,
+        "author": 333,
         "date": "2026-12-05T15:41:00.000Z",
         "score": 5,
         "title": "what does private pool mean",
@@ -2352,7 +2352,7 @@
         "choice": true
       },
       {
-        "author": 512,
+        "author": 427,
         "date": "2026-12-05T13:15:00.000Z",
         "score": 3.4,
         "title": "AI audits are not audits",

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Meter } from "@/components/ui";
 import type { QueueItem, QueueKind, QueueProject } from "@/lib/dashboard";
 import { useQueue } from "./queue-context";
 import { setCheck, useDashboard, type Check, type Verdict } from "./store";
@@ -28,45 +29,40 @@ const host = (u: string) => {
 };
 
 /**
- * One item at a time: check it, see the result, move on. Contracts are blind;
- * accounts are checked against the official website.
+ * One project at a time, with every account or contract as its own box.
+ * Contracts are blind; accounts are checked against the official website.
  */
 export function CheckFlow({ kind }: { kind: QueueKind }) {
   const queue = useQueue();
   const { checks } = useDashboard();
   const params = useSearchParams();
-  const [project, setProject] = useState(() => params.get("project") ?? "all");
-  const [cursor, setCursor] = useState<string | null>(null);
-  /** A contract you just submitted, kept on screen to show the result. */
-  const [result, setResult] = useState<string | null>(null);
-  const [toast, setToast] = useState<{ id: string; text: string } | null>(null);
+  const [picked, setPicked] = useState(() => params.get("project") ?? "all");
+  /** In "all projects", the project you moved on to (a skipped one stays skipped until you come back). */
+  const [skipped, setSkipped] = useState<string[]>([]);
 
+  const projects = useMemo(() => queue.filter((p) => p.items.some((i) => i.kind === kind)), [queue, kind]);
   const all = useMemo<Item[]>(
-    () => queue.flatMap((p) => p.items.filter((i) => i.kind === kind).map((i) => ({ ...i, project: p }))),
-    [queue, kind],
+    () => projects.flatMap((p) => p.items.filter((i) => i.kind === kind).map((i) => ({ ...i, project: p }))),
+    [projects, kind],
   );
-  const pool = project === "all" ? all : all.filter((i) => i.project.slug === project);
-  const open = pool.filter((i) => !checks[i.id]);
-  const done = all.length - all.filter((i) => !checks[i.id]).length;
-  const current = (result && pool.find((i) => i.id === result)) || open.find((i) => i.id === cursor) || open[0];
+  const done = all.filter((i) => checks[i.id]).length;
+  const leftOn = (p: QueueProject) => p.items.filter((i) => i.kind === kind && !checks[i.id]).length;
 
-  /** The next unchecked item after `id`, in queue order. */
-  const nextAfter = (id: string) => {
-    const at = pool.findIndex((i) => i.id === id);
-    return [...pool.slice(at + 1), ...pool.slice(0, at)].find((i) => i.id !== id && !checks[i.id])?.id ?? null;
+  const withWork = projects.filter((p) => leftOn(p) > 0);
+  const project =
+    picked === "all"
+      ? (withWork.find((p) => !skipped.includes(p.slug)) ?? withWork[0])
+      : projects.find((p) => p.slug === picked);
+  const items = project ? all.filter((i) => i.project.slug === project.slug) : [];
+  const projectLeft = project ? leftOn(project) : 0;
+  const nextProject = withWork.find((p) => p.slug !== project?.slug && !skipped.includes(p.slug)) ?? withWork.find((p) => p.slug !== project?.slug);
+
+  const goNext = () => {
+    if (!project) return;
+    if (picked === "all") setSkipped((s) => [...s.filter((x) => x !== project.slug), project.slug]);
+    else if (nextProject) setPicked(nextProject.slug);
   };
 
-  const record = (item: Item, check: Check) => {
-    setCheck(item.id, check);
-    if (kind === "contract") {
-      setResult(item.id);
-    } else {
-      setToast({ id: item.id, text: `${RESULT[check.verdict].text}: ${item.project.name} ${item.label}` });
-      setCursor(nextAfter(item.id));
-    }
-  };
-
-  const projects = queue.filter((p) => p.items.some((i) => i.kind === kind));
   const history = all
     .filter((i) => checks[i.id])
     .sort((a, b) => checks[b.id].at.localeCompare(checks[a.id].at));
@@ -74,7 +70,7 @@ export function CheckFlow({ kind }: { kind: QueueKind }) {
   return (
     <div>
       {/* Progress and project picker */}
-      <div className="flex flex-col gap-4 border border-line bg-panel p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="flex flex-col gap-4 border border-line bg-panel p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-4 text-xs text-muted">
             <span>Your progress</span>
@@ -82,23 +78,22 @@ export function CheckFlow({ kind }: { kind: QueueKind }) {
               {done} of {all.length} checked
             </span>
           </div>
-          <div className="mt-2 h-[3px] bg-line">
-            <div className="h-full bg-up transition-all" style={{ width: `${all.length ? (done / all.length) * 100 : 0}%` }} />
+          <div className="mt-2">
+            <Meter value={all.length ? (done / all.length) * 100 : 0} />
           </div>
         </div>
         <select
-          value={project}
+          value={picked}
           onChange={(e) => {
-            setProject(e.target.value);
-            setCursor(null);
-            setResult(null);
+            setPicked(e.target.value);
+            setSkipped([]);
           }}
           aria-label="Project"
           className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-line-strong focus:outline-none sm:w-64"
         >
           <option value="all">All projects ({all.length - done} left)</option>
           {projects.map((p) => {
-            const left = p.items.filter((i) => i.kind === kind && !checks[i.id]).length;
+            const left = leftOn(p);
             return (
               <option key={p.slug} value={p.slug}>
                 {p.name} ({left ? `${left} left` : "done"})
@@ -108,82 +103,64 @@ export function CheckFlow({ kind }: { kind: QueueKind }) {
         </select>
       </div>
 
-      {/* The item */}
-      <div className="mt-6">
-        {!current ? (
-          <div className="border border-line bg-panel px-6 py-16 text-center">
-            <div className="text-lg font-light uppercase tracking-wide">All checked</div>
-            <p className="mt-2 text-sm text-muted">
-              {project === "all" ? "Nothing left for you here. New listings will show up as they come in." : "Pick another project to keep going."}
-            </p>
-          </div>
-        ) : (
-          <article key={current.id} className="border border-line bg-panel">
-            <div className="flex items-center gap-4 border-b border-line px-5 py-4 sm:px-7">
-              {current.project.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={current.project.image} alt="" className="h-10 w-10 shrink-0 rounded-full bg-line" />
-              ) : (
-                <span className="h-10 w-10 shrink-0 rounded-full bg-line" />
-              )}
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-base">
-                  {current.project.name} <span className="text-sm text-muted">{current.project.ticker}</span>
-                </div>
-                <div className="text-xs text-faint">{COHORT[current.project.cohort] ?? current.project.cohort}</div>
-              </div>
-              <Link href={`/projects/${current.project.slug}`} className="shrink-0 text-xs text-muted hover:text-ink">
-                Project page ↗
-              </Link>
-            </div>
-            <div className="px-5 py-7 sm:px-7 sm:py-9">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider">
-                <span className="text-[#c056ff]">{current.label}</span>
-                {current.sourceName && <span className="normal-case tracking-normal text-faint">collected from {current.sourceName}</span>}
-              </div>
-              {kind === "contract" ? (
-                <BlindAddress
-                  key={current.id}
-                  item={current}
-                  check={checks[current.id]}
-                  onSubmit={(c) => record(current, c)}
-                  onNext={() => {
-                    setResult(null);
-                    setCursor(nextAfter(current.id));
-                  }}
-                />
-              ) : (
-                <AccountCheck item={current} onVerdict={(v) => record(current, { verdict: v, at: new Date().toISOString() })} />
-              )}
-            </div>
-            {!(kind === "contract" && checks[current.id]) && open.length > 1 && (
-              <div className="flex items-center justify-between border-t border-line px-5 py-3 text-xs text-faint sm:px-7">
-                <span>{open.length - 1} more after this one</span>
-                <button type="button" onClick={() => setCursor(nextAfter(current.id))} className="text-muted hover:text-ink">
-                  Skip for now →
-                </button>
-              </div>
+      {!project ? (
+        <div className="mt-6 border border-line bg-panel px-6 py-16 text-center">
+          <div className="text-lg font-light uppercase tracking-wide">All checked</div>
+          <p className="mt-2 text-sm text-muted">Nothing left for you here. New listings show up as they come in.</p>
+        </div>
+      ) : (
+        <>
+          {/* The project */}
+          <div className="mt-6 flex flex-wrap items-center gap-4 border border-line bg-panel px-5 py-4 sm:px-7">
+            {project.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={project.image} alt="" className="h-10 w-10 shrink-0 rounded-full bg-line" />
+            ) : (
+              <span className="h-10 w-10 shrink-0 rounded-full bg-line" />
             )}
-          </article>
-        )}
-
-        {toast && (
-          <div className="mt-3 flex items-center justify-between gap-4 rounded-md bg-chip px-4 py-2.5 text-xs" role="status">
-            <span className="truncate text-ink/80">Saved · {toast.text}</span>
-            <button
-              type="button"
-              onClick={() => {
-                setCheck(toast.id, null);
-                setCursor(toast.id);
-                setToast(null);
-              }}
-              className="shrink-0 text-muted hover:text-ink"
-            >
-              Undo
-            </button>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-lg font-light uppercase tracking-wide">
+                {project.name} <span className="text-sm normal-case text-muted">{project.ticker}</span>
+              </div>
+              <div className="text-xs text-faint">
+                {COHORT[project.cohort] ?? project.cohort}
+                {project.isNew && <span className="text-new"> · New listing</span>}
+                {" · "}
+                <span className={projectLeft ? "text-warn" : "text-up"}>{projectLeft ? `${projectLeft} left` : "All checked"}</span>
+              </div>
+            </div>
+            <Link href={`/projects/${project.slug}`} className="shrink-0 text-xs text-muted hover:text-ink">
+              Project page ↗
+            </Link>
           </div>
-        )}
-      </div>
+
+          {/* One box per account or contract */}
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
+            {items.map((item) =>
+              kind === "contract" ? (
+                <ContractBox key={item.id} item={item} check={checks[item.id]} />
+              ) : (
+                <AccountBox key={item.id} item={item} check={checks[item.id]} />
+              ),
+            )}
+          </div>
+
+          {nextProject && (
+            <div className="mt-6 flex items-center justify-between gap-4 border border-line bg-panel px-5 py-4 text-sm sm:px-7">
+              <span className="text-muted">
+                {projectLeft ? `${projectLeft} left on ${project.name}.` : `${project.name} is done.`} Next: {nextProject.name}
+              </span>
+              <button
+                type="button"
+                onClick={goNext}
+                className={`rounded-md px-5 py-2 text-sm ${projectLeft ? "bg-chip text-ink/90 hover:bg-line" : "bg-ink text-bg hover:bg-ink/90"}`}
+              >
+                {projectLeft ? "Skip for now →" : "Next project →"}
+              </button>
+            </div>
+          )}
+        </>
+      )}
 
       {/* What you've checked */}
       {history.length > 0 && (
@@ -216,85 +193,99 @@ export function CheckFlow({ kind }: { kind: QueueKind }) {
   );
 }
 
-function BlindAddress({
-  item,
-  check,
-  onSubmit,
-  onNext,
-}: {
-  item: Item;
-  check?: Check;
-  onSubmit: (c: Check) => void;
-  onNext: () => void;
-}) {
+/** The box around one item: what it is on top, where it came from, and the check below. */
+function Box({ item, check, children }: { item: Item; check?: Check; children: React.ReactNode }) {
+  return (
+    <article className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${check ? "opacity-80" : ""}`}>
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-lg font-light uppercase tracking-wide">{item.label}</h3>
+        {check ? (
+          <span className={`text-xs ${RESULT[check.verdict].cls}`}>{RESULT[check.verdict].text}</span>
+        ) : (
+          item.sourceName && <span className="text-xs text-faint">from {item.sourceName}</span>
+        )}
+      </div>
+      {children}
+    </article>
+  );
+}
+
+const btn = "rounded-md px-4 py-2 text-sm";
+
+function Undo({ id }: { id: string }) {
+  return (
+    <button type="button" onClick={() => setCheck(id, null)} className="text-xs text-faint hover:text-ink">
+      Undo
+    </button>
+  );
+}
+
+function ContractBox({ item, check }: { item: Item; check?: Check }) {
   const [value, setValue] = useState("");
   const submit = () => {
     const entered = value.trim();
     if (!entered) return;
     const match = entered.toLowerCase() === item.value.toLowerCase();
-    onSubmit({ verdict: match ? "match" : "mismatch", at: new Date().toISOString(), entered });
+    setCheck(item.id, { verdict: match ? "match" : "mismatch", at: new Date().toISOString(), entered });
   };
 
   if (check) {
     const match = check.verdict === "match";
     return (
-      <div className="mt-5">
-        <div className={`text-xl font-light ${match ? "text-up" : "text-down"}`}>
-          {match ? "Match. You found the same address." : "No match. This address goes to review."}
-        </div>
-        <dl className="mt-5 grid gap-2 font-mono text-xs">
-          <div className="grid gap-1 sm:grid-cols-[110px_minmax(0,1fr)]">
+      <Box item={item} check={check}>
+        <p className={`text-sm ${match ? "text-up" : "text-down"}`}>
+          {match ? "You found the same address." : "Different address. It goes to review."}
+        </p>
+        <dl className="mb-5 mt-4 space-y-2 font-mono text-xs">
+          <div>
             <dt className="text-faint">You found</dt>
             <dd className="break-all text-ink/90">{check.entered}</dd>
           </div>
-          <div className="grid gap-1 sm:grid-cols-[110px_minmax(0,1fr)]">
+          <div>
             <dt className="text-faint">Collected</dt>
             <dd className="break-all text-ink/90">{item.value}</dd>
           </div>
         </dl>
-        <div className="mt-7 flex flex-wrap items-center gap-4">
-          <button type="button" onClick={onNext} className="rounded-md bg-ink px-6 py-2 text-sm text-bg hover:bg-ink/90" autoFocus>
-            Next →
-          </button>
+        <div className="mt-auto flex items-center gap-4 border-t border-line pt-4 text-xs">
           {item.explorerUrl && (
-            <a href={item.explorerUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-muted hover:text-ink">
-              Open in explorer ↗
+            <a href={item.explorerUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink">
+              Explorer ↗
             </a>
           )}
-          <button type="button" onClick={() => setCheck(item.id, null)} className="text-xs text-faint hover:text-ink">
-            Undo
-          </button>
+          <span className="ml-auto">
+            <Undo id={item.id} />
+          </span>
         </div>
-      </div>
+      </Box>
     );
   }
 
   return (
-    <div className="mt-5">
-      <p className="max-w-2xl text-sm leading-relaxed text-ink/80">
-        Find this contract on the project&apos;s official website or docs and paste it below. You&apos;ll see the address we collected
-        after you submit.
+    <Box item={item}>
+      <p className="text-sm leading-relaxed text-ink/75">
+        Find this contract on the official site or docs and paste it. You see ours after you submit.
       </p>
       {item.checkUrl && (
-        <a href={item.checkUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-[#d68cff] hover:underline">
+        <a href={item.checkUrl} target="_blank" rel="noopener noreferrer" className="mt-3 self-start text-sm text-[#d68cff] hover:underline">
           Open {host(item.checkUrl)} ↗
         </a>
       )}
-      <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+      <div className="mt-auto flex gap-2 pt-5">
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && submit()}
           placeholder="Paste the address you found"
+          aria-label={`Address you found for ${item.label}`}
           spellCheck={false}
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-md border border-line bg-bg px-4 py-3 font-mono text-sm text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
+          className="min-w-0 flex-1 rounded-md border border-line bg-bg px-3 py-2 font-mono text-xs text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
         />
-        <button type="button" onClick={submit} disabled={!value.trim()} className="rounded-md bg-ink px-6 py-3 text-sm text-bg hover:bg-ink/90 disabled:opacity-40">
+        <button type="button" onClick={submit} disabled={!value.trim()} className={`${btn} bg-ink text-bg hover:bg-ink/90 disabled:opacity-40`}>
           Submit
         </button>
       </div>
-    </div>
+    </Box>
   );
 }
 
@@ -312,84 +303,70 @@ const PLATFORM: Record<string, string> = {
  * The account itself is the main link (GitHub opens GitHub). The official
  * website is only the cross-check: it has to link to this same account.
  */
-function AccountCheck({ item, onVerdict }: { item: Item; onVerdict: (v: "confirmed" | "rejected" | "unsure") => void }) {
+function AccountBox({ item, check }: { item: Item; check?: Check }) {
   const platform = item.platform ?? "website";
   const name = PLATFORM[platform] ?? platform;
   const site = item.checkUrl && item.checkUrl !== item.value ? item.checkUrl : null;
   const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const sameAsSite = platform === "docs" && item.checkUrl && bare(item.checkUrl) === bare(item.value);
   const open = platform === "website" ? "Open the website" : platform === "docs" ? "Open the docs" : `Open on ${name}`;
+  const verdict = (v: "confirmed" | "rejected" | "unsure") => setCheck(item.id, { verdict: v, at: new Date().toISOString() });
+  const siteLink = site && (
+    <a href={site} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
+      {host(site)}
+    </a>
+  );
 
   return (
-    <div className="mt-5">
+    <Box item={item} check={check}>
       <div className="break-all text-2xl font-light">{item.detail || host(item.value)}</div>
       <div className="mt-1 break-all font-mono text-xs text-faint">{item.value}</div>
       <a
         href={item.value}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-2.5 text-sm text-ink hover:border-ink"
+        className="mt-4 self-start rounded-md border border-line-strong px-4 py-2 text-sm text-ink hover:border-ink"
       >
         {open} ↗
       </a>
 
-      <ol className="mt-7 max-w-2xl space-y-2 text-sm leading-relaxed text-ink/75">
-        {platform === "website" ? (
-          <>
-            <li>1. Open it and make sure it&apos;s the real project, not a copy with a similar address.</li>
-            <li>2. Check the project&apos;s X account and docs point to this same address.</li>
-          </>
-        ) : platform === "docs" ? (
-          <>
-            <li>1. Open the docs and make sure they belong to this project.</li>
-            <li>
-              2. Check the official website
-              {site && (
-                <>
-                  {" "}
-                  (
-                  <a href={site} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
-                    {host(site)} ↗
-                  </a>
-                  )
-                </>
-              )}{" "}
-              links to them.
-            </li>
-            {sameAsSite && <li className="text-warn">This is the same address as the website. Wrong if the project has separate docs.</li>}
-          </>
+      {!check && (
+        <p className="mb-5 mt-4 text-xs leading-relaxed text-ink/65">
+          {platform === "website" ? (
+            <>Make sure it&apos;s the real project, not a copy with a similar address, and that its X account and docs point here.</>
+          ) : platform === "docs" ? (
+            <>
+              Make sure the docs belong to this project and the official website{site && <> ({siteLink})</>} links to them.
+              {sameAsSite && <span className="text-warn"> Same address as the website: wrong if the project has separate docs.</span>}
+            </>
+          ) : (
+            <>
+              Make sure it&apos;s the real {name} account, not a lookalike, and the official website{site && <> ({siteLink})</>} links to
+              exactly this account.
+            </>
+          )}
+        </p>
+      )}
+
+      <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
+        {check ? (
+          <span className="ml-auto">
+            <Undo id={item.id} />
+          </span>
         ) : (
           <>
-            <li>1. Open it and make sure it&apos;s the project&apos;s real {name} account, not a lookalike.</li>
-            <li>
-              2. On the official website
-              {site && (
-                <>
-                  {" "}
-                  (
-                  <a href={site} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
-                    {host(site)} ↗
-                  </a>
-                  )
-                </>
-              )}
-              , find the link to {name}. It must go to exactly this account.
-            </li>
+            <button type="button" onClick={() => verdict("confirmed")} className={`${btn} border border-up/40 text-up hover:bg-up/10`}>
+              Confirm
+            </button>
+            <button type="button" onClick={() => verdict("rejected")} className={`${btn} border border-down/40 text-down hover:bg-down/10`}>
+              Wrong
+            </button>
+            <button type="button" onClick={() => verdict("unsure")} className={`${btn} bg-chip text-ink/70 hover:bg-line`}>
+              Can&apos;t tell
+            </button>
           </>
         )}
-      </ol>
-
-      <div className="mt-7 flex flex-wrap gap-2">
-        <button type="button" onClick={() => onVerdict("confirmed")} className="rounded-md border border-up/40 px-5 py-2 text-sm text-up hover:bg-up/10">
-          Confirm
-        </button>
-        <button type="button" onClick={() => onVerdict("rejected")} className="rounded-md border border-down/40 px-5 py-2 text-sm text-down hover:bg-down/10">
-          Wrong
-        </button>
-        <button type="button" onClick={() => onVerdict("unsure")} className="rounded-md bg-chip px-5 py-2 text-sm text-ink/70 hover:bg-line">
-          Can&apos;t tell
-        </button>
       </div>
-    </div>
+    </Box>
   );
 }

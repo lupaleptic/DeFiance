@@ -1,4 +1,5 @@
 import type { MarketData, PulseSummary, SocialPresence } from "@/lib/types";
+import { status } from "@/components/ui";
 import { compact, grouped, shortDate, weekday } from "@/lib/format";
 import { Arrow, Card, Label } from "../ui";
 import { LiveDayChange, LivePrice, LiveTag } from "./live-price";
@@ -113,7 +114,7 @@ export function MarketCard({
                 <LivePrice symbol={live} fallback={market.price} />
               </div>
             ) : (
-              <p className="mt-1 max-w-[12rem] text-sm leading-snug text-muted">
+              <p className={`mt-1 max-w-[12rem] text-sm leading-snug ${status.missing}`}>
                 Market price trend isn&apos;t available for this project yet.
               </p>
             )}

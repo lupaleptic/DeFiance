@@ -29,7 +29,7 @@ import {
   SupplyTile,
   TeamAndToken,
 } from "@/components/project/project-profile";
-import { SectionTitle } from "@/components/ui";
+import { SectionTitle, status } from "@/components/ui";
 import { PulseCover } from "@/components/project/pulse-cover";
 import { compact, longDate, timeUTC } from "@/lib/format";
 
@@ -152,7 +152,7 @@ export default async function ProjectPage({
             }
           />
         ) : (
-          <div className="border border-line p-8 text-sm text-muted">
+          <div className={`border border-line p-8 text-sm ${status.missing}`}>
             Market price trend isn&apos;t available for this project yet. It
             appears here once the project is tracked by Sentinel.
           </div>
@@ -169,12 +169,14 @@ export default async function ProjectPage({
           notes={project.notes}
           supply={project.supply}
           goals={project.profile?.roadmap}
+          gathering={project.gathering}
+          name={project.name}
         />
       </section>
 
       <section className="mt-20">
         <SectionTitle id="announcements">Announcements</SectionTitle>
-        <Announcements items={announcements} />
+        <Announcements items={announcements} gathering={project.gathering} name={project.name} />
       </section>
 
       <section className="mt-20">
@@ -188,6 +190,8 @@ export default async function ProjectPage({
             (project.onchain ? demoView(project.onchain) : null)
           }
           ticker={project.ticker}
+          name={project.name}
+          gathering={project.gathering}
         />
       </section>
 

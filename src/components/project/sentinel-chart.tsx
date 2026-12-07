@@ -8,6 +8,7 @@
  * src/lib/sentinel).
  */
 import type { ReactNode } from "react";
+import { status } from "@/components/ui";
 import { useTimeframe } from "@/lib/sentinel/use-sentinel";
 import { longDate, price, timeUTC } from "@/lib/format";
 import { PriceChartView } from "./price-chart";
@@ -22,7 +23,7 @@ export function SentinelHourChart({ symbol, name, fallback }: { symbol: string; 
     return (
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border border-line bg-panel px-6 py-4 text-sm" data-sentinel-offline>
-          <p className="text-muted">Sentinel&apos;s live reading for {name} is unavailable right now. Showing the last collected price instead.</p>
+          <p className={status.missing}>Sentinel&apos;s live reading for {name} is unavailable right now. Showing the last collected price instead.</p>
           <button type="button" onClick={r.retry} className="rounded-md bg-chip px-4 py-2 text-ink/90 hover:bg-line">
             Retry
           </button>

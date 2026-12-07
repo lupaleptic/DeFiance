@@ -464,6 +464,8 @@ export interface Project {
   onchain?: OnchainActivity;
   /** Collected on-chain data for real projects. */
   chain?: OnchainView | null;
+  /** Listed, but the daily collectors haven't gathered its data yet. */
+  gathering?: boolean;
   /** Researched context for sections that are legitimately empty (e.g. "fully unlocked"). */
   profile?: ProjectProfile;
   notes?: HappeningNotes;

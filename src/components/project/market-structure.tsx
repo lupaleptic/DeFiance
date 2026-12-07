@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { status } from "@/components/ui";
 import type { Project } from "@/lib/types";
 import { compact, daysBetween, grouped, longDate, price, shortDate } from "@/lib/format";
 import { Card, Label } from "../ui";
@@ -169,7 +170,7 @@ export function MarketStructure({ project }: { project: Project }) {
       ) : (
         <Tile title="Total value locked">
           <div className={`${big} text-line-strong`}>–</div>
-          <p className="mt-3 text-xs text-muted">Not a DeFi protocol, or not tracked by DefiLlama.</p>
+          <p className={`mt-3 text-xs ${status.missing}`}>Not a DeFi protocol, or not tracked by DefiLlama.</p>
         </Tile>
       )}
 

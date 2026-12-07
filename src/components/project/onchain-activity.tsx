@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { gatheringNote, status } from "@/components/ui";
 import type { OnchainActivity, OnchainView, WalletLabel } from "@/lib/types";
 import {
   chainInfo,
@@ -105,9 +106,13 @@ const notYet = "On-chain monitors don’t cover this token yet.";
 export function OnchainActivitySection({
   data,
   ticker,
+  name,
+  gathering = false,
 }: {
   data?: OnchainView | null;
   ticker: string;
+  name?: string;
+  gathering?: boolean;
 }) {
   const flow = data?.flow ?? null;
   const net = flow ? flow.inflow - flow.outflow : 0;
@@ -130,15 +135,15 @@ export function OnchainActivitySection({
       data.transfers.length ||
       data.wallets.length),
   );
-  const empty = data?.note ?? notYet;
+  const empty = gathering ? gatheringNote(name ?? ticker) : (data?.note ?? notYet);
+  // Purple while a new listing is being gathered, green when it's coming soon, red when it isn't available.
+  const tone = gathering ? status.gathering : /coming soon/i.test(empty) ? status.soon : status.missing;
   const trades = data?.transferKind === "trades";
 
   // Nothing collected yet: one line instead of a grid of empty tiles.
   if (!monitored && !alerts.length) {
     return (
-      <div className="border border-line bg-panel px-6 py-8 text-sm text-muted sm:px-7">
-        {data?.note ?? "On-chain data for this project is coming soon."}
-      </div>
+      <div className={`border border-line bg-panel px-6 py-8 text-sm sm:px-7 ${tone}`}>{empty}</div>
     );
   }
 
@@ -244,7 +249,7 @@ export function OnchainActivitySection({
                 <span className="text-muted">
                   {data?.holders != null
                     ? "change shown after a week of tracking"
-                    : "not tracked yet"}
+                    : <span className={status.missing}>not tracked yet</span>}
                 </span>
               )}
             </div>
@@ -264,7 +269,7 @@ export function OnchainActivitySection({
             <div className="mt-2 text-sm text-muted">
               {data?.top10Share != null
                 ? `of supply, ${data.top10Basis ?? "excluding contracts"}`
-                : "not tracked yet"}
+                : <span className={status.missing}>not tracked yet</span>}
             </div>
           </Tile>
         )}
@@ -312,7 +317,7 @@ export function OnchainActivitySection({
             <p className="text-sm text-muted">
               {monitored
                 ? "No unusual wallet, liquidity or contract activity detected."
-                : empty}
+                : <span className={tone}>{empty}</span>}
             </p>
           ) : (
             <ul className="grid gap-6 md:grid-cols-3">
@@ -356,7 +361,7 @@ export function OnchainActivitySection({
         >
           {transfers.length === 0 ? (
             <p className="text-sm text-muted">
-              {monitored ? "No large transfers this week." : empty}
+              {monitored ? "No large transfers this week." : <span className={tone}>{empty}</span>}
             </p>
           ) : (
             <ul className="divide-y divide-line">
@@ -406,7 +411,7 @@ export function OnchainActivitySection({
             <p className="text-sm text-muted">
               {monitored
                 ? "No team or treasury wallets identified yet."
-                : empty}
+                : <span className={tone}>{empty}</span>}
             </p>
           ) : (
             <ul className="space-y-5">

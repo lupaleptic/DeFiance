@@ -632,6 +632,7 @@ function toProject(p: RawProject): Project {
     profile: profileFor(p.slug),
     topics: topicsFor(p.slug),
     chain: chainFor(p.slug),
+    gathering: !activity.projects[p.slug],
     dextools: activity.projects[p.slug]?.dextools ?? null,
     cohort: p.cohort,
     rank: p.rank,

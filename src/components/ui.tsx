@@ -140,3 +140,16 @@ export function Arrow({ up }: { up: boolean }) {
     </svg>
   );
 }
+
+/**
+ * Status colours for data that isn't shown yet: green when it is coming soon,
+ * red when it isn't available, purple while a new listing's data is being gathered.
+ */
+export const status = {
+  soon: "text-up",
+  missing: "text-down",
+  gathering: "text-new",
+} as const;
+
+export const gatheringNote = (name: string) =>
+  `New listing: we're still gathering data for ${name}.`;

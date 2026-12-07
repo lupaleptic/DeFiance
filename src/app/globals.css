@@ -13,6 +13,7 @@
   --color-up: #1fe07a;
   --color-warn: #ffb21f;
   --color-info: #6c8cff;
+  --color-new: #b18cff;
   --font-sans: var(--font-sora);
   --font-mono: var(--font-geist-mono);
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { status } from "@/components/ui";
 import type { ProjectProfile } from "@/lib/types";
 import { longDate } from "@/lib/format";
 import { AccountIcon } from "../icons";
@@ -114,7 +115,7 @@ export function SupplyTile({ profile, className = "" }: { profile: ProjectProfil
         <dl className="space-y-5">
           {supply.summary && <Fact label="How it works">{supply.summary}</Fact>}
           {supply.concentration && <Fact label="Concentration">{supply.concentration}</Fact>}
-          {!parts.length && <Fact label="Distribution">No allocation breakdown: mined, fair-launched, or not published.</Fact>}
+          {!parts.length && <Fact label="Distribution"><span className={status.missing}>No allocation breakdown: mined, fair-launched, or not published.</span></Fact>}
         </dl>
       </Tile>
 

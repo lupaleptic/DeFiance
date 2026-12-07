@@ -1,4 +1,5 @@
 import type { AnnouncementItem, FeedSource } from "@/lib/types";
+import { gatheringNote, status } from "@/components/ui";
 import Link from "next/link";
 import { shortDate } from "@/lib/format";
 import { AccountIcon } from "../icons";
@@ -62,10 +63,22 @@ function Card({ a, featured = false }: { a: AnnouncementWithProject; featured?: 
   );
 }
 
-export function Announcements({ items }: { items: AnnouncementWithProject[] }) {
+export function Announcements({
+  items,
+  gathering = false,
+  name = "this project",
+}: {
+  items: AnnouncementWithProject[];
+  gathering?: boolean;
+  name?: string;
+}) {
   const sorted = [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   if (sorted.length === 0) {
-    return <p className="border border-line p-8 text-sm text-muted">No announcements yet.</p>;
+    return gathering ? (
+      <p className={`border border-line p-8 text-sm ${status.gathering}`}>{gatheringNote(name)}</p>
+    ) : (
+      <p className="border border-line p-8 text-sm text-muted">No announcements yet.</p>
+    );
   }
   const [first, ...rest] = sorted;
   return (

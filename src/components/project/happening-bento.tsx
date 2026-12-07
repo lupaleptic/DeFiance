@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { gatheringNote, status } from "@/components/ui";
 import type {
   HappeningNotes,
   SupplyInfo,
@@ -40,8 +41,11 @@ function Tile({
   );
 }
 
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="my-auto py-6 text-sm text-muted">{children}</p>;
+/** A new listing's gathering note shows in purple; researched notes stay muted. */
+const toneFor = (note?: string) => (note?.startsWith("New listing:") ? status.gathering : undefined);
+
+function Empty({ children, tone = "text-muted" }: { children: ReactNode; tone?: string }) {
+  return <p className={`my-auto py-6 text-sm ${tone}`}>{children}</p>;
 }
 
 export function HappeningBento({
@@ -52,6 +56,8 @@ export function HappeningBento({
   notes,
   supply,
   goals,
+  gathering = false,
+  name = ticker,
 }: {
   items: FeedItem[];
   asOf: string;
@@ -60,7 +66,10 @@ export function HappeningBento({
   notes?: HappeningNotes;
   supply?: SupplyInfo | null;
   goals?: ProjectProfile["roadmap"];
+  gathering?: boolean;
+  name?: string;
 }) {
+  const gathered = gathering ? gatheringNote(name) : undefined;
   const now = Date.parse(asOf);
   const future = (i: FeedItem) => Date.parse(i.date) > now;
   const byDate = (a: FeedItem, b: FeedItem) => Date.parse(a.date) - Date.parse(b.date);
@@ -75,11 +84,11 @@ export function HappeningBento({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <NextUp items={upcoming} asOf={asOf} ticker={ticker} note={notes?.events} className="lg:col-span-5" />
+      <NextUp items={upcoming} asOf={asOf} ticker={ticker} note={notes?.events ?? gathered} className="lg:col-span-5" />
       <Unlocks unlocks={unlocks} asOf={asOf} ticker={ticker} market={market} supply={supply} note={notes?.unlocks} className="lg:col-span-7" />
       <Roadmap milestones={milestones} goals={goals} note={notes?.roadmap} className="lg:col-span-6" />
       <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
-        <Alerts items={alerts} note={notes?.alerts} />
+        <Alerts items={alerts} note={notes?.alerts ?? gathered} />
         <div className="border border-line bg-panel p-6">
           <h3 className="text-sm font-semibold">Spotted something wrong or missing?</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -113,7 +122,7 @@ function NextUp({
   if (!next) {
     return (
       <Tile title="Next up" className={className}>
-        <Empty>{note || "No scheduled events or unlocks."}</Empty>
+        <Empty tone={toneFor(note)}>{note || "No scheduled events or unlocks."}</Empty>
       </Tile>
     );
   }
@@ -200,7 +209,7 @@ function Unlocks({
             </div>
           </div>
         ) : (
-          <Empty>{note || "No unlocks scheduled."}</Empty>
+          <Empty tone={toneFor(note)}>{note || "No unlocks scheduled."}</Empty>
         )}
         <div>
           <div className="flex justify-between text-xs text-muted">
@@ -270,7 +279,7 @@ function Roadmap({
   return (
     <Tile title="Roadmap" meta="Promised vs. delivered" className={className}>
       {milestones.length === 0 ? (
-        goals.length === 0 && <Empty>{note || "No roadmap tracked yet."}</Empty>
+        goals.length === 0 && <Empty tone={note ? toneFor(note) : status.missing}>{note || "No roadmap tracked yet."}</Empty>
       ) : (
         <>
           <div className="flex items-end justify-between gap-4">
@@ -319,11 +328,11 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
   return (
     <Tile
       title="Community alerts"
-      meta={open ? <span className="text-down">{open} open</span> : <span className="text-up">All clear</span>}
+      meta={open ? <span className="text-down">{open} open</span> : toneFor(note) ? null : <span className="text-up">All clear</span>}
       className="flex-1"
     >
       {open === 0 ? (
-        <Empty>{note || "Nothing reported by the community or the project."}</Empty>
+        <Empty tone={toneFor(note)}>{note || "Nothing reported by the community or the project."}</Empty>
       ) : (
         <ul className="space-y-5">
           {items.map((a) => {

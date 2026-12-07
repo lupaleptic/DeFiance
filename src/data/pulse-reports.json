@@ -7330,6 +7330,551 @@
         "body": "Mantle has a huge treasury, real products like mETH and strong Bybit support, plus new reach on Solana. but it depends heavily on one exchange, runs a centralized sequencer and holds big value in a bridge. a solid middle score.",
         "choice": true
       }
+    ],
+    "internet-computer": [
+      {
+        "author": 39,
+        "date": "2026-12-07T03:03:45.000Z",
+        "score": 6,
+        "title": "Unique tech, weak token history",
+        "body": "The Internet Computer can host full websites and apps on chain, which almost no other chain does. Caffeine lets people build apps by just describing them. the tech is ambitious and real, but ICP holders have lived through a fall of over 99% from launch and inflation with no cap.",
+        "community": true
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T06:16:56.000Z",
+        "score": 8,
+        "title": "Bull case: AI builds apps here",
+        "body": "If Caffeine and the new MCP connector make ICP the easiest place for AI to build and host apps, every app burns ICP for cycles. 3.76 billion transactions in September 2026 shows the network can handle it. this could turn ICP into the default backend for AI made apps."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T07:20:00.000Z",
+        "score": 3,
+        "title": "How it fails: inflation wins",
+        "body": "ICP has no supply cap and new tokens keep flowing to neuron rewards. if Mission 70 cuts are delayed or watered down and usage stays low, burns never catch up and holders keep getting diluted. the long price slide since 2021 shows how that plays out."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T04:06:13.000Z",
+        "score": 6,
+        "title": "Mission 70 is a step",
+        "body": "The Mission 70 paper in January 2026 promised big inflation cuts. if carried out it changes the token math a lot. but promises from a foundation are not the same as code in production, and I couldnt confirm the final numbers."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T01:17:23.000Z",
+        "score": 7,
+        "title": "Reverse gas model is good UX",
+        "body": "Users dont pay fees, apps pay in cycles burned from ICP. that makes apps feel like normal websites. for mainstream users that is a big advantage over chains where you need a wallet and gas first."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T02:16:15.000Z",
+        "score": 4,
+        "title": "DeFi is almost nothing",
+        "body": "DefiLlama shows close to zero value locked on ICP. so the chain is not a DeFi hub at all. its strength is hosting and compute, which is harder to measure and less tied to token demand."
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T06:32:13.000Z",
+        "score": 5,
+        "title": "dfinity has a lot of control",
+        "body": "DFINITY and early holders control many votes in the NNS. governance works fast but its not that decentralized. one foundation can steer the whole network."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T09:00:05.000Z",
+        "score": 7,
+        "title": "Strong research team",
+        "body": "DFINITY has a big research team in Zurich and has shipped hard features like chain key signatures for Bitcoin and Ethereum. engineering quality is high even if the market doesnt reward it."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T10:11:33.000Z",
+        "score": 6,
+        "title": "UNDP pilot adds credibility",
+        "body": "A year long sovereign AI and cloud pilot with UNDP from August 2026 is a serious partner. government use cases need long term stable platforms. it is a pilot though, not a big contract."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T09:03:17.000Z",
+        "score": 3,
+        "title": "Launch still haunts it",
+        "body": "The 2021 launch with huge valuation and early holders selling hurt trust badly. many in the market still avoid ICP because of it. rebuilding that reputation takes years."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T06:38:27.000Z",
+        "score": 5,
+        "title": "Transaction counts need context",
+        "body": "Billions of transactions sound great but many are cheap internal calls. its hard to compare with other chains. better metrics would be paying users and cycles burned."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T01:32:11.000Z",
+        "score": 6,
+        "title": "no audit list found",
+        "body": "couldnt find a clear public audit list for the core protocol. dfinity publishes research and code, and the system is open source. still would like named external reviews for key parts."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T00:40:36.000Z",
+        "score": 7,
+        "title": "Cross chain without bridges",
+        "body": "ICP can hold native Bitcoin and Ethereum keys through chain key cryptography. that avoids classic bridges which get hacked a lot. a real technical edge."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T08:19:09.000Z",
+        "score": 4,
+        "title": "Hard for developers to learn",
+        "body": "Motoko and the canister model are different from EVM. developers need to learn new tools. that slows adoption compared with EVM chains.  Caffeine may help by writing the code for them."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T08:15:36.000Z",
+        "score": 6,
+        "title": "Balanced view: big ideas, rough token",
+        "body": "The Internet Computer has unique tech, a strong research team and a real AI app builder in Caffeine. but its supply has no cap, DeFi is tiny, DFINITY controls a lot and the launch damage still lingers. a middle score that improves if Mission 70 delivers.",
+        "choice": true
+      }
+    ],
+    "polkadot": [
+      {
+        "author": 331,
+        "date": "2026-12-07T01:44:32.000Z",
+        "score": 6,
+        "title": "Supply cap fixed a big flaw",
+        "body": "Polkadot finally has a hard cap of 2.1 billion DOT and issuance dropped from 120 million to 55 million a year in March 2026. that fixes the endless inflation complaint. the bigger problem now is that usage and developer interest have faded from the peak.",
+        "community": true
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T04:45:53.000Z",
+        "score": 7,
+        "title": "Bull case: JAM resets the story",
+        "body": "JAM is a full redesign that could make Polkadot a general compute layer instead of just parachains. a public testnet opened in January 2026. if it launches well, Polkadot gets a fresh story and new demand for coretime."
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T08:32:32.000Z",
+        "score": 3,
+        "title": "How it fails: nobody buys coretime",
+        "body": "With lower issuance, the network needs coretime sales and fees to fund itself. if projects keep choosing Ethereum Layer 2s or Solana, coretime demand stays weak and the treasury shrinks. the chain could slowly drift into irrelevance."
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T06:10:01.000Z",
+        "score": 7,
+        "title": "Shared security works",
+        "body": "Parachains get security from the relay chain without running their own validators. it has worked since 2021 without major failures. the design is solid even if adoption is slow."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T03:04:50.000Z",
+        "score": 5,
+        "title": "jam has no date",
+        "body": "JAM keeps getting talked about but there is no confirmed mainnet date, maybe late 2026 maybe 2027. long timelines lose attention. need delivery not more promises."
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T05:05:50.000Z",
+        "score": 6,
+        "title": "Strong governance system",
+        "body": "OpenGov lets holders vote on almost everything, and the 2.1 billion cap passed with about 81% support. it is one of the most active on chain governance systems. sometimes slow, but legit."
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T06:19:24.000Z",
+        "score": 4,
+        "title": "Developer interest down",
+        "body": "Many teams that built parachains left or shrank. new projects pick simpler options. Polkadot tooling is powerful but harder to learn.  JAM is meant to fix some of this."
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T04:08:25.000Z",
+        "score": 6,
+        "title": "Most supply already out",
+        "body": "About 1.72 billion DOT circulate, close to the cap. so there are no big unlocks ahead. new supply now comes only from lower yearly issuance.  that makes future supply easy to predict."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T00:22:44.000Z",
+        "score": 7,
+        "title": "Gavin Wood and Parity",
+        "body": "Gavin Wood wrote the Ethereum yellow paper and Parity is a strong engineering company. technical skill is not the issue here. focus and marketing have been weaker."
+      },
+      {
+        "author": 184,
+        "date": "2026-12-07T03:57:34.000Z",
+        "score": 4,
+        "title": "Ecosystem fragmented",
+        "body": "Parachains each have their own token and community. it never felt like one big ecosystem. liquidity is split which hurts DeFi.  Asset Hub is trying to pull things together, slowly."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T04:27:07.000Z",
+        "score": 5,
+        "title": "treasury spending debated",
+        "body": "the treasury paid a lot for marketing in past years and many felt it was wasted. with less issuance the treasury must be careful now. good that burns ended."
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T09:04:04.000Z",
+        "score": 6,
+        "title": "Security audits exist",
+        "body": "Core code is reviewed by firms like SRLabs and the network has run for years. contract checks pass. tech risk is low compared with newer chains.  adoption is the weak spot."
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T00:32:01.000Z",
+        "score": 3,
+        "title": "Losing narrative",
+        "body": "Polkadot was a top 10 project and has slid far down. the market cares about stories and Polkadot lost its story. JAM has to be really good to win it back."
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T07:21:38.000Z",
+        "score": 6,
+        "title": "Staking is broad",
+        "body": "A large share of DOT is staked and nomination pools make it easy for small holders. that keeps security high and spreads rewards.  lower issuance will cut staking rewards over time though."
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T05:19:49.000Z",
+        "score": 6,
+        "title": "Balanced view: fixed tokenomics, faded demand",
+        "body": "Polkadot fixed its supply with a hard cap and lower issuance, has solid security and active governance. but developer interest is down, the ecosystem is fragmented and JAM has no date. a middle score that depends on JAM delivering.",
+        "choice": true
+      }
+    ],
+    "pump-fun": [
+      {
+        "author": 271,
+        "date": "2026-12-07T06:04:38.000Z",
+        "score": 5,
+        "title": "Huge revenue, huge legal risk",
+        "body": "Pump.fun earns more than almost any app in crypto and spent hundreds of millions buying back PUMP. that part is real. but the US class actions call it an unlicensed casino and one seeks $5.5 billion. that legal cloud sits over everything.",
+        "community": true
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T09:20:33.000Z",
+        "score": 2,
+        "title": "How it fails: courts and meme fatigue",
+        "body": "If the lawsuits succeed or force big changes, and meme coin trading cools off at the same time, revenue collapses and buybacks stop. weekly revenue already fell to about $1.7 million at one low point. the token has nothing else to stand on."
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T05:48:40.000Z",
+        "score": 7,
+        "title": "Bull case: the meme machine",
+        "body": "Every meme coin cycle on Solana runs through Pump.fun and PumpSwap. if memes stay popular, revenue stays high and buybacks keep pulling PUMP off the market. few tokens have such a direct cash engine."
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T03:01:23.000Z",
+        "score": 5,
+        "title": "Buybacks are big",
+        "body": "Reports say buybacks passed $200 million by early 2026, taking billions of PUMP off the market. that supports the token. but buybacks follow revenue and revenue swings hard."
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T08:44:45.000Z",
+        "score": 3,
+        "title": "Most users lose money",
+        "body": "Lawsuit filings claim most people who trade on the platform lose money. even if legal, that is a weak base for a long term business. regulators look closely at products like that."
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T09:17:25.000Z",
+        "score": 6,
+        "title": "Product is simple and works",
+        "body": "Launching a coin takes seconds and the bonding curve is clear. that simplicity is why it took over. competitors copy it but Pump.fun keeps the brand.  ease of use won."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T07:01:31.000Z",
+        "score": 4,
+        "title": "Huge supply",
+        "body": "1 trillion max supply with only about 35% circulating. unlocks for team and investors keep coming. buybacks need to be massive just to offset that.  the math only works while revenue is high."
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T00:54:00.000Z",
+        "score": 5,
+        "title": "team is public",
+        "body": "founders are named and known in the space. thats better than anonymous meme platforms. it also means they face the lawsuits directly.  their decisions in court will shape the token too."
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T08:43:48.000Z",
+        "score": 6,
+        "title": "Audited contracts",
+        "body": "The Solana programs were audited and contract checks pass on chain. smart contract risk seems low. the risks are legal and market based.  Users still face losses from the coins themselves."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T08:21:38.000Z",
+        "score": 3,
+        "title": "No rights for holders",
+        "body": "PUMP holders have no legal claim on company revenue. buybacks are a choice, not a duty. the company could change policy any time.  Holders depend fully on the team's goodwill."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T03:55:24.000Z",
+        "score": 4,
+        "title": "Competition from other launchpads",
+        "body": "Other launchpads on Solana and BNB Chain fight for meme traffic with lower fees. market share has moved before and could move again.  Fee cuts to stay ahead would shrink buybacks."
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T05:16:59.000Z",
+        "score": 6,
+        "title": "PumpSwap keeps value inside",
+        "body": "Moving coins from the curve into PumpSwap keeps trading fees in house. that improved revenue compared with sending volume to other DEXs.  It also makes the business even more tied to memes."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T10:22:23.000Z",
+        "score": 2,
+        "title": "meme only",
+        "body": "no utility beyond memes and a casino style business. revenue is real but its built on gambling. hard to rate higher than this.  lawsuits make the risk even bigger right now."
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T05:28:30.000Z",
+        "score": 5,
+        "title": "Volatile revenue",
+        "body": "Revenue can drop by 80% in quiet weeks. token value follows. investors should expect big swings both ways.  buybacks shrink in exactly the weeks when the token needs support most."
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T10:02:27.000Z",
+        "score": 4,
+        "title": "Balanced view: cash engine under legal threat",
+        "body": "Pump.fun has real revenue, big buybacks, a simple product and audited contracts. against that are serious lawsuits, a casino style model, huge supply and no holder rights. a cautious score.",
+        "choice": true
+      }
+    ],
+    "morpho": [
+      {
+        "author": 78,
+        "date": "2026-12-07T07:23:23.000Z",
+        "score": 8,
+        "title": "Quietly one of DeFi's best",
+        "body": "Morpho grew into one of the largest lending networks, with deposits reported between $14 billion and $17 billion in late 2026. Coinbase runs its crypto loans on it. the design is clean, isolated markets plus curated vaults, and it keeps winning big partners.",
+        "community": true
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T08:17:03.000Z",
+        "score": 8,
+        "title": "Bull case: the lending backend for fintech",
+        "body": "Coinbase already uses Morpho, and Robinhood integrations were cited in deposit growth. if more apps plug in, Morpho becomes the invisible lending layer behind mainstream finance apps. fixed rate loans launched with Coinbase in 2026 widen that even more."
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T00:22:31.000Z",
+        "score": 3,
+        "title": "How it fails: token gets left out",
+        "body": "MORPHO does not currently receive protocol fees. the protocol can grow huge while the token only governs. if fees are never switched on, or a curator blows up a vault, the token has little to hold its value."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T06:04:47.000Z",
+        "score": 7,
+        "title": "Isolated markets limit damage",
+        "body": "Each market has one collateral and one loan asset, so a problem in one does not spread to all. that is safer than pooled lending where one bad asset can hurt everyone."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T09:52:05.000Z",
+        "score": 5,
+        "title": "curators matter a lot",
+        "body": "vault curators pick which markets to use. a careless curator chasing yield can lose depositor money. users need to check who runs their vault.  Morpho shows curator details but few people read them."
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T04:50:08.000Z",
+        "score": 7,
+        "title": "Heavy audit coverage",
+        "body": "Morpho has been audited by several top firms and runs large bug bounties. contract checks pass. code quality is among the best in DeFi.  Formal verification is used on core parts too."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T01:22:06.000Z",
+        "score": 6,
+        "title": "Coinbase dependence",
+        "body": "A big chunk of growth comes from Coinbase and Base. that is great now, but a single partner leaving or building its own system would hurt.  So far the partnership keeps getting deeper."
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T01:59:34.000Z",
+        "score": 7,
+        "title": "Vaults V2 for institutions",
+        "body": "Role based controls and access settings in Vaults V2 make it easier for regulated players to use Morpho. V2 deposits passed $800 million early in 2026."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T07:36:28.000Z",
+        "score": 5,
+        "title": "Unlocks still ahead",
+        "body": "About 707 million of 1 billion MORPHO circulate. the rest unlocks to team, investors and the association. manageable but worth watching.  Most of the hard unlocks are already behind it."
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T06:01:32.000Z",
+        "score": 6,
+        "title": "Strong team",
+        "body": "Paul Frambot and Morpho Labs have built carefully for years and hired well, including a former Coinbase executive. execution has been steady.  They avoid hype and focus on product."
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T01:47:30.000Z",
+        "score": 4,
+        "title": "oracle risk in small markets",
+        "body": "anyone can create a market, some with weak oracles. those can be attacked. main vaults avoid them, but users going direct face risk.  Permissionless markets cut both ways."
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T07:21:40.000Z",
+        "score": 7,
+        "title": "Fixed rate lending is a big deal",
+        "body": "Fixed rate loans make DeFi lending look more like normal finance. borrowers know their cost ahead. this opens new users who dont like variable rates.  Takeup is still early."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T07:05:44.000Z",
+        "score": 6,
+        "title": "Governance over a growing protocol",
+        "body": "MORPHO votes on key settings and on any future fee switch. as the protocol grows, those votes matter more. value depends on that choice.  A fee switch vote would be a key moment."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T03:56:12.000Z",
+        "score": 5,
+        "title": "Competition from Aave",
+        "body": "Aave is still bigger and keeps adding features. Morpho grows fast but the lending market is competitive.  Both can grow, but fees across lending may get squeezed over time."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T03:38:19.000Z",
+        "score": 7,
+        "title": "Balanced view: great protocol, unclear value capture",
+        "body": "Morpho has strong growth, top audits, a smart design and Coinbase as a partner. weak points are no fee share for the token yet, reliance on curators and Coinbase, and remaining unlocks. a strong score overall.",
+        "choice": true
+      }
+    ],
+    "worldcoin": [
+      {
+        "author": 222,
+        "date": "2026-12-07T09:17:06.000Z",
+        "score": 5,
+        "title": "Real users, real controversy",
+        "body": "World has verified millions of humans with its Orb, and proof of personhood could matter a lot in an AI world. but regulators in several countries banned or fined it over biometric privacy, and most WLD supply is still to come out.",
+        "community": true
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T06:35:21.000Z",
+        "score": 7,
+        "title": "Bull case: proof of human for AI era",
+        "body": "As AI bots flood the internet, a way to prove you are a real human becomes valuable. World ID could become the standard. with Sam Altman's network and stores in the US, UK and Japan, it has reach few projects match."
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T10:16:49.000Z",
+        "score": 2,
+        "title": "How it fails: regulators shut it down",
+        "body": "Spain, Kenya, Brazil, Indonesia and others have acted against World. if the US or EU take a hard line, growth stops and WLD rewards lose their purpose. combined with big unlocks, that would hit the token hard."
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T09:32:14.000Z",
+        "score": 4,
+        "title": "Supply overhang",
+        "body": "About 3.82 billion of 10 billion WLD circulate. emissions dropped in July 2026, but team and investor unlocks keep adding supply. demand has to grow a lot to keep up."
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T05:53:25.000Z",
+        "score": 6,
+        "title": "Strong backers",
+        "body": "Sam Altman and big venture funds back Tools for Humanity. money and talent are not the problem. the question is public trust and regulation.  Funding lets it keep building Orbs and expanding."
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T07:20:59.000Z",
+        "score": 3,
+        "title": "Biometric data is sensitive",
+        "body": "Scanning irises raises deep privacy fears. even with promises of not storing data, many people wont trust it. Thailand ordered 1.2 million biometric records deleted."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T08:01:38.000Z",
+        "score": 5,
+        "title": "many sell rewards",
+        "body": "people verify, get WLD and sell right away. that creates constant sell pressure. rewards dont create long term holders.  Lower emissions help a bit, but the habit of selling rewards stays."
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T08:50:10.000Z",
+        "score": 6,
+        "title": "World Chain adds use",
+        "body": "World Chain gives verified humans priority and gas use for WLD. it builds an ecosystem around the ID. still early.  Apps on the chain are still few, and most activity is reward claims."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T02:09:56.000Z",
+        "score": 6,
+        "title": "Audits and checks done",
+        "body": "WLD contracts were audited and contract checks pass on chain. smart contract risk is not the main issue. the risks are legal and social.  Orb hardware is a separate risk."
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T06:23:17.000Z",
+        "score": 7,
+        "title": "UK and Japan expansion",
+        "body": "Full UK access in 2026 and Orbs in more stores in Japan and the US show it can still grow in big markets. that is progress after many bans.  Each country is still a new fight."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T01:57:54.000Z",
+        "score": 4,
+        "title": "Centralized control",
+        "body": "Tools for Humanity builds the Orb, app and much of the stack. the foundation controls a lot. decentralization is limited.  That makes regulators focus on one company, which adds risk."
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T04:07:51.000Z",
+        "score": 5,
+        "title": "Unclear token demand",
+        "body": "Beyond rewards and gas, WLD has few uses. the ID is valuable, but the token's link to it is weak. hard to say who needs WLD long term.  This is the core problem for WLD."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T05:17:20.000Z",
+        "score": 3,
+        "title": "Reputation risk",
+        "body": "Ties to big AI companies make some users suspicious. any data leak would be a disaster for trust.  One serious privacy incident could undo years of growth and expansion work."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T03:05:36.000Z",
+        "score": 5,
+        "title": "Emission cut helps",
+        "body": "Daily emissions falling from about 5.1 million to 2.9 million WLD in July 2026 slows dilution. good move, still a lot of supply.  Team unlocks remain."
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T01:54:24.000Z",
+        "score": 5,
+        "title": "Balanced view: important idea, heavy baggage",
+        "body": "World tackles a real problem with strong backers and growing reach in the US, UK and Japan. but regulators keep pushing back, biometric privacy worries people, most supply is still to come and token demand is unclear. a middle score.",
+        "choice": true
+      }
     ]
   }
 }

@@ -4348,6 +4348,293 @@
         "https://messari.io/asset/sky-protocol",
         "https://defillama.com/protocol/sky"
       ]
+    },
+    "internet-computer": {
+      "researchedAt": "2026-12-07T10:26:55.693Z",
+      "tagline": "A blockchain that hosts full apps and websites on chain, now pushing AI app building through Caffeine.",
+      "bio": "The Internet Computer is a Layer 1 built by the DFINITY Foundation that launched in May 2021. Apps run as canisters that can serve websites, store data and hold keys for other chains, with users paying nothing and apps paying with cycles made by burning ICP.\n\nIn 2026 DFINITY focused on Caffeine, a tool that builds apps from plain language; version 3 launched in April. In January the Mission 70 paper set out plans to cut ICP inflation. DFINITY also launched an MCP connector for AI assistants in November 2026 and a sovereign cloud pilot with UNDP in August. The network passed 3.76 billion transactions in September 2026.\n\nICP is still far below its 2021 launch price, and DeFi on the chain is very small.",
+      "launched": "2021-05",
+      "team": {
+        "anonymous": false,
+        "summary": "Built by the DFINITY Foundation in Zurich, founded and led by Dominic Williams.",
+        "people": [
+          {
+            "name": "Dominic Williams",
+            "role": "Founder and Chief Scientist"
+          }
+        ]
+      },
+      "organization": "DFINITY Foundation (Switzerland)",
+      "tokenUse": [
+        "Burned for cycles to pay compute",
+        "Network governance through the NNS",
+        "Staking in neurons"
+      ],
+      "supply": {
+        "summary": "About 559 million ICP circulate, with no maximum supply; new ICP is minted for rewards and burned for compute.",
+        "distribution": [],
+        "concentration": "Much of the supply is locked in governance neurons."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Mission 70 inflation cuts and Caffeine AI app builder",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Supply has no cap, and inflation only falls if Mission 70 cuts are carried out.",
+        "The token fell over 99% from its launch high.",
+        "DeFi and value held on the chain are very small.",
+        "DFINITY has large influence over governance votes."
+      ],
+      "sources": [
+        "https://internetcomputer.org/",
+        "https://internetcomputertoday.substack.com/p/beyond-speculation-how-caffeine-v3",
+        "https://coinmarketcap.com/cmc-ai/internet-computer/latest-updates/",
+        "https://www.nasdaq.com/articles/2-things-investors-need-know-about-internet-computer-2026",
+        "https://cryptobriefing.com/internet-computer-ai-agents-smartphone-deployment/"
+      ]
+    },
+    "morpho": {
+      "researchedAt": "2026-12-07T10:26:55.694Z",
+      "tagline": "A lending network of isolated markets and curated vaults, powering Coinbase's crypto loans.",
+      "bio": "Morpho is a lending protocol where anyone can create an isolated market with one collateral and one loan asset. Vaults run by curators spread deposits across these markets to manage risk and yield.\n\nCoinbase uses Morpho on Base for its crypto backed loans, and in 2026 it added more collateral and launched fixed rate loans with Morpho. Vaults V2 added role based controls for institutions. Reports put total deposits between $14 billion and $17 billion in late 2026, with USDC deposits above $4 billion.\n\nThe MORPHO token is used for governance of the protocol and the Morpho Association.",
+      "launched": "2024-11",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Paul Frambot; Morpho Labs builds the protocol.",
+        "people": [
+          {
+            "name": "Paul Frambot",
+            "role": "Co-founder and CEO"
+          }
+        ]
+      },
+      "organization": "Morpho Association (France) and Morpho Labs",
+      "tokenUse": [
+        "Governance",
+        "Incentive rewards"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 1 billion MORPHO, of which about 707 million circulate.",
+        "distribution": [],
+        "concentration": "A large share is held by founders, investors and the association."
+      },
+      "audits": [
+        {
+          "firm": "Spearbit",
+          "date": "2024"
+        },
+        {
+          "firm": "OpenZeppelin",
+          "date": "2024"
+        },
+        {
+          "firm": "Cantina",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Vaults V2, fixed rate lending and institutional growth",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "The token does not currently receive protocol fees.",
+        "Vault curators choose risk, and a bad curator can cause losses.",
+        "Growth relies heavily on Coinbase.",
+        "Isolated markets with weak collateral or oracles can fail."
+      ],
+      "sources": [
+        "https://morpho.org/",
+        "https://morpho.org/blog/morpho-2026",
+        "https://cryptobriefing.com/morpho-record-usdc-deposits-4-billion/",
+        "https://cryptobriefing.com/morpho-14b-deposits-fixed-rate-lending/",
+        "https://defillama.com/protocol/morpho"
+      ]
+    },
+    "polkadot": {
+      "researchedAt": "2026-12-07T10:26:55.694Z",
+      "tagline": "A network of connected blockchains secured by one relay chain, now with a 2.1 billion DOT supply cap.",
+      "bio": "Polkadot is a Proof of Stake network created by Gavin Wood, co-founder of Ethereum, that launched in 2020. Separate chains called parachains share security from the relay chain, and blockspace is now sold as coretime.\n\nIn September 2025 holders voted for a hard cap of 2.1 billion DOT. From March 2026 yearly issuance fell from 120 million to 55 million DOT, and it will shrink further every two years. JAM, a redesign meant to replace the relay chain, opened a public testnet in January 2026 but is not yet live.\n\nParity Technologies does most core development, and the on chain treasury funds the ecosystem.",
+      "launched": "2020-05",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Gavin Wood; Parity Technologies and the Web3 Foundation lead development.",
+        "people": [
+          {
+            "name": "Gavin Wood",
+            "role": "Founder"
+          }
+        ]
+      },
+      "organization": "Web3 Foundation (Switzerland) and Parity Technologies",
+      "tokenUse": [
+        "Staking and security",
+        "Governance",
+        "Buying coretime"
+      ],
+      "supply": {
+        "summary": "About 1.72 billion DOT circulate under a hard cap of 2.1 billion, with yearly issuance cut to 55 million in March 2026.",
+        "distribution": [],
+        "concentration": "A large share of DOT is staked."
+      },
+      "audits": [
+        {
+          "firm": "SRLabs",
+          "date": "2023"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026-03",
+          "goal": "Supply cap and lower issuance take effect",
+          "status": "done"
+        },
+        {
+          "period": "2026-2027",
+          "goal": "JAM upgrade to replace the relay chain",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Parachain usage and developer interest have fallen from their peak.",
+        "JAM has no confirmed launch date.",
+        "Lower issuance may reduce funds for the treasury and staking rewards.",
+        "Rival chains offer simpler ways to launch apps."
+      ],
+      "sources": [
+        "https://polkadot.com/",
+        "https://forum.polkadot.network/t/changes-on-polkadot-in-march-2026/17101",
+        "https://parity.io/blog/refining-polkadots-economic-architecture-issuance-DOT-DAP-and-network-adjustments",
+        "https://www.theblock.co/post/370594/polkadot-dao-caps-dot-supply",
+        "https://www.nasdaq.com/articles/polkadots-21-billion-hard-cap-explained-put-away-your-calculators"
+      ]
+    },
+    "pump-fun": {
+      "researchedAt": "2026-12-07T10:26:55.694Z",
+      "tagline": "The biggest meme coin launchpad on Solana, using its revenue to buy back PUMP.",
+      "bio": "Pump.fun lets anyone launch a meme coin on Solana in seconds with a bonding curve, then move it to its own exchange, PumpSwap. It became one of the highest earning apps in crypto.\n\nThe PUMP token launched in July 2025 through a large sale. Pump.fun has used much of its revenue on buybacks; reports put them at over $200 million by early 2026. Revenue changes a lot with meme coin demand and fell sharply in slow periods.\n\nPump.fun faces class action lawsuits in the US that call it an unlicensed casino and accuse it of insider practices, with one complaint seeking $5.5 billion.",
+      "launched": "2025-07",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Alon Cohen, Noah Tweedale and Dylan Kerler.",
+        "people": [
+          {
+            "name": "Alon Cohen",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Noah Tweedale",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Dylan Kerler",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Pump.fun (Baton Corporation)",
+      "tokenUse": [
+        "Revenue buybacks",
+        "Ecosystem rewards"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 1 trillion PUMP, of which about 351 billion circulate.",
+        "distribution": [],
+        "concentration": "Team, investors and the treasury hold a large share of supply."
+      },
+      "audits": [
+        {
+          "firm": "OtterSec",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Keep revenue buybacks and grow PumpSwap",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Class action lawsuits could bring large damages or force changes.",
+        "Revenue depends on meme coin trading, which swings wildly.",
+        "Most users of meme coins on the platform lose money, per lawsuit claims.",
+        "The token gives no legal claim on company revenue."
+      ],
+      "sources": [
+        "https://pump.fun/",
+        "https://cointelegraph.com/news/pump-fun-62m-buybacks-pump-token-price",
+        "https://cointelegraph.com/news/pump-fun-lawsuit-slot-machine-rico",
+        "https://thedefiant.io/news/defi/pump-plummets-as-legal-dispute-escalates",
+        "https://defillama.com/protocol/pump"
+      ]
+    },
+    "worldcoin": {
+      "researchedAt": "2026-12-07T10:26:55.694Z",
+      "tagline": "A proof of personhood network that verifies humans with an iris scanning Orb and rewards them in WLD.",
+      "bio": "World, formerly Worldcoin, is a project co-founded by Sam Altman and Alex Blania and built by Tools for Humanity. People scan their iris with an Orb to get a World ID that proves they are a unique human, and they can receive WLD.\n\nThe network passed 10 million verified humans in early 2025. In 2026 it entered the UK fully and announced Orbs in more stores in Japan and the US. Daily WLD emissions were scheduled to fall from about 5.1 million to 2.9 million in July 2026.\n\nWorld has faced bans, fines or suspensions over privacy in several countries, including Spain, Kenya, Brazil and Indonesia, and Thailand ordered biometric data deleted in November 2025.",
+      "launched": "2023-07",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Sam Altman and Alex Blania; Tools for Humanity builds the Orb and app.",
+        "people": [
+          {
+            "name": "Sam Altman",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Alex Blania",
+            "role": "Co-founder and CEO, Tools for Humanity"
+          }
+        ]
+      },
+      "organization": "World Foundation (Cayman Islands) and Tools for Humanity",
+      "tokenUse": [
+        "Rewards for verified humans",
+        "Governance",
+        "Gas on World Chain"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion WLD, of which about 3.82 billion circulate.",
+        "distribution": [],
+        "concentration": "Tools for Humanity's team and investors hold a large share, unlocking over time."
+      },
+      "audits": [
+        {
+          "firm": "Nethermind",
+          "date": "2023"
+        },
+        {
+          "firm": "Least Authority",
+          "date": "2023"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Expand Orb access in the US, UK and Japan",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Privacy regulators in several countries have banned or fined the project.",
+        "About 62% of supply is still to be released.",
+        "Collecting biometric data is a long term trust risk.",
+        "Rewards attract people who sell WLD right away."
+      ],
+      "sources": [
+        "https://world.org/",
+        "https://www.biometricupdate.com/companies/world",
+        "https://stocktwits.com/news-articles/markets/cryptocurrency/sam-altman-world-eye-scanning-startup-uk/chlEkYsRby1",
+        "https://coinmarketcap.com/cmc-ai/worldcoin-org/latest-updates",
+        "https://plisio.net/crypto/worldcoin"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

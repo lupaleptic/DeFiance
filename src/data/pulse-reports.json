@@ -2758,6 +2758,111 @@
         "score": 8.6,
         "title": "near is building a lot fr",
         "body": "intents, chain signatures, mpc network, ai agents. they have a ton going on and its not just slides, intents actually does volume. founder co wrote the transformer paper so the ai angle isnt just marketing. one of the busiest teams around"
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T02:34:17.000Z",
+        "score": 8.4,
+        "title": "intents is the real product now",
+        "body": "near intents lets you say what you want (swap this for that on another chain) and solvers figure out the route. most activity on near now runs through it. if chain abstraction is the future, near is ahead of most chains on this, and the MPC network that signs on other chains is a big part of why"
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T02:21:33.000Z",
+        "score": 3,
+        "title": "governance by ignoring the vote",
+        "body": "the inflation cut went through even though the first validator vote didnt reach its threshold. so the rule is: vote, and if it fails do it anyway? doesnt matter if the change was good. it shows who really decides, and its not the validators"
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T00:03:48.000Z",
+        "score": 6.2,
+        "title": "No cap, so watch the burn",
+        "body": "NEAR has no hard cap. Supply grows through staking rewards unless burns and buybacks outpace issuance. The inflation cut slowed that, but the direction depends on network fees. Genesis vesting ended around October 2025, so insider unlocks are no longer the big supply factor."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T09:30:55.000Z",
+        "score": 9.2,
+        "title": "near quietly became the backend for cross chain",
+        "body": "omnibridge, unified liquidity layer, order book for the solver bus, tee based execution across chains. this team has a clear plan and they keep shipping parts of it. nobody talks about near but a lot of cross chain volume touches it"
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T05:03:14.000Z",
+        "score": 4.2,
+        "title": "your risk includes other chains bugs",
+        "body": "intents connects many chains. when litecoin had an exploit in april 2026, near intents lost about $600K. so when you use near, you also carry the risk of every chain it connects to. that is new and people dont think about it"
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T00:34:59.000Z",
+        "score": 7.4,
+        "title": "Accounts people can read",
+        "body": "NEAR accounts can be readable names instead of long hex addresses, and keys can be scoped to specific apps. For new users this is one of the friendliest designs in crypto, and it reduces mistakes when sending funds. A small detail that matters more than it sounds."
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T00:02:21.000Z",
+        "score": 5.4,
+        "title": "numbers dont agree anywhere",
+        "body": "third party data on near users, fees, token allocations varies a lot between sources. one dashboard says x, another says 3x. hard to judge growth when nobody agrees on the basics"
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T06:37:25.000Z",
+        "score": 8,
+        "title": "sharding that you never notice",
+        "body": "near splits the work across shards but as a user you dont see it. one account, one wallet, it just works. thats how scaling should feel, invisible most chains make you think about layers, near doesnt."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T09:43:38.000Z",
+        "score": 3.6,
+        "title": "too many directions at once",
+        "body": "ai agents, intents, bridging, mpc, tee execution, liquidity layer. its a lot. i worry the team is chasing every narrative. pick one and win it focus wins in this space, always has."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T08:32:53.000Z",
+        "score": 7,
+        "title": "What the MPC network does",
+        "body": "NEAR's MPC network lets a NEAR account control addresses on other chains, with signing split across many nodes so no single one holds the key. It's what makes chain signatures and much of Intents possible. Expanding it is in progress; its security is central to everything built on top."
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T09:39:21.000Z",
+        "score": 6.6,
+        "title": "order book for solvers is smart",
+        "body": "moving the intents solver bus to an order book should make pricing more fair and visible. right now its hard to see who fills what. if they do this right, its a real upgrade"
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T03:49:03.000Z",
+        "score": 9,
+        "title": "the ux is what crypto should feel like",
+        "body": "named accounts, cheap fees, fast finality, and now you can swap across chains without touching a bridge. if my mom ever uses crypto it will look like this"
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T01:57:13.000Z",
+        "score": 4.6,
+        "title": "Governance trust took a hit",
+        "body": "When a change passes after its vote failed, future votes mean less. The inflation cut itself may be sensible, but the process matters for every decision after it. Clear rules on what happens when a vote fails would rebuild that trust."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T04:43:46.000Z",
+        "score": 7.8,
+        "title": "omnibridge with permissionless listings",
+        "body": "omnibridge is planned with permissionless token listings, so anyone can bridge their token without asking. open is good. just hope the security checks keep up with that"
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T02:13:52.000Z",
+        "score": 6.8,
+        "title": "Strong builder, governance question mark",
+        "body": "NEAR has turned into a real cross chain platform through Intents and its MPC network, with a clear list of next steps. The concerns: a governance change pushed through after a failed vote, exposure to other chains' exploits, no hard cap, and data that sources disagree on."
       }
     ],
     "bitcoin-cash": [
@@ -2818,6 +2923,125 @@
         "score": 7,
         "title": "Fee is very small",
         "body": "Send BCH cost less than one cent. for small payment between people it is good. some shop accept it but not many. mining is in few pool, nobody know exact number."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T05:11:36.000Z",
+        "score": 7.4,
+        "title": "bitcoin for spending, like the paper said",
+        "body": "bch kept the original idea: peer to peer cash with low fees. bigger blocks, cheap transfers, and lately tokens and smart contract upgrades on chain. it never got the hype back but it does what it promised"
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T04:39:01.000Z",
+        "score": 2.8,
+        "title": "cheap to attack by design",
+        "body": "bch uses the same mining hardware as bitcoin but has way less hashrate. so in principle someone with a slice of bitcoin hashrate could overpower it. that is a structural weakness and nothing on the roadmap changes it"
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T01:07:30.000Z",
+        "score": 5.6,
+        "title": "Splits are part of its history",
+        "body": "Bitcoin Cash split from Bitcoin in 2017, then split again with Bitcoin SV in 2018 and eCash in 2020. Each split divided developers, miners and users. The community is calmer now, but contested upgrades could do it again."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T07:33:13.000Z",
+        "score": 8.8,
+        "title": "post quantum before bitcoin",
+        "body": "CHIP-2026-06 for post quantum and hybrid signatures is planned for May 2027 if locked in. bitcoin still has a draft with no date. bch upgrades every year on schedule. respect"
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T05:39:21.000Z",
+        "score": 3.6,
+        "title": "adoption numbers are from fans",
+        "body": "the payment adoption stats mostly come from people who promote bch. hard to verify. if real merchants used it as much as claimed, we would see it in independent data"
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T05:19:20.000Z",
+        "score": 6.8,
+        "title": "Yearly upgrades on a fixed date",
+        "body": "Bitcoin Cash upgrades every May on a schedule. TXv5 and the post quantum signature proposal are aimed at May 2027. A predictable process like this is healthy and lets wallets and miners prepare."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T06:30:11.000Z",
+        "score": 4.4,
+        "title": "mining pools are few",
+        "body": "mining is spread over relatively few pools. no reliable concentration number was found. for a chain already low on hashrate, a few pools controlling most of it is a bad mix"
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T07:58:54.000Z",
+        "score": 8,
+        "title": "fees are tiny and it works",
+        "body": "sent bch to a friend, cost almost nothing, arrived fast. no drama. thats the whole pitch and it delivers i dont need it to be bitcoin, i need it to be cheap and reliable, and for sending small amounts it is."
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T04:01:15.000Z",
+        "score": 3.2,
+        "title": "lost the war already",
+        "body": "bch fought to be 'the real bitcoin' and lost. users, devs, attention went to btc and other chains. a coin that exists mostly as a protest from 2017 has a hard future"
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T06:30:11.000Z",
+        "score": 7,
+        "title": "Tokens and contracts on a UTXO chain",
+        "body": "Recent upgrades added native tokens and more capable contracts to Bitcoin Cash while keeping its UTXO model. It's a different approach from Ethereum style accounts, and it gives builders cheap, predictable fees."
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T08:23:15.000Z",
+        "score": 6.2,
+        "title": "your btc from 2017 is also bch",
+        "body": "if you had bitcoin at the 2017 split, you got the same amount of bch. so early btc holders also hold bch. means holdings follow old bitcoin wealth, not new users. no reliable concentration number exists though"
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T00:38:44.000Z",
+        "score": 9,
+        "title": "underrated dev team",
+        "body": "small team, no big funding, still ships upgrades every year on time. tokens, contracts, now quantum. people sleep on bch because of the old drama they deserve more credit than they get."
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T09:56:27.000Z",
+        "score": 4.8,
+        "title": "Security depends on miner goodwill",
+        "body": "Because BCH shares mining hardware with Bitcoin, its security depends on miners choosing to mine it. If profitability drops, hashrate can leave quickly. This is the basic trade off of being the smaller chain on the same algorithm."
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T04:10:06.000Z",
+        "score": 7.6,
+        "title": "payments coin that stayed a payments coin",
+        "body": "no pivot to ai, no metaverse, no nft drama. cheap transfers since 2017. consistency is worth something most projects from 2017 changed their story five times. bch kept the same one, for better or worse."
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T03:24:25.000Z",
+        "score": 2.4,
+        "title": "How BCH fails: a cheap attack",
+        "body": "Someone rents hashrate, rewrites recent blocks and double spends on an exchange. Exchanges raise confirmation times or delist. That has happened to smaller proof of work coins. Bitcoin Cash is larger, but the risk comes from the same design."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T08:29:52.000Z",
+        "score": 5.8,
+        "title": "fine coin, unclear purpose now",
+        "body": "bitcoin has layer 2s for payments, stablecoins do cheap payments everywhere. so where does bch fit? it works fine, i just dont see why people choose it over alternatives in 2026"
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T10:03:45.000Z",
+        "score": 6.6,
+        "title": "Works well, small and exposed",
+        "body": "Bitcoin Cash delivers cheap payments and steady yearly upgrades, including a post quantum proposal ahead of Bitcoin. Its weaknesses: low hashrate on shared hardware, a history of splits, few mining pools, and adoption data that's hard to verify."
       }
     ],
     "canton": [
@@ -2878,6 +3102,125 @@
         "score": 6.4,
         "title": "what is a super validator",
         "body": "cantons core network is run by super validators who are admitted by invitation. they earn cc for running it. so its more like a club of financial firms than an open network anyone can join. interesting model, very different from bitcoin or ethereum"
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T06:05:09.000Z",
+        "score": 8,
+        "title": "banks actually use this one",
+        "body": "canton keeps transaction details private between the parties, which is exactly what banks need and public chains dont give them. DTCC is moving tokenized treasury work from pilot to production. thats real finance on chain, not a press release"
+      },
+      {
+        "author": 390,
+        "date": "2026-12-07T03:04:17.000Z",
+        "score": 2.6,
+        "title": "you cant verify anything",
+        "body": "data is private by design, so outsiders cant check the full state. super validators are invited. early ones minted most of the early coins. so you trust a closed group with a coin you cant audit. thats basically a bank database with a token"
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T07:04:55.000Z",
+        "score": 5.6,
+        "title": "What a Super Validator is",
+        "body": "Super Validators run the core of Canton and are admitted by invitation. They are mostly financial firms. That gives the network serious operators, and it also means a small approved group controls it. Ordinary holders have no path to join."
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T06:18:53.000Z",
+        "score": 8.6,
+        "title": "the institutional rwa chain",
+        "body": "everyone talks about rwa. canton has the big institutions actually building. treasuries now, equities and funds next. if tokenized finance goes big, this is one of the main rails"
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T02:07:37.000Z",
+        "score": 3.4,
+        "title": "early minting went to insiders",
+        "body": "critics point out early super validators earned most of the early minting. so the institutions that joined first hold a big share of cc. the coin was distributed to the club, not the public"
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T05:09:05.000Z",
+        "score": 6.8,
+        "title": "DTCC is a big name",
+        "body": "The DTCC handles a huge share of US securities settlement. Moving tokenized Treasury work on Canton from pilot to production is a serious step. Extending tokenization to equities and funds is planned. This is the strongest partner list on the site."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T06:31:27.000Z",
+        "score": 4.6,
+        "title": "volume is tiny for the market cap",
+        "body": "around $15M daily volume against $2.8B market cap. most of the value is not trading. if you want in or out in size, the market is thin keep that in mind before buying a big position."
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T02:41:54.000Z",
+        "score": 7.4,
+        "title": "privacy for institutions is a real need",
+        "body": "public chains show everything. no bank wants competitors seeing its trades. canton solves that by sharing data only with the parties involved. its a real problem with a real solution"
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T01:37:55.000Z",
+        "score": 3,
+        "title": "Canton the network can win without the coin",
+        "body": "Banks use Canton for settlement and privacy. The CC token is minted as rewards and used for fees, but institutions may not need much of it. The network's success and the coin's value aren't the same thing, and the coin has a supply that keeps growing."
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T02:53:15.000Z",
+        "score": 7,
+        "title": "digital asset has built this for years",
+        "body": "digital asset has been working on this tech a long time, and backers like DRW are serious players. strong influence, yes. but also strong ability to deliver"
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T05:08:53.000Z",
+        "score": 5,
+        "title": "Influence is concentrated",
+        "body": "Digital Asset and its backers, including DRW, have strong influence over the technology and its direction. For institutions that's comforting. For anyone hoping for an open network, it's a limit."
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T07:03:36.000Z",
+        "score": 9,
+        "title": "wall street chose this chain",
+        "body": "while crypto argues on twitter, canton signed up the institutions that move trillions. that's the adoption everyone says they want the coin is a different question though."
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T06:40:33.000Z",
+        "score": 4.2,
+        "title": "inflationary rewards",
+        "body": "cc is minted continuously as rewards. so supply grows. and the rewards go mostly to validators and app operators, which are the same institutions. holders get diluted, insiders earn"
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T04:59:44.000Z",
+        "score": 6.4,
+        "title": "beginner note: this isnt defi",
+        "body": "dont expect to use canton like ethereum. you cant just connect a wallet and use apps. its built for institutions. the coin is tradable, the network mostly isnt for you"
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T09:35:19.000Z",
+        "score": 7.8,
+        "title": "boring partners, boring tech, that's good",
+        "body": "no memes, no hype cycles, no anon devs. regulated firms building settlement. for long term real world use, this is the right kind of boring crypto needs more of this, honestly."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T02:25:56.000Z",
+        "score": 3.8,
+        "title": "How it fails: institutions don't need CC",
+        "body": "Banks use the network but hold just enough CC for fees, or use arrangements that hide the token from them. Minting continues. The coin's market stays thin and dominated by early validators. Network success, coin stagnation."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T06:31:14.000Z",
+        "score": 6.2,
+        "title": "Real adoption, closed network",
+        "body": "Canton has the most serious institutional adoption on the site, led by DTCC's tokenized Treasury work. The trade offs are clear: invitation only validators, early minting to insiders, private data you can't audit, and a thin, inflationary token."
       }
     ],
     "bitway": [
@@ -2938,6 +3281,55 @@
         "title": "How Bitway goes wrong",
         "body": "90% of supply is still locked. Team and backer tokens start unlocking after 12 month cliffs from March 2027. The top 10 wallets, pools and contracts included, hold almost 97%. Bitway Earn has little independently verified data on where yield comes from. The chain and the lending product have no launch dates. When billions of locked tokens meet products that don't exist yet, the unlock wins.",
         "community": true
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T04:58:05.000Z",
+        "score": 1.4,
+        "title": "top ten hold 97 percent",
+        "body": "the data shows the top ten wallets holding about 96.8% of BTW. there are 43,781 holders and almost all of them share the last 3%. combined with a fully diluted value about 10 times the market cap, this is one of the most concentrated tokens on the whole site"
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T04:01:19.000Z",
+        "score": 6.8,
+        "title": "bitcoin yield is a real demand",
+        "body": "lots of people hold btc and want yield without selling. bitway is going after exactly that with earn products and planned native btc lending. if they deliver non custodial lending, there is a real market for it"
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T07:55:39.000Z",
+        "score": 2.2,
+        "title": "unlocks start march 2027",
+        "body": "team and backer tokens start unlocking after 12 month cliffs from march 2027. most supply is still locked. when it unlocks, the holders now absorb it. fully diluted around $26.6B. do the math on that"
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T03:38:04.000Z",
+        "score": 3.4,
+        "title": "Bitway Earn needs proof",
+        "body": "There is little independently verified data on Bitway Earn's strategies, reserves or total value locked. Yield products without public reserves are where many losses in crypto came from. Proof of reserves and strategy disclosure should come before deposits grow."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T02:57:09.000Z",
+        "score": 4.6,
+        "title": "no dates on the core stuff",
+        "body": "bitway ledger mainnet, planned. native btc lending, planned. no dates. the token trades like the products exist. they dont yet i want a date and a testnet before i score this higher."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T08:09:51.000Z",
+        "score": 7.2,
+        "title": "rebrand from side protocol has a plan",
+        "body": "they went from side protocol to bitway with a clear focus on bitcoin. a btc compatible pos chain plus lending is a coherent idea. if the team ships i'll revisit my score upward"
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T04:38:59.000Z",
+        "score": 2.6,
+        "title": "sources dont even agree",
+        "body": "funding and vesting numbers differ between aggregators. most info about bitway comes from those aggregators, not the project. when you cant agree on basic facts, thats already a red flag for me"
       }
     ],
     "litecoin": [
@@ -3005,6 +3397,48 @@
         "score": 8.8,
         "title": "15 years and still the silver 🥈",
         "body": "Litecoin has been running since 2011 with a clean 84 million supply, no premine, halving every four years 🙌 cheap, fast, on almost every exchange, and it even secures Dogecoin through merged mining. one rough month in April after fifteen years is a better record than almost anything else here 💪"
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T07:08:21.000Z",
+        "score": 7.6,
+        "title": "fifteen years of cheap transfers",
+        "body": "litecoin launched in 2011 and has basically never stopped. faster blocks than bitcoin, low fees, listed on almost every exchange and supported by almost every wallet. its not exciting, its dependable, and for a payment coin thats the job"
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T02:55:16.000Z",
+        "score": 3,
+        "title": "the mweb bug showed the cracks",
+        "body": "april 2026 mweb exploit forced a 13 block reorg. reports say the bug was patched privately weeks earlier without warning all miners. so the people running the network were not told. for a chain whose whole selling point is reliability, thats a big hit to trust"
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T00:06:39.000Z",
+        "score": 5.8,
+        "title": "LitVM: wait and see",
+        "body": "LitVM is a layer 2 for smart contracts built by outside teams. Its testnet has been live since Q1 2026, but mainnet had no date in late 2026. If it ships and attracts builders, Litecoin gets a new use. Until then it's a plan by someone else."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T04:02:04.000Z",
+        "score": 8.2,
+        "title": "the silver to bitcoin's gold still works",
+        "body": "litecoin is like a test bed for bitcoin. segwit landed here first. merged mining keeps doge secure too. its one of the few old coins that still matters to the ecosystem"
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T02:34:34.000Z",
+        "score": 4.4,
+        "title": "Privacy add on, consensus risk",
+        "body": "MWEB adds optional privacy, but it also put complex new code on the base chain, and that code produced Litecoin's first serious consensus bug. Features like this need public disclosure rules and more review before the next one."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T07:59:08.000Z",
+        "score": 6.6,
+        "title": "halving 2027, mining stays concentrated",
+        "body": "next block reward halving is planned for 2027. mining sits with a small number of big pools, no reliable number on how concentrated. lower reward plus few pools is worth watching after the halving"
       }
     ],
     "pancakeswap": [
@@ -3072,6 +3506,48 @@
         "score": 6.4,
         "title": "top 10 hold ~16%",
         "body": "Close to 1.9M holders, top 10 at about 15.7%. governance votes can still be swung by a few big wallets, and token rules have changed a lot. market cap $458M, FDV $473M, so almost nothing left to unlock. wide base, top heavy votes."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T00:19:09.000Z",
+        "score": 7.8,
+        "title": "the dex that survived every cycle",
+        "body": "pancakeswap launched in 2020, went through crashes, an exploit, endless forks, and its still one of the most used dexes. supply is being cut by about 20% through burns by 2030. that's a project that keeps adapting"
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T05:54:56.000Z",
+        "score": 3.4,
+        "title": "anon team, billion dollar volume",
+        "body": "the team is anonymous. if something goes really wrong there is nobody with a name to hold accountable. for a dex handling this much money, that should bother more people than it does"
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T04:26:47.000Z",
+        "score": 6.4,
+        "title": "Top ten holders, read correctly",
+        "body": "The top ten wallets hold about 15.7% of CAKE across nearly 1.9 million holders. That's moderate: not alarming, but enough for a few large holders to sway governance votes, which change token rules often."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T06:41:33.000Z",
+        "score": 8.4,
+        "title": "cross chain routing is the next level",
+        "body": "one swap that finds liquidity across many chains is in progress for 2026. if it works, users dont need to know which chain has the best price. thats the kind of upgrade that keeps a dex relevant"
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T03:51:19.000Z",
+        "score": 4.8,
+        "title": "stocks and perps, spreading thin?",
+        "body": "tokenized stocks on infinity pools, pcsx and perps growth, cross chain routing, all in 2026. ambitious. but every new product is more contracts on more chains, and more hack risk. the lottery exploit happened after an audit"
+      },
+      {
+        "author": 494,
+        "date": "2026-12-07T03:27:37.000Z",
+        "score": 6.8,
+        "title": "Built on BNB Chain's fortunes",
+        "body": "Much of PancakeSwap's activity depends on BNB Chain and the wider Binance ecosystem. It's on other chains now, but if BNB Chain users leave, PancakeSwap feels it first. Diversifying volume beyond BNB Chain is its biggest strategic task."
       }
     ],
     "derive": [
@@ -3637,6 +4113,20 @@
         "score": 1.4,
         "title": "a dog. with a job. that's IT.",
         "body": "no product. no team. no roadmap. launched on pump.fun oct 27. around 20K trades a day on a $5M cap with $250K liquidity, that smells like bots all day. top 10 hold close to 10% so a few wallets can still empty the pool whenever. there is literally nothing here to analyse."
+      },
+      {
+        "author": 392,
+        "date": "2026-12-07T00:39:21.000Z",
+        "score": 1.8,
+        "title": "thin pool, anon devs, no product",
+        "body": "almost all the liquidity is in one pumpswap pool, so any big sell moves it hard. the people behind it are anonymous and nothing stops them leaving. there's no product to fall back on. top ten wallets around 9.6% is actually not terrible for a meme, but that's the only good number here"
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T09:33:40.000Z",
+        "score": 4,
+        "title": "fun meme, know what it is",
+        "body": "its a dog with a job. that's the joke and the whole project. if you buy it, buy it as a joke with money you dont care about, and make sure its the right contract because many solana tokens use JOB too"
       }
     ],
     "quantus": [
@@ -3676,6 +4166,20 @@
         "title": "Quantus fails on trust before quantum matters",
         "body": "27% of supply was premined for investors, the team and the company, and only a few hundred thousand coins had been mined by November. The 'fair mining' story doesn't match that. The chain is weeks old and untested. The QTC people trade on Solana is a bridged copy whose supply depends on the NEAR Omni Bridge. The ZK proof system audit isn't finished. Too many trust assumptions for a coin that sells itself on security.",
         "community": true
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T04:06:53.000Z",
+        "score": 3,
+        "title": "27 percent premine, fair mining story",
+        "body": "the pitch is fair proof of work with post quantum signatures. but 27% of supply was premined for investors, team and the company, reportedly vesting after a one year lock. by november 2026 only a few hundred thousand coins had been mined. so insiders hold way more than miners for a long time"
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T05:07:32.000Z",
+        "score": 6.6,
+        "title": "Real tech, very young chain",
+        "body": "Quantus is one of the few chains built with post quantum signatures from the start, and the zero knowledge proof audit is in progress. The chain only launched in September 2026, so its security is untested under real use. The Solana token is a bridged copy that relies on the NEAR Omni Bridge."
       }
     ],
     "claudia": [
@@ -3715,6 +4219,20 @@
         "title": "creative idea, concentrated bags",
         "body": "an AI pop star with a token sounds creative, but the token itself does nothing. no utility, and trading fees go to the creator, not holders. the top 10 wallets hold about 21% of supply, so ten wallets can sink it for 18,500 holders whenever they sell. dozens of copycat CLAUDIA tokens too. one of the riskier memes we cover ⚠️",
         "choice": true
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T06:31:19.000Z",
+        "score": 1.6,
+        "title": "21 percent in ten wallets is bad",
+        "body": "top ten wallets hold about 20.7% of CLAUDIA. for a meme coin with no product thats a lot of supply in few hands, they can sell into everyone else anytime. and the trading fees go to the pseudonymous creator, not holders. you are funding someone elses project"
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T04:04:47.000Z",
+        "score": 3.6,
+        "title": "creative, but the token has no job",
+        "body": "an ai pop star is a fun idea and the art is good. but there is nothing the token is needed for. its attention, thats it. and with dozens of copycat CLAUDIA tokens out there, check the contract twice"
       }
     ],
     "stonk": [
@@ -3761,6 +4279,13 @@
         "score": 7.6,
         "title": "stock paired memes is genuinely new",
         "body": "pairing memes with tokenized stocks is one of the most original ideas on solana this year. real fees, real users. when memes are hot this thing prints"
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T05:36:46.000Z",
+        "score": 5.4,
+        "title": "real launchpad, unenforced burn",
+        "body": "stonkfun is an actual product: launches paired with tokenized stocks instead of sol, 115K holders. thats more than most tokens here. but the buyback and burn is a promise on a website, not an on chain rule, the team is anon, and no audit is published. top ten around 21% is high too"
       }
     ],
     "super-inu": [
@@ -3793,6 +4318,27 @@
         "score": 2.4,
         "title": "si ticker used by many tokens",
         "body": "lots of tokens use SI or the super intelligence name. check the contract. and even the right one has no use, its a meme on a launchpad, top 10 hold almost a fifth"
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T07:06:39.000Z",
+        "score": 2,
+        "title": "two bets glued together",
+        "body": "si is a meme with no product, and its main pool is priced against tokenized nvidia stock. so you take meme risk plus nvidia risk at the same time. anon team, no plan, no governance. top ten around 18.6%, which is a lot for something with nothing behind it"
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T07:20:52.000Z",
+        "score": 4.2,
+        "title": "funny concept honestly",
+        "body": "dog coin traded against nvidia on stonkfun is a very 2026 thing. its a joke and it knows it. fine for fun money. not a project, and several tokens use SI or super intelligence names, so be careful"
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T02:49:57.000Z",
+        "score": 1.2,
+        "title": "How SI ends",
+        "body": "Attention moves to the next StonkFun launch, volume falls, and the anonymous creators have no reason to stay. With no product and a price tied to a stock it has nothing to do with, there is nothing to hold it up. Most coins like this fade within months."
       }
     ],
     "ni-hao-cat": [
@@ -3825,6 +4371,27 @@
         "title": "cute cat, nothing else 🐱",
         "body": "49K holders, but a quarter of the supply sits in ten wallets ⚠️ no product, anonymous creator. there's nothing here to evaluate except the meme.",
         "community": true
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T04:45:47.000Z",
+        "score": 1.8,
+        "title": "a quarter of supply in ten wallets",
+        "body": "on chain data shows top ten wallets around 25.7%, and a tracker on 12 november had top 10 at 21% and top 25 at 33%. any way you count it, a few wallets hold a big share of a coin with no product. thin liquidity compared to volume makes it worse"
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T01:26:44.000Z",
+        "score": 3.2,
+        "title": "meme with nothing disclosed",
+        "body": "creator anon, no team info, no allocation info. its a cat on pump.fun. cute yes. but you know nothing about who holds what or why. lots of copycats with the same name too"
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T05:09:55.000Z",
+        "score": 4.6,
+        "title": "if you buy, buy it as a meme",
+        "body": "49K holders is decent for a cat meme. people like it. just dont tell yourself its an investment, its entertainment. small amount, right contract, dont chase"
       }
     ],
     "quantum-inu": [
@@ -3857,6 +4424,27 @@
         "score": 0.8,
         "title": "quantum. inu. nothing.",
         "body": "two buzzwords and a dog. copycats everywhere with the same name. one venue. anonymous creator. next."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T09:19:07.000Z",
+        "score": 1,
+        "title": "no website, no team, no anything",
+        "body": "there is literally no website, no team, no product, no stated purpose. one trading venue, pumpswap. top ten wallets around 24%. the name says quantum but there is nothing quantum about it. this is the empty end of crypto"
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T08:13:13.000Z",
+        "score": 2.6,
+        "title": "name copied everywhere",
+        "body": "many tokens share the quantum inu name or QI ticker. with no website there is no official place to check the real contract. thats how people get scammed buying the wrong one"
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T04:57:06.000Z",
+        "score": 3.4,
+        "title": "10K holders, attention fading",
+        "body": "10,206 holders but daily volume about $278K on a $600K market cap. it trades a lot relative to its size, which is gambling not holding. when attention fades, single venue memes like this go quiet fast"
       }
     ],
     "veil-token": [
@@ -3889,6 +4477,27 @@
         "title": "exploited, unaudited, closing",
         "body": "a privacy pool is only as good as its cryptographic setup, and this one broke in February through a verifier setup bug. no audits listed. now it's closing. lesson for every privacy protocol on this site.",
         "choice": true
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T09:05:31.000Z",
+        "score": 1.2,
+        "title": "token of a protocol that is closing",
+        "body": "veil cash announced its shutdown in november 2026. deposits closed, token support ending. so VEIL has basically no use left. the pools were also exploited in february 2026 through a verifier setup bug. there is nothing to hold here"
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T08:21:33.000Z",
+        "score": 3.8,
+        "title": "Withdrawal deadline: 21 December 2026",
+        "body": "If you still have funds in Veil Cash, the web app withdrawals end on 21 December 2026, after which exits are CLI only. Do that first. The token itself has little value left once the protocol stops."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T06:46:24.000Z",
+        "score": 2.2,
+        "title": "lessons from veil",
+        "body": "zk privacy pools need serious audits. defillama lists no audits for veil, and the exploit came from a setup bug in the verifier. pseudonymous founder, no legal entity. good reminder to check audits before depositing into anything private"
       }
     ],
     "fiona-the-hippo": [
@@ -3921,6 +4530,27 @@
         "score": 4.4,
         "title": "fiona deserves a coin tbh",
         "body": "she was the internets favourite hippo for years. people wanted a way to remember her. if the charity pledge gets honored its a nice thing. tiny bag, for her"
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T06:26:31.000Z",
+        "score": 1.4,
+        "title": "a coin made from a death",
+        "body": "fiona the zoo hippo died in november 2026 and a coin appeared on pump.fun right after. anonymous creator, the zoo does not endorse it, and the charity pledge depends on the creator keeping their word. attention already faded after the first spike"
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T09:50:05.000Z",
+        "score": 2.8,
+        "title": "check the contract, seriously",
+        "body": "many look alike FIONA tokens exist on solana and news reports do not name a contract address. so even if you want to buy for the memory, you may buy a copy. top ten around 26% too"
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T05:35:29.000Z",
+        "score": 3.6,
+        "title": "people loved fiona, the coin is something else",
+        "body": "fiona brought a lot of joy. a coin with her name and no link to the zoo is not a tribute, its a product. if you want to honour her, donate to the zoo directly"
       }
     ],
     "tacit-token": [
@@ -3960,6 +4590,20 @@
         "score": 3.4,
         "title": "AI audits are not audits",
         "body": "the listed reviews are almost all AI models plus one automated tool. no human audit firm. lending engine behind a 2 of 5 multisig. for a privacy protocol holding real funds, that's not enough. get a proper audit."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T02:53:45.000Z",
+        "score": 3,
+        "title": "2 of 5 multisig and ai audits",
+        "body": "the lending engine and other periphery contracts are controlled by a 2 of 5 multisig. the listed reviews are almost all AI models plus one automated tool, no human audit firm. developer pseudonymous. clever privacy tech, but a lot of trust needed for a few months old protocol"
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T01:49:09.000Z",
+        "score": 7,
+        "title": "privacy on bitcoin is rare",
+        "body": "hiding token amounts on bitcoin and running private eth pools on ethereum, base and robinhood chain. thats ambitious and technically interesting. top ten only about 10% which is healthy. if they get a real human audit, this could be one to watch"
       }
     ]
   }

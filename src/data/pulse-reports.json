@@ -4605,6 +4605,551 @@
         "title": "privacy on bitcoin is rare",
         "body": "hiding token amounts on bitcoin and running private eth pools on ethereum, base and robinhood chain. thats ambitious and technically interesting. top ten only about 10% which is healthy. if they get a real human audit, this could be one to watch"
       }
+    ],
+    "avalanche": [
+      {
+        "author": 161,
+        "date": "2026-12-07T00:53:21.000Z",
+        "score": 8.2,
+        "title": "the chain FIFA picked for tickets",
+        "body": "fifa ran world cup ticketing on its own avalanche L1 in 2026 to fight scalpers. thats not a crypto partnership tweet, thats millions of normal people touching a chain without knowing. plus cme futures. avalanche quietly keeps landing real users while others argue on twitter",
+        "community": true
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T04:46:22.000Z",
+        "score": 3.2,
+        "title": "everything leaves for its own L1",
+        "body": "the whole design pushes projects to launch their own L1 instead of building on the c chain. etna made that 99% cheaper. great for them, but then the activity lives on separate chains and the main chain gets less. what exactly is AVAX capturing from fifa tickets? not much that i can see"
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T01:10:36.000Z",
+        "score": 6.4,
+        "title": "Staking numbers, plainly",
+        "body": "About 198 million AVAX were staked across roughly 594 validators in Q3 2026. That is a healthy validator count for a proof of stake chain, and staking needs only modest hardware. Max supply is 720 million, half reserved for staking rewards, and fees are burned."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T01:30:08.000Z",
+        "score": 9,
+        "title": "helicon could make it fly",
+        "body": "helicon brings streaming asynchronous execution, hit fuji testnet in july. if mainnet goes smooth, c chain gets faster with less delay. ava labs has shipped etna, granite, now this. consistent team"
+      },
+      {
+        "author": 184,
+        "date": "2026-12-07T01:07:58.000Z",
+        "score": 4.6,
+        "title": "no real roadmap doc",
+        "body": "i couldnt find a single official 2026 roadmap from ava labs. most news comes from secondary sites and ai summaries. helicon mainnet date? 'pending'. for a top 30 chain thats weak communication"
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T03:13:45.000Z",
+        "score": 7.2,
+        "title": "L1s explained for beginners",
+        "body": "an avalanche L1 is its own blockchain with its own rules, but it uses avalanche tools and can talk to other avalanche chains. companies like it because they control their chain. the trade off is that each L1 has its own validators and its own security"
+      },
+      {
+        "author": 100,
+        "date": "2026-12-07T05:47:48.000Z",
+        "score": 5.4,
+        "title": "bridge is a weak point",
+        "body": "the avalanche bridge relies on a small set of operators. most bridge hacks in crypto came from exactly that, a few keys. not saying it will happen, saying its where i would look first"
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T01:26:41.000Z",
+        "score": 8.6,
+        "title": "real companies, real usage",
+        "body": "fifa, institutional funds, gaming studios. avalanche sells to businesses who want their own chain, and its working. fees burned, staking open, validators many. solid all round"
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T06:15:04.000Z",
+        "score": 3.6,
+        "title": "How it fails: a hundred chains, one forgotten token",
+        "body": "Every big customer gets its own L1. Each L1 can use its own gas token. Users never need AVAX. Validators earn less, the C Chain empties, and AVAX becomes a staking token for a network everyone builds near but not on."
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T09:58:35.000Z",
+        "score": 7,
+        "title": "team public, track record long",
+        "body": "emin gün sirer and the cornell crew have been doing this since 2020 mainnet. public team, public research. you know who to blame when something breaks, which is rare"
+      },
+      {
+        "author": 390,
+        "date": "2026-12-07T09:02:07.000Z",
+        "score": 6,
+        "title": "foundation controls a lot",
+        "body": "ava labs and the avalanche foundation decide much of development and hold treasury funds. normal for a young chain, but token holders dont steer much ill score it higher when that spreads out."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T09:22:02.000Z",
+        "score": 9.2,
+        "title": "fastest finality i have used",
+        "body": "transactions are final in about a second. no waiting for confirmations, no reorg worry. and fees are cheap. its just a nice chain to use for normal users that matters more than any benchmark."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T06:33:36.000Z",
+        "score": 4.2,
+        "title": "Value capture is the open question",
+        "body": "Avalanche's growth strategy is many separate chains. The more successful that is, the less obvious it becomes why AVAX itself gains. Validator fees for L1s and burns help, but the link between L1 activity and AVAX demand is weaker than on single chain designs."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T07:27:24.000Z",
+        "score": 7.8,
+        "title": "aave v4 on avalanche is a good sign",
+        "body": "aave v4 launched on avalanche in july 2026. big defi names keep choosing it. defi needs fast finality and avalanche has it when the biggest lending protocol picks your chain early, others follow."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T07:09:52.000Z",
+        "score": 6.8,
+        "title": "Solid chain, scattered activity",
+        "body": "Avalanche has fast finality, a public team, many validators and real enterprise customers like FIFA. The open questions are value capture when activity moves to separate L1s, a bridge run by few operators, and a roadmap mostly reported by others.",
+        "choice": true
+      }
+    ],
+    "uniswap": [
+      {
+        "author": 61,
+        "date": "2026-12-07T09:08:47.000Z",
+        "score": 8.4,
+        "title": "fee switch finally happened",
+        "body": "after years of 'when fee switch', holders passed UNIfication in december 2025. fees on, 100 million UNI burned in january 2026, and in july fees extended to v4 pools on seven networks. daily protocol revenue went to about $325K. uni finally has a real link to usage",
+        "community": true
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T05:23:16.000Z",
+        "score": 3.4,
+        "title": "uniswap labs is still the boss",
+        "body": "the dao votes, sure. but uniswap labs builds the app, runs the interface, decides product. most users touch the labs app not the protocol. if labs makes a call, holders mostly watch"
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T07:52:48.000Z",
+        "score": 6.6,
+        "title": "What the burn means",
+        "body": "Total supply started at 1 billion UNI. The January 2026 burn removed 100 million, about 16% of what had been circulating at the time, and protocol fees now buy and burn more. Whether supply shrinks fast depends on trading volume, which moves with the market."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T08:39:24.000Z",
+        "score": 9.4,
+        "title": "the original dex still leads",
+        "body": "invented the amm basically. v4 hooks let devs build custom pools. runs on every major chain plus its own unichain. every other dex copied uniswap at some point. legend"
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T00:47:22.000Z",
+        "score": 4.4,
+        "title": "competition is brutal",
+        "body": "fees on means uniswap takes a cut. other dexes can just be cheaper. aggregators route to whoever gives the best price. if volume moves away, the fee switch earns less. revenue is not guaranteed"
+      },
+      {
+        "author": 491,
+        "date": "2026-12-07T03:05:53.000Z",
+        "score": 7.4,
+        "title": "LP basics before you provide",
+        "body": "providing liquidity means you deposit two tokens into a pool and earn fees on trades. but if prices move a lot, you end up with less value than just holding (impermanent loss). on v3 and v4 you also pick a price range. learn it on small amounts first"
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T06:18:21.000Z",
+        "score": 5.8,
+        "title": "governance is a few big wallets",
+        "body": "a few delegates and funds can swing most votes. 99.9% yes on UNIfication sounds democratic, but turnout is mostly big holders. small holders dont really matter in uni governance"
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T02:47:21.000Z",
+        "score": 8.8,
+        "title": "audited to death",
+        "body": "v4 was reviewed by openzeppelin, trail of bits, spearbit, certora and more. for code handling billions, that's how it should be. uniswap core contracts have a very strong record"
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T00:56:33.000Z",
+        "score": 2.8,
+        "title": "the fee switch didn't save the token",
+        "body": "everyone said fee switch would change everything. revenue is real but small next to the valuation. a lot of investor and team supply still in circulation. uni is a great protocol and a mediocre token, still"
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T04:11:55.000Z",
+        "score": 7,
+        "title": "scam sites copy it constantly",
+        "body": "fake uniswap sites and fake tokens everywhere. always type the url yourself, check the token contract. the protocol is safe, the copies are not bookmark the real one."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T00:44:18.000Z",
+        "score": 6.2,
+        "title": "Investor and team share",
+        "body": "At launch, 60% of UNI went to the community, about 21% to team and future employees, 18% to investors and under 1% to advisors. Those team and investor tokens have long been unlocked, so early backers can sell at any time."
+      },
+      {
+        "author": 184,
+        "date": "2026-12-07T08:07:53.000Z",
+        "score": 9,
+        "title": "unichain plus hooks is the future",
+        "body": "own chain for cheaper swaps, hooks for custom logic. uniswap keeps reinventing itself. most protocols from 2018 are dead, this one is shipping v4 features and turning on revenue"
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T05:42:11.000Z",
+        "score": 3.8,
+        "title": "How UNI fails: protocol wins, token doesn't",
+        "body": "Volume grows but shifts to aggregators and cheaper venues, fees per trade stay thin, and big holders keep governance. The protocol stays essential while the burn barely matters. That is the realistic disappointing path."
+      },
+      {
+        "author": 280,
+        "date": "2026-12-07T04:42:19.000Z",
+        "score": 7.8,
+        "title": "real revenue, real burn",
+        "body": "about $23M protocol revenue in the first eight months of fees according to one feature. not huge, but its real money used for burns. better than 95% of governance tokens which earn nothing"
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T06:17:02.000Z",
+        "score": 7.2,
+        "title": "Essential protocol, improving token",
+        "body": "Uniswap is core DeFi infrastructure with heavy audits and a long record. The fee switch and burn give UNI a direct link to usage for the first time. Concerns: Uniswap Labs' control of the app, concentrated voting and fierce fee competition.",
+        "choice": true
+      }
+    ],
+    "sui": [
+      {
+        "author": 259,
+        "date": "2026-12-07T05:44:18.000Z",
+        "score": 8,
+        "title": "built by people who know what they do",
+        "body": "mysten labs founders came from meta's diem team. evan cheng, sam blackshear who made move, george danezis. object model lets transactions run in parallel. technically one of the most serious L1s out there",
+        "community": true
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T01:32:34.000Z",
+        "score": 2.6,
+        "title": "four outages in 2026",
+        "body": "six hour stall in january. then three outages on may 28 and 29 from bugs in a upgrade. a chain that stops four times in five months is not ready for the payments and games it markets for. funds were fine, trust is not"
+      },
+      {
+        "author": 247,
+        "date": "2026-12-07T04:07:09.000Z",
+        "score": 5.6,
+        "title": "Unlock schedule matters here",
+        "body": "Only about 4.2 billion of 10 billion SUI circulate. The rest unlocks over years, with monthly unlocks such as 23.78 million SUI on June 1, 2026. Early contributors and investors hold 34% of total supply between them."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T05:53:31.000Z",
+        "score": 9,
+        "title": "move is the best smart contract language",
+        "body": "move makes whole classes of bugs impossible. assets cant be copied or lost by accident. thats why sui and other move chains have fewer silly exploits. devs who try it dont go back"
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T09:44:41.000Z",
+        "score": 3.6,
+        "title": "validators froze the cetus funds",
+        "body": "after the cetus hack in 2025 validators froze stolen funds. good outcome for victims. but it proved validators can coordinate and change what happens on chain. so is sui neutral? not really"
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T07:24:51.000Z",
+        "score": 7.2,
+        "title": "the fix after may was fast",
+        "body": "three outages, then a major upgrade on june 1 that fixed the bugs behind them. no funds lost. the team was open with a postmortem. bad week, decent response"
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T00:52:01.000Z",
+        "score": 4.8,
+        "title": "Insider heavy distribution",
+        "body": "Half the supply is a community reserve controlled by the foundation, 20% went to early contributors, 14% to investors and 10% to Mysten Labs' treasury. Most of it isn't circulating yet, so insiders and the foundation decide much of what comes to market."
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T03:37:04.000Z",
+        "score": 8.4,
+        "title": "consumer apps actually feel good here",
+        "body": "fast confirmations, cheap gas, zklogin so people can sign in with google. sui is one of the few chains where the user experience is close to normal apps"
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T04:21:28.000Z",
+        "score": 6,
+        "title": "usdsui is planned, lets see",
+        "body": "they announced USDsui stablecoin for 2026. a native stablecoin helps payments. i couldnt find confirmation it launched. good plan, show me a stable that actually ships would help."
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T03:52:58.000Z",
+        "score": 3,
+        "title": "How Sui fails: reliability plus unlocks",
+        "body": "Outages keep happening at bad moments, apps move to steadier chains, and meanwhile locked supply keeps unlocking every month into a market with fewer users. Strong tech can't fix lost trust and constant dilution together."
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T08:24:02.000Z",
+        "score": 7.6,
+        "title": "parallel execution explained",
+        "body": "most chains process transactions one after another. sui knows which objects each transaction touches, so unrelated ones run at the same time. thats where the speed comes from. simple payments between people dont even need full consensus"
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T05:46:31.000Z",
+        "score": 5.2,
+        "title": "mysten has a lot of control",
+        "body": "mysten labs and the sui foundation steer development, hold treasury and run a lot of the ecosystem. young chains all start this way. still, its a company chain for now"
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T00:05:14.000Z",
+        "score": 9.2,
+        "title": "most underrated tech in crypto",
+        "body": "move, objects, zklogin, sub second finality. the outages were bad, yes. but the core design is years ahead. give it time to mature i think in two years people will see it."
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T04:20:20.000Z",
+        "score": 4.2,
+        "title": "watch the unlock calendar",
+        "body": "if you hold sui, check the unlock dates. every month new tokens hit the market from insiders and reserve. thats supply you compete with, every month for years"
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T03:40:29.000Z",
+        "score": 6.6,
+        "title": "Excellent design, shaky 2026",
+        "body": "Sui has a strong team, the Move language and a fast object based design that suits consumer apps. 2026 exposed the weak spots: four outages, a validator set that has acted together, and most supply still locked and unlocking monthly.",
+        "choice": true
+      }
+    ],
+    "gram": [
+      {
+        "author": 283,
+        "date": "2026-12-07T04:15:48.000Z",
+        "score": 7.6,
+        "title": "telegram is the distribution",
+        "body": "ton is built into telegram. wallet in the app, mini apps, payments. no other chain has a messenger with that many users plugged in. thats a huge advantage nobody can copy",
+        "community": true
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T09:19:36.000Z",
+        "score": 3,
+        "title": "one company, one founder, one app",
+        "body": "everything about ton points back to telegram and pavel durov. durov has a legal case in france. telegram decides what goes in the app. if telegram has trouble, ton has trouble. thats a single point of failure with a nice wallet"
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T09:30:25.000Z",
+        "score": 6.2,
+        "title": "The rename, explained",
+        "body": "In June 2026 governance approved renaming Toncoin to Gram, with about 80% support. The chain is still TON. No swap or migration was needed. Any site asking you to 'claim' or 'migrate' to Gram is a scam."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T07:14:40.000Z",
+        "score": 8.8,
+        "title": "mini apps brought real users",
+        "body": "people who never touched crypto use ton through telegram games and mini apps. thats onboarding at a scale other chains only dream about many of them stayed, which matters more."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T08:38:43.000Z",
+        "score": 4,
+        "title": "supply sits with early miners",
+        "body": "a large share of ton was mined early by a small group and locked for years. those wallets are still big. concentration is a real issue even if the network looks busy"
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T01:59:57.000Z",
+        "score": 7,
+        "title": "returning to the gram name makes sense",
+        "body": "gram was the name in the original telegram whitepaper. durov says they are going back to roots. branding aside, it shows telegram leaning in harder, which is good for adoption"
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T03:40:25.000Z",
+        "score": 5,
+        "title": "regulators stopped it once",
+        "body": "the sec stopped telegram's original token sale in 2020. now telegram is getting closer to ton again. could regulators look again? maybe. history is worth remembering"
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T07:48:55.000Z",
+        "score": 9,
+        "title": "ton is crypto for normal people",
+        "body": "my friends who dont care about crypto have a ton wallet because telegram. send money in chat, pay in mini apps. this is what adoption looks like no other chain has that."
+      },
+      {
+        "author": 86,
+        "date": "2026-12-07T06:15:13.000Z",
+        "score": 3.6,
+        "title": "How TON fails: Telegram changes its mind",
+        "body": "Telegram could prioritise other chains, change how wallets are shown, or be forced by regulators to step back. Most TON activity comes through Telegram, so any change there removes the main reason people use the chain."
+      },
+      {
+        "author": 150,
+        "date": "2026-12-07T06:02:35.000Z",
+        "score": 6.6,
+        "title": "No max supply",
+        "body": "About 5.3 billion Gram exist and there is no maximum. Validators receive a small yearly inflation and part of fees is burned. It's a modest, predictable issuance, different from capped coins."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T07:33:18.000Z",
+        "score": 4.6,
+        "title": "rename = phishing season",
+        "body": "every rename brings fake 'migrate your ton to gram' sites. if you see one, its a scam. there was no swap. warn your parents real changes dont need you to sign anything."
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T07:14:58.000Z",
+        "score": 7.8,
+        "title": "fast chain, cheap fees",
+        "body": "ton handles lots of transactions with low fees. the tech is decent, sharded design, fast. its not just telegram hype, the chain itself works even without telegram it would be decent."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T05:46:14.000Z",
+        "score": 5.6,
+        "title": "Durov's legal case is a risk",
+        "body": "Pavel Durov faces a legal case in France. Whatever the outcome, the network's most visible leader being in court adds uncertainty for a chain so tied to his company."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T00:59:31.000Z",
+        "score": 8.4,
+        "title": "best distribution of any L1",
+        "body": "forget tech debates. ton has a billion user app as its front door. if even a small share of telegram users stick, ton wins tech is replaceable, a billion users is not."
+      },
+      {
+        "author": 362,
+        "date": "2026-12-07T01:57:08.000Z",
+        "score": 6.4,
+        "title": "Huge reach, single dependency",
+        "body": "TON has unmatched reach through Telegram, fast cheap transactions and a clean rename to Gram. Its risks: total dependence on Telegram and Durov, concentrated early supply, and regulatory history. Big potential with a single point of failure.",
+        "choice": true
+      }
+    ],
+    "hedera": [
+      {
+        "author": 495,
+        "date": "2026-12-07T08:43:23.000Z",
+        "score": 7.4,
+        "title": "boring enterprise chain that works",
+        "body": "hedera has fast finality, fixed low fees in dollars, and big companies on the council. google, ibm, boeing, now fedex, mclaren and apex group joined. its not degen, its built for businesses who want predictable costs",
+        "community": true
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T05:47:14.000Z",
+        "score": 2.8,
+        "title": "permissioned with extra steps",
+        "body": "nodes are run by council members. you cant just spin up a consensus node and join. calling it decentralized is a stretch. its a corporate network with a token"
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T05:52:35.000Z",
+        "score": 6,
+        "title": "How hashgraph differs",
+        "body": "Hedera uses hashgraph, where nodes share information about transactions through a graph instead of building blocks one by one. It reaches final agreement in seconds and fees are fixed in US dollars. The design is efficient, and node operation is limited to council members."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T01:57:29.000Z",
+        "score": 8.6,
+        "title": "the council keeps growing",
+        "body": "fedex in early 2026, mclaren, apex group in november. 31ish members. real companies voting on a public network roadmap. no other chain has that kind of governance board"
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T09:44:03.000Z",
+        "score": 4.2,
+        "title": "names on a council ≠ usage",
+        "body": "big logos on the council dont mean those companies use hedera a lot. many just run a node. check actual usage before getting excited about the brands usage is the real proof."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T01:12:51.000Z",
+        "score": 7,
+        "title": "Pectra features coming",
+        "body": "HIP-1341 proposes bringing Ethereum's Pectra upgrade features to Hedera. Staying compatible with Ethereum tools makes it easier for developers to build or move apps there. A practical upgrade."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T04:12:49.000Z",
+        "score": 3.6,
+        "title": "treasury still holds billions",
+        "body": "all 50 billion hbar were created at launch, about 44 billion circulate. the council treasury controls the rest and decides when to release it. holders dont get a vote on that"
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T09:53:43.000Z",
+        "score": 8,
+        "title": "fixed fees are underrated",
+        "body": "fees priced in dollars, not in gas auctions. a business can budget exactly what it costs. thats why enterprises like it. predictability beats speed for real companies"
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T05:25:05.000Z",
+        "score": 5.2,
+        "title": "rebrand year, same structure",
+        "body": "governing council became hedera council, hbar foundation became hedera foundation. new president tom sylvester. names changed, the structure of who controls what didnt"
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T02:00:21.000Z",
+        "score": 9,
+        "title": "most professional governance in crypto",
+        "body": "minutes published, council votes, real companies accountable. compare to anon devs and discord votes. hedera is how grown ups run a network boring, and that is a compliment."
+      },
+      {
+        "author": 140,
+        "date": "2026-12-07T06:45:25.000Z",
+        "score": 4.6,
+        "title": "How it fails: enterprises don't come",
+        "body": "If the companies on the council keep using Hedera only for small pilots, the network has a premium governance board and little activity. Then the treasury releases more HBAR into a market with limited demand."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T00:24:09.000Z",
+        "score": 6.8,
+        "title": "Tokenization use is growing",
+        "body": "In 2026 reports point to more tokenization projects on Hedera. Fast finality and fixed fees suit real world assets. Still early, and it's worth checking individual projects rather than headlines."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T03:27:25.000Z",
+        "score": 3.2,
+        "title": "token holders are passengers",
+        "body": "council decides roadmap, treasury, nodes. token holders stake and pay fees. thats it. if you want a say, this isnt your chain the network can do well while holders have no voice."
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T05:17:36.000Z",
+        "score": 7.8,
+        "title": "staking is simple",
+        "body": "you can stake hbar without lockup and keep it in your wallet. low risk way to take part. good for beginners no slashing either, so you dont lose stake if a node misbehaves."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T06:08:43.000Z",
+        "score": 6.2,
+        "title": "Reliable network, closed governance",
+        "body": "Hedera is fast, cheap, predictable and governed by a growing council of well known companies. The trade offs: permissioned nodes, a treasury that controls billions of HBAR, and corporate members who may not be heavy users.",
+        "choice": true
+      }
     ]
   }
 }

@@ -29,7 +29,7 @@ export interface ProjectRow {
 
 const filters: { id: "all" | Cohort; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "top", label: "Top 20" },
+  { id: "top", label: "Top 100" },
   { id: "mid", label: "Rising DeFi" },
   { id: "early", label: "Early & meme" },
 ];

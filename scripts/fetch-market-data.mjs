@@ -5,7 +5,7 @@
  *   npm run data:fetch
  *
  * Three groups of projects:
- *   top    – the 20 largest by market cap (stablecoins and tokenized
+ *   top    – the 100 largest by market cap (stablecoins and tokenized
  *            funds, stocks or metals left out: they are not projects)
  *   mid    – 10 DeFi projects ranked 100–200
  *   early  – 10 young tokens (1–120 days) trending on DEXes, that have a
@@ -16,6 +16,7 @@
  * META_ONLY=1 refreshes TVL and descriptions in the existing snapshot.
  * EARLY_ONLY=1 keeps the top and mid groups from the existing snapshot and
  * refreshes only the early group (CoinGecko's rate limit makes a full run slow).
+ * TOP_ONLY=1 refreshes only the top group and keeps mid and early as they are.
  *
  * Sources: CoinGecko (markets, details, price history), GeckoTerminal
  * (trending pools, token info, OHLCV), DefiLlama (TVL). Everything the
@@ -32,6 +33,9 @@ const GT = "https://api.geckoterminal.com/api/v2";
 const LLAMA = "https://api.llama.fi";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** How many of the largest projects to track, and how far down the ranking to look for them. */
+const TOP = 100;
+const TOP_SCAN = 220;
 let lastCg = 0;
 
 async function get(url, { cg = false, tries = 5 } = {}) {
@@ -413,6 +417,7 @@ async function shapeEarly(c, takenTickers) {
 async function main() {
   if (process.env.EARLY_ONLY) return refreshEarly();
   if (process.env.META_ONLY) return refreshMeta();
+  if (process.env.TOP_ONLY) return refreshTop();
   console.log("DefiLlama protocols…");
   const llama = await llamaTvl();
 
@@ -438,12 +443,12 @@ async function main() {
     return chosen;
   };
 
-  console.log("Top 20…");
-  projects.push(...(await pick(markets.filter((m) => m.market_cap_rank <= 60), 20, "top", () => true)));
+  console.log(`Top ${TOP}…`);
+  projects.push(...(await pick(markets.filter((m) => m.market_cap_rank <= TOP_SCAN), TOP, "top", () => true)));
   console.log("DeFi, ranks 100–200…");
   projects.push(
     ...(await pick(
-      markets.filter((m) => m.market_cap_rank >= 100 && m.market_cap_rank <= 200),
+      markets.filter((m) => m.market_cap_rank >= 100 && m.market_cap_rank <= 200 && !projects.some((p) => p.coingeckoId === m.id)),
       10,
       "mid",
       isDefi,
@@ -453,6 +458,38 @@ async function main() {
   const taken = new Set(markets.map((m) => m.symbol.toUpperCase()));
   projects.push(...(await pickEarly(projects, taken)));
   await save({ fetchedAt: new Date().toISOString(), sources: ["CoinGecko", "GeckoTerminal", "DefiLlama"], projects });
+}
+
+/** Refresh the top group only; mid and early projects keep their entries (and their slugs). */
+async function refreshTop() {
+  const old = JSON.parse(await readFile(OUT, "utf8"));
+  const llama = await llamaTvl();
+  const markets = [];
+  for (const page of [1, 2])
+    markets.push(
+      ...(await get(`${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=${page}&price_change_percentage=7d`, { cg: true })),
+    );
+  const others = old.projects.filter((p) => p.cohort !== "top");
+  const kept = new Map(old.projects.map((p) => [p.coingeckoId, p]));
+  const chosen = [];
+  for (const m of markets.filter((x) => x.market_cap_rank && x.market_cap_rank <= TOP_SCAN)) {
+    if (chosen.length >= TOP) break;
+    if (looksLikeAsset(m)) continue;
+    const { d, build } = await fromCoinGecko(m, "top", llama);
+    if (!isProject(d)) {
+      console.log(`  skip ${m.id}`);
+      continue;
+    }
+    const p = await build();
+    // A project already on DeFiance keeps its slug, so its reports and research stay attached.
+    const prev = kept.get(m.id);
+    if (prev) p.slug = prev.slug;
+    console.log(`  top #${m.market_cap_rank} ${m.id}`);
+    chosen.push(p);
+  }
+  const ids = new Set(chosen.map((p) => p.coingeckoId));
+  const rest = others.filter((p) => !p.coingeckoId || !ids.has(p.coingeckoId));
+  await save({ ...old, fetchedAt: new Date().toISOString(), projects: [...chosen, ...rest] });
 }
 
 async function pickEarly(projects, taken) {

@@ -6264,6 +6264,361 @@
         "https://messari.io/asset/stable-l1",
         "https://www.coingecko.com/learn/what-is-stable-tether-stablechain"
       ]
+    },
+    "celestia": {
+      "researchedAt": "2026-12-07T10:42:32.911Z",
+      "tagline": "The first modular data availability network, where rollups post data cheaply instead of on Ethereum.",
+      "bio": "Celestia launched in October 2023 as a data availability layer: rollups post their transaction data to Celestia and pay in TIA, while doing execution elsewhere. It uses data availability sampling so light nodes can check data without downloading everything.\n\nTIA has fallen more than 90% from its peak, and fees from rollups have been small. The Matcha upgrade cut inflation to about 2.5%, and co-founder John Adler proposed Proof of Governance, which would cut issuance to about 0.25%. In September 2026 a revised \"Sustainable Blob Economy\" proposal suggested paid capacity commitments and TIA settled archival services to raise revenue.\n\nThe Celestia Foundation has said it holds about $100 million and a six year runway. There is no buyback or burn as of 2026.",
+      "launched": "2023-10",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Mustafa Al-Bassam, Ismail Khoffi and John Adler; Celestia Labs builds the network.",
+        "people": [
+          {
+            "name": "Mustafa Al-Bassam",
+            "role": "Co-founder"
+          },
+          {
+            "name": "John Adler",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Ismail Khoffi",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Celestia Foundation and Celestia Labs",
+      "tokenUse": [
+        "Paying for data availability",
+        "Staking and security",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 997 million TIA circulate out of about 1.18 billion, with ongoing inflation.",
+        "distribution": [],
+        "concentration": "Investors, the foundation and core contributors hold large shares."
+      },
+      "audits": [
+        {
+          "firm": "Informal Systems",
+          "date": "2023"
+        },
+        {
+          "firm": "Oak Security",
+          "date": "2023"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Proof of Governance and Sustainable Blob Economy proposals",
+          "status": "planned"
+        }
+      ],
+      "risks": [
+        "Fee revenue from rollups is small.",
+        "Ethereum blobs and rivals like EigenDA compete directly.",
+        "Inflation adds supply with no burn.",
+        "Major token changes still need votes."
+      ],
+      "sources": [
+        "https://celestia.org/",
+        "https://www.theblock.co/post/359387/celestia-co-founder-cites-100-million-war-chest-and-six-year-runway-to-play-the-long-game-as-native-token-drops-over-90-from-peak",
+        "https://beincrypto.com/celestia-upgrade-and-proof-of-governance-a-turning-point-for-tia",
+        "https://coinmarketcap.com/cmc-ai/celestia/latest-updates",
+        "https://blockworks.com/news/l1s-overpaying-security-tokens-inflation"
+      ]
+    },
+    "kite": {
+      "researchedAt": "2026-12-07T10:42:32.911Z",
+      "tagline": "A Layer 1 for AI agent payments, backed by PayPal Ventures, with identity through Agent Passport.",
+      "bio": "Kite is a blockchain built for AI agents to pay for services and prove who they are. Payments settle mainly in stablecoins like USDC or PYUSD, and KITE is used for gas, validator staking and governance.\n\nKite raised an $18 million Series A in September 2025 led by PayPal Ventures and General Catalyst, bringing total funding to about $33 to $35 million. It moved from testnet to mainnet on April 30, 2026, launching Kite Chain and the Kite Agent Passport. The company says it works with more than 90 service providers, and partnerships with PayPal and Shopify were described as pilots.\n\nOnly about 24% of the 10 billion KITE supply circulates.",
+      "launched": "2025-11",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Chi Zhang and Scott Shi.",
+        "people": [
+          {
+            "name": "Chi Zhang",
+            "role": "Co-founder and CEO"
+          },
+          {
+            "name": "Scott Shi",
+            "role": "Co-founder and CTO"
+          }
+        ]
+      },
+      "organization": "Kite AI",
+      "tokenUse": [
+        "Gas",
+        "Validator staking",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion KITE, of which about 2.4 billion circulate.",
+        "distribution": [],
+        "concentration": "Team, investors and the ecosystem fund hold most of the remaining supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Grow Agent Passport use and agent payments",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "About 76% of supply is not yet circulating.",
+        "Payments settle in stablecoins, so agents may need little KITE.",
+        "PayPal and Shopify ties are still pilots.",
+        "AI agent payments are an early, unproven market."
+      ],
+      "sources": [
+        "https://gokite.ai/",
+        "https://cointelegraph.com/news/paypal-ventures-backs-kite-ai-with-18m-to-power-ai-agents",
+        "https://newsroom.paypal-corp.com/2025-09-02-Kite-Raises-18M-in-Series-A-Funding-To-Enforce-Trust-in-the-Agentic-Web",
+        "https://www.theblock.co/post/399534/kite-launches-kite-chain-and-kite-agent-passport-enabling-autonomous-ai-agent-payments",
+        "https://fortune.com/crypto/2025/09/02/kite-ai-blockchain-paypal-general-catalyst-18-million/"
+      ]
+    },
+    "official-trump": {
+      "researchedAt": "2026-12-07T10:42:32.912Z",
+      "tagline": "The official Donald Trump meme coin on Solana, mostly held by entities linked to the Trump Organization.",
+      "bio": "OFFICIAL TRUMP launched on Solana on January 17, 2025, days before Donald Trump's inauguration. It is a meme coin with no utility, and the project says it is not an investment.\n\nAbout 80% of the 1 billion supply went to CIC Digital, an affiliate of the Trump Organization, and Fight Fight Fight LLC, released over three years. Large unlocks started in April 2025, and a 50 million token unlock was reported for January 2026. The coin drew criticism over conflicts of interest, and a 2025 dinner for top holders raised ethics questions.\n\nDefiLlama listed no further upcoming unlocks as of December 2026, with about 300 million tokens circulating.",
+      "launched": "2025-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Linked to CIC Digital, a Trump Organization affiliate, and Fight Fight Fight LLC, led by Bill Zanker.",
+        "people": [
+          {
+            "name": "Bill Zanker",
+            "role": "Fight Fight Fight LLC"
+          }
+        ]
+      },
+      "organization": "CIC Digital and Fight Fight Fight LLC",
+      "tokenUse": [
+        "Meme and community token"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 1 billion TRUMP, of which about 300 million circulate.",
+        "distribution": [
+          {
+            "group": "Trump linked entities",
+            "percent": 80
+          },
+          {
+            "group": "Public and liquidity",
+            "percent": 20
+          }
+        ],
+        "concentration": "About 80% of supply belongs to Trump linked entities."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "About 80% of supply is held by Trump linked entities.",
+        "No utility; the project says it is not an investment.",
+        "Political events drive large price swings.",
+        "Ethics and conflict of interest concerns may bring regulatory attention."
+      ],
+      "sources": [
+        "https://gettrumpmemes.com/",
+        "https://defillama.com/unlocks/official-trump",
+        "https://www.theblock.co/post/351077/trump-memecoin-jumps-8-despite-sell-pressure-from-token-unlock",
+        "https://blockworks.com/news/trump-coin-unlock-token-holdings",
+        "https://coinmarketcap.com/cmc-ai/official-trump/latest-updates/"
+      ]
+    },
+    "pudgy-penguins": {
+      "researchedAt": "2026-12-07T10:42:32.912Z",
+      "tagline": "The token of the Pudgy Penguins NFT brand, known for toys sold in major retail stores.",
+      "bio": "Pudgy Penguins started as an NFT collection in 2021 and grew into a consumer brand under Igloo Inc., led by Luca Netz. Its toys are sold in stores like Walmart and Target, with QR codes that unlock items in the Pudgy World game.\n\nPENGU launched on Solana in December 2024 with a large airdrop to NFT holders and the wider community, and it is now on several chains. Igloo also built Abstract, an Ethereum Layer 2 for consumer apps. Canary filed for a PENGU ETF holding tokens and NFTs, but the SEC delayed its decision again in March 2026.\n\nPENGU has no direct claim on Igloo's toy revenue. Its value rests on the brand and its community.",
+      "launched": "2024-12",
+      "team": {
+        "anonymous": false,
+        "summary": "Run by Igloo Inc., led by CEO Luca Netz.",
+        "people": [
+          {
+            "name": "Luca Netz",
+            "role": "CEO, Igloo Inc."
+          }
+        ]
+      },
+      "organization": "Igloo Inc.",
+      "tokenUse": [
+        "Community and brand token",
+        "Rewards in Pudgy apps"
+      ],
+      "supply": {
+        "summary": "Maximum supply is about 88.9 billion PENGU, of which about 62.9 billion circulate.",
+        "distribution": [],
+        "concentration": "Team, company and investor allocations unlock over time."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Abstract chain growth and possible PENGU ETF",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "PENGU has no claim on Igloo's revenue.",
+        "ETF approval is uncertain and was delayed.",
+        "Team and company allocations still unlock.",
+        "Brand tokens depend on popularity trends."
+      ],
+      "sources": [
+        "https://www.pudgypenguins.com/",
+        "https://coinmarketcap.com/cmc-ai/pudgy-penguins/latest-updates",
+        "https://koinly.io/blog/pudgy-penguins/",
+        "https://www.kucoin.com/blog/pudgy-penguins-floor-price-5-eth-pengu-token-surge-2026",
+        "https://crypto.com/en/coins-ai/pudgy-penguins/latest-news"
+      ]
+    },
+    "terra-luna-classic": {
+      "researchedAt": "2026-12-07T10:42:32.912Z",
+      "tagline": "The original Terra chain left after the May 2022 collapse, now run by its community.",
+      "bio": "Terra Classic is the original Terra blockchain after the TerraUSD stablecoin lost its peg in May 2022 and LUNA, now LUNC, collapsed, wiping out about $40 billion. Terraform Labs created a new chain, Terra 2.0, and the old chain became Terra Classic.\n\nThe community now runs Terra Classic, and a tax on transactions burns LUNC to slowly reduce the huge supply created during the crash. In December 2025 Do Kwon was sentenced to 15 years in a US prison for fraud, and he still faces charges in South Korea.\n\nAbout 5.5 trillion LUNC circulate. Burns are small next to that supply.",
+      "launched": "2019-04",
+      "team": {
+        "anonymous": false,
+        "summary": "Community validators and volunteer developers maintain the chain after Terraform Labs left.",
+        "people": []
+      },
+      "organization": "Terra Classic community",
+      "tokenUse": [
+        "Staking",
+        "Governance",
+        "Transaction fees and tax burns"
+      ],
+      "supply": {
+        "summary": "About 5.5 trillion LUNC circulate, with burns slowly reducing supply.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "The project is tied to one of crypto's largest collapses.",
+        "Burns are tiny compared with the supply.",
+        "Development depends on volunteers and limited funding.",
+        "Several exchanges have reduced support."
+      ],
+      "sources": [
+        "https://www.terra-classic.io/",
+        "https://www.theblock.co/post/382204/terraform-labs-founder-do-kwon-sentenced-to-15-years-over-40-billion-terra-luna-collapse-inner-city-press",
+        "https://cointelegraph.com/news/do-kwon-sentenced-prison-guilty-plea",
+        "https://crypto.news/lunc-price-dives-after-do-kwon-sentence-heres-why-it-may-dive-by-45/"
+      ]
+    },
+    "tezos": {
+      "researchedAt": "2026-12-07T10:42:32.912Z",
+      "tagline": "A self upgrading Proof of Stake Layer 1 with on chain governance and the Etherlink EVM layer.",
+      "bio": "Tezos launched in 2018 after a record 2017 fundraise, created by Arthur and Kathleen Breitman. It upgrades itself through on chain votes without hard forks and has completed 20 protocol upgrades.\n\nThe Tallinn upgrade went live on January 24, 2026, cutting block time to 6 seconds and app storage costs by up to 100 times. Etherlink, its EVM compatible Layer 2, gets finality in about 12 seconds and passed 70 million transactions by early 2026. A report in March 2026 said US regulators confirmed XTZ as a digital commodity.\n\nXTZ has no supply cap and steady staking issuance.",
+      "launched": "2018-06",
+      "team": {
+        "anonymous": false,
+        "summary": "Created by Arthur and Kathleen Breitman; the Tezos Foundation and teams like Nomadic Labs and Trilitech develop it.",
+        "people": [
+          {
+            "name": "Arthur Breitman",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Kathleen Breitman",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Tezos Foundation (Switzerland)",
+      "tokenUse": [
+        "Staking and baking",
+        "Governance votes",
+        "Fees"
+      ],
+      "supply": {
+        "summary": "About 1.1 billion XTZ circulate, with no maximum supply.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [
+        {
+          "firm": "Nomadic Labs formal verification",
+          "date": "2025"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026-01",
+          "goal": "Tallinn upgrade with 6 second blocks",
+          "status": "done"
+        },
+        {
+          "period": "2026",
+          "goal": "Tezos X and Etherlink growth",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "DeFi value on Tezos is small.",
+        "No supply cap.",
+        "Many rival chains are faster and better funded.",
+        "Etherlink value locked fell in early 2026."
+      ],
+      "sources": [
+        "https://tezos.com/",
+        "https://tezos.com/media-center/2026/tallinn-upgrade/",
+        "https://spotlight.tezos.com/tallinn-is-live/",
+        "https://coinmarketcap.com/cmc-ai/tezos/latest-updates/",
+        "https://coinpaprika.com/news/tezos-tallinn-upgrade-slashes-block-time-6-seconds/"
+      ]
+    },
+    "unibase": {
+      "researchedAt": "2026-12-07T10:42:32.912Z",
+      "tagline": "A decentralized memory layer for AI agents, letting them store and share long term memory.",
+      "bio": "Unibase builds memory infrastructure for AI agents. Membase stores agent memory with zero knowledge proofs, the AIP Protocol handles identity and communication between agents, and Unibase DA is a data availability layer.\n\nUB is used for protocol fees, governance through veUB, agent staking and knowledge mining rewards. In late 2025 Unibase partnered with OpenPad and DGrid and added MCP support on BNB Chain. In 2026 it kept expanding its ecosystem, though few specific launches were confirmed.\n\nCoinranking and CoinMarketCap flagged that the team keeps admin controls over the token, including mint and freeze functions. Only 25% of the 10 billion supply circulates.",
+      "launched": "2025",
+      "team": {
+        "anonymous": true,
+        "summary": "No widely verified named leadership was found in independent sources.",
+        "people": []
+      },
+      "organization": "Unibase",
+      "tokenUse": [
+        "Protocol fees",
+        "Governance through veUB",
+        "Agent staking",
+        "Knowledge mining rewards"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 10 billion UB, of which 2.5 billion circulate.",
+        "distribution": [],
+        "concentration": "Most supply sits with team, investors and ecosystem pools."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Expand AI memory ecosystem",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "The team keeps mint and freeze controls over the token.",
+        "75% of supply is not yet circulating.",
+        "Usage data is not public.",
+        "AI agent tokens are driven by short narratives."
+      ],
+      "sources": [
+        "https://www.unibase.com/",
+        "https://www.coinex.com/en/academy/detail/3255-what-is-unibase-ub-a-comprehensive-guide-to-the-ai-memory-layer",
+        "https://coinmarketcap.com/cmc-ai/unibase/latest-updates",
+        "https://coinranking.com/coin/HmSNnBeOo+unibase-ub/about",
+        "https://medium.com/@unibase/ub-introduction-e1e0e0e91116"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

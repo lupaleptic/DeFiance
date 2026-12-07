@@ -10496,7 +10496,7 @@
       {
         "author": 278,
         "date": "2026-12-07T04:12:40.000Z",
-        "score": 2,
+        "score": 1,
         "title": "How it fails: burns too small to matter",
         "body": "With about 968 trillion BTT circulating, burns need to be enormous to change supply. if service revenue stays small, the burn program is mostly symbolic. the token then depends on Tron hype and Sun's support alone."
       },
@@ -10580,6 +10580,377 @@
         "score": 2,
         "title": "Balanced view: active tech, broken trust",
         "body": "Bitcoin SV has active development and a fixed supply, with Teranode aiming for huge scale. but its ties to Craig Wright, past 51% attacks, low hashrate and delistings make trust very low. a low score.",
+        "choice": true
+      }
+    ],
+    "celestia": [
+      {
+        "author": 299,
+        "date": "2026-12-07T05:08:27.000Z",
+        "score": 5,
+        "title": "Pioneer of modular data, weak fee income",
+        "body": "Celestia started the modular blockchain wave, letting rollups post data cheaply with data availability sampling. the tech works and many rollups use it. but fees paid in TIA have been small, there is no burn, and the token fell more than 90% from its peak while inflation continued.",
+        "community": true
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T02:57:38.000Z",
+        "score": 7,
+        "title": "Bull case: new economics turn on revenue",
+        "body": "Proof of Governance would cut issuance to about 0.25%, and the Sustainable Blob Economy proposal adds paid capacity and archival services settled in TIA. if both pass and rollup demand grows, TIA could go from inflationary to revenue backed. the foundation has about six years of runway to get there."
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T10:34:38.000Z",
+        "score": 3,
+        "title": "How it fails: Ethereum blobs win",
+        "body": "Ethereum blobs got much cheaper and rivals like EigenDA compete hard. if rollups pick those instead, Celestia keeps little revenue while TIA keeps inflating. proposals that need votes could stall, leaving holders with dilution and no fee support."
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T06:17:43.000Z",
+        "score": 7,
+        "title": "Real technical leadership",
+        "body": "Data availability sampling lets light nodes verify data without downloading everything. it was a new idea in production and others copied it. audits from Informal Systems and Oak Security back the code."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T07:37:11.000Z",
+        "score": 4,
+        "title": "no burn no buyback",
+        "body": "there is no buyback and no burn right now. inflation was cut to about 2.5% by Matcha but supply still grows. token holders wait on proposals. That could change next year."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T01:05:30.000Z",
+        "score": 6,
+        "title": "Strong runway",
+        "body": "The foundation says it holds about $100 million and six years of runway. that lets the team keep building through a weak market without dumping tokens."
+      },
+      {
+        "author": 240,
+        "date": "2026-12-07T09:14:47.000Z",
+        "score": 5,
+        "title": "Balanced view: great tech, revenue gap",
+        "body": "Celestia has proven data availability tech, a strong team, audits and a long runway, with serious proposals to fix token economics. but fees are small, there is no burn and Ethereum blobs compete directly. a middle score.",
+        "choice": true
+      }
+    ],
+    "official-trump": [
+      {
+        "author": 487,
+        "date": "2026-12-07T06:04:40.000Z",
+        "score": 2,
+        "title": "Political meme with insider supply",
+        "body": "OFFICIAL TRUMP is a meme coin tied to a sitting president, with about 80% of supply held by Trump linked entities. it has no utility and the project itself says it is not an investment. unlocks hit the market in 2025 and early 2026, and political news drives wild swings.",
+        "community": true
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T02:44:53.000Z",
+        "score": 4,
+        "title": "Bull case: attention never runs out",
+        "body": "Few meme coins have a brand this famous. every Trump headline brings attention, and DefiLlama showed no more upcoming unlocks as of December 2026. if attention spikes again, the coin could see big short term moves on that fame alone."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T04:12:43.000Z",
+        "score": 1,
+        "title": "How it fails: insiders sell into hype",
+        "body": "Trump linked entities hold most of the supply. if they sell into rallies, retail buyers take the losses. combined with ethics concerns and possible regulatory attention, the coin could fall sharply and stay down."
+      },
+      {
+        "author": 161,
+        "date": "2026-12-07T03:09:13.000Z",
+        "score": 2,
+        "title": "Ethics concerns",
+        "body": "A dinner for top holders and the president's family profiting from a meme coin raised serious conflict of interest questions. that could bring regulatory or political backlash later."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T05:14:30.000Z",
+        "score": 3,
+        "title": "Unlocks may be done",
+        "body": "DefiLlama listed no upcoming unlocks as of December 4, 2026. that removes one source of selling, but insiders can still sell what they already hold. Still check."
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T05:30:47.000Z",
+        "score": 2,
+        "title": "no utility",
+        "body": "just a meme. no product. price moves on politics only. insiders hold most of it, which makes it even riskier for regular buyers than a normal meme coin. treat it as a bet on headlines."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T09:59:20.000Z",
+        "score": 2,
+        "title": "Balanced view: fame without substance",
+        "body": "TRUMP has a famous brand and scheduled unlocks may be finished. but insiders hold about 80% of supply, it has no utility, ethics concerns are serious and political news drives everything. a low score.",
+        "choice": true
+      }
+    ],
+    "pudgy-penguins": [
+      {
+        "author": 492,
+        "date": "2026-12-07T07:24:27.000Z",
+        "score": 5,
+        "title": "Real brand, token without revenue",
+        "body": "Pudgy Penguins is one of the few crypto brands that crossed into real retail, with toys in Walmart and Target. PENGU had a big airdrop and is on many chains. but the token has no claim on toy revenue, so its value depends on brand love, not cash flow.",
+        "community": true
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T02:39:31.000Z",
+        "score": 7,
+        "title": "Bull case: mainstream brand plus ETF",
+        "body": "A brand in thousands of stores can bring new people into crypto. if Canary's PENGU ETF gets approved and Abstract grows as a consumer chain, PENGU could become the token people think of for crypto culture, with real demand from new holders."
+      },
+      {
+        "author": 283,
+        "date": "2026-12-07T03:37:37.000Z",
+        "score": 3,
+        "title": "How it fails: hype fades, unlocks continue",
+        "body": "Brand tokens follow trends. if Pudgy loses buzz and team and company allocations keep unlocking, PENGU behaves like any meme coin. the ETF was delayed again in March 2026 and approval is far from certain."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T01:36:48.000Z",
+        "score": 6,
+        "title": "Strong retail reach",
+        "body": "Toys with QR codes that unlock Pudgy World items connect real products to the crypto side. few NFT projects ever got this far into mainstream retail. Rare win."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T09:46:00.000Z",
+        "score": 4,
+        "title": "no revenue link",
+        "body": "pengu holders dont get toy money. igloo the company keeps that. token value is mostly community and hype. if the toys sell well that helps the brand, but not directly the token."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T05:50:34.000Z",
+        "score": 5,
+        "title": "Abstract chain adds options",
+        "body": "Igloo built Abstract, an Ethereum Layer 2 for consumer apps. if it grows, PENGU could get more uses. it is still early. Consumer apps on Abstract would need to really take off for PENGU to benefit."
+      },
+      {
+        "author": 354,
+        "date": "2026-12-07T10:32:25.000Z",
+        "score": 5,
+        "title": "Balanced view: real brand, soft token",
+        "body": "Pudgy Penguins has real retail presence, a strong community and a possible ETF. but PENGU has no revenue link, unlocks continue and brand tokens depend on trends. a middle score.",
+        "choice": true
+      }
+    ],
+    "terra-luna-classic": [
+      {
+        "author": 184,
+        "date": "2026-12-07T03:11:08.000Z",
+        "score": 2,
+        "title": "Survivor of a collapse, little more",
+        "body": "Terra Classic is what was left after the 2022 crash that wiped out about $40 billion. the community keeps it running and burns LUNC through a transaction tax. but with about 5.5 trillion tokens circulating, burns barely dent supply, and Do Kwon was sentenced to 15 years for fraud in December 2025.",
+        "community": true
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T01:54:21.000Z",
+        "score": 3,
+        "title": "Bull case: community burns grind supply down",
+        "body": "A dedicated community keeps burning LUNC and maintaining the chain without Terraform Labs. if burns grow and trading interest returns, supply could slowly fall over many years. some exchanges still support burns."
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T04:05:54.000Z",
+        "score": 1,
+        "title": "How it fails: nobody left to build",
+        "body": "Development relies on volunteers with little funding. if key validators and developers leave and exchanges cut support, the chain could stagnate completely. the huge supply means burns cannot save it on their own."
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T04:16:58.000Z",
+        "score": 2,
+        "title": "burns too small",
+        "body": "5.5 trillion supply. burns are a drop in the ocean. would take decades. even if trading volume doubled, burns would still barely move the total supply each year."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T08:12:41.000Z",
+        "score": 3,
+        "title": "Community is loyal",
+        "body": "A core community has kept Terra Classic alive for years after the crash. that loyalty is real, even if it cannot fix the economics alone. It keeps validators running."
+      },
+      {
+        "author": 43,
+        "date": "2026-12-07T09:41:01.000Z",
+        "score": 2,
+        "title": "Legal shadow",
+        "body": "Do Kwon's conviction and pending Korean charges keep the collapse in the headlines. news about the case moves LUNC sharply, often down. The case will stay in the news."
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T09:30:04.000Z",
+        "score": 2,
+        "title": "Balanced view: alive but broken",
+        "body": "Terra Classic has a loyal community and ongoing burns. but it carries the scar of a massive collapse, burns are tiny next to supply, development is underfunded and legal news keeps hitting it. a low score.",
+        "choice": true
+      }
+    ],
+    "kite": [
+      {
+        "author": 69,
+        "date": "2026-12-07T00:20:48.000Z",
+        "score": 5,
+        "title": "Strong backers, early market",
+        "body": "Kite is building payments and identity for AI agents, backed by PayPal Ventures and General Catalyst, and its mainnet with Agent Passport went live in April 2026. the team claims over 90 service providers. but payments settle in stablecoins, so agents may need little KITE, and about 76% of supply is still locked.",
+        "community": true
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T02:39:03.000Z",
+        "score": 7,
+        "title": "Bull case: agents need a payment rail",
+        "body": "If AI agents start buying services on their own, they need identity and payments. Kite is early, with PayPal behind it and a live mainnet. if Agent Passport reaches millions of agents as the team targets, KITE demand for gas and staking could grow fast."
+      },
+      {
+        "author": 61,
+        "date": "2026-12-07T05:42:12.000Z",
+        "score": 2,
+        "title": "How it fails: stablecoins do the work",
+        "body": "Agents pay in USDC or PYUSD, not KITE. if gas is cheap and staking demand is small, there is little reason to hold KITE while unlocks add supply. pilot partnerships may never become full deals."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T08:10:50.000Z",
+        "score": 6,
+        "title": "Real funding and partners",
+        "body": "About $33 to $35 million raised with PayPal Ventures leading is serious backing. PayPal and Shopify pilots show interest from big companies. Turning pilots into real volume is next."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T05:59:20.000Z",
+        "score": 4,
+        "title": "partners still pilots",
+        "body": "paypal and shopify links are pilots not full launches. lots of the news is sponsored press releases. need real numbers. Watch for real volume and agent counts."
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T00:48:18.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a public audit for Kite Chain. a payments chain for agents needs strong security reviews. Agent payments will be a magnet for attackers if usage grows."
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T03:19:49.000Z",
+        "score": 5,
+        "title": "Balanced view: good idea, token link unclear",
+        "body": "Kite has strong backers, a live mainnet and a clear focus on agent payments. but payments settle in stablecoins, most supply is locked, partnerships are pilots and no audit was found. a middle score.",
+        "choice": true
+      }
+    ],
+    "tezos": [
+      {
+        "author": 240,
+        "date": "2026-12-07T01:03:23.000Z",
+        "score": 6,
+        "title": "Steady upgrades, small ecosystem",
+        "body": "Tezos has upgraded itself 20 times without forks, and the Tallinn upgrade in January 2026 cut blocks to 6 seconds and app storage costs by up to 100 times. Etherlink brings EVM apps. the tech and governance are solid, but DeFi and users stay small.",
+        "community": true
+      },
+      {
+        "author": 432,
+        "date": "2026-12-07T01:46:31.000Z",
+        "score": 7,
+        "title": "Bull case: Etherlink and fast L1",
+        "body": "With 6 second blocks, 12 second finality for Etherlink and much cheaper storage, Tezos is more competitive than ever. if Etherlink keeps growing and the commodity status in the US holds, Tezos could win more apps and institutional use."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T10:14:34.000Z",
+        "score": 3,
+        "title": "How it fails: forgotten chain",
+        "body": "Tezos has been around since 2018 but never became a top ecosystem. rivals are faster and better funded. if Etherlink growth stalls, Tezos stays a well run chain few people use, with no supply cap adding steady dilution."
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T03:54:51.000Z",
+        "score": 7,
+        "title": "On chain governance works",
+        "body": "Twenty upgrades through on chain votes without hard forks is a strong record. Tezos proved self upgrading blockchains can work in practice. Few chains match that."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T01:21:10.000Z",
+        "score": 5,
+        "title": "etherlink mixed",
+        "body": "etherlink activity grew but its value locked fell 39% in early 2026. usage up, money down. not clear yet. A few more quarters of data will show if Etherlink usage turns into lasting value."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T02:35:47.000Z",
+        "score": 6,
+        "title": "Formal verification focus",
+        "body": "Teams like Nomadic Labs use formal methods to check protocol code. that lowers the risk of serious bugs. Few chains put this much effort into proving their code is correct before upgrades."
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T04:42:03.000Z",
+        "score": 6,
+        "title": "Balanced view: well run, under used",
+        "body": "Tezos has strong governance, steady upgrades, faster blocks and an EVM layer. but DeFi and users are small, there is no supply cap and rivals are bigger. a middle score.",
+        "choice": true
+      }
+    ],
+    "unibase": [
+      {
+        "author": 98,
+        "date": "2026-12-07T00:21:56.000Z",
+        "score": 3,
+        "title": "AI memory idea with admin keys",
+        "body": "Unibase pitches a memory layer for AI agents, with storage, agent identity and data availability. the idea fits the AI agent trend. but the team keeps mint and freeze controls over UB, only 25% of supply circulates and usage data is not public.",
+        "community": true
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T04:24:19.000Z",
+        "score": 6,
+        "title": "Bull case: agents need memory",
+        "body": "AI agents need to remember context across tasks and share knowledge. if Unibase becomes a standard memory layer, especially on BNB Chain with MCP support, demand for UB in fees and staking could grow quickly."
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T03:22:26.000Z",
+        "score": 1,
+        "title": "How it fails: admin control and unlocks",
+        "body": "With mint and freeze powers still in team hands and 75% of supply locked, holders face both control risk and heavy future supply. if agent usage stays small, there is nothing to absorb that supply."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T06:35:21.000Z",
+        "score": 2,
+        "title": "mint and freeze",
+        "body": "team can mint and freeze tokens according to coinranking and cmc. thats a big red flag for any token. Holders should watch for those controls being renounced or moved to a timelock."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T01:16:37.000Z",
+        "score": 4,
+        "title": "Partnerships are small",
+        "body": "Deals with OpenPad and DGrid and MCP support show activity, but these are small partners. no big adoption yet. Bigger names would be needed to show real demand for the memory layer."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T06:13:08.000Z",
+        "score": 3,
+        "title": "Team not clearly public",
+        "body": "No widely verified named leaders were found in independent sources. for infrastructure handling agent data, trust in the team matters. Clearer leadership would help."
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T04:35:56.000Z",
+        "score": 3,
+        "title": "Balanced view: trendy idea, risky token",
+        "body": "Unibase has a timely idea and some partnerships on BNB Chain. but the team keeps mint and freeze controls, most supply is locked, usage data is missing and leaders are not clearly public. a low score.",
         "choice": true
       }
     ]

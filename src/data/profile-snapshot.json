@@ -5164,6 +5164,275 @@
         "https://www.gate.com/blog/render-network-how-ai-workloads-reshape-render-token-deflationary-value-model",
         "https://defillama.com/protocol/render-network"
       ]
+    },
+    "cosmos-hub": {
+      "researchedAt": "2026-12-07T10:34:16.807Z",
+      "tagline": "The first hub of the Cosmos network of connected chains, now redesigning ATOM's token model.",
+      "bio": "The Cosmos Hub launched in 2019 as the first chain in the Cosmos network, which links independent chains through IBC. The Cosmos SDK and CometBFT, its building blocks, power many chains including dYdX's old chain, Osmosis and Celestia.\n\nATOM is used for staking, governance and replicated security, but it has long been criticized for high inflation and weak links to the wider ecosystem's value. In November 2025 Cosmos Labs began a formal review of ATOM tokenomics, working with Gauntlet from April 2026, aiming to tie ATOM to fees and revenue. In November 2026 a draft proposal said inflation had drifted to about 12.7% despite a 10% cap approved by governance, and suggested a fix.\n\nATOM has no supply cap.",
+      "launched": "2019-03",
+      "team": {
+        "anonymous": false,
+        "summary": "Cosmos Labs leads Hub development; the Cosmos SDK came from Jae Kwon and Ethan Buchman.",
+        "people": [
+          {
+            "name": "Jae Kwon",
+            "role": "Co-founder of Cosmos"
+          },
+          {
+            "name": "Ethan Buchman",
+            "role": "Co-founder of Cosmos"
+          }
+        ]
+      },
+      "organization": "Interchain Foundation (Switzerland) and Cosmos Labs",
+      "tokenUse": [
+        "Staking and security",
+        "Governance",
+        "Interchain security for other chains"
+      ],
+      "supply": {
+        "summary": "About 546 million ATOM circulate, with no maximum supply and inflation around 10% to 13%.",
+        "distribution": [],
+        "concentration": "Most ATOM is staked with validators."
+      },
+      "audits": [
+        {
+          "firm": "Informal Systems",
+          "date": "2023"
+        },
+        {
+          "firm": "Oak Security",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Tokenomics redesign tying ATOM to fees and revenue",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "High inflation with no supply cap.",
+        "Chains built with the Cosmos SDK don't have to use ATOM.",
+        "Governance has a history of disputes and splits.",
+        "An inflation setting drifted above the approved cap in 2026."
+      ],
+      "sources": [
+        "https://cosmos.network/",
+        "https://coinstats.app/news/fce82812aa901b1676b20db5148253d49920ba063a6fa8a168e49a8c7defa6a6_Cosmos-Hub-Inflation-Hits-127-Is-an-ATOM-Supply-Fix-Coming/",
+        "https://forum.cosmos.network/t/hub-weekly-update-1-may-14-2026/16960",
+        "https://www.theblock.co/post/264683/cosmos-community-approves-capping-atom-inflation-rate-at-10",
+        "https://www.tipranks.com/news/cosmos-powers-the-internet-of-blockchains-can-atom-capture-the-value"
+      ]
+    },
+    "injective": {
+      "researchedAt": "2026-12-07T10:34:16.807Z",
+      "tagline": "A Layer 1 built for finance apps, with weekly INJ buyback burns and native EVM support.",
+      "bio": "Injective is a Cosmos SDK Layer 1 for finance apps like exchanges, derivatives and tokenized assets, created by Injective Labs. It added a native EVM mainnet in November 2025 and completed the move to native INJ on EVM by July 2026, which Coinbase supports.\n\nINJ is burned through community buyback rounds funded by app fees, with about 7.3 million INJ burned since 2021. In January 2026 the community voted on a proposal to reduce INJ supply. Regulated INJ futures launched in April 2026, and 21Shares, Canary and REX Osprey filed for INJ ETFs.\n\nThe total supply is about 100 million INJ, with issuance for stakers offset by burns.",
+      "launched": "2020-10",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Eric Chen and Albert Chon of Injective Labs.",
+        "people": [
+          {
+            "name": "Eric Chen",
+            "role": "Co-founder and CEO"
+          },
+          {
+            "name": "Albert Chon",
+            "role": "Co-founder and CTO"
+          }
+        ]
+      },
+      "organization": "Injective Labs and Injective Foundation",
+      "tokenUse": [
+        "Staking and security",
+        "Governance",
+        "Fee buyback burns",
+        "Gas"
+      ],
+      "supply": {
+        "summary": "About 100 million INJ, with staking issuance offset by burns.",
+        "distribution": [],
+        "concentration": "A large share of INJ is staked."
+      },
+      "audits": [
+        {
+          "firm": "Halborn",
+          "date": "2024"
+        },
+        {
+          "firm": "Informal Systems",
+          "date": "2022"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Native EVM, supply cuts and ETF progress",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "App activity and fees are modest, which limits burns.",
+        "ETF approvals are not guaranteed.",
+        "Many chains compete to host finance apps.",
+        "Much of the bullish coverage is promotional."
+      ],
+      "sources": [
+        "https://injective.com/",
+        "https://www.coingecko.com/learn/injective-2026-convergence-report",
+        "https://cointelegraph.com/news/injective-community-governance-inj-token-supply",
+        "https://blockworks.com/news/the-state-of-injective",
+        "https://www.kucoin.com/news/flash/injective-completes-migration-to-native-inj-on-evm-coinbase-supports"
+      ]
+    },
+    "nexo": {
+      "researchedAt": "2026-12-07T10:34:16.807Z",
+      "tagline": "The token of Nexo, a crypto lending and yield platform that returned to the US in 2026.",
+      "bio": "Nexo is a centralized crypto platform launched in 2018 that offers yield accounts, crypto backed credit lines, an exchange and a card. NEXO holders get higher yields, lower borrowing rates and cashback depending on their loyalty tier.\n\nNexo left the US in late 2022 after regulators objected to its yield product, and it paid $45 million to settle with the SEC and states in 2023. In January 2026 it settled with California for $500,000, and on February 16, 2026 it returned to the US through a partnership with Bakkt.\n\nThe full supply of 1 billion NEXO is circulating. Past buybacks included $100 million in 2021 and $50 million in 2022.",
+      "launched": "2018-04",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Antoni Trenchev and Kosta Kantchev.",
+        "people": [
+          {
+            "name": "Antoni Trenchev",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Kosta Kantchev",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Nexo",
+      "tokenUse": [
+        "Loyalty tiers with better rates",
+        "Cashback",
+        "Lower loan rates"
+      ],
+      "supply": {
+        "summary": "All 1 billion NEXO are in circulation.",
+        "distribution": [],
+        "concentration": "Nexo holds a large share in its treasury."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "US relaunch through Bakkt",
+          "status": "done"
+        }
+      ],
+      "risks": [
+        "Value depends on one company.",
+        "Crypto lending platforms have failed in past downturns.",
+        "Regulators have challenged Nexo's products before.",
+        "Customer funds are held by the company, not on chain."
+      ],
+      "sources": [
+        "https://nexo.com/",
+        "https://www.theblock.co/post/352127/nexo-to-reenter-us-market-after-two-year-regulatory-exit-and-45-million-settlement",
+        "https://cointelegraph.com/features/nexo-is-back-in-the-us-what-changed-after-the-2023-crypto-lending-crackdown",
+        "https://www.pymnts.com/cryptocurrency/2026/nexo-brings-crypto-business-back-to-us/",
+        "https://invezz.com/news/2026/02/16/crypto-firm-nexo-returns-to-us-after-regulatory-clashes-that-led-to-exit/"
+      ]
+    },
+    "pearl": {
+      "researchedAt": "2026-12-07T10:34:16.807Z",
+      "tagline": "A Proof of Useful Work Layer 1 where GPU miners do matrix math linked to AI computing.",
+      "bio": "Pearl is a Layer 1 built by Pearl Research Labs where mining is matrix multiplication, the main operation in AI training and inference. Its idea is that GPUs can mine while doing AI work, calling it an AI version of Bitcoin.\n\nIt drew a rush of GPU miners in 2026, though mining profits fell quickly. A June 2026 preprint argued that the protocol checks that matrix math was done correctly but not that it served real AI demand, so miners can run random math; Tom's Hardware covered claims of large power use on no useful AI work. Supporters say the lab is pushing to prove useful mining can work.\n\nOnly about 401 million of the 2.1 billion supply circulate.",
+      "launched": "2026",
+      "team": {
+        "anonymous": false,
+        "summary": "Built by Pearl Research Labs; no widely known individual leaders were confirmed in independent sources.",
+        "people": []
+      },
+      "organization": "Pearl Research Labs",
+      "tokenUse": [
+        "Mining rewards",
+        "Transaction fees"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 2.1 billion, of which about 401 million circulate.",
+        "distribution": [],
+        "concentration": "The lab and early backers hold a large share of the unissued supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Prove mining can serve real AI demand",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Research suggests mining can be done on random math with no AI value.",
+        "Mining profits fell fast after launch.",
+        "About 81% of supply is not yet circulating.",
+        "The lab has strong control over the network's design."
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.04819",
+        "https://www.tomshardware.com/tech-industry/cryptomining/new-ai-compute-cryptocurrency-pearl-sparks-a-gpu-mining-rush-but-profitability-is-sliding",
+        "https://blockworks.com/newsletter/0xresearch/issue/post_daf0d74a-2bf4-41e4-86d3-2a1275475a24",
+        "https://cryptobriefing.com/pearl-blockchain-ai-inference-mining/",
+        "https://www.datawallet.com/crypto/pearl-explained"
+      ]
+    },
+    "pi-network": {
+      "researchedAt": "2026-12-07T10:34:16.807Z",
+      "tagline": "A mobile mining project with millions of users that opened its mainnet in 2025 but keeps most supply locked.",
+      "bio": "Pi Network started in 2019 as an app where users could \"mine\" PI by tapping a button each day. It was founded by Stanford graduates Nicolas Kokkalis and Chengdiao Fan, and it claims tens of millions of users.\n\nThe Open Network launched in February 2025, letting PI trade on exchanges. Users must pass KYC and migrate to mainnet; by April 2026 more than 18.1 million users were verified and over 16.7 million had migrated. Node software reached version 21 in 2026, and the Core Team named ecosystem tokens, identity and AI as priorities.\n\nMost of the 100 billion maximum supply is locked or unmined, and large monthly unlocks continue. The Core Team and foundation control much of the supply and the network's validators.",
+      "launched": "2025-02",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Nicolas Kokkalis and Chengdiao Fan; the Pi Core Team runs the network.",
+        "people": [
+          {
+            "name": "Nicolas Kokkalis",
+            "role": "Co-founder"
+          },
+          {
+            "name": "Chengdiao Fan",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Pi Core Team and Pi Foundation",
+      "tokenUse": [
+        "Payments in Pi apps",
+        "Fees",
+        "Rewards for users"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 100 billion PI, of which about 11.4 billion circulate.",
+        "distribution": [],
+        "concentration": "The Core Team and foundation hold a large share and run most validators."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Ecosystem tokens, identity services and AI tools",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Most supply is still locked, with large monthly unlocks.",
+        "The Core Team controls validators and much of the supply.",
+        "Many users are still waiting for KYC or migration.",
+        "The app relies on ads and referrals, and critics question its model."
+      ],
+      "sources": [
+        "https://minepi.com/",
+        "https://www.kucoin.com/news/flash/pi-network-surpasses-18-1-million-kyc-verified-users-in-april-2026-update",
+        "https://crypto.news/pi-network-comeback-stalls-as-kyc-update-meets-weak-pi-price/",
+        "https://beincrypto.com/pi-network-kyc-update-pioneer-backlash/",
+        "https://www.gate.com/news/detail/18983121"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

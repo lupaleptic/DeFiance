@@ -8965,6 +8965,551 @@
         "body": "Beldex has real privacy products, active development and many masternodes. but the bridge minting incident, no audit, no supply cap, regulatory pressure and mostly paid coverage keep this a low score.",
         "choice": true
       }
+    ],
+    "cosmos-hub": [
+      {
+        "author": 247,
+        "date": "2026-12-07T01:33:27.000Z",
+        "score": 5,
+        "title": "Great tech everyone uses, token left behind",
+        "body": "The Cosmos SDK and IBC power dozens of chains and that is a real achievement. the problem is ATOM, chains built with Cosmos tools dont need it, and inflation drifted to about 12.7% in 2026 even with a 10% cap. the token has not captured the value of the ecosystem it started.",
+        "community": true
+      },
+      {
+        "author": 313,
+        "date": "2026-12-07T09:27:37.000Z",
+        "score": 7,
+        "title": "Bull case: tokenomics finally fixed",
+        "body": "Cosmos Labs is redesigning ATOM with Gauntlet to tie it to fees and revenue instead of pure inflation. if that lands, with lower inflation and a real fee link, ATOM could finally reflect how widely Cosmos tech is used. a real fix is long overdue and seems to be coming."
+      },
+      {
+        "author": 209,
+        "date": "2026-12-07T05:37:42.000Z",
+        "score": 2,
+        "title": "How it fails: endless dilution",
+        "body": "With no cap and inflation above 10%, holders who dont stake lose value every year. if the redesign stalls in governance fights, as past proposals did, ATOM keeps sliding while other chains use Cosmos tech without paying anything back to the Hub."
+      },
+      {
+        "author": 495,
+        "date": "2026-12-07T02:22:27.000Z",
+        "score": 7,
+        "title": "IBC is a real achievement",
+        "body": "IBC moves assets and messages between many chains without central bridges. it has run for years with billions moved. few interoperability systems have that kind of track record and security."
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T00:13:48.000Z",
+        "score": 4,
+        "title": "governance drama",
+        "body": "the hub has had many fights, ATOM 2.0 rejected, proposals to cut inflation rejected, people leaving. it makes big changes slow and messy. the new redesign has to survive that."
+      },
+      {
+        "author": 401,
+        "date": "2026-12-07T03:06:23.000Z",
+        "score": 5,
+        "title": "Inflation overshoot is embarrassing",
+        "body": "Inflation drifting to about 12.7% above an approved 10% cap shows weak oversight of basic settings. the fix is simple, just one minting parameter, but it should not have happened in the first place."
+      },
+      {
+        "author": 309,
+        "date": "2026-12-07T08:52:47.000Z",
+        "score": 6,
+        "title": "Staking is safe and broad",
+        "body": "Most ATOM is staked with many validators and the chain has run since 2019 without major failures. security is solid and staking rewards offset inflation for active holders."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T10:08:43.000Z",
+        "score": 4,
+        "title": "Ecosystem value goes elsewhere",
+        "body": "dYdX, Osmosis, Celestia and others use Cosmos tech but their value goes to their own tokens. ATOM gets little from their success. The redesign is meant to change that, but nothing is live yet."
+      },
+      {
+        "author": 98,
+        "date": "2026-12-07T10:19:25.000Z",
+        "score": 6,
+        "title": "Audited core code",
+        "body": "Core modules were reviewed by firms like Informal Systems and Oak Security. contract checks pass. the tech risk is low. The risk here is economic design, not broken code."
+      },
+      {
+        "author": 320,
+        "date": "2026-12-07T04:46:43.000Z",
+        "score": 5,
+        "title": "Interchain security had weak uptake",
+        "body": "Replicated security was meant to give ATOM a role securing other chains, but few chains used it. the idea was good but demand was small. Partial set security tried to fix that."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T03:23:40.000Z",
+        "score": 6,
+        "title": "Research with Gauntlet is serious",
+        "body": "Bringing in Gauntlet for tokenomics research shows a data driven approach. results are not out yet, but the process looks more careful than past attempts."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T08:20:36.000Z",
+        "score": 3,
+        "title": "no cap no value capture",
+        "body": "no max supply, no fee link yet, ecosystem doesnt need the token. hard to see why ATOM holds value until the redesign is live. everything rides on the redesign now, and governance is slow."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T07:30:53.000Z",
+        "score": 5,
+        "title": "Long history counts",
+        "body": "Cosmos has been building since 2016 and many key ideas in crypto came from it. that history earns respect, even if the token disappointed. Many builders still learn on Cosmos tools."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T04:22:15.000Z",
+        "score": 4,
+        "title": "Competition for app chains",
+        "body": "Ethereum Layer 2 stacks and Polkadot also offer app chain tools. some teams that used Cosmos moved to them. Cosmos tools are still popular, but the Hub does not get paid when teams use them."
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T05:13:56.000Z",
+        "score": 5,
+        "title": "Balanced view: important tech, broken token",
+        "body": "Cosmos Hub has proven tech in IBC and the SDK, broad staking and a serious tokenomics redesign under way. but ATOM has no cap, high inflation, weak value capture and a history of governance fights. a middle score that depends on the redesign.",
+        "choice": true
+      }
+    ],
+    "pi-network": [
+      {
+        "author": 464,
+        "date": "2026-12-07T10:19:56.000Z",
+        "score": 3,
+        "title": "Huge user base, closed control",
+        "body": "Pi claims tens of millions of users and over 18 million passed KYC by April 2026. that reach is real. but the Core Team controls validators and much of the supply, most of the 100 billion max supply is locked, and big unlocks keep coming. it is a centralized project with a crypto label.",
+        "community": true
+      },
+      {
+        "author": 217,
+        "date": "2026-12-07T03:52:22.000Z",
+        "score": 1,
+        "title": "How it fails: unlocks and exits",
+        "body": "As locked PI unlocks every month, millions of users who mined for free have every reason to sell. without strong demand from real apps, supply keeps rising and price falls. this has already played out since the 2025 open mainnet launch."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T04:24:35.000Z",
+        "score": 6,
+        "title": "Bull case: the biggest retail community",
+        "body": "No other project has so many regular people with wallets. if Pi gets real apps, identity services and payments working, it could become a mainstream on ramp. the 2026 focus on identity and AI could unlock that if executed."
+      },
+      {
+        "author": 498,
+        "date": "2026-12-07T05:59:21.000Z",
+        "score": 4,
+        "title": "KYC backlog",
+        "body": "Many users are still stuck in KYC or migration. some got tentative status and complained loudly. this slows real usage and frustrates the community. Clearing it is key."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T04:11:58.000Z",
+        "score": 3,
+        "title": "Centralized validators",
+        "body": "The Core Team runs most validators and controls a large share of supply. that is not much different from a company database. trust is in the team, not the network."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T05:39:29.000Z",
+        "score": 2,
+        "title": "no audit found",
+        "body": "couldnt find any public audit of the Pi blockchain or wallet. for a network with millions of users that is a big gap. The Core Team asks users to trust it on security too."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T10:17:02.000Z",
+        "score": 5,
+        "title": "Upgrades keep coming",
+        "body": "Node software reached version 21 in 2026 and a testnet RPC server was launched for developers. the tech is moving, even if slowly. Developers now have better tools to test apps first."
+      },
+      {
+        "author": 427,
+        "date": "2026-12-07T09:59:08.000Z",
+        "score": 3,
+        "title": "Ads and referrals model",
+        "body": "The app grew through referrals and shows ads. critics say users were the product. this model draws questions about who really benefits. The open mainnet has not fully answered that."
+      },
+      {
+        "author": 331,
+        "date": "2026-12-07T05:37:45.000Z",
+        "score": 4,
+        "title": "Weak exchange support",
+        "body": "Several large exchanges still do not list PI. liquidity is concentrated on a few. that limits price discovery and access. Without broad listings, prices can move a lot on small volume."
+      },
+      {
+        "author": 224,
+        "date": "2026-12-07T03:42:45.000Z",
+        "score": 5,
+        "title": "Founders are public",
+        "body": "Nicolas Kokkalis and Chengdiao Fan are public figures from Stanford. accountability is better than anonymous projects. They rarely give detailed public interviews, though, which limits transparency."
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T08:19:15.000Z",
+        "score": 3,
+        "title": "Price fell after launch",
+        "body": "PI fell a lot after open mainnet and traded near $0.17 in May 2026. many users who held for years were disappointed. hype did not turn into value. Sentiment is weak."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T03:38:04.000Z",
+        "score": 4,
+        "title": "Ecosystem apps are small",
+        "body": "There are Pi apps, but none with major usage outside the community. real demand for PI depends on that changing. Ecosystem tokens planned for 2026 may help, but it is too early to tell."
+      },
+      {
+        "author": 443,
+        "date": "2026-12-07T09:48:36.000Z",
+        "score": 2,
+        "title": "too much supply",
+        "body": "100 billion max, only about 11 percent circulating. unlocks never end. no way price holds without huge demand. even big community numbers cant fix supply math like this on their own."
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T06:32:10.000Z",
+        "score": 4,
+        "title": "Long delays",
+        "body": "Pi took six years to open its mainnet. timelines keep slipping. patience is part of the deal here. Each new phase has taken longer than first promised, so expect more of the same."
+      },
+      {
+        "author": 381,
+        "date": "2026-12-07T06:25:23.000Z",
+        "score": 3,
+        "title": "Balanced view: big community, weak structure",
+        "body": "Pi has a huge user base, public founders and ongoing upgrades. but supply is mostly locked with big unlocks, the Core Team controls validators, no audit was found and KYC delays hurt users. a low score until it decentralizes and finds real demand.",
+        "choice": true
+      }
+    ],
+    "pearl": [
+      {
+        "author": 364,
+        "date": "2026-12-07T09:12:22.000Z",
+        "score": 3,
+        "title": "Bold idea with a usefulness gap",
+        "body": "Pearl wants GPU mining to double as AI work, which would be a big deal. but a June 2026 study argued the protocol only checks that matrix math was done, not that it served real AI demand, so miners can just run random math. until that gap is closed, the useful part is mostly a claim.",
+        "community": true
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T07:00:18.000Z",
+        "score": 2,
+        "title": "How it fails: random math and dilution",
+        "body": "If miners keep doing synthetic work for rewards, Pearl is just another Proof of Work coin with power costs and no extra value. with about 81% of supply still to come, miners selling rewards could keep pushing the token down for years."
+      },
+      {
+        "author": 390,
+        "date": "2026-12-07T01:43:38.000Z",
+        "score": 7,
+        "title": "Bull case: useful mining works",
+        "body": "If Pearl proves its mining can serve paid AI inference and training, it solves one of crypto's oldest criticisms, wasted energy. that would be a breakthrough and the first chain to do it would get huge attention and demand."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T06:07:00.000Z",
+        "score": 4,
+        "title": "Mining rush faded fast",
+        "body": "A GPU rush followed launch, but profitability slid quickly according to Tom's Hardware. early miners got most of the rewards. later miners face thin margins."
+      },
+      {
+        "author": 435,
+        "date": "2026-12-07T08:15:27.000Z",
+        "score": 5,
+        "title": "Serious research effort",
+        "body": "Pearl Research Labs built a real protocol around matrix multiplication with published technical work. the science is interesting even if not yet proven useful."
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T03:57:59.000Z",
+        "score": 3,
+        "title": "Power use criticism",
+        "body": "The study coverage claimed hundreds of thousands of GPUs burning megawatts on no useful AI work. that is a reputational problem for a project selling itself as useful."
+      },
+      {
+        "author": 249,
+        "date": "2026-12-07T01:43:11.000Z",
+        "score": 4,
+        "title": "Lab has strong control",
+        "body": "The lab designs and steers the protocol. supporters say that is needed to make it work. it still means a lot of trust in one group. Decentralizing that control is a long way off."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T06:26:44.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a public audit for the chain. its new and complex, and a review would help. trust is mostly in the lab right now. New consensus code is where hidden bugs often sit."
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T00:47:21.000Z",
+        "score": 4,
+        "title": "Ticker confusion",
+        "body": "Sources list PRL and PEARL for the same project. small detail but it shows how early and messy the information is. buyers should be careful to get the right token."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T05:01:17.000Z",
+        "score": 5,
+        "title": "Fixed supply like Bitcoin",
+        "body": "A 2.1 billion cap with mining rewards copies Bitcoin's model. clear and simple. the question is whether demand follows. Simple supply rules make the token easy to understand for new buyers."
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T06:07:09.000Z",
+        "score": 3,
+        "title": "Most supply not out",
+        "body": "Only about 401 million of 2.1 billion circulate. mining keeps adding supply every day. demand needs to grow fast to keep up. Miners tend to sell rewards to cover power costs."
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T02:36:10.000Z",
+        "score": 5,
+        "title": "Interesting for GPU owners",
+        "body": "GPU owners have a new option to earn. if useful AI jobs get linked in, they could earn twice. today it is mostly mining rewards. Profits depend heavily on price and power costs, which change fast."
+      },
+      {
+        "author": 80,
+        "date": "2026-12-07T00:28:28.000Z",
+        "score": 2,
+        "title": "marketing ahead of proof",
+        "body": "AI version of Bitcoin is a slogan. the proof is not there yet. preprint shows the core claim is weak today. the lab needs real AI customers on the network to change that view."
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T05:23:37.000Z",
+        "score": 4,
+        "title": "Hard to verify claims",
+        "body": "Most coverage is exchange academy content or the lab's own messaging. independent data is limited to one critical study. Better public data on real AI jobs would help a lot."
+      },
+      {
+        "author": 184,
+        "date": "2026-12-07T09:23:16.000Z",
+        "score": 4,
+        "title": "Balanced view: big idea, not proven",
+        "body": "Pearl has a bold idea, real research and a simple fixed supply. but a study shows mining can skip useful AI work, profits fell fast, most supply is unissued and no audit was found. a low middle score until it proves useful mining.",
+        "choice": true
+      }
+    ],
+    "nexo": [
+      {
+        "author": 278,
+        "date": "2026-12-07T01:57:19.000Z",
+        "score": 5,
+        "title": "Survivor of the lending crash",
+        "body": "Nexo survived the 2022 lending collapse that killed Celsius and BlockFi, paid its settlements and returned to the US in February 2026 through Bakkt. that is a real achievement. but NEXO is still a company token, all value depends on one centralized lender.",
+        "community": true
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T06:10:41.000Z",
+        "score": 6,
+        "title": "Bull case: US return drives growth",
+        "body": "Being back in the US with yield, credit lines and exchange services opens a big market. if users return and assets grow, demand for NEXO loyalty tiers rises. Nexo's track record through the crash could win trust others lost."
+      },
+      {
+        "author": 74,
+        "date": "2026-12-07T08:47:29.000Z",
+        "score": 2,
+        "title": "How it fails: a lender in a downturn",
+        "body": "Crypto lenders fail when markets crash and loans go bad, as 2022 showed. if Nexo misjudges risk or faces a run, customer funds and the NEXO token could collapse together. holders have no claim on company assets."
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T10:14:22.000Z",
+        "score": 6,
+        "title": "Loyalty tiers create demand",
+        "body": "Holding NEXO gives better yields, lower loan rates and cashback. users who want the best terms need to hold it. that is a steady source of demand. It works while users stay."
+      },
+      {
+        "author": 192,
+        "date": "2026-12-07T04:25:13.000Z",
+        "score": 4,
+        "title": "Regulatory history",
+        "body": "Nexo paid $45 million to the SEC and states in 2023 and $500,000 to California in 2026. it has had trouble in Bulgaria too. regulators watch it closely."
+      },
+      {
+        "author": 475,
+        "date": "2026-12-07T05:32:19.000Z",
+        "score": 5,
+        "title": "no buyback news",
+        "body": "last buybacks I found were $100 million in 2021 and $50 million in 2022. couldnt find a 2026 program. so supply support is unclear now. A clear public policy would help holders plan."
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T08:56:43.000Z",
+        "score": 6,
+        "title": "Full supply circulating",
+        "body": "All 1 billion NEXO are out, so there are no unlock surprises. Nexo holds a large share itself though. How the company uses its own share of NEXO matters a lot for the market."
+      },
+      {
+        "author": 215,
+        "date": "2026-12-07T06:11:20.000Z",
+        "score": 4,
+        "title": "Customer funds off chain",
+        "body": "Funds are held by the company, not in smart contracts. users trust Nexo's books and attestations. that is a different risk than DeFi. Regular independent audits are key."
+      },
+      {
+        "author": 68,
+        "date": "2026-12-07T01:13:50.000Z",
+        "score": 6,
+        "title": "Partnership model in the US",
+        "body": "Working through Bakkt, a regulated US firm, lowers regulatory risk. it also means Nexo shares revenue and control. US users may get fewer features than users in other regions for now."
+      },
+      {
+        "author": 325,
+        "date": "2026-12-07T06:27:52.000Z",
+        "score": 5,
+        "title": "Strong brand",
+        "body": "Nexo is well known in Europe and among crypto users. marketing is strong. brand helps in a trust driven business. Its sponsorships and ads keep the name visible, especially across Europe."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T10:02:04.000Z",
+        "score": 3,
+        "title": "centralized everything",
+        "body": "its a company token. no on chain transparency of the lending book. if something goes wrong you find out late. proof of reserves helps a bit, but its still mostly trust in the company."
+      },
+      {
+        "author": 119,
+        "date": "2026-12-07T04:30:16.000Z",
+        "score": 5,
+        "title": "Card and exchange add use",
+        "body": "The Nexo card and exchange give more ways to use the platform. more products mean more reasons to hold NEXO. The card also gives cashback paid in NEXO, which keeps some users holding it."
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T00:39:05.000Z",
+        "score": 4,
+        "title": "Competition from exchanges",
+        "body": "Coinbase, Kraken and others now offer yield and loans. Nexo has to compete with bigger platforms. Nexo needs better rates or service to keep users from moving to those platforms."
+      },
+      {
+        "author": 492,
+        "date": "2026-12-07T04:05:26.000Z",
+        "score": 6,
+        "title": "Founders still lead",
+        "body": "Antoni Trenchev and Kosta Kantchev have led since 2018. steady leadership through hard times is a plus. They also took the hit when regulators pushed back, and stayed to fix things."
+      },
+      {
+        "author": 152,
+        "date": "2026-12-07T01:59:50.000Z",
+        "score": 5,
+        "title": "Balanced view: proven survivor, central risk",
+        "body": "Nexo has survived the crash, returned to the US, offers real perks for holders and has steady leadership. but it is a centralized lender with a regulatory history, off chain funds and no recent buyback. a middle score.",
+        "choice": true
+      }
+    ],
+    "injective": [
+      {
+        "author": 151,
+        "date": "2026-12-07T08:54:42.000Z",
+        "score": 6,
+        "title": "Finance chain with real burns",
+        "body": "Injective built a fast chain for finance apps, added native EVM and burns INJ every round from app fees, about 7.3 million INJ burned so far. regulated INJ futures launched in April 2026 and ETF filings followed. the setup is strong, but actual app usage and fees are still modest.",
+        "community": true
+      },
+      {
+        "author": 186,
+        "date": "2026-12-07T05:18:29.000Z",
+        "score": 8,
+        "title": "Bull case: ETFs plus supply cuts",
+        "body": "With three ETF filings, a staked INJ ETF idea and a 2026 vote to reduce supply, INJ could see new demand from regulated products while supply shrinks. if EVM brings more apps and fees, burns grow and the squeeze becomes real."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T06:14:55.000Z",
+        "score": 3,
+        "title": "How it fails: no apps, no burns",
+        "body": "Burns depend on fees, and fees depend on apps people use. if Injective stays a quiet chain with mostly speculative traffic, burns stay small and ETF hopes fade. many finance chains compete for the same few builders."
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T02:46:22.000Z",
+        "score": 7,
+        "title": "Native EVM done well",
+        "body": "The EVM mainnet launched in November 2025 and the move to native INJ on EVM finished by July 2026. Coinbase supports native INJ. this lowers barriers for Ethereum developers."
+      },
+      {
+        "author": 282,
+        "date": "2026-12-07T09:44:08.000Z",
+        "score": 6,
+        "title": "Buyback rounds are steady",
+        "body": "Community buyback rounds keep running, number 230 in June 2026. regular burns build trust. the size of each round varies with fees. Results are published on chain."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T08:14:23.000Z",
+        "score": 5,
+        "title": "lots of promo",
+        "body": "a lot of the supply squeeze talk comes from promo posts on Binance Square. real data is harder to find. be careful. Official dashboards and on chain burn data are the better sources to check."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T02:33:43.000Z",
+        "score": 6,
+        "title": "ETF filings add legitimacy",
+        "body": "21Shares, Canary and REX Osprey filed for INJ ETFs. even without approval yet, that puts INJ on the radar of regulated investors. Approval timing is still unclear."
+      },
+      {
+        "author": 127,
+        "date": "2026-12-07T03:59:50.000Z",
+        "score": 6,
+        "title": "Audited and mature",
+        "body": "Injective has been audited by firms like Halborn and Informal Systems and has run since 2021. contract checks pass on chain. Bug bounties also run for the main modules."
+      },
+      {
+        "author": 299,
+        "date": "2026-12-07T04:55:56.000Z",
+        "score": 4,
+        "title": "Usage is modest",
+        "body": "Value locked and daily active users are small compared with top chains. the tech is ready but adoption lags. The EVM launch was meant to bring more builders, and it is too early to judge."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T03:50:12.000Z",
+        "score": 7,
+        "title": "Strong focus on finance",
+        "body": "Built in order books, derivatives modules and RWA tools make Injective a specialist chain. focus helps it stand out from general chains. It still needs apps that draw real users."
+      },
+      {
+        "author": 39,
+        "date": "2026-12-07T05:34:07.000Z",
+        "score": 5,
+        "title": "Supply is small",
+        "body": "About 100 million INJ total, with staking issuance offset by burns. a small supply makes burns matter more. Big holders and stakers control a large part of it, so liquid supply is even lower."
+      },
+      {
+        "author": 402,
+        "date": "2026-12-07T06:49:47.000Z",
+        "score": 6,
+        "title": "Known founders",
+        "body": "Eric Chen and Albert Chon lead Injective Labs publicly. the team has delivered steady upgrades for years. They speak often in public and stay close to the community, which builds trust."
+      },
+      {
+        "author": 90,
+        "date": "2026-12-07T04:31:47.000Z",
+        "score": 4,
+        "title": "Competition from Hyperliquid and others",
+        "body": "Hyperliquid, dYdX and Solana apps fight for traders. Injective needs a killer app to win share. Hyperliquid in particular has pulled a lot of traders away from other perp venues."
+      },
+      {
+        "author": 76,
+        "date": "2026-12-07T02:41:12.000Z",
+        "score": 5,
+        "title": "RWA push",
+        "body": "The 2026 upgrades focused on tokenized real world assets and native USDC. RWA is a hot area, but many chains want it. Winning partners with real assets will decide how much this helps."
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T00:07:05.000Z",
+        "score": 6,
+        "title": "Balanced view: strong setup, modest usage",
+        "body": "Injective has a focused finance chain, native EVM, steady burns, audits and ETF filings. but app usage is modest, promotion is heavy and competition is fierce. a middle to good score that depends on adoption.",
+        "choice": true
+      }
     ]
   }
 }

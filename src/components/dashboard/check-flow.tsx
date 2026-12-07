@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { QueueItem, QueueKind, QueueProject } from "@/lib/dashboard";
 import { useQueue } from "./queue-context";
 import { setCheck, useDashboard, type Check, type Verdict } from "./store";
@@ -33,7 +34,8 @@ const host = (u: string) => {
 export function CheckFlow({ kind }: { kind: QueueKind }) {
   const queue = useQueue();
   const { checks } = useDashboard();
-  const [project, setProject] = useState("all");
+  const params = useSearchParams();
+  const [project, setProject] = useState(() => params.get("project") ?? "all");
   const [cursor, setCursor] = useState<string | null>(null);
   /** A contract you just submitted, kept on screen to show the result. */
   const [result, setResult] = useState<string | null>(null);

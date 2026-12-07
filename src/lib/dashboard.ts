@@ -32,6 +32,8 @@ export interface QueueProject {
   image: string | null;
   cohort: string;
   listedAt: string;
+  /** A new listing: the daily collectors haven't gathered its data yet. */
+  isNew: boolean;
   items: QueueItem[];
 }
 
@@ -85,8 +87,8 @@ export function buildQueue(projects: Project[]): QueueProject[] {
         image: p.image ?? null,
         cohort: p.cohort ?? "top",
         listedAt: p.listing.listedAt,
+        isNew: Boolean(p.gathering),
         items,
       };
-    })
-    .filter((q) => q.items.length > 0);
+    });
 }

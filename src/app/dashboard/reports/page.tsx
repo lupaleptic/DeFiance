@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getProjects } from "@/lib/projects";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { ReportComposer } from "@/components/dashboard/report-composer";
@@ -42,7 +43,9 @@ export default async function ReportsPage() {
         verified; members can flag them, and your track record weights your
         score.
       </PageHeader>
-      <ReportComposer projects={options} voting={voting} />
+      <Suspense>
+        <ReportComposer projects={options} voting={voting} />
+      </Suspense>
       <ReportVoting projects={voting} />
     </>
   );

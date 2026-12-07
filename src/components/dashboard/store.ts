@@ -70,6 +70,27 @@ export interface ListingDecision {
   reason: string;
 }
 
+/** Kinds of risk a DeFiant can flag on a project. */
+export const RISK_CATEGORIES = [
+  { id: "contract", label: "Smart contract", hint: "Upgradeable without a timelock, owner can mint or freeze, unaudited code" },
+  { id: "team", label: "Team or rug", hint: "Anonymous team selling, wallets dumping, project gone quiet" },
+  { id: "liquidity", label: "Liquidity", hint: "Thin or unlocked liquidity, a single pool holding everything" },
+  { id: "tokenomics", label: "Tokenomics and unlocks", hint: "Big unlocks ahead, heavy emissions, a few wallets holding most of it" },
+  { id: "scam", label: "Scam or impersonation", hint: "Fake site, copycat token, phishing links in official channels" },
+  { id: "security", label: "Security incident", hint: "A hack, an exploit or a bridge problem" },
+  { id: "regulatory", label: "Regulatory", hint: "Lawsuits, enforcement, exchange delistings" },
+  { id: "other", label: "Something else", hint: "Anything that doesn't fit above" },
+] as const;
+export type RiskCategory = (typeof RISK_CATEGORIES)[number]["id"];
+
+export interface RiskFlag {
+  id: string;
+  project: string;
+  category: RiskCategory;
+  note: string;
+  at: string;
+}
+
 interface State {
   checks: Record<string, Check>;
   drafts: Draft[];
@@ -77,6 +98,8 @@ interface State {
   listings: Record<string, ListingDecision>;
   /** Your vote for the best Pulse Report, one per project: project slug to report id. */
   votes: Record<string, string>;
+  /** Risks you flagged on projects. */
+  risks: RiskFlag[];
 }
 
 export const ROLE_NAMES: Record<Role, string> = {
@@ -141,6 +164,7 @@ const EMPTY: State = {
   members: withRoster([FOUNDER]),
   listings: {},
   votes: {},
+  risks: [],
 };
 let cache: State | null = null;
 const listeners = new Set<() => void>();
@@ -404,4 +428,19 @@ export function decideListing(slug: string, decision: ListingDecision | null) {
     else delete listings[slug];
     return { ...s, listings };
   });
+}
+
+/** Flags a risk on a project. */
+export function flagRisk(project: string, category: RiskCategory, note: string) {
+  update((s) => ({
+    ...s,
+    risks: [
+      { id: `${project}:${Date.now()}`, project, category, note: note.trim(), at: new Date().toISOString() },
+      ...(s.risks ?? []),
+    ],
+  }));
+}
+
+export function removeRisk(id: string) {
+  update((s) => ({ ...s, risks: (s.risks ?? []).filter((r) => r.id !== id) }));
 }

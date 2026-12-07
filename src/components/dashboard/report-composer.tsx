@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { defiantName, ME } from "@/lib/me";
 import { setVote, update, useDashboard, type Draft } from "./store";
 import type { VoteProject } from "./report-voting";
@@ -20,7 +21,11 @@ const BLANK = { project: "", score: 5, title: "", body: "", holdsToken: false };
 export function ReportComposer({ projects, voting }: { projects: Option[]; voting: VoteProject[] }) {
   const { drafts, votes } = useDashboard();
   const me = defiantName(ME.number);
-  const [form, setForm] = useState({ ...BLANK, project: projects[0]?.slug ?? "" });
+  const asked = useSearchParams().get("project");
+  const [form, setForm] = useState({
+    ...BLANK,
+    project: projects.some((p) => p.slug === asked) ? asked! : (projects[0]?.slug ?? ""),
+  });
   const [editing, setEditing] = useState<string | null>(null);
   const name = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
   // Before a report can be saved, its author votes for the best existing report

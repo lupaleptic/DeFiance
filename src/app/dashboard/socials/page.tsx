@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { CheckFlow } from "@/components/dashboard/check-flow";
 
@@ -11,7 +12,9 @@ export default function SocialsPage() {
         Check each account is the real one: the project&apos;s official website has to link to exactly this handle. Fake accounts
         are how most scams start.
       </PageHeader>
-      <CheckFlow kind="account" />
+      <Suspense>
+        <CheckFlow kind="account" />
+      </Suspense>
     </>
   );
 }

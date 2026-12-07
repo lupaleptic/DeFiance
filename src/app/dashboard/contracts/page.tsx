@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { CheckFlow } from "@/components/dashboard/check-flow";
 
@@ -11,7 +12,9 @@ export default function ContractsPage() {
         A blind check: you find the address on the project&apos;s own site, paste it, and only then see whether it matches what we
         collected. An address goes live once 5 DeFiants match it.
       </PageHeader>
-      <CheckFlow kind="contract" />
+      <Suspense>
+        <CheckFlow kind="contract" />
+      </Suspense>
     </>
   );
 }

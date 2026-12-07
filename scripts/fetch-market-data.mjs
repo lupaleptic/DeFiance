@@ -267,7 +267,7 @@ function shapeCg(d, m, cohort, llama, prices) {
     cohort,
     rank: m.market_cap_rank,
     coingeckoId: d.id,
-    name: d.name,
+    name: d.name.replace(/[\u200B-\u200D\uFEFF]/g, "").trim(),
     ticker: d.symbol.toUpperCase(),
     image: d.image?.large ?? m.image,
     description: brief(d.description?.en) || `${d.name} (${d.symbol.toUpperCase()}).`,

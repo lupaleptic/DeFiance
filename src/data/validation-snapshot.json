@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T18:04:50.180Z",
+  "checkedAt": "2026-12-07T05:29:55.035Z",
   "method": "Cross-checked against DEX Screener and DefiLlama",
   "contracts": {
     "bnb|ethereum|0xb8c77482e45f1f44de1745f52c74426c631bdd52": [
@@ -48,7 +48,290 @@
       "DEX Screener",
       "DefiLlama"
     ],
+    "uniswap|ethereum|0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "uniswap|unichain|0x8f187aa05619a017077f5308904739877ce9ea21": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "uniswap|arbitrum|0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "uniswap|optimism|0x6fd9d7ad17242c41f7131d257212c54a0e816691": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "uniswap|base|0xc3de830ea07524a0761646a6a4e4be0e114a3c83": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "sui|sui|0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
     "bitway|bnb|0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "gram|ton|EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "shiba-inu|ethereum|0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "cronos|ethereum|0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "quant|ethereum|0x4a220e6096b25eadb88358cb44068a3248254675": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "okb|ethereum|0x75231f58b43240c9718dd58b4967c5114342a86c": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "rain|arbitrum|0x25118290e6a5f4139381d072181157035864099d": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "pepe|ethereum|0x6982508145454ce325ddbe47a25d4ec3d2311933": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pepe|avalanche|0xa659d083b677d6bffe1cb704e1473b896727be6d": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pepe|bnb|0x25d887ce7a35172c62febfd67a1856f20faebb00": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pepe|arbitrum|0x25d887ce7a35172c62febfd67a1856f20faebb00": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|ethereum|0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "aave|solana|AavE1kKKnesPw4MuRJmJ9jZs9QzEE8CPxQ3ViczUDfc1": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|base|0x63706e401c06ac8513145b7687a14804d17f814b": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|fantom|0x6a07a792ab2965c72a5b8088d3a069a7ac3a993b": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|polygon|0xd6df932a45c0f255f85145f286ea0b292b21c90b": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|bnb|0xfb6115445bff7b52feb98650c87f44907e58f802": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|arbitrum|0xba5ddd1f9d7f570dc94a51479a000e3bce967196": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|optimism|0x76fb31fb4af56892a25e32cfc43de717950c9278": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ethena|ethereum|0x57e114b691db790c35207b2e685d4a43181e6061": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "ethena|mantle|0x58538e6a46e07434d7e7375bc268d3cb839c0133": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ethena|base|0x58538e6a46e07434d7e7375bc268d3cb839c0133": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ethena|solana|72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "just|tron|TCFLL5dx5ZJdKnWuesXxi1VPwjLVmWZZy9": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "venice-token|base|0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "memecore|bnb|0x22b1458e780f8fa71e2f84502cee8b5a3cc731fa": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "htx-dao|tron|TUPM7K8REVzD2UdV4R5fe5M8XbnR2DdoJ6": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "htx-dao|ethereum|0x61ec85ab89377db65762e234c946b5c25a56e99e": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "htx-dao|bnb|0x61ec85ab89377db65762e234c946b5c25a56e99e": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ondo|ethereum|0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "sky|ethereum|0x56072c95faa701256059aa122697b133aded9279": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aster|bnb|0x000ae314e2a2172a039b26378814c252734f556a": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pieverse|bnb|0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pieverse|ethereum|0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bitget-token|ethereum|0x54d2252757e1672eead234d27b1270728ff90581": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "mantle|ethereum|0x3c3a81e81dc49a522a592e7622a7e711c06bf354": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "internet-computer|base|0x00f3c42833c3170159af4e92dbb451fb3f708917": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "internet-computer|ethereum|0x00f3c42833c3170159af4e92dbb451fb3f708917": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pump-fun|solana|pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "morpho|ethereum|0x58d97b57bb95320f9a05dc918aef65434969c2b2": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "morpho|base|0xbaa5cc21fd487b8fcc2f632f3f4e8d37262a0842": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "morpho|katana|0x1e5efca3d0db2c6d5c67a4491845c43253eb9e4e": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "worldcoin|ethereum|0x163f8c2467924be0ae7b5347228cabf260318753": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "worldcoin|world-chain|0x2cfc85d8e48f8eab294be644d9e25c3030863003": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "worldcoin|optimism|0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "midnight|bnb|0xfe930c2d63aed9b82fc4dbc801920dd2c1a3224f": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "arbitrum|arbitrum|0x912ce59144191c1204e64559fe8253a0e49e6548": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "arbitrum|ethereum|0xb50721bcf8d664c30412cfbc6cf7a15145234ad1": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "gate|ethereum|0xe66747a101bff2dba3697199dcce5b743b454759": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "jupiter|solana|JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "pol-ex-matic|ethereum|0x455e53cbb86018ac2b8092fdcd39d8444affc3f6": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "render|ethereum|0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "render|solana|rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "beldex|bnb|0x9d10a1ec41fe7878429bb457e31f9b050d38c633": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "cosmos-hub|bnb|0x0eb3a705fc54725037cc9e008bdede697f62f335": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "nexo|ethereum|0xb62132e35a6c13ee1ee0f84dc5d40bad8d815206": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "nexo|polygon|0x41b3966b4ff7b427969ddf5da3627d6aeae9a48e": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "injective|ethereum|0xe28b3b32b6c345a34ff64674606124dd5aceca30": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "injective|bnb|0xa2b726b1145a4773f68593cf171187d8ebe4d495": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "injective|solana|1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "lighter|ethereum|0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2": [
       "CoinGecko",
       "DEX Screener",
       "DefiLlama"
@@ -82,19 +365,28 @@
       "CoinGecko",
       "DEX Screener"
     ],
+    "pancakeswap|linea|0x0d1e753a25ebda689453309112904807625befbe": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
     "pancakeswap|zksync|0x3a287a06c66f9e95a56327185ca2bdf5f031cecd": [
       "CoinGecko",
       "DEX Screener"
     ],
-    "derive|ethereum|0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be": [
+    "binancelife|bnb|0x924fa68a0fc644485b8df8abfa0a41c2e7744444": [
       "CoinGecko",
       "DEX Screener"
     ],
-    "derive|base|0x9d0e8f5b25384c7310cb8c6ae32c8fbeb645d083": [
+    "starknet|ethereum|0xca14007eff0db1f8135f4c25b34de49ab0d42766": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "starknet|starknet|0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d": [
       "CoinGecko",
       "DEX Screener"
     ],
-    "derive|hyperevm|0x9628bba16db41ea7fe1fd84f9ce53bc27c63f59b": [
+    "starknet|solana|HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": [
       "CoinGecko",
       "DEX Screener"
     ],
@@ -111,7 +403,90 @@
       "CoinGecko",
       "DEX Screener"
     ],
+    "derive|ethereum|0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "derive|base|0x9d0e8f5b25384c7310cb8c6ae32c8fbeb645d083": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "derive|hyperevm|0x9628bba16db41ea7fe1fd84f9ce53bc27c63f59b": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "raydium|solana|4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
     "pyth-network|solana|HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "aptos|aptos|0x1::aptos_coin::AptosCoin": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "stable|bnb|0x011ebe7d75e2c9d1e0bd0be0bef5c36f0a90075f": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ape-and-pepe|polygon|0xa3f751662e282e83ec3cbc387d225ca56dd63d3a": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|ethereum|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "layerzero|base|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|polygon|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|bnb|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|arbitrum|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|optimism|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|avalanche|0x6985884c4392d348587b19cb9eaaf157f13271cd": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bittorrent|tron|TAFjULxiVgT4qWk6UZwjqwZXTSaGaqnVp4": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bittorrent|ethereum|0xc669928185dbce49d2230cc9b0979be6dc797957": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bittorrent|bnb|0x352cb5e19b12fc216548a2677bd0fce83bae434b": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aero|base|0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "celestia|osmosis|ibc/D79E7D83AB399BFFF93433E54FAA480C191248FC556924A2A8351AE2638B3877": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "sun-token|tron|TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S": [
       "CoinGecko",
       "DEX Screener",
       "DefiLlama"
@@ -125,19 +500,51 @@
       "CoinGecko",
       "DEX Screener"
     ],
-    "raydium|solana|4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": [
+    "official-trump|solana|6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": [
       "CoinGecko",
       "DEX Screener",
       "DefiLlama"
     ],
-    "aero|base|0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee": [
+    "pudgy-penguins|solana|2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "pudgy-penguins|abstract|0x9ebe3a824ca958e4b3da772d2065518f009cba62": [
       "CoinGecko",
       "DEX Screener"
     ],
-    "sun-token|tron|TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S": [
+    "pudgy-penguins|ethereum|0x6418c0dd099a9fda397c766304cdd918233e8847": [
       "CoinGecko",
-      "DEX Screener",
-      "DefiLlama"
+      "DEX Screener"
+    ],
+    "pudgy-penguins|bnb|0x6418c0dd099a9fda397c766304cdd918233e8847": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "kite|ethereum|0x118b70df4f06fa5678e7d543e6066e028c8ea0c0": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "kite|avalanche|0x904567252d8f48555b7447c67dca23f0372e16be": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "kite|bnb|0x904567252d8f48555b7447c67dca23f0372e16be": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "unibase|bnb|0x40b8129b786d766267a7a118cf8c07e31cdb6fde": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "artificial-superintelligence-alliance|ethereum|0xaea46a60368a7bd060eec7df8cba43b7ef41ad85": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "artificial-superintelligence-alliance|bnb|0x031b41e504677879370e9dbcf937283a8691fa7f": [
+      "CoinGecko",
+      "DEX Screener"
     ],
     "olympus|ethereum|0x64aa3364f17a4d01c6f1751fd97c2bd3d7e7f1d5": [
       "CoinGecko",
@@ -153,6 +560,15 @@
       "DEX Screener"
     ],
     "olympus|arbitrum|0xf0cb2dc0db5e6c66b9a70ac27b06b878da017028": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "gnosis|ethereum|0x6810e776880c02933d47db1b9fc05908e5386b96": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "gnosis|arbitrum|0xa0b862f60edef4452f25b4160f177db44deb6cf1": [
       "CoinGecko",
       "DEX Screener"
     ],
@@ -197,6 +613,31 @@
       "GeckoTerminal",
       "DEX Screener",
       "DefiLlama"
+    ],
+    "river|ethereum|0xda7ad9dea9397cffddae2f8a052b82f1484252b3": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "river|base|0xda7ad9dea9397cffddae2f8a052b82f1484252b3": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "river|bnb|0xda7ad9dea9397cffddae2f8a052b82f1484252b3": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "dogs|ton|EQCvxJy4eG8hyHBFsZ7eePxrRsUQSFE_jpptRAYBmcG_DOGS": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "thena|bnb|0xf4c8e32eadec4bfe97e0f595add0f4450a863a11": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "thena|opbnb|0x9d94a7ff461e83f161c8c040e78557e31d8cba72": [
+      "CoinGecko",
+      "DEX Screener"
     ]
   },
   "accounts": {
@@ -278,6 +719,38 @@
       "CoinGecko",
       "DefiLlama"
     ],
+    "litecoin|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "litecoin|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "avalanche|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "avalanche|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "uniswap|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "uniswap|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "sui|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "sui|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
     "bitway|website": [
       "CoinGecko",
       "DefiLlama"
@@ -286,11 +759,230 @@
       "CoinGecko",
       "DefiLlama"
     ],
-    "litecoin|website": [
+    "gram|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "gram|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "hedera|website": [
       "CoinGecko",
       "DefiLlama"
     ],
-    "litecoin|x": [
+    "hedera|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "bittensor|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "okb|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "okb|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "rain|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "rain|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "pepe|website": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pepe|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aave|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "aave|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "ethena|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "ethena|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ethena|telegram": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "venice-token|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "venice-token|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "memecore|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "memecore|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "memecore|telegram": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aster|website": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aster|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "aster|telegram": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "pieverse|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bitget-token|website": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bitget-token|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "bitget-token|telegram": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "mantle|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "internet-computer|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "internet-computer|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "polkadot|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "polkadot|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "pump-fun|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "morpho|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "morpho|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "worldcoin|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "worldcoin|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "jupiter|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "pol-ex-matic|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "pol-ex-matic|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "kucoin|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "kucoin|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "render|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "nexo|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "nexo|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "injective|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "injective|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "lighter|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "lighter|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "xdc-network|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "xdc-network|x": [
       "CoinGecko",
       "DefiLlama"
     ],
@@ -302,13 +994,21 @@
       "CoinGecko",
       "DefiLlama"
     ],
-    "derive|website": [
+    "starknet|website": [
       "CoinGecko",
-      "DEX Screener"
+      "DefiLlama"
     ],
-    "derive|x": [
+    "starknet|x": [
       "CoinGecko",
-      "DEX Screener"
+      "DefiLlama"
+    ],
+    "stacks|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "stacks|x": [
+      "CoinGecko",
+      "DefiLlama"
     ],
     "ether-fi|website": [
       "CoinGecko",
@@ -318,6 +1018,34 @@
     "ether-fi|x": [
       "CoinGecko",
       "DEX Screener",
+      "DefiLlama"
+    ],
+    "derive|website": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "derive|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "filecoin|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "filecoin|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "flare|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "flare|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "raydium|website": [
+      "CoinGecko",
       "DefiLlama"
     ],
     "pyth-network|website": [
@@ -330,6 +1058,52 @@
       "DEX Screener",
       "DefiLlama"
     ],
+    "aptos|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "stable|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "stable|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "ape-and-pepe|website": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "ape-and-pepe|telegram": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "layerzero|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "layerzero|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "celestia|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "celestia|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "sun-token|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "sun-token|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
     "falcon-finance|website": [
       "CoinGecko",
       "DEX Screener",
@@ -340,16 +1114,33 @@
       "DEX Screener",
       "DefiLlama"
     ],
-    "raydium|website": [
+    "official-trump|website": [
       "CoinGecko",
       "DefiLlama"
     ],
-    "sun-token|website": [
+    "pudgy-penguins|website": [
       "CoinGecko",
       "DEX Screener",
       "DefiLlama"
     ],
-    "sun-token|x": [
+    "pudgy-penguins|x": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "tezos|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "tezos|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "unibase|website": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "unibase|x": [
       "CoinGecko",
       "DEX Screener"
     ],
@@ -366,6 +1157,14 @@
       "DefiLlama"
     ],
     "sei|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "gnosis|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "gnosis|x": [
       "CoinGecko",
       "DefiLlama"
     ],
@@ -425,6 +1224,35 @@
       "GeckoTerminal",
       "DEX Screener",
       "DefiLlama"
+    ],
+    "dogs|x": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "dogs|telegram": [
+      "CoinGecko",
+      "DEX Screener"
+    ],
+    "saga|website": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "saga|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "thena|website": [
+      "CoinGecko",
+      "DEX Screener",
+      "DefiLlama"
+    ],
+    "thena|x": [
+      "CoinGecko",
+      "DefiLlama"
+    ],
+    "thena|telegram": [
+      "CoinGecko",
+      "DEX Screener"
     ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "syncedAt": null,
+  "syncedAt": "2026-12-07T05:29:11.114Z",
   "source": "https://raw.githubusercontent.com/lupaleptic/sentinel/main/lib/config.ts",
   "markets": [
     {
@@ -55,8 +55,8 @@
       "symbol": "AVAXUSDT",
       "name": "Avalanche",
       "ticker": "AVAX",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "avalanche-2",
+      "slug": "avalanche"
     },
     {
       "symbol": "LINKUSDT",
@@ -69,8 +69,8 @@
       "symbol": "SUIUSDT",
       "name": "Sui",
       "ticker": "SUI",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "sui",
+      "slug": "sui"
     },
     {
       "symbol": "TRXUSDT",
@@ -83,8 +83,8 @@
       "symbol": "DOTUSDT",
       "name": "Polkadot",
       "ticker": "DOT",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "polkadot",
+      "slug": "polkadot"
     },
     {
       "symbol": "LTCUSDT",
@@ -111,85 +111,92 @@
       "symbol": "APTUSDT",
       "name": "Aptos",
       "ticker": "APT",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "aptos",
+      "slug": "aptos"
     },
     {
       "symbol": "PEPEUSDT",
       "name": "Pepe",
       "ticker": "PEPE",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "pepe",
+      "slug": "pepe"
     },
     {
       "symbol": "ICPUSDT",
       "name": "Internet Computer",
       "ticker": "ICP",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "internet-computer",
+      "slug": "internet-computer"
     },
     {
       "symbol": "UNIUSDT",
       "name": "Uniswap",
       "ticker": "UNI",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "uniswap",
+      "slug": "uniswap"
     },
     {
       "symbol": "AAVEUSDT",
       "name": "Aave",
       "ticker": "AAVE",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "aave",
+      "slug": "aave"
     },
     {
       "symbol": "TONUSDT",
       "name": "Toncoin",
       "ticker": "TON",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "the-open-network",
+      "slug": "gram"
     },
     {
       "symbol": "SHIBUSDT",
       "name": "Shiba Inu",
       "ticker": "SHIB",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "shiba-inu",
+      "slug": "shiba-inu"
     },
     {
       "symbol": "FILUSDT",
       "name": "Filecoin",
       "ticker": "FIL",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "filecoin",
+      "slug": "filecoin"
     },
     {
       "symbol": "ARBUSDT",
       "name": "Arbitrum",
       "ticker": "ARB",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "arbitrum",
+      "slug": "arbitrum"
     },
     {
       "symbol": "DOGSUSDT",
       "name": "Dogs",
       "ticker": "DOGS",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "dogs-2",
+      "slug": "dogs"
     },
     {
       "symbol": "SAGAUSDT",
       "name": "Saga",
       "ticker": "SAGA",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "saga-2",
+      "slug": "saga"
     },
     {
       "symbol": "THEUSDT",
       "name": "THENA",
       "ticker": "THE",
-      "coingeckoId": null,
-      "slug": null
+      "coingeckoId": "thena",
+      "slug": "thena"
+    },
+    {
+      "symbol": "RIVERUSDT",
+      "name": "River",
+      "ticker": "RIVER",
+      "coingeckoId": "river",
+      "slug": "river"
     }
   ]
 }

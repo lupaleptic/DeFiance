@@ -6730,12 +6730,7 @@
         "distribution": [],
         "concentration": "The GnosisDAO treasury holds a meaningful share."
       },
-      "audits": [
-        {
-          "firm": "G0 Group",
-          "date": "2025"
-        }
-      ],
+      "audits": [],
       "roadmap": [
         {
           "period": "2026",
@@ -6865,12 +6860,7 @@
         "distribution": [],
         "concentration": "Much of the circulating supply is locked as veTHE."
       },
-      "audits": [
-        {
-          "firm": "PeckShield",
-          "date": "2023"
-        }
-      ],
+      "audits": [],
       "roadmap": [
         {
           "period": "2026",

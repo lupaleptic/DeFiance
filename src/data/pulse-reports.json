@@ -10264,6 +10264,324 @@
         "body": "Flare has a clear role as XRP's DeFi layer, built in data feeds and audited FAssets. but it depends heavily on XRP holders, FAssets carry collateral risk and FLR still inflates. a middle score.",
         "choice": true
       }
+    ],
+    "aptos": [
+      {
+        "author": 140,
+        "date": "2026-12-07T06:29:32.000Z",
+        "score": 6,
+        "title": "Big tokenomics reset in 2026",
+        "body": "Aptos made one of the biggest token changes of the year, a hard cap of 2.1 billion APT, staking rewards cut to about 2.6%, gas fees raised and burned, and 210 million APT locked forever. investor vesting also ended in October 2026. strong steps, but usage still trails rivals like Sui and Solana.",
+        "community": true
+      },
+      {
+        "author": 44,
+        "date": "2026-12-07T09:05:53.000Z",
+        "score": 7,
+        "title": "Bull case: capped supply meets growth",
+        "body": "With a hard cap, lower rewards and burned fees, APT supply growth slows a lot. most scheduled unlocks are now done. if payments and tokenized assets keep growing on Aptos, rising fees burn more APT and the token could finally benefit from network use."
+      },
+      {
+        "author": 233,
+        "date": "2026-12-07T08:01:09.000Z",
+        "score": 3,
+        "title": "How it fails: unlocked sellers and quiet chain",
+        "body": "Investors and early contributors are now fully vested and can sell any time. if Aptos usage stays modest, there is no demand to absorb that supply. higher gas fees could also push small users to cheaper chains, cutting activity further."
+      },
+      {
+        "author": 132,
+        "date": "2026-12-07T06:16:34.000Z",
+        "score": 7,
+        "title": "Strong tech from the Diem team",
+        "body": "Move and parallel execution make Aptos fast and safer for smart contracts. the founders built much of this at Meta. audits from OtterSec and Zellic back the code."
+      },
+      {
+        "author": 300,
+        "date": "2026-12-07T04:40:58.000Z",
+        "score": 5,
+        "title": "usage lags",
+        "body": "DeFi value and daily users are smaller than on Sui or Solana even with all the funding. tech is good, adoption is slow. the reset helps the token but not the usage."
+      },
+      {
+        "author": 222,
+        "date": "2026-12-07T07:30:13.000Z",
+        "score": 5,
+        "title": "Foundation still holds a lot",
+        "body": "The foundation and early backers hold big shares. locking 210 million APT helps, but control and supply remain concentrated. How the foundation uses its share will matter for years."
+      },
+      {
+        "author": 476,
+        "date": "2026-12-07T09:47:09.000Z",
+        "score": 6,
+        "title": "Balanced view: fixed token, adoption next",
+        "body": "Aptos fixed its token model with a cap, lower rewards and fee burns, and most unlocks are done. it has strong tech and a known team. but usage lags rivals, unlocked holders can sell and supply is concentrated. a middle score.",
+        "choice": true
+      }
+    ],
+    "stable": [
+      {
+        "author": 186,
+        "date": "2026-12-07T09:36:57.000Z",
+        "score": 4,
+        "title": "USDT chain where the token is optional",
+        "body": "Stable is a chain for USDT payments backed by Bitfinex and Tether, and users pay gas in USDT. that is great for users but weak for the STABLE token, which is only needed for governance and staking. only about 18% of supply circulates and the launch drew complaints.",
+        "community": true
+      },
+      {
+        "author": 419,
+        "date": "2026-12-07T00:28:53.000Z",
+        "score": 7,
+        "title": "Bull case: Tether's payment rail",
+        "body": "USDT is the most used stablecoin in the world. if Tether steers payments onto StableChain, the chain could carry huge volume, and stakers share in fee revenue. the $2 billion pre deposit showed strong early interest."
+      },
+      {
+        "author": 40,
+        "date": "2026-12-07T01:32:09.000Z",
+        "score": 2,
+        "title": "How it fails: unlocks with no demand",
+        "body": "About 82% of STABLE is still locked. users dont need the token to use the chain, so demand comes only from stakers and speculators. as unlocks arrive, selling could overwhelm that thin demand, as seen in the drop from its highs."
+      },
+      {
+        "author": 321,
+        "date": "2026-12-07T10:10:27.000Z",
+        "score": 5,
+        "title": "Launch had problems",
+        "body": "The pre deposit campaign faced insider concerns, website lag and slow withdrawals, according to Messari. that hurt trust early on. the team needs to rebuild confidence."
+      },
+      {
+        "author": 350,
+        "date": "2026-12-07T03:33:19.000Z",
+        "score": 5,
+        "title": "strong backers",
+        "body": "bitfinex and tether backing means money and connections. but tether also supports other chains like plasma. not clear stable is the main bet. Still a big advantage."
+      },
+      {
+        "author": 46,
+        "date": "2026-12-07T09:45:46.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a public audit for StableChain or the STABLE token. a payments chain holding billions needs clear security reviews. Billions in deposits make this urgent."
+      },
+      {
+        "author": 97,
+        "date": "2026-12-07T07:00:08.000Z",
+        "score": 4,
+        "title": "Balanced view: useful chain, weak token link",
+        "body": "Stable has strong backers and a clear use in USDT payments, with fee sharing for stakers. but the token is not needed to use the chain, most supply is locked, the launch drew complaints and no audit was found. a cautious score.",
+        "choice": true
+      }
+    ],
+    "ape-and-pepe": [
+      {
+        "author": 192,
+        "date": "2026-12-07T09:28:12.000Z",
+        "score": 2,
+        "title": "Meme with no utility, by design",
+        "body": "Ape and Pepe openly says it was made for entertainment with no intrinsic value. it mixes two famous memes on Polygon with a 210 trillion supply and an anonymous team. it is a pure meme, and different contract addresses across sites add extra risk.",
+        "community": true
+      },
+      {
+        "author": 364,
+        "date": "2026-12-07T09:28:01.000Z",
+        "score": 4,
+        "title": "Bull case: memes can run",
+        "body": "Ape and Pepe memes have big communities. if retail meme interest returns to Polygon, a coin built around both could see big short term moves. no tax and full supply circulating keeps the setup simple."
+      },
+      {
+        "author": 463,
+        "date": "2026-12-07T08:08:27.000Z",
+        "score": 1,
+        "title": "How it fails: fades like most memes",
+        "body": "Most meme coins lose nearly all their value as attention moves on. with no team, no roadmap and no utility, nothing keeps APEPE alive once the community loses interest."
+      },
+      {
+        "author": 226,
+        "date": "2026-12-07T09:49:42.000Z",
+        "score": 2,
+        "title": "Contract confusion",
+        "body": "Phantom and Dexscreener show different contract addresses for APEPE. buyers could end up with the wrong token. always check the official address on Polygonscan before buying."
+      },
+      {
+        "author": 191,
+        "date": "2026-12-07T09:52:25.000Z",
+        "score": 3,
+        "title": "anonymous",
+        "body": "no known team, no roadmap. nobody to hold responsible. typical meme setup. if it goes wrong there is no one to ask, and no plan to fall back on beyond the meme."
+      },
+      {
+        "author": 440,
+        "date": "2026-12-07T03:41:37.000Z",
+        "score": 3,
+        "title": "Thin liquidity",
+        "body": "Trading is mostly on Polygon DEXs with limited depth. big sells move price sharply. reported market caps differ a lot across sites. Check the pool before you trade."
+      },
+      {
+        "author": 168,
+        "date": "2026-12-07T06:28:53.000Z",
+        "score": 2,
+        "title": "Balanced view: entertainment only",
+        "body": "Ape and Pepe has a fair simple supply and popular meme themes. but it has no utility by its own words, an anonymous team, confusing contract addresses and thin liquidity. a low score.",
+        "choice": true
+      }
+    ],
+    "layerzero": [
+      {
+        "author": 282,
+        "date": "2026-12-07T01:53:14.000Z",
+        "score": 6,
+        "title": "Core cross chain tech, slow value capture",
+        "body": "LayerZero is one of the most used ways to move tokens between chains, and many stablecoins and tokens use its OFT standard. the protocol is a success. ZRO has struggled, the fee switch failed four votes due to low turnout despite over 96% support.",
+        "community": true
+      },
+      {
+        "author": 388,
+        "date": "2026-12-07T08:55:41.000Z",
+        "score": 7,
+        "title": "Bull case: Zero chain plus burns",
+        "body": "The Zero chain uses ZRO for all fees, and 75% of ATLAS exchange fees go to buying and burning ZRO. if the protocol fee switch finally passes, message fees also burn ZRO. that would turn ZRO into a token tied to most cross chain traffic."
+      },
+      {
+        "author": 363,
+        "date": "2026-12-07T05:12:00.000Z",
+        "score": 3,
+        "title": "How it fails: hacks and unlocks",
+        "body": "Cross chain systems are top hack targets, and one big exploit through LayerZero could damage trust across many tokens. meanwhile about 60% of ZRO is still locked. a failed fee switch plus unlocks would keep pressure on the token."
+      },
+      {
+        "author": 286,
+        "date": "2026-12-07T08:02:28.000Z",
+        "score": 6,
+        "title": "Buyback from investors was smart",
+        "body": "The foundation bought back 5% of supply from early investors. that removed a big chunk of potential selling. a strong signal the team cares about the token."
+      },
+      {
+        "author": 486,
+        "date": "2026-12-07T00:39:02.000Z",
+        "score": 5,
+        "title": "fee switch keeps failing",
+        "body": "four votes failed because not enough people voted, even with huge support. its a governance design problem. until fixed, value capture stays limited. A fifth vote is planned."
+      },
+      {
+        "author": 319,
+        "date": "2026-12-07T01:33:07.000Z",
+        "score": 6,
+        "title": "Audited and widely used",
+        "body": "LayerZero has been audited by Zellic, Paladin and others and secures billions in transfers. contract checks pass. its security model lets apps choose verifiers."
+      },
+      {
+        "author": 259,
+        "date": "2026-12-07T09:25:33.000Z",
+        "score": 6,
+        "title": "Balanced view: key infrastructure, token catching up",
+        "body": "LayerZero is core cross chain infrastructure with strong audits, a buyback from investors and new burns through Zero and ATLAS. but the fee switch keeps failing, most supply is locked and bridges remain prime hack targets. a middle score.",
+        "choice": true
+      }
+    ],
+    "bittorrent": [
+      {
+        "author": 76,
+        "date": "2026-12-07T09:37:04.000Z",
+        "score": 3,
+        "title": "Famous brand, tiny token economy",
+        "body": "BitTorrent is a famous name, but BTT's economy is small next to its huge supply of nearly a quadrillion tokens. a buyback and burn using service revenue started in Q3 2026, which helps, but real revenue from BTFS and other services is limited. control sits with Justin Sun's Tron group.",
+        "community": true
+      },
+      {
+        "author": 487,
+        "date": "2026-12-07T02:37:55.000Z",
+        "score": 5,
+        "title": "Bull case: burns plus Sun's money",
+        "body": "Justin Sun reportedly committed another $200 million, and all service revenue now goes to quarterly buybacks and burns. if BTFS and BitTorrent Chain grow inside the Tron ecosystem, burns could start to bite, and the SEC case is now behind it."
+      },
+      {
+        "author": 278,
+        "date": "2026-12-07T04:12:40.000Z",
+        "score": 2,
+        "title": "How it fails: burns too small to matter",
+        "body": "With about 968 trillion BTT circulating, burns need to be enormous to change supply. if service revenue stays small, the burn program is mostly symbolic. the token then depends on Tron hype and Sun's support alone."
+      },
+      {
+        "author": 151,
+        "date": "2026-12-07T02:11:44.000Z",
+        "score": 5,
+        "title": "SEC case resolved",
+        "body": "The SEC moved to end its case against Sun and the foundations in March 2026, with Rainberry paying $10 million. that removes a legal cloud that hung over BTT for years."
+      },
+      {
+        "author": 377,
+        "date": "2026-12-07T03:20:11.000Z",
+        "score": 3,
+        "title": "centralized control",
+        "body": "Tron and Sun control most of the ecosystem. holders depend on their choices. not much decentralization here. Decisions about burns, supply and direction all come from the same small group."
+      },
+      {
+        "author": 456,
+        "date": "2026-12-07T01:34:40.000Z",
+        "score": 3,
+        "title": "no audit found",
+        "body": "couldnt find a recent public audit for BTFS or BitTorrent Chain. would expect one for storage and bridge systems. Storage proofs and the bridge are the parts that most need outside checks."
+      },
+      {
+        "author": 243,
+        "date": "2026-12-07T00:35:51.000Z",
+        "score": 3,
+        "title": "Balanced view: big brand, small economy",
+        "body": "BTT has a famous brand, a new buyback and burn program and a resolved SEC case. but revenue is small next to its massive supply, control is concentrated with Tron and no audit was found. a low score.",
+        "choice": true
+      }
+    ],
+    "bitcoin-sv": [
+      {
+        "author": 309,
+        "date": "2026-12-07T10:27:17.000Z",
+        "score": 2,
+        "title": "Big block fork with heavy baggage",
+        "body": "Bitcoin SV keeps pushing big blocks and Teranode for massive throughput, and it passed 7 billion transactions. but it is tied to Craig Wright, whom a UK court found lied about being Satoshi. it has been delisted from several exchanges and was 51% attacked in 2021.",
+        "community": true
+      },
+      {
+        "author": 416,
+        "date": "2026-12-07T05:21:27.000Z",
+        "score": 4,
+        "title": "Bull case: Teranode delivers scale",
+        "body": "If Teranode really handles huge transaction volumes at tiny fees, BSV could find uses in data heavy apps that other chains cant serve cheaply. the Chronicle upgrade cleared the path in April 2026, and some miners are already testing Teranode."
+      },
+      {
+        "author": 69,
+        "date": "2026-12-07T08:02:47.000Z",
+        "score": 1,
+        "title": "How it fails: no trust, no hashrate",
+        "body": "Low hashrate compared with Bitcoin makes attacks cheap, and it already happened in 2021. with Wright's credibility destroyed and more delistings possible, users and miners could keep leaving until the chain is easy to attack again."
+      },
+      {
+        "author": 271,
+        "date": "2026-12-07T01:47:38.000Z",
+        "score": 4,
+        "title": "Chronicle upgrade shipped",
+        "body": "The April 2026 Chronicle upgrade was the last SV Node release before Teranode. development is still active. technical progress is real even if adoption is small."
+      },
+      {
+        "author": 246,
+        "date": "2026-12-07T02:17:05.000Z",
+        "score": 2,
+        "title": "wright damage",
+        "body": "court ruled he is not satoshi and lied a lot. he keeps filing new lawsuits. that reputation hangs over BSV and scares off exchanges. New users rarely look past that."
+      },
+      {
+        "author": 78,
+        "date": "2026-12-07T08:43:33.000Z",
+        "score": 3,
+        "title": "Delistings limit access",
+        "body": "Robinhood and others delisted BSV, cutting access for many users. fewer venues mean less liquidity and less attention. Getting relisted on big platforms would take a lot of time and trust building."
+      },
+      {
+        "author": 464,
+        "date": "2026-12-07T01:31:05.000Z",
+        "score": 2,
+        "title": "Balanced view: active tech, broken trust",
+        "body": "Bitcoin SV has active development and a fixed supply, with Teranode aiming for huge scale. but its ties to Craig Wright, past 51% attacks, low hashrate and delistings make trust very low. a low score.",
+        "choice": true
+      }
     ]
   }
 }

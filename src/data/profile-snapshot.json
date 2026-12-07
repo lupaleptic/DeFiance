@@ -5961,6 +5961,309 @@
         "https://beincrypto.com/vet-holders-what-to-do-after-vechains-hayabusa-upgrade",
         "https://decrypt.co/351589/vechain-unveils-new-hayabusa-consensus-and-tokenomics-upgrade"
       ]
+    },
+    "ape-and-pepe": {
+      "researchedAt": "2026-12-07T10:40:15.818Z",
+      "tagline": "An anonymous meme coin on Polygon that mixes ape and Pepe frog memes.",
+      "bio": "Ape and Pepe (APEPE) is a meme coin on Polygon that launched in June 2023. It combines the ape and the Pepe frog, two of crypto's best known memes, into one token aimed at small retail buyers.\n\nIt has a total supply of 210 trillion tokens and is reported to have no buy or sell tax. The team is anonymous, and the project says it was made only for entertainment, with no intrinsic value and no link to PEPE or ApeCoin.\n\nSources list different contract addresses, so buyers should confirm the official address on Polygonscan.",
+      "launched": "2023-06",
+      "team": {
+        "anonymous": true,
+        "summary": "Anonymous team.",
+        "people": []
+      },
+      "organization": "",
+      "tokenUse": [
+        "Meme and community token"
+      ],
+      "supply": {
+        "summary": "All 210 trillion APEPE are circulating.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [],
+      "risks": [
+        "No utility, by the project's own description.",
+        "Anonymous team.",
+        "Different contract addresses appear across sources.",
+        "Meme coins often lose most of their value."
+      ],
+      "sources": [
+        "https://coinmarketcap.com/cmc-ai/ape-and-pepe/what-is",
+        "https://www.coinbase.com/price/ape-and-pepe",
+        "https://www.iq.wiki/en/wiki/ape-and-pepe-apepe",
+        "https://cryptoslate.com/coins/ape-and-pepe/"
+      ]
+    },
+    "aptos": {
+      "researchedAt": "2026-12-07T10:40:15.818Z",
+      "tagline": "A Move based Layer 1 from former Meta Diem engineers, now with a 2.1 billion APT supply cap.",
+      "bio": "Aptos is a Layer 1 launched in October 2022 by Mo Shaikh and Avery Ching, who worked on Meta's Diem project. It uses the Move language and parallel execution for high throughput.\n\nIn February 2026 the Aptos Foundation proposed a tokenomics overhaul: a hard cap of 2.1 billion APT, staking rewards cut from about 5.19% to 2.6%, gas fees raised tenfold and burned, and 210 million APT permanently locked by the foundation. Reports say the changes were approved and carried out in March or April 2026. The four year vesting for early investors and core contributors ended on October 12, 2026, cutting scheduled unlocks sharply.\n\nAptos has focused on payments, stablecoins and tokenized assets.",
+      "launched": "2022-10",
+      "team": {
+        "anonymous": false,
+        "summary": "Co-founded by Mo Shaikh and Avery Ching, former Meta Diem engineers; Aptos Labs and the Aptos Foundation lead development.",
+        "people": [
+          {
+            "name": "Avery Ching",
+            "role": "Co-founder and CEO, Aptos Labs"
+          },
+          {
+            "name": "Mo Shaikh",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "Aptos Foundation and Aptos Labs",
+      "tokenUse": [
+        "Gas (burned)",
+        "Staking and security",
+        "Governance"
+      ],
+      "supply": {
+        "summary": "About 890 million APT circulate under a hard cap of 2.1 billion set in 2026.",
+        "distribution": [],
+        "concentration": "Investors, core contributors and the foundation hold large shares; investor vesting ended in October 2026."
+      },
+      "audits": [
+        {
+          "firm": "OtterSec",
+          "date": "2024"
+        },
+        {
+          "firm": "Zellic",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Hard cap, lower staking rewards and fee burns",
+          "status": "done"
+        }
+      ],
+      "risks": [
+        "Unlocked investor and contributor tokens can now be sold freely.",
+        "Usage and DeFi value lag rival chains like Sui and Solana.",
+        "Higher gas fees could push away some users.",
+        "The foundation still holds a large share of supply."
+      ],
+      "sources": [
+        "https://aptosfoundation.org/",
+        "https://cointelegraph.com/news/aptos-eyes-tokenomics-update-that-will-turn-apt-deflationary",
+        "https://invezz.com/news/2026/02/19/aptos-plans-hard-cap-and-10x-gas-fees-to-drive-apt-deflation/",
+        "https://www.kucoin.com/blog/aptos-tokenomics-2026-supply-cap-apt-price",
+        "https://defillama.com/chain/Aptos"
+      ]
+    },
+    "bitcoin-sv": {
+      "researchedAt": "2026-12-07T10:40:15.818Z",
+      "tagline": "A 2018 fork of Bitcoin Cash that pushes very large blocks and is closely tied to Craig Wright.",
+      "bio": "Bitcoin SV split from Bitcoin Cash in November 2018, backed by Craig Wright and Calvin Ayre. It aims to restore what supporters call the original Bitcoin protocol, with very large blocks and low fees.\n\nThe Chronicle upgrade in April 2026 was described as the last SV Node release before Teranode, a new node design meant for massive throughput, and the chain passed 7 billion total transactions. Teranode rollout continues, with some mining pools already testing it.\n\nIn 2024 a UK court ruled that Craig Wright is not Satoshi Nakamoto and that he lied extensively. Several exchanges, including Robinhood, have delisted BSV, and the chain suffered 51% attacks in 2021.",
+      "launched": "2018-11",
+      "team": {
+        "anonymous": false,
+        "summary": "Supported by the BSV Association and nChain; Craig Wright has been its best known backer.",
+        "people": [
+          {
+            "name": "Craig Wright",
+            "role": "Early backer"
+          }
+        ]
+      },
+      "organization": "BSV Association",
+      "tokenUse": [
+        "Transaction fees",
+        "Mining rewards"
+      ],
+      "supply": {
+        "summary": "About 20.1 million BSV circulate under a cap of 21 million.",
+        "distribution": [],
+        "concentration": "No reliable holder concentration figure was found."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Teranode deployment",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "A UK court found Craig Wright lied about being Satoshi.",
+        "Several major exchanges delisted BSV.",
+        "The chain suffered 51% attacks in 2021.",
+        "Low hashrate compared with Bitcoin makes attacks cheaper."
+      ],
+      "sources": [
+        "https://bitcoinsv.com/",
+        "https://coingeek.com/news/tag/bitcoin-sv",
+        "https://coinmarketcap.com/cmc-ai/bitcoin-sv/latest-updates/",
+        "https://blockworks.com/news/robinhood-delists-bitcoin-sv",
+        "https://coingeek.com/wright-legal-losses-shift-focus-to-bsv-blockchain-superior-technology/"
+      ]
+    },
+    "bittorrent": {
+      "researchedAt": "2026-12-07T10:40:15.818Z",
+      "tagline": "The token of the BitTorrent ecosystem, used for its storage network and owned by Tron's group.",
+      "bio": "BTT is the token of the BitTorrent ecosystem, which Justin Sun's Tron bought in 2018. It powers BTFS, a decentralized storage network where hosts earn BTT, and BitTorrent Chain, a cross chain network. A 2022 redenomination created the current BTT with about 990 trillion supply.\n\nIn 2026 BitTorrent announced a long term buyback and burn program using all revenue from its decentralized services, starting in Q3 2026, and held its first burn after a rebrand. Justin Sun reportedly committed another $200 million in November 2025.\n\nThe SEC moved to end its case against Sun and the Tron and BitTorrent foundations in March 2026, with Rainberry paying a $10 million penalty.",
+      "launched": "2019-01",
+      "team": {
+        "anonymous": false,
+        "summary": "Part of the Tron ecosystem led by Justin Sun; Rainberry operates BitTorrent.",
+        "people": [
+          {
+            "name": "Justin Sun",
+            "role": "Founder of Tron"
+          }
+        ]
+      },
+      "organization": "BitTorrent Foundation and Rainberry",
+      "tokenUse": [
+        "Paying for BTFS storage",
+        "Gas on BitTorrent Chain",
+        "Staking"
+      ],
+      "supply": {
+        "summary": "About 968 trillion BTT circulate under a cap of 990 trillion.",
+        "distribution": [],
+        "concentration": "Tron related entities hold a large share."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026-Q3",
+          "goal": "Quarterly buyback and burn from service revenue",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "Real revenue from BTFS and other services is small.",
+        "Control is concentrated with Tron and Justin Sun.",
+        "The huge supply needs very large burns to matter.",
+        "Past regulatory action involved the foundation."
+      ],
+      "sources": [
+        "https://www.bittorrent.com/",
+        "https://crypto.news/bittorrent-unveils-long-term-btt-buyback-and-burn-program-for-q3-2026/",
+        "https://coinmarketcap.com/cmc-ai/bittorrent-new/what-is",
+        "https://blockchain.news/flashnews/bittorrent-btt-emerges-as-key-infrastructure-for-ai-and-web3-ecosystem",
+        "https://invezz.com/markets/crypto/btt/"
+      ]
+    },
+    "layerzero": {
+      "researchedAt": "2026-12-07T10:40:15.818Z",
+      "tagline": "A cross chain messaging protocol connecting over 100 chains, now launching its own Zero chain.",
+      "bio": "LayerZero lets apps send messages and tokens between blockchains. Its OFT standard is used by many tokens and stablecoins to move across chains. It was founded by Bryan Pellegrino, Ryan Zarick and Caleb Banister.\n\nZRO launched in June 2024. A fee switch that would charge a protocol fee and burn ZRO has failed four governance votes because of low turnout, despite over 96% support. In late 2025 the foundation bought back 5% of supply from early investors. The Zero chain and its ATLAS trading engine launched around late 2025 or 2026, with 75% of ATLAS fees used to buy and burn ZRO, and all Zero chain fees paid in ZRO.\n\nAbout 40% of the 1 billion supply circulates.",
+      "launched": "2024-06",
+      "team": {
+        "anonymous": false,
+        "summary": "Founded by Bryan Pellegrino, Ryan Zarick and Caleb Banister; LayerZero Labs builds the protocol.",
+        "people": [
+          {
+            "name": "Bryan Pellegrino",
+            "role": "Co-founder and CEO"
+          },
+          {
+            "name": "Ryan Zarick",
+            "role": "Co-founder and CTO"
+          },
+          {
+            "name": "Caleb Banister",
+            "role": "Co-founder"
+          }
+        ]
+      },
+      "organization": "LayerZero Foundation and LayerZero Labs",
+      "tokenUse": [
+        "Fees on Zero chain",
+        "Buyback burns from ATLAS fees",
+        "Governance and fee switch votes"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 1 billion ZRO, of which about 400 million circulate.",
+        "distribution": [],
+        "concentration": "Team, investors and the foundation hold most of the remaining supply."
+      },
+      "audits": [
+        {
+          "firm": "Zellic",
+          "date": "2024"
+        },
+        {
+          "firm": "Paladin",
+          "date": "2024"
+        }
+      ],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Zero chain, ATLAS buybacks and another fee switch vote",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "About 60% of supply is still locked.",
+        "The protocol fee switch has failed several votes.",
+        "Cross chain systems are frequent hack targets.",
+        "Competitors like Wormhole and Chainlink CCIP are strong."
+      ],
+      "sources": [
+        "https://layerzero.network/",
+        "https://layerzero.network/blog/the-zro-token",
+        "https://coinranking.com/news/layerzero-use-75-atlas-exchange-fees-buy-burn-zro",
+        "https://www.kucoin.com/news/articles/zro-governance-deadlock-explained-why-the-fee-switch-is-so-hard-to-activate",
+        "https://unchainedcrypto.com/layerzero-foundation-buys-back-5-of-zro-token-supply-from-early-investors/"
+      ]
+    },
+    "stable": {
+      "researchedAt": "2026-12-07T10:40:15.819Z",
+      "tagline": "A Layer 1 for stablecoin payments that uses Tether's USDT for gas, backed by Bitfinex and Tether.",
+      "bio": "Stable is an EVM compatible Layer 1, called StableChain, built for USDT payments. Users pay gas in USDT, so they don't need a separate token to send stablecoins. It is backed by Bitfinex and Tether.\n\nMainnet and the STABLE token launched on December 8, 2025, together with the Stable Foundation. STABLE is used for governance and staking under StableBFT delegated Proof of Stake, and stakers may get a share of fee revenue paid in USDT.\n\nA pre deposit campaign drew about $2 billion from 24,000 wallets, but it faced criticism over insider concerns, website lag and slow withdrawals. Only about 18% of the 100 billion STABLE supply circulates.",
+      "launched": "2025-12",
+      "team": {
+        "anonymous": false,
+        "summary": "Backed by Bitfinex and Tether; led by CEO Brian Mehler.",
+        "people": [
+          {
+            "name": "Brian Mehler",
+            "role": "CEO"
+          }
+        ]
+      },
+      "organization": "Stable Foundation",
+      "tokenUse": [
+        "Governance",
+        "Staking and security",
+        "Share of fee revenue"
+      ],
+      "supply": {
+        "summary": "Maximum supply is 100 billion STABLE, of which about 18 billion circulate.",
+        "distribution": [],
+        "concentration": "Team, investors and the foundation hold most of the supply."
+      },
+      "audits": [],
+      "roadmap": [
+        {
+          "period": "2026",
+          "goal": "Grow USDT payments on StableChain",
+          "status": "in-progress"
+        }
+      ],
+      "risks": [
+        "About 82% of supply is not yet circulating.",
+        "Users don't need STABLE to transact, since gas is paid in USDT.",
+        "The pre deposit campaign faced insider and withdrawal complaints.",
+        "Tether and Plasma chains compete for the same payments."
+      ],
+      "sources": [
+        "https://stable.xyz/",
+        "https://www.theblock.co/post/381688/stable-launches-mainnet-native-token-foundation",
+        "https://cointelegraph.com/news/stablechain-mainnet-stable-governance-foundation",
+        "https://messari.io/asset/stable-l1",
+        "https://www.coingecko.com/learn/what-is-stable-tether-stablechain"
+      ]
     }
   },
   "collectedAt": "2026-12-06T16:40:05.756Z"

@@ -21,23 +21,56 @@ function twoSentences(text: string) {
   return parts.slice(0, 2).join("").trim();
 }
 
+const URL_RE = /https?:\/\/[^\s]+/g;
+
+/** A raw link reads as a short label: "a post by @handle on X", or just the site's name. */
+function linkLabel(url: string) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, "");
+    const [handle, kind] = u.pathname.split("/").filter(Boolean);
+    if ((host === "x.com" || host === "twitter.com") && handle && kind === "status") return `a post by @${handle} on X`;
+    if (host === "t.me" && handle) return `a Telegram post from ${handle}`;
+    return host;
+  } catch {
+    return "a link";
+  }
+}
+
+/** Swap raw links for labels; a post that is only a link becomes "Shared a post by @handle on X". */
+function readable(text: string) {
+  const links: string[] = text.match(URL_RE) ?? [];
+  const words = text.replace(URL_RE, "").trim();
+  if (!words && links[0]) return { text: `Shared ${linkLabel(links[0])}`, link: links[0] as string | undefined };
+  return { text: text.replace(URL_RE, (u) => `(${linkLabel(u)})`).replace(/\s+/g, " ").trim(), link: links[0] };
+}
+
 export type AnnouncementWithProject = AnnouncementItem & { project?: { slug: string; name: string } };
 
 function Card({ a, featured = false }: { a: AnnouncementWithProject; featured?: boolean }) {
-  const text = twoSentences(`${a.title} ${a.body ?? ""}`.trim());
-  const lead = a.title;
+  const title = readable(a.title);
+  const body = readable(a.body ?? "");
+  const text = twoSentences(`${title.text} ${body.text}`.trim());
+  const lead = title.text;
   const rest = text.slice(lead.length);
+  const href = title.link ?? body.link ?? a.sourceUrl;
 
   return (
     <article
       className={`flex min-w-0 flex-col justify-between p-6 sm:p-8 ${featured ? "min-h-[340px] lg:min-h-[520px]" : "min-h-[160px]"}`}
     >
       <p
-        className={`font-light leading-[1.18] tracking-[-0.01em] text-ink ${
+        className={`font-light leading-[1.18] tracking-[-0.01em] text-ink [overflow-wrap:anywhere] ${
           featured ? "text-[clamp(1.6rem,2.6vw,2.4rem)]" : "text-[clamp(1.1rem,1.4vw,1.3rem)]"
         }`}
       >
-        <span className="text-[#9b8cff]">{lead}</span>
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="text-[#9b8cff] hover:underline">
+            {lead}
+          </a>
+        ) : (
+          <span className="text-[#9b8cff]">{lead}</span>
+        )}
         {rest}
       </p>
 

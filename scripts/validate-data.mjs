@@ -73,11 +73,17 @@ function abiString(hex) {
   }
   return b.subarray(0, 32).toString("utf8").replace(/\0+$/, "") || null;
 }
-const norm = (x) => String(x ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const norm = (x) => String(x ?? "").toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
 /** LINK, LINK.e, BTCB... the ticker, maybe with a short bridge suffix. */
 const symbolMatches = (sym, ticker) => {
   const a = norm(sym), t = norm(ticker);
   return !!a && (a === t || (a.startsWith(t) && a.length - t.length <= 2));
+};
+/** The token's on-chain name contains a word of the project's name (Render Token ~ Render, Toncoin ~ Gram (prev. Toncoin)). */
+const nameMatches = (tokenName, projectName) => {
+  const t = norm(tokenName);
+  const words = String(projectName).toUpperCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4 && !["PREV", "TOKEN", "NETWORK", "PROTOCOL", "COIN"].includes(w));
+  return !!t && words.some((w) => t.includes(w));
 };
 /** "match" | "mismatch:<symbol>" | "missing" | null (couldn't read) */
 async function onChain(chain, address) {
@@ -94,7 +100,8 @@ async function onChain(chain, address) {
   if (!code || code === "0x") return "missing";
   const sym = await rpc(url, "eth_call", [{ to: address, data: "0x95d89b41" }, "latest"]);
   if (sym === undefined) return null;
-  return `symbol:${abiString(sym) ?? ""}`;
+  const name = await rpc(url, "eth_call", [{ to: address, data: "0x06fdde03" }, "latest"]);
+  return `symbol:${abiString(sym) ?? ""}|${abiString(name ?? "") ?? ""}`;
 }
 
 /** Deterministic pseudo-random from a string. */
@@ -241,8 +248,9 @@ async function main() {
       let chainOk = null; // null: couldn't read
       if (read === "mint") chainOk = true;
       else if (read?.startsWith("symbol:")) {
-        const sym = read.slice(7);
-        chainOk = symbolMatches(sym, p.ticker);
+        const [sym, tokenName] = read.slice(7).split("|");
+        // Rebrands keep the old symbol on chain (RNDR for Render, TONCOIN for Gram): the token's own name must then carry the project's name.
+        chainOk = symbolMatches(sym, p.ticker) || nameMatches(tokenName, p.name);
         if (!chainOk) conflicts[key] = `On-chain symbol is "${sym}", not ${p.ticker}`;
       } else if (read === "missing") {
         chainOk = false;

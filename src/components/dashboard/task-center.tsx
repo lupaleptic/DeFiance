@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { shortDate } from "@/lib/format";
+import { Meter } from "@/components/ui";
 import { flagRisk, removeRisk, RISK_CATEGORIES, useDashboard, type RiskCategory } from "./store";
 import { useProjectTasks, type ProjectTasks } from "./tasks";
 
@@ -62,14 +63,8 @@ export function TaskCenter() {
               type="button"
               onClick={() => setShow(f.id)}
               aria-pressed={show === f.id}
-              className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm transition ${
-                show === f.id
-                  ? f.id === "new"
-                    ? "bg-new text-bg"
-                    : "bg-ink text-bg"
-                  : f.id === "new"
-                    ? "bg-new/10 text-new hover:bg-new/20"
-                    : "bg-chip text-ink/80 hover:text-ink"
+              className={`flex items-center gap-2 rounded-md px-4 py-2 text-sm transition ${
+                show === f.id ? "bg-ink text-bg" : f.id === "new" ? "bg-chip text-new hover:bg-line" : "bg-chip text-ink/80 hover:bg-line"
               }`}
             >
               {f.label}
@@ -83,21 +78,21 @@ export function TaskCenter() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Find a project"
           aria-label="Find a project"
-          className="w-full rounded-full border border-line bg-panel px-4 py-2 text-sm text-ink placeholder:text-faint focus:border-line-strong focus:outline-none lg:w-64"
+          className="w-full rounded-md border border-line bg-panel px-4 py-2 text-sm text-ink placeholder:text-faint focus:border-line-strong focus:outline-none lg:w-64"
         />
       </div>
 
       {shown.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-line bg-panel px-6 py-16 text-center">
+        <div className="mt-6 border border-line bg-panel px-6 py-16 text-center">
           <div className="text-lg font-light uppercase tracking-wide">
-            {show === "completed" ? "Nothing completed yet" : show === "pending" ? "Nothing pending. 🎉" : "No projects here"}
+            {show === "completed" ? "Nothing completed yet" : show === "pending" ? "Nothing pending" : "No projects here"}
           </div>
           <p className="mt-2 text-sm text-muted">
             {show === "completed" ? "Finish every task on a project and it lands here." : "Try another filter."}
           </p>
         </div>
       ) : (
-        <div className="mt-8 grid grid-flow-dense grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
           {shown.map((t) => (
             <ProjectBox key={t.project.slug} t={t} onFlag={() => setFlagging(t)} />
           ))}
@@ -112,95 +107,61 @@ export function TaskCenter() {
 function ProjectBox({ t, onFlag }: { t: ProjectTasks; onFlag: () => void }) {
   const { project: p } = t;
   const complete = t.pending === 0;
-  const pct = t.total ? (t.done / t.total) * 100 : 100;
-  // New listings with work left take two columns, so they stand out in the grid.
-  const wide = p.isNew && !complete;
   const parts = [
     t.contractsLeft && `${t.contractsLeft} contract${t.contractsLeft === 1 ? "" : "s"}`,
     t.accountsLeft && `${t.accountsLeft} account${t.accountsLeft === 1 ? "" : "s"}`,
     t.reportDue && "a Pulse Report",
   ].filter(Boolean);
+  const link = "text-ink/80 hover:text-ink";
 
   return (
-    <article
-      className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border p-5 transition sm:p-6 ${
-        wide ? "sm:col-span-2" : ""
-      } ${
-        p.isNew
-          ? "border-new/50 bg-[linear-gradient(135deg,rgba(177,140,255,0.12),rgba(20,20,20,1)_60%)] shadow-[0_0_40px_-12px_rgba(177,140,255,0.45)]"
-          : complete
-            ? "border-up/25 bg-panel"
-            : "border-line bg-panel hover:border-line-strong"
-      }`}
-    >
+    <article className={`flex min-w-0 flex-col border bg-panel p-5 sm:p-7 ${p.isNew ? "border-new/50" : "border-line"}`}>
       <div className="flex items-start gap-3">
         {p.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.image} alt="" className={`${wide ? "h-14 w-14" : "h-11 w-11"} shrink-0 rounded-full bg-line`} />
+          <img src={p.image} alt="" className="h-10 w-10 shrink-0 rounded-full bg-line" />
         ) : (
-          <span className={`${wide ? "h-14 w-14" : "h-11 w-11"} shrink-0 rounded-full bg-line`} />
+          <span className="h-10 w-10 shrink-0 rounded-full bg-line" />
         )}
         <div className="min-w-0 flex-1">
-          <Link href={`/projects/${p.slug}`} className={`block truncate hover:underline ${wide ? "text-xl" : "text-base"}`}>
+          <Link href={`/projects/${p.slug}`} className="block truncate text-lg font-light uppercase tracking-wide hover:underline">
             {p.name}
           </Link>
-          <div className="text-xs text-muted">{p.ticker}</div>
+          <div className="text-xs text-muted">
+            {p.ticker}
+            {p.isNew && <span className="text-new"> · New listing</span>}
+          </div>
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1.5">
-          {p.isNew && (
-            <span className="flex items-center gap-1.5 rounded-full bg-new/15 px-2.5 py-1 text-[11px] text-new">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-new" /> New listing
-            </span>
-          )}
-          {complete ? (
-            <span className="rounded-full bg-up/15 px-2.5 py-1 text-[11px] text-up">✓ Completed</span>
-          ) : (
-            <span className="rounded-full bg-warn/15 px-2.5 py-1 text-[11px] tabular-nums text-warn">{t.pending} pending</span>
-          )}
-        </div>
+        <div className={`shrink-0 text-xs ${complete ? "text-up" : "text-warn"}`}>{complete ? "Completed" : `${t.pending} pending`}</div>
       </div>
 
-      <div className="mt-5 flex items-baseline justify-between text-xs">
-        <span className="text-ink/70">
-          {t.total} task{t.total === 1 ? "" : "s"}
-        </span>
-        <span className="tabular-nums text-muted">{t.done} done</span>
+      <div className="mt-6 flex items-baseline gap-2">
+        <span className="text-[clamp(2.25rem,3.6vw,3rem)] font-light leading-none tabular-nums">{t.done}</span>
+        <span className="text-sm text-muted">/ {t.total} tasks done</span>
       </div>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line">
-        <div
-          className="h-full rounded-full transition-all duration-700"
-          style={{
-            width: `${pct}%`,
-            background: complete ? "#1fe07a" : p.isNew ? "linear-gradient(90deg,#6c8cff,#b18cff)" : "linear-gradient(90deg,#1fe07a,#6c8cff)",
-          }}
-        />
+      <div className="mt-4">
+        <Meter value={t.total ? (t.done / t.total) * 100 : 100} className={complete ? "bg-up" : p.isNew ? "bg-new" : "bg-ink/70"} />
       </div>
-      <p className="mt-3 min-h-[1.25rem] text-xs text-ink/60">
-        {complete ? "Nothing left for you here. New items bring it back to pending." : `Left: ${parts.join(", ")}`}
-      </p>
+      <p className="mt-3 text-xs text-muted">{complete ? "Nothing left. Anything new on it brings it back to pending." : `Left: ${parts.join(", ")}`}</p>
 
-      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5 text-xs">
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs">
         {t.contractsLeft > 0 && (
-          <Link href={`/dashboard/contracts?project=${p.slug}`} className="rounded-full bg-chip px-3 py-1.5 text-ink/90 hover:bg-line">
+          <Link href={`/dashboard/contracts?project=${p.slug}`} className={link}>
             Check contracts
           </Link>
         )}
         {t.accountsLeft > 0 && (
-          <Link href={`/dashboard/socials?project=${p.slug}`} className="rounded-full bg-chip px-3 py-1.5 text-ink/90 hover:bg-line">
+          <Link href={`/dashboard/socials?project=${p.slug}`} className={link}>
             Check accounts
           </Link>
         )}
         {t.reportDue && (
-          <Link href={`/dashboard/reports?project=${p.slug}`} className="rounded-full bg-chip px-3 py-1.5 text-ink/90 hover:bg-line">
+          <Link href={`/dashboard/reports?project=${p.slug}`} className={link}>
             Write report
           </Link>
         )}
-        <button
-          type="button"
-          onClick={onFlag}
-          className="ml-auto flex items-center gap-1.5 rounded-full border border-down/30 px-3 py-1.5 text-down/90 hover:border-down/60 hover:text-down"
-        >
-          ⚑ Flag risk{t.risks ? ` · ${t.risks}` : ""}
+        <button type="button" onClick={onFlag} className="ml-auto text-down/90 hover:text-down">
+          Flag a risk{t.risks ? ` (${t.risks})` : ""}
         </button>
       </div>
     </article>
@@ -228,20 +189,20 @@ function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
         aria-modal="true"
         aria-label={`Flag a risk on ${t.project.name}`}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-line bg-panel p-5 sm:rounded-2xl sm:p-7"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-line bg-panel p-5 sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="text-[11px] uppercase tracking-wider text-down">Flag a risk</div>
-            <h2 className="mt-1 text-2xl font-light">{t.project.name}</h2>
+            <div className="text-xs text-down">Flag a risk</div>
+            <h2 className="mt-1 text-2xl font-light uppercase tracking-wide">{t.project.name}</h2>
           </div>
-          <button type="button" onClick={onClose} className="rounded-full bg-chip px-3 py-1.5 text-xs text-ink/80 hover:text-ink">
+          <button type="button" onClick={onClose} className="rounded-md bg-chip px-4 py-2 text-xs text-ink/80 hover:bg-line">
             Close
           </button>
         </div>
 
         {sent ? (
-          <div className="mt-6 rounded-xl border border-up/30 bg-up/[0.06] p-5 text-sm text-ink/90">
+          <div className="mt-6 border border-up/30 p-5 text-sm text-ink/90">
             Thanks. Your flag is saved and the team looks at it before anything changes on the project page.
             <button type="button" onClick={() => { setSent(false); setCategory(null); setNote(""); }} className="ml-2 text-up hover:underline">
               Flag another
@@ -257,9 +218,7 @@ function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
                   type="button"
                   onClick={() => setCategory(c.id)}
                   aria-pressed={category === c.id}
-                  className={`rounded-xl border p-3 text-left transition ${
-                    category === c.id ? "border-down/60 bg-down/[0.08]" : "border-line hover:border-line-strong"
-                  }`}
+                  className={`border p-3 text-left transition ${category === c.id ? "border-down/60 bg-down/[0.06]" : "border-line hover:border-line-strong"}`}
                 >
                   <div className="text-sm">{c.label}</div>
                   <div className="mt-1 text-[11px] leading-snug text-muted">{c.hint}</div>
@@ -274,7 +233,7 @@ function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={3}
-              className="mt-2 w-full rounded-xl border border-line bg-bg p-3 text-sm text-ink focus:border-line-strong focus:outline-none"
+              className="mt-2 w-full border border-line bg-bg p-3 text-sm text-ink focus:border-line-strong focus:outline-none"
             />
             <div className="mt-4 flex items-center justify-between gap-4">
               <span className="text-[11px] text-faint">At least 10 characters.</span>
@@ -286,7 +245,7 @@ function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
                   flagRisk(t.project.slug, category, note);
                   setSent(true);
                 }}
-                className="rounded-full bg-down px-5 py-2 text-sm text-bg disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md bg-down px-5 py-2 text-sm text-bg disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Flag risk
               </button>
@@ -299,7 +258,7 @@ function RiskDialog({ t, onClose }: { t: ProjectTasks; onClose: () => void }) {
             <div className="text-xs text-muted">Your flags on {t.project.name}</div>
             <ul className="mt-3 space-y-2">
               {mine.map((r) => (
-                <li key={r.id} className="flex items-start justify-between gap-4 rounded-xl bg-chip/60 p-3 text-sm">
+                <li key={r.id} className="flex items-start justify-between gap-4 border border-line p-3 text-sm">
                   <span className="min-w-0 [overflow-wrap:anywhere]">
                     <span className="text-down">{riskLabel(r.category)}</span> · <span className="text-ink/80">{r.note}</span>
                     <span className="mt-1 block text-[11px] text-faint">{shortDate(r.at)}</span>

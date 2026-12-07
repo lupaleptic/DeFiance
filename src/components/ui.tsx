@@ -153,3 +153,35 @@ export const status = {
 
 export const gatheringNote = (name: string) =>
   `New listing: we're still gathering data for ${name}.`;
+
+/** The project page's tile: a square panel with an uppercase title and optional meta on the right. */
+export function Tile({
+  title,
+  meta,
+  children,
+  className = "",
+}: {
+  title: ReactNode;
+  meta?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${className}`}>
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <h3 className="text-lg font-light uppercase tracking-wide">{title}</h3>
+        {meta && <div className="text-xs text-muted">{meta}</div>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** A thin progress line, as on the project page. */
+export function Meter({ value, className = "bg-up" }: { value: number; className?: string }) {
+  return (
+    <div className="h-[3px] bg-line">
+      <div className={`h-full transition-all duration-500 ${className}`} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
+    </div>
+  );
+}

@@ -6,7 +6,7 @@ import { Meter } from "@/components/ui";
 import { AccountRows, ContractRows } from "./check-rows";
 import { PageHeader } from "./page-header";
 import { ReportComposer } from "./report-composer";
-import type { VoteProject } from "./report-voting";
+import { ReportVoting, type VoteProject } from "./report-voting";
 import { useMe } from "./store";
 import { RiskDialog } from "./task-center";
 import { useProjectTasks } from "./tasks";
@@ -105,6 +105,7 @@ export function ProjectWorkspace({ slug, voting }: { slug: string; voting: VoteP
               <ReportComposer projects={[{ slug: p.slug, name: p.name, ticker: p.ticker }]} voting={[voting]} />
             </Suspense>
           )}
+          {voting.reports.length > 0 && <ReportVoting projects={[voting]} />}
         </section>
       </div>
 

@@ -105,12 +105,12 @@ function Box({
   );
 }
 
-function CommunityNote() {
+function CommunityNote({ slug }: { slug?: string }) {
   return (
     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
       <span>Pre-selected until member votes are counted.</span>
       <Link
-        href="/dashboard/reports"
+        href={slug ? `/dashboard/project/${slug}` : "/dashboard/tasks"}
         className="text-ink/80 underline-offset-4 hover:underline"
       >
         Vote in your dashboard
@@ -152,9 +152,11 @@ function Row({ r, ticker }: { r: ReportItem; ticker: string }) {
 export function PulseReportList({
   reports: sorted,
   ticker,
+  slug,
 }: {
   reports: ReportItem[];
   ticker: string;
+  slug?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState(ROWS);
@@ -190,7 +192,7 @@ export function PulseReportList({
             r={community}
             ticker={ticker}
             label="Community pick"
-            note={<CommunityNote />}
+            note={<CommunityNote slug={slug} />}
           />
         ) : (
           <div className="w-full border border-dashed border-line bg-panel/60 p-7 text-sm text-muted">

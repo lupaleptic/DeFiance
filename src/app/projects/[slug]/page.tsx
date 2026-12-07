@@ -206,6 +206,7 @@ export default async function ProjectPage({
             pulse={project.pulse}
             reports={reports}
             ticker={project.ticker}
+            slug={project.demo ? undefined : project.slug}
           />
         </PulseCover>
       </section>

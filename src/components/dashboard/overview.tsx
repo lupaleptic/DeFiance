@@ -182,13 +182,13 @@ export function Overview() {
 
         <RankTile validations={all.length} reports={drafts.length} pace={pace} now={now} />
 
-        <Tile title="Validations" meta={<Link href="/dashboard/contracts" className="hover:text-ink">Validate</Link>} className="lg:col-span-4">
+        <Tile title="Validations" meta={<Link href="/dashboard/tasks" className="hover:text-ink">Validate</Link>} className="lg:col-span-4">
           <div className={big}>{all.length}</div>
           <div className="mt-2 text-sm text-muted">
             <span className="text-up">{matched} matched</span> · <span className="text-down">{wrong} marked wrong</span>
           </div>
         </Tile>
-        <Tile title="Pulse Reports" meta={<Link href="/dashboard/reports" className="hover:text-ink">Write</Link>} className="lg:col-span-4">
+        <Tile title="Pulse Reports" meta={<Link href="/dashboard/tasks" className="hover:text-ink">Write</Link>} className="lg:col-span-4">
           <div className={big}>{drafts.length}</div>
           <div className="mt-2 text-sm text-muted">Drafts saved. Publishing opens when member accounts go live.</div>
         </Tile>
@@ -219,14 +219,14 @@ export function NextUp() {
 
   const jobs = [
     {
-      href: "/dashboard/contracts",
+      href: "/dashboard/tasks?show=pending",
       title: "Contract addresses",
       body: "Find each address on the project's official site and paste it. You only see ours after you submit.",
       left: left("contractsLeft"),
       total: totalOf("contract"),
     },
     {
-      href: "/dashboard/socials",
+      href: "/dashboard/tasks?show=pending",
       title: "Social accounts",
       body: "Open the official website and check it links to the same X, Telegram, Discord or GitHub account.",
       left: left("accountsLeft"),
@@ -269,7 +269,7 @@ export function NextUp() {
       {jobs.map((j) => {
         const done = j.total - j.left;
         return (
-          <Tile key={j.href} title={j.title} meta={`${done} / ${j.total} checked`}>
+          <Tile key={j.title} title={j.title} meta={`${done} / ${j.total} checked`}>
             <p className="text-sm leading-relaxed text-ink/70">{j.body}</p>
             <div className="mt-5">
               <Meter value={j.total ? (done / j.total) * 100 : 0} />

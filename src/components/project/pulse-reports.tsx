@@ -6,7 +6,17 @@ const bandColors = ["bg-up", "bg-up/60", "bg-warn", "bg-[#ff7a1f]", "bg-down"];
 
 const EMPTY: PulseSummary = { score: 0, reviews: 0, distribution: [0, 0, 0, 0, 0], holderShare: 0 };
 
-export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseSummary; reports: ReportItem[]; ticker: string }) {
+export function PulseReports({
+  pulse: given,
+  reports,
+  ticker,
+  slug,
+}: {
+  pulse?: PulseSummary;
+  reports: ReportItem[];
+  ticker: string;
+  slug?: string;
+}) {
   const pulse = given ?? EMPTY;
   const max = Math.max(...pulse.distribution, 1);
   const sorted = [...reports].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
@@ -62,7 +72,7 @@ export function PulseReports({ pulse: given, reports, ticker }: { pulse?: PulseS
       </div>
 
       {/* Reports */}
-      <PulseReportList reports={sorted} ticker={ticker} />
+      <PulseReportList reports={sorted} ticker={ticker} slug={slug} />
     </div>
   );
 }

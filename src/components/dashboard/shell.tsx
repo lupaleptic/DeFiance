@@ -7,7 +7,7 @@ import type { AvatarOption } from "@/lib/avatars";
 import type { QueueProject } from "@/lib/dashboard";
 import { defiantName } from "@/lib/me";
 import { Avatar, AvatarProvider } from "./avatar";
-import { QueueProvider, useQueue } from "./queue-context";
+import { QueueProvider } from "./queue-context";
 import { rankLabel } from "@/lib/ranks";
 import { canUseGodMode, ROLE_NAMES, useDashboard, useMe } from "./store";
 import { useProjectTasks } from "./tasks";
@@ -41,14 +41,10 @@ export function DashboardShell({ queue, avatars, children }: { queue: QueueProje
 
 function Sidebar() {
   const pathname = usePathname().replace(/\/$/, "");
-  const queue = useQueue();
-  const { checks, drafts, members } = useDashboard();
+  const { members } = useDashboard();
   const me = useMe();
   const tasks = useProjectTasks();
   const pendingProjects = tasks.filter((t) => t.pending > 0).length;
-
-  const left = (kind: "contract" | "account") =>
-    queue.reduce((n, p) => n + p.items.filter((i) => i.kind === kind && !checks[i.id]).length, 0);
 
   const groups: { title: string; god?: boolean; items: NavItem[] }[] = [
     {
@@ -56,9 +52,6 @@ function Sidebar() {
       items: [
         { href: "/dashboard", label: "Overview" },
         { href: "/dashboard/tasks", label: "Task center", count: pendingProjects },
-        { href: "/dashboard/contracts", label: "Contract addresses", count: left("contract") },
-        { href: "/dashboard/socials", label: "Social accounts", count: left("account") },
-        { href: "/dashboard/reports", label: "Pulse Reports", count: drafts.length || undefined },
       ],
     },
     { title: "Account", items: [{ href: "/dashboard/profile", label: "Profile & avatar" }] },

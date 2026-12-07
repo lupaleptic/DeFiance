@@ -4,6 +4,7 @@ import { demoSlug, getProjects, marketSnapshot } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { chainInfo, compact, daysBetween, grouped, longDate, price, timeUTC } from "@/lib/format";
 import { SectionTitle } from "@/components/ui";
+import { SQUAD_NUMBERS } from "@/lib/disclosure";
 import { AddressCheck, type AddressEntry, type ProjectEntry } from "@/components/home/address-check";
 import { Logo, ProjectsTable, type ProjectRow } from "@/components/home/projects-table";
 
@@ -240,14 +241,10 @@ export default async function Home() {
       {/* Numbers */}
       <section aria-label="DeFiance in numbers" className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
         {[
+          [String(SQUAD_NUMBERS.length), "Validators"],
           [String(stats.projects), "Projects tracked"],
           [String(stats.verified + stats.accountsVerified), "Validations"],
-          [String(stats.addresses), `Contract addresses collected · ${stats.verified} validated`],
-          [String(stats.accounts), `Official accounts collected · ${stats.accountsVerified} validated`],
-          [String(stats.reports), "Pulse Reports published"],
-          [String(stats.risks), "Risks documented"],
-          [String(stats.roadmap), "Roadmap milestones tracked"],
-          [String(stats.early), "Young tokens on watch"],
+          [String(stats.risks), "Risks flagged"],
         ].map(([n, label]) => (
           <div key={label} className="bg-bg px-6 py-7 sm:px-8">
             <div className="text-[clamp(2.2rem,4vw,3.6rem)] font-extralight leading-none">{n}</div>
@@ -256,7 +253,8 @@ export default async function Home() {
         ))}
       </section>
       <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
-        Addresses and accounts are collected automatically and show as Validated once independent sources and DeFiants agree.
+        Validators are the Special Squad, DeFiance team accounts, until member validation opens. Validations count every contract
+        address and official account confirmed by independent sources and DeFiants. Risks are the ones documented on each project page.
       </p>
 
       {/* Projects */}

@@ -29,11 +29,11 @@ const TRACKERS = [
 
 /* Keyword rules: first match wins. Severity follows the worst word found. */
 const RULES = [
-  { category: "exploit", high: /\b(hack(ed|er|ers)?|exploit(ed)?|drain(ed)?|stolen|rug ?pull(ed)?|compromised)\b|\b(security attack|under attack|attacked|attacker)\b/i },
+  { category: "exploit", high: /\b(hack(ed|er|ers)?|exploit(ed)?|drained|stolen|rug ?pull(ed)?|compromised)\b|\b(security attack|under attack|attacked|attacker)\b/i },
   { category: "exchange", high: /\b(withdrawals? (halted|paused|suspended|frozen)|insolven\w*)\b/i, medium: /\b(delist\w*|deposits? (halted|paused|suspended)|trading (halted|suspended))\b/i },
   { category: "founder", high: /\b(arrest(ed)?|detained|charged|indicted|fled|missing)\b/i, medium: /\b(founder|ceo|co-?founder)\b.*\b(resign\w*|steps? down|leaves|left|quits?|accus\w*|sued|lawsuit|fraud)\b|\b(resign\w*|steps? down|accus\w*)\b.*\b(founder|ceo)\b/i },
   { category: "regulatory", medium: /\b(sec|cftc|doj|regulator\w*|lawsuit|sued|subpoena|investigation|probe|ban(ned)?|sanction\w*|enforcement)\b/i },
-  { category: "wallets", medium: /\b(dump(ed|s)?|sold|sells?|offload\w*|transferr?ed|moved|deposit(ed)? .* (to|into) (binance|coinbase|okx|kraken|bybit))\b/i, low: /\b(whale|dormant|wakes? up|large transfer)\b/i },
+  { category: "wallets", medium: /\b(dump(ed|s)?|sold|sells?|offload\w*)\b|\b(deposit(ed)?|transferr?ed|moved|sent)\b.*\b(to|into)\b.*\b(binance|coinbase|okx|kraken|bybit|bitget|htx|gate|kucoin)\b/i, low: /\b(dormant|wakes? up|reactivated|been activated)\b/i },
   { category: "sentiment", medium: /\b(fud|backlash|outrage|panic|crash(es|ed)?|plunge[sd]?|collapse[sd]?)\b/i, low: /\b(concerns?|criticism|controvers\w*|doubts?)\b/i },
 ];
 
@@ -52,7 +52,9 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function matcher(p) {
   const names = [p.name, p.name.replace(/\s*\(.*\)$/, "")].filter((n) => n.length >= 4);
-  const nameRe = names.length ? new RegExp(`\\b(${names.map(esc).join("|")})\\b`, "i") : null;
+  // A name that is an ordinary word ("Just", "Sun") has to be written as the name, capitalised.
+  const plain = names.some((n) => COMMON.has(n.toUpperCase()));
+  const nameRe = names.length ? new RegExp(`\\b(${names.map(esc).join("|")})\\b`, plain ? "" : "i") : null;
   const t = esc(p.ticker.toUpperCase());
   const tagRe = new RegExp(`[$#]${t}\\b`, "i");
   const tickRe = p.ticker.length >= 3 && !COMMON.has(p.ticker.toUpperCase()) ? new RegExp(`\\b${t}\\b`) : null;
@@ -62,7 +64,7 @@ function matcher(p) {
 /** A headline must be about crypto, not a place, a person or the weather with the same name. */
 const CRYPTO = /\b(crypto\w*|tokens?|coins?|blockchain|defi|on-?chain|protocol|stablecoins?|web3|nft|dex|exchange|wallets?|staking|airdrop|mainnet|binance|coinbase|bitcoin|ethereum|solana)\b|\$[A-Z]{2,}/i;
 /** Price talk is not a warning sign. */
-const PRICE_TALK = /\bprice (prediction|forecast|analysis|outlook|target)\b|\b(price )?(falls|rises|rall(y|ies)|surges?|rebounds?|soars?|slips|jumps)\b|\bsignal\b|\bcould (reach|hit)\b/i;
+const PRICE_TALK = /\bprice\b|\b(falls|rises|rall(y|ies)|surges?|rebounds?|soars?|slips|jumps|sinks|plunges?|tumbles?|dips?|stalls|holds near|loses half)\b|\bsignal\b|\bcould (reach|hit)\b|\d+(\.\d+)?%/i;
 
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : s);
 
@@ -85,9 +87,16 @@ async function headlines(p) {
       const outlet = decode(tag("source")) || full.split(" - ").pop();
       const title = full.replace(new RegExp(`\\s+-\\s+${esc(outlet)}$`), "");
       const date = Date.parse(tag("pubDate"));
-      if (!title || !date || !match(title) || !CRYPTO.test(title) || PRICE_TALK.test(title)) return null;
+      if (!title || !date || !match(title) || !CRYPTO.test(title)) return null;
       const c = classify(title);
       if (!c) return null;
+      // Price stories only count when something concrete happened (a sale, a hack, a delisting).
+      if (PRICE_TALK.test(title) && (c.category === "sentiment" || c.severity === "low")) return null;
+      if (c.category === "exploit") {
+        const at = title.search(/hack|exploit|drained|stolen|rug|compromised|attack/i);
+        const name = title.search(new RegExp(`${esc(p.name.split(" ")[0])}|${esc(p.ticker)}`, "i"));
+        if (name < 0 || name > at) return null;
+      }
       return { date: new Date(date).toISOString().slice(0, 10), ...c, title: clip(title, 110), detail: `Reported by ${outlet}.`, source: tag("link"), via: "news" };
     })
     .filter(Boolean);
@@ -143,7 +152,13 @@ async function main() {
     const match = matcher(p);
     for (const x of posts) {
       if (!match(x.text)) continue;
-      const c = classify(x.text, x.tracker.category);
+      // Only posts that say something happened (a sale, an exchange deposit, a hack) become alerts.
+      const c = classify(x.text);
+      if (!c) continue;
+      if (x.tracker.name === "Whale Alert") {
+        const usd = Number(x.text.match(/\(([\d,]+) USD\)/)?.[1]?.replace(/,/g, "") ?? 0);
+        if (usd < 50_000_000) continue;
+      }
       // A plain Whale Alert transfer is information, not a warning: keep it low.
       if (x.tracker.name === "Whale Alert" && !/dump|sold|sell/i.test(x.text)) c.severity = "low";
       add(p.slug, { date: x.date, ...c, title: clip(x.text.split(/(?<=[.!?])\s/)[0], 110), detail: clip(`${x.tracker.name}: ${x.text}`, 240), source: x.url, via: "tracker" });

@@ -1,0 +1,61 @@
+# Daily risk watch with Claude: for every project, warning signs from the last
+# 7 days (wallet moves, exchange problems, exploits, sentiment swings, founder
+# or team issues, regulatory action), each with its source. Stalest projects
+# go first and the job saves as it goes, so a run that stops early loses
+# nothing. Needs the ANTHROPIC_API_KEY repository secret. Roughly $5-10 a day.
+name: Risk watch
+
+on:
+  schedule:
+    - cron: "11 3 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Project slugs, comma-separated (empty = all, stalest first)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Watch projects
+        run: npm run data:watch
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ github.event.inputs.only }}
+          TIME_BUDGET_MIN: "100"
+      - name: Commit new data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/watch-snapshot.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Risk watch for $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run pages.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

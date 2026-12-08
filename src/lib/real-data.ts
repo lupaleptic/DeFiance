@@ -17,6 +17,7 @@ import rawValidation from "@/data/validation-snapshot.json";
 import rawPulse from "@/data/pulse-reports.json";
 import rawProfiles from "@/data/profile-snapshot.json";
 import listedAt from "@/data/listed-at.json";
+import rawWatch from "@/data/watch-snapshot.json";
 import { isBroken, working } from "./links";
 import type {
   AccountKind,
@@ -309,6 +310,44 @@ const host = (url: string) => {
 };
 
 /** Unlocks, events, roadmap and warning signs found by research, each with its source. */
+const ALERT_DAYS = 30;
+
+/** Watch alerts the weekly research already has (same source page) are left out. */
+function dedupeAlerts(watched: AlertItem[], other: FeedItem[]) {
+  const known = new Set(other.map((i) => i.sourceUrl).filter(Boolean));
+  return watched.filter((a) => !known.has(a.sourceUrl));
+}
+
+interface RawWatchAlert {
+  date: string;
+  category: string;
+  severity: "low" | "medium" | "high";
+  title: string;
+  detail: string;
+  source: string;
+}
+const watch = rawWatch as { projects: Record<string, { alerts: RawWatchAlert[] }> };
+
+/** Daily risk watch: wallet moves, exchange issues, exploits, sentiment, founder issues. */
+function watchFeed(slug: string): AlertItem[] {
+  const now = Date.parse(snapshot.fetchedAt);
+  return (watch.projects[slug]?.alerts ?? [])
+    .filter((a) => now - Date.parse(a.date) <= ALERT_DAYS * 86_400_000)
+    .map((a, i) => ({
+      type: "alert",
+      id: `${slug}-watch-${i}`,
+      date: a.date,
+      title: a.title,
+      body: a.detail,
+      severity: a.severity,
+      category: a.category,
+      source: "defiance",
+      sourceUrl: a.source,
+      auto: true,
+      verification: aggregated(host(a.source)),
+    }));
+}
+
 function researchFeed(slug: string): FeedItem[] {
   const r = research.projects[slug];
   if (!r) return [];
@@ -351,7 +390,9 @@ function researchFeed(slug: string): FeedItem[] {
     auto: true,
     verification: aggregated(host(m.source)),
   }));
-  const alerts: AlertItem[] = r.alerts.map((a, i) => ({
+  // Alerts older than this drop off the page.
+  const fresh = (d: string) => Date.parse(snapshot.fetchedAt) - Date.parse(d) <= ALERT_DAYS * 86_400_000;
+  const alerts: AlertItem[] = r.alerts.filter((a) => fresh(a.date)).map((a, i) => ({
     type: "alert",
     id: `${slug}-ralert-${i}`,
     date: a.date,
@@ -629,7 +670,7 @@ function toProject(p: RawProject): Project {
       })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
-    feed: [...feedFor(p.slug), ...researchFeed(p.slug), ...reports],
+    feed: [...feedFor(p.slug), ...researchFeed(p.slug), ...dedupeAlerts(watchFeed(p.slug), researchFeed(p.slug)), ...reports],
     pulse: pulseFor(reports),
     notes: notesFor(p.slug),
     profile: profileFor(p.slug),

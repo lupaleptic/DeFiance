@@ -342,6 +342,7 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
                 <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider">
                   <span className={`h-1.5 w-1.5 rounded-full ${a.severity === "high" ? "bg-down" : a.severity === "medium" ? "bg-warn" : "bg-muted"}`} />
                   <span className={a.severity === "high" ? "text-down" : a.severity === "medium" ? "text-warn" : "text-muted"}>{a.severity}</span>
+                  {a.category && <span className="text-faint">· {a.category}</span>}
                   <span className="text-faint">· {shortDate(a.date)}</span>
                   {a.sourceUrl && (
                     <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-auto normal-case tracking-normal text-faint hover:text-ink">
@@ -366,7 +367,7 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
       )}
       {open > 0 && (
         <p className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
-          From weekly AI research of public news, plus DefiLlama's hack records. Each links its source. Not yet confirmed by members.
+          Found by a daily AI risk watch of public news and on-chain trackers, plus DefiLlama&apos;s hack records. Alerts drop off after 30 days. Each links its source. Not yet confirmed by members.
         </p>
       )}
     </Tile>

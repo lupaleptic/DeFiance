@@ -174,6 +174,8 @@ export interface AnnouncementItem extends FeedBase {
 export interface AlertItem extends FeedBase {
   type: "alert";
   severity: "low" | "medium" | "high";
+  /** What kind of risk: wallets, exchange, exploit, sentiment, founder, regulatory. */
+  category?: string;
 }
 
 /**

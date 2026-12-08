@@ -12,6 +12,7 @@
     "lint": "eslint",
     "data:activity": "node scripts/fetch-activity.mjs",
     "data:research": "node scripts/research-projects.mjs",
+    "data:watch": "node scripts/watch-projects.mjs",
     "data:profiles": "node scripts/research-profiles.mjs",
     "data:validate": "node scripts/validate-data.mjs",
     "data:sentinel": "node scripts/sync-sentinel.mjs",

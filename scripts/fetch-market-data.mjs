@@ -486,6 +486,14 @@ async function addProjects(ids) {
 }
 
 /** Add the next n projects by market cap that aren't listed yet, keeping everything already in the snapshot. */
+/** Record the day a project joined DeFiance, for "Recent listings" on the home page. */
+async function stampListed(slug) {
+  const file = new URL("../src/data/listed-at.json", import.meta.url);
+  const data = JSON.parse(await readFile(file, "utf8").catch(() => '{"projects":{}}'));
+  data.projects[slug] ??= new Date().toISOString().slice(0, 10);
+  await writeFile(file, JSON.stringify(data, null, 1) + "\n");
+}
+
 async function addNext(n) {
   const old = JSON.parse(await readFile(OUT, "utf8"));
   const listed = new Set(old.projects.map((p) => p.coingeckoId).filter(Boolean));
@@ -504,6 +512,7 @@ async function addNext(n) {
     const p = await build();
     if (old.projects.some((x) => x.slug === p.slug)) p.slug = `${p.slug}-${p.ticker.toLowerCase()}`;
     old.projects.push(p);
+    await stampListed(p.slug);
     added++;
     console.log(`  added ${added}/${n} #${m.market_cap_rank} ${m.id}`);
     // Save as we go: a full run takes a while under CoinGecko's rate limit.

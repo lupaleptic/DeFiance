@@ -16,6 +16,7 @@ import rawResearch from "@/data/research-snapshot.json";
 import rawValidation from "@/data/validation-snapshot.json";
 import rawPulse from "@/data/pulse-reports.json";
 import rawProfiles from "@/data/profile-snapshot.json";
+import listedAt from "@/data/listed-at.json";
 import { isBroken, working } from "./links";
 import type {
   AccountKind,
@@ -599,7 +600,9 @@ function toProject(p: RawProject): Project {
     listing: {
       status: "listed",
       listedBy: { handle: "DeFiance team", tier: 3, reputation: 0 },
-      listedAt: snapshot.fetchedAt,
+      listedAt:
+        (listedAt.projects as Record<string, string>)[p.slug] ??
+        snapshot.fetchedAt,
       validators: 0,
     },
     contracts: p.contracts.map((c) => ({

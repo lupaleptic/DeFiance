@@ -327,7 +327,7 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
   const open = items.length;
   return (
     <Tile
-      title="Warning signs"
+      title="Community alerts"
       meta={open ? <span className="text-down">{open} open</span> : toneFor(note) ? null : <span className="text-up">All clear</span>}
       className="flex-1"
     >

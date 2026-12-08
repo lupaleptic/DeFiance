@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { defiantName, ME } from "@/lib/me";
-import { setVote, update, useDashboard, type Draft } from "./store";
+import { update, useDashboard, type Draft } from "./store";
 import type { VoteProject } from "./report-voting";
 
 interface Option {
@@ -18,22 +18,39 @@ const MIN_BODY = 150;
 const BLANK = { project: "", score: 5, title: "", body: "", holdsToken: false };
 
 /** Rank 2+ DeFiants write Pulse Reports here. Drafts stay in this browser until accounts go live. */
-export function ReportComposer({ projects, voting }: { projects: Option[]; voting: VoteProject[] }) {
+export function ReportComposer({
+  projects,
+  voting,
+}: {
+  projects: Option[];
+  voting: VoteProject[];
+}) {
   const { drafts, votes } = useDashboard();
   const me = defiantName(ME.number);
   const asked = useSearchParams().get("project");
   const [form, setForm] = useState({
     ...BLANK,
-    project: projects.some((p) => p.slug === asked) ? asked! : (projects[0]?.slug ?? ""),
+    project: projects.some((p) => p.slug === asked)
+      ? asked!
+      : (projects[0]?.slug ?? ""),
   });
   const [editing, setEditing] = useState<string | null>(null);
-  const name = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
+  const name = (slug: string) =>
+    projects.find((p) => p.slug === slug)?.name ?? slug;
   // Before a report can be saved, its author votes for the best existing report
   // on the same project. Your own reports can't be picked.
-  const candidates = (voting.find((v) => v.slug === form.project)?.reports ?? []).filter((r) => r.author !== me);
-  const pick = candidates.some((r) => r.id === votes[form.project]) ? votes[form.project] : "";
+  const candidates = (
+    voting.find((v) => v.slug === form.project)?.reports ?? []
+  ).filter((r) => r.author !== me);
+  const pick = candidates.some((r) => r.id === votes[form.project])
+    ? votes[form.project]
+    : "";
   const needsPick = candidates.length > 0;
-  const ready = form.project && form.title.trim().length >= 6 && form.body.trim().length >= MIN_BODY && (!needsPick || pick);
+  const ready =
+    form.project &&
+    form.title.trim().length >= 6 &&
+    form.body.trim().length >= MIN_BODY &&
+    (!needsPick || pick);
 
   const save = () => {
     if (!ready) return;
@@ -44,7 +61,10 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
       body: form.body.trim(),
       savedAt: new Date().toISOString(),
     };
-    update((s) => ({ ...s, drafts: [draft, ...s.drafts.filter((d) => d.id !== draft.id)] }));
+    update((s) => ({
+      ...s,
+      drafts: [draft, ...s.drafts.filter((d) => d.id !== draft.id)],
+    }));
     setForm({ ...BLANK, project: form.project });
     setEditing(null);
   };
@@ -53,8 +73,12 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
       <div className="min-w-0 border border-line bg-panel p-5 sm:p-7 xl:col-span-7">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h3 className="text-lg font-light uppercase tracking-wide">{editing ? "Edit draft" : "New Pulse Report"}</h3>
-          <span className="text-xs text-faint">Signed as {defiantName(ME.number)}</span>
+          <h3 className="text-lg font-light uppercase tracking-wide">
+            {editing ? "Edit draft" : "New Pulse Report"}
+          </h3>
+          <span className="text-xs text-faint">
+            Signed as {defiantName(ME.number)}
+          </span>
         </div>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -74,7 +98,10 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
           </label>
           <label className="grid gap-2 text-xs text-muted">
             <span className="flex justify-between">
-              Your score <span className="tabular-nums text-ink">{form.score.toFixed(1)} / 10</span>
+              Your score{" "}
+              <span className="tabular-nums text-ink">
+                {form.score.toFixed(1)} / 10
+              </span>
             </span>
             <input
               type="range"
@@ -82,7 +109,9 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
               max={10}
               step={0.5}
               value={form.score}
-              onChange={(e) => setForm({ ...form, score: Number(e.target.value) })}
+              onChange={(e) =>
+                setForm({ ...form, score: Number(e.target.value) })
+              }
               className="mt-2 accent-[#c056ff]"
             />
           </label>
@@ -107,42 +136,39 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
             placeholder="A report, not a comment, and not about price moves: what you looked at in the project (team, product, supply, holders, security), what you found, and why it matters for your score."
             className="resize-y rounded-md border border-line bg-bg px-3 py-2 text-sm leading-relaxed text-ink placeholder:text-faint focus:border-line-strong focus:outline-none"
           />
-          <span className="text-right text-[11px] text-faint">{form.body.trim().length < MIN_BODY ? `${MIN_BODY - form.body.trim().length} more characters` : "Ready"}</span>
+          <span className="text-right text-[11px] text-faint">
+            {form.body.trim().length < MIN_BODY
+              ? `${MIN_BODY - form.body.trim().length} more characters`
+              : "Ready"}
+          </span>
         </label>
 
         <label className="mt-2 flex items-center gap-2 text-sm text-ink/80">
-          <input type="checkbox" checked={form.holdsToken} onChange={(e) => setForm({ ...form, holdsToken: e.target.checked })} className="accent-[#c056ff]" />
+          <input
+            type="checkbox"
+            checked={form.holdsToken}
+            onChange={(e) => setForm({ ...form, holdsToken: e.target.checked })}
+            className="accent-[#c056ff]"
+          />
           I hold this token
         </label>
 
         {needsPick && (
-          <div className="mt-6 border-t border-line pt-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-xs text-muted">Best report on {name(form.project)} so far (required)</span>
-              <span className={`text-[11px] ${pick ? "text-up" : "text-faint"}`}>{pick ? "Voted ✓" : "Pick one to save"}</span>
-            </div>
-            <p className="mt-1 text-[11px] text-faint">Your vote counts toward the Community pick. You can&apos;t pick your own report.</p>
-            <ul className="mt-3 max-h-64 divide-y divide-line overflow-y-auto rounded-md border border-line">
-              {candidates.map((r) => (
-                <li key={r.id}>
-                  <label className={`flex cursor-pointer items-start gap-3 px-3 py-2.5 text-sm ${pick === r.id ? "bg-up/5" : "hover:bg-chip"}`}>
-                    <input
-                      type="radio"
-                      name="best-report"
-                      checked={pick === r.id}
-                      onChange={() => setVote(form.project, r.id)}
-                      className="mt-1 accent-[#c056ff]"
-                    />
-                    <span className="w-8 shrink-0 tabular-nums text-ink/70">{r.score.toFixed(1)}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-medium uppercase tracking-wide">{r.title}</span>
-                      <span className="mt-0.5 block line-clamp-2 text-xs text-muted">{r.excerpt}</span>
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p
+            className={`mt-6 border-t border-line pt-5 text-xs ${pick ? "text-up" : "text-warn"}`}
+          >
+            {pick ? (
+              "Voted ✓ You can save your report."
+            ) : (
+              <>
+                Vote for the best report on {name(form.project)} first, in the{" "}
+                <a href="#vote" className="underline underline-offset-2">
+                  vote box
+                </a>{" "}
+                above. Then you can save.
+              </>
+            )}
+          </p>
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -166,18 +192,23 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
               Cancel
             </button>
           )}
-          <span className="text-xs text-faint">Reports aren&apos;t verified. Members can flag them.</span>
+          <span className="text-xs text-faint">
+            Reports aren&apos;t verified. Members can flag them.
+          </span>
         </div>
       </div>
 
       <div className="flex min-w-0 flex-col border border-line bg-panel xl:col-span-5">
         <div className="flex items-baseline justify-between border-b border-line px-5 py-4 sm:px-7">
-          <h3 className="text-lg font-light uppercase tracking-wide">Your drafts</h3>
+          <h3 className="text-lg font-light uppercase tracking-wide">
+            Your drafts
+          </h3>
           <span className="text-xs text-muted">{drafts.length}</span>
         </div>
         {drafts.length === 0 ? (
           <p className="px-5 py-8 text-sm leading-relaxed text-muted sm:px-7">
-            No drafts yet. Reports you save here are kept in this browser and publish under your number once accounts go live.
+            No drafts yet. Reports you save here are kept in this browser and
+            publish under your number once accounts go live.
           </p>
         ) : (
           <ul className="divide-y divide-line">
@@ -185,16 +216,26 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
               <li key={d.id} className="px-5 py-4 sm:px-7">
                 <div className="flex items-baseline justify-between gap-3 text-[11px] uppercase tracking-wider">
                   <span className="text-[#c056ff]">{name(d.project)}</span>
-                  <span className="tabular-nums text-faint">{d.score.toFixed(1)} / 10</span>
+                  <span className="tabular-nums text-faint">
+                    {d.score.toFixed(1)} / 10
+                  </span>
                 </div>
                 <div className="mt-1 text-sm">{d.title}</div>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{d.body}</p>
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                  {d.body}
+                </p>
                 <div className="mt-2 flex gap-4 text-xs">
                   <button
                     type="button"
                     onClick={() => {
                       setEditing(d.id);
-                      setForm({ project: d.project, score: d.score, title: d.title, body: d.body, holdsToken: d.holdsToken });
+                      setForm({
+                        project: d.project,
+                        score: d.score,
+                        title: d.title,
+                        body: d.body,
+                        holdsToken: d.holdsToken,
+                      });
                     }}
                     className="text-muted hover:text-ink"
                   >
@@ -202,7 +243,12 @@ export function ReportComposer({ projects, voting }: { projects: Option[]; votin
                   </button>
                   <button
                     type="button"
-                    onClick={() => update((s) => ({ ...s, drafts: s.drafts.filter((x) => x.id !== d.id) }))}
+                    onClick={() =>
+                      update((s) => ({
+                        ...s,
+                        drafts: s.drafts.filter((x) => x.id !== d.id),
+                      }))
+                    }
                     className="text-faint hover:text-down"
                   >
                     Delete

@@ -128,7 +128,7 @@ export function ProjectWorkspace({
                 ? "Opens at Rank 2"
                 : t.reportDue
                   ? "Not written yet"
-                  : "Draft saved"}
+                  : "Submitted"}
             </span>
           </div>
           {me.tier < 2 ? (

@@ -29,7 +29,7 @@ const TRACKERS = [
 
 /* Keyword rules: first match wins. Severity follows the worst word found. */
 const RULES = [
-  { category: "exploit", high: /\b(hack(ed)?|exploit(ed)?|drain(ed)?|stolen|attack(er)?|rug ?pull(ed)?|compromised|vulnerability|breach)\b/i },
+  { category: "exploit", high: /\b(hack(ed|er|ers)?|exploit(ed)?|drain(ed)?|stolen|rug ?pull(ed)?|compromised)\b|\b(security attack|under attack|attacked|attacker)\b/i },
   { category: "exchange", high: /\b(withdrawals? (halted|paused|suspended|frozen)|insolven\w*)\b/i, medium: /\b(delist\w*|deposits? (halted|paused|suspended)|trading (halted|suspended))\b/i },
   { category: "founder", high: /\b(arrest(ed)?|detained|charged|indicted|fled|missing)\b/i, medium: /\b(founder|ceo|co-?founder)\b.*\b(resign\w*|steps? down|leaves|left|quits?|accus\w*|sued|lawsuit|fraud)\b|\b(resign\w*|steps? down|accus\w*)\b.*\b(founder|ceo)\b/i },
   { category: "regulatory", medium: /\b(sec|cftc|doj|regulator\w*|lawsuit|sued|subpoena|investigation|probe|ban(ned)?|sanction\w*|enforcement)\b/i },
@@ -59,6 +59,11 @@ function matcher(p) {
   return (text) => Boolean(nameRe?.test(text) || tagRe.test(text) || tickRe?.test(text));
 }
 
+/** A headline must be about crypto, not a place, a person or the weather with the same name. */
+const CRYPTO = /\b(crypto\w*|tokens?|coins?|blockchain|defi|on-?chain|protocol|stablecoins?|web3|nft|dex|exchange|wallets?|staking|airdrop|mainnet|binance|coinbase|bitcoin|ethereum|solana)\b|\$[A-Z]{2,}/i;
+/** Price talk is not a warning sign. */
+const PRICE_TALK = /\bprice (prediction|forecast|analysis|outlook|target)\b|\b(price )?(falls|rises|rall(y|ies)|surges?|rebounds?|soars?|slips|jumps)\b|\bsignal\b|\bcould (reach|hit)\b/i;
+
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : s);
 
 /* ------------------------------------------------------------------ */
@@ -80,7 +85,7 @@ async function headlines(p) {
       const outlet = decode(tag("source")) || full.split(" - ").pop();
       const title = full.replace(new RegExp(`\\s+-\\s+${esc(outlet)}$`), "");
       const date = Date.parse(tag("pubDate"));
-      if (!title || !date || !match(title)) return null;
+      if (!title || !date || !match(title) || !CRYPTO.test(title) || PRICE_TALK.test(title)) return null;
       const c = classify(title);
       if (!c) return null;
       return { date: new Date(date).toISOString().slice(0, 10), ...c, title: clip(title, 110), detail: `Reported by ${outlet}.`, source: tag("link"), via: "news" };
@@ -139,6 +144,8 @@ async function main() {
     for (const x of posts) {
       if (!match(x.text)) continue;
       const c = classify(x.text, x.tracker.category);
+      // A plain Whale Alert transfer is information, not a warning: keep it low.
+      if (x.tracker.name === "Whale Alert" && !/dump|sold|sell/i.test(x.text)) c.severity = "low";
       add(p.slug, { date: x.date, ...c, title: clip(x.text.split(/(?<=[.!?])\s/)[0], 110), detail: clip(`${x.tracker.name}: ${x.text}`, 240), source: x.url, via: "tracker" });
     }
     for (const n of notices) {
@@ -169,7 +176,15 @@ async function main() {
   for (const p of market.projects) {
     const prev = out.projects[p.slug] ?? { alerts: [] };
     const known = new Set(prev.alerts.map((a) => a.source));
-    const incoming = (found[p.slug] ?? []).filter((a, i, all) => all.findIndex((b) => b.source === a.source) === i && !known.has(a.source));
+    // The same story from several outlets counts once: compare the first words of the title.
+    const story = (a) => a.title.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(/\s+/).slice(0, 4).join(" ");
+    const stories = new Set(prev.alerts.map(story));
+    const incoming = (found[p.slug] ?? []).filter((a, i, all) => {
+      if (known.has(a.source) || all.findIndex((b) => b.source === a.source) !== i) return false;
+      if (stories.has(story(a))) return false;
+      stories.add(story(a));
+      return true;
+    });
     fresh += incoming.length;
     const alerts = [...incoming.map((a) => ({ ...a, foundAt: today })), ...prev.alerts]
       .filter((a) => t - Date.parse(a.date) <= KEEP_DAYS * DAY && Date.parse(a.date) <= t + DAY)

@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "data:activity": "node scripts/fetch-activity.mjs",
+    "data:updates": "node scripts/fetch-updates.mjs",
     "data:research": "node scripts/research-projects.mjs",
     "data:watch": "node scripts/watch-projects.mjs",
     "data:profiles": "node scripts/research-profiles.mjs",

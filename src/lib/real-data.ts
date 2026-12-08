@@ -18,6 +18,7 @@ import rawPulse from "@/data/pulse-reports.json";
 import rawProfiles from "@/data/profile-snapshot.json";
 import listedAt from "@/data/listed-at.json";
 import rawWatch from "@/data/watch-snapshot.json";
+import rawUpdates from "@/data/updates-snapshot.json";
 import { isBroken, working } from "./links";
 import type {
   AccountKind,
@@ -168,10 +169,18 @@ const usd = (n: number) =>
         : `$${Math.round(n)}`;
 
 /** Announcements, security incidents: collected automatically, not yet confirmed by members. */
+const updates = rawUpdates as {
+  projects: Record<string, { announcements: (typeof activity.projects)[string]["announcements"] }>;
+};
+
 function feedFor(slug: string): FeedItem[] {
   const a = activity.projects[slug];
   if (!a) return [];
-  const announcements: AnnouncementItem[] = a.announcements.map((x) => ({
+  // Posts from the 3-hourly collector first, then any older ones the daily job had.
+  const fresh = updates.projects[slug]?.announcements ?? [];
+  const ids = new Set(fresh.map((x) => x.id));
+  const posts = [...fresh, ...a.announcements.filter((x) => !ids.has(x.id))];
+  const announcements: AnnouncementItem[] = posts.map((x) => ({
     type: "announcement",
     id: x.id,
     date: x.date,

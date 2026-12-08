@@ -1,6 +1,6 @@
-# Collects project activity twice a day (and on demand) on GitHub's runners:
+# Collects project activity twice a day (announcements are in updates.yml) (and on demand) on GitHub's runners:
 # on-chain data and tracked wallets (GeckoTerminal, Blockscout, Blockchair),
-# project updates (official Telegram channels, project blogs, GitHub releases), hacks
+# hacks
 # (DefiLlama) and news (Google News RSS), then cross-checks addresses and
 # accounts (read on chain, DEX Screener, DefiLlama; then the Special Squad).
 # Commits the data and redeploys.

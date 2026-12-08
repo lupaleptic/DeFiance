@@ -9,6 +9,11 @@ import type {
 import { chainInfo, longDate, shortDate, timeUTC } from "@/lib/format";
 import { SectionTitle, status } from "@/components/ui";
 import squad from "@/data/squad.json";
+import updatesSnapshot from "@/data/updates-snapshot.json";
+
+/** When announcements were last collected: the 3-day window counts back from here. */
+const updatesAsOf =
+  (updatesSnapshot as { collectedAt?: string }).collectedAt ?? marketSnapshot.fetchedAt;
 import { ValidatorCount } from "@/components/home/validator-count";
 import {
   AddressCheck,
@@ -52,6 +57,8 @@ function collect(projects: Project[]) {
     .map((p) => {
       const own = p.feed
         .filter((i): i is AnnouncementItem => i.type === "announcement")
+        // Only the last 3 days on the home page; older posts stay on the project page.
+        .filter((i) => Date.parse(updatesAsOf) - Date.parse(i.date) <= 3 * 86_400_000)
         .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
       const best = own.find((a) => words(a) >= 60) ?? own[0];
       return best ? { ...best, project: ref(p) } : null;

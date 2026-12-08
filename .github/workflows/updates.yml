@@ -1,0 +1,53 @@
+# Collects announcements every 3 hours (and on demand): official Telegram
+# channel posts, project blog posts and GitHub releases for every project.
+# Free sources only. Commits the data and redeploys when something is new.
+name: Announcements
+
+on:
+  schedule:
+    - cron: "29 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: updates
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Collect announcements
+        run: npm run data:updates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TIME_BUDGET_MIN: "40"
+      - name: Commit new data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/updates-snapshot.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Announcements for $(date -u +%Y-%m-%d) $(date -u +%H:%M)"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run pages.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -383,7 +383,7 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
       )}
       {open > 0 && (
         <p className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
-          Found by a daily AI risk watch of public news and on-chain trackers, plus DefiLlama&apos;s hack records. Alerts drop off after 30 days. Each links its source. Not yet confirmed by members.
+          Found automatically in public news, on-chain tracker channels and exchange notices, plus DefiLlama&apos;s hack records. Matched by keyword, so check the source. Alerts drop off after 30 days. Each links its source. Not yet confirmed by members.
         </p>
       )}
     </Tile>

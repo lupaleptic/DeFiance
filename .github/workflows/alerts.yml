@@ -1,0 +1,52 @@
+# Free community alerts every 3 hours (and on demand), no AI: risk headlines
+# from Google News, on-chain tracker channels and exchange delisting notices,
+# matched to each project by keyword. Commits the data and redeploys.
+name: Community alerts
+
+on:
+  schedule:
+    - cron: "59 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Collect alerts
+        run: npm run data:alerts
+        env:
+          TIME_BUDGET_MIN: "35"
+      - name: Commit new data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/alerts-snapshot.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Community alerts for $(date -u +%Y-%m-%d) $(date -u +%H:%M)"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run pages.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

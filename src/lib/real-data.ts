@@ -18,6 +18,7 @@ import rawPulse from "@/data/pulse-reports.json";
 import rawProfiles from "@/data/profile-snapshot.json";
 import listedAt from "@/data/listed-at.json";
 import rawWatch from "@/data/watch-snapshot.json";
+import rawAlerts from "@/data/alerts-snapshot.json";
 import rawUpdates from "@/data/updates-snapshot.json";
 import { isBroken, working } from "./links";
 import type {
@@ -336,12 +337,17 @@ interface RawWatchAlert {
   detail: string;
   source: string;
 }
-const watch = rawWatch as { projects: Record<string, { alerts: RawWatchAlert[] }> };
+type AlertFile = { projects: Record<string, { alerts: RawWatchAlert[] }> };
+const watch = rawWatch as AlertFile;
+/** Free keyword alerts: news headlines, tracker channels, exchange notices. */
+const keywordAlerts = rawAlerts as AlertFile;
 
 /** Daily risk watch: wallet moves, exchange issues, exploits, sentiment, founder issues. */
 function watchFeed(slug: string): AlertItem[] {
   const now = Date.parse(snapshot.fetchedAt);
-  return (watch.projects[slug]?.alerts ?? [])
+  const ai = watch.projects[slug]?.alerts ?? [];
+  const sources = new Set(ai.map((a) => a.source));
+  return [...ai, ...(keywordAlerts.projects[slug]?.alerts ?? []).filter((a) => !sources.has(a.source))]
     .filter((a) => now - Date.parse(a.date) <= ALERT_DAYS * 86_400_000)
     .map((a, i) => ({
       type: "alert",

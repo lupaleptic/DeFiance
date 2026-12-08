@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { defiantName, ME } from "@/lib/me";
 import { update, useDashboard, type Draft } from "./store";
-import type { VoteProject } from "./report-voting";
+import { VoteList, type VoteProject } from "./report-voting";
 
 interface Option {
   slug: string;
@@ -81,21 +81,47 @@ export function ReportComposer({
           </span>
         </div>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2 text-xs text-muted">
-            Project
-            <select
-              value={form.project}
-              onChange={(e) => setForm({ ...form, project: e.target.value })}
-              className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-line-strong focus:outline-none"
-            >
-              {projects.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  {p.name} ({p.ticker})
-                </option>
-              ))}
-            </select>
-          </label>
+        {needsPick && (
+          <div className="mt-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-sm uppercase tracking-wide text-ink/90">
+                1. Vote for the best report so far
+              </span>
+              <span className={`text-xs ${pick ? "text-up" : "text-warn"}`}>
+                {pick ? "Voted ✓" : "Needed before you save"}
+              </span>
+            </div>
+            <p className="mt-1 mb-4 text-xs leading-relaxed text-muted">
+              Pick the one you found most useful. The most voted becomes the
+              Community pick. You can change it any time, and you can&apos;t
+              vote for your own.
+            </p>
+            <VoteList slug={form.project} reports={candidates} />
+            <div className="mt-8 text-sm uppercase tracking-wide text-ink/90">
+              2. Write yours
+            </div>
+          </div>
+        )}
+
+        <div
+          className={`mt-6 grid gap-5 ${projects.length > 1 ? "sm:grid-cols-2" : ""}`}
+        >
+          {projects.length > 1 && (
+            <label className="grid gap-2 text-xs text-muted">
+              Project
+              <select
+                value={form.project}
+                onChange={(e) => setForm({ ...form, project: e.target.value })}
+                className="rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-line-strong focus:outline-none"
+              >
+                {projects.map((p) => (
+                  <option key={p.slug} value={p.slug}>
+                    {p.name} ({p.ticker})
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="grid gap-2 text-xs text-muted">
             <span className="flex justify-between">
               Your score{" "}
@@ -153,24 +179,6 @@ export function ReportComposer({
           I hold this token
         </label>
 
-        {needsPick && (
-          <p
-            className={`mt-6 border-t border-line pt-5 text-xs ${pick ? "text-up" : "text-warn"}`}
-          >
-            {pick ? (
-              "Voted ✓ You can save your report."
-            ) : (
-              <>
-                Vote for the best report on {name(form.project)} first, in the{" "}
-                <a href="#vote" className="underline underline-offset-2">
-                  vote box
-                </a>{" "}
-                above. Then you can save.
-              </>
-            )}
-          </p>
-        )}
-
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -198,7 +206,7 @@ export function ReportComposer({
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col border border-line bg-panel xl:col-span-5">
+      <div className="flex min-w-0 flex-col self-start border border-line bg-panel xl:col-span-5">
         <div className="flex items-baseline justify-between border-b border-line px-5 py-4 sm:px-7">
           <h3 className="text-lg font-light uppercase tracking-wide">
             Your drafts

@@ -6,7 +6,7 @@ import { Meter } from "@/components/ui";
 import { AccountRows, ContractRows } from "./check-rows";
 import { PageHeader } from "./page-header";
 import { ReportComposer } from "./report-composer";
-import { ReportVoting, type VoteProject } from "./report-voting";
+import type { VoteProject } from "./report-voting";
 import { useMe } from "./store";
 import { RiskDialog } from "./task-center";
 import { useProjectTasks } from "./tasks";
@@ -131,13 +131,12 @@ export function ProjectWorkspace({
                   : "Draft saved"}
             </span>
           </div>
-          {voting.reports.length > 0 && <ReportVoting projects={[voting]} />}
           {me.tier < 2 ? (
-            <div className="mt-6 border border-line bg-panel px-5 py-6 text-sm text-muted sm:px-7">
+            <div className="border border-line bg-panel px-5 py-6 text-sm text-muted sm:px-7">
               Pulse Reports open at Rank 2. Keep validating to get there.
             </div>
           ) : (
-            <div className="mt-6">
+            <div>
               <Suspense>
                 <ReportComposer
                   projects={[{ slug: p.slug, name: p.name, ticker: p.ticker }]}

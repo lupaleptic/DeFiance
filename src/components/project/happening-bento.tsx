@@ -327,7 +327,7 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
   const open = items.length;
   return (
     <Tile
-      title="Community alerts"
+      title="Warning signs"
       meta={open ? <span className="text-down">{open} open</span> : toneFor(note) ? null : <span className="text-up">All clear</span>}
       className="flex-1"
     >
@@ -340,9 +340,14 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
             return (
               <li key={a.id}>
                 <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider">
-                  <span className="h-1.5 w-1.5 rounded-full bg-down" />
-                  <span className="text-down">{a.severity}</span>
+                  <span className={`h-1.5 w-1.5 rounded-full ${a.severity === "high" ? "bg-down" : a.severity === "medium" ? "bg-warn" : "bg-muted"}`} />
+                  <span className={a.severity === "high" ? "text-down" : a.severity === "medium" ? "text-warn" : "text-muted"}>{a.severity}</span>
                   <span className="text-faint">· {shortDate(a.date)}</span>
+                  {a.sourceUrl && (
+                    <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-auto normal-case tracking-normal text-faint hover:text-ink">
+                      Source ↗
+                    </a>
+                  )}
                 </div>
                 <div className="mt-1.5 text-sm leading-snug">{a.title}</div>
                 {a.verification.status !== "aggregated" && (
@@ -358,6 +363,11 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
             );
           })}
         </ul>
+      )}
+      {open > 0 && (
+        <p className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
+          From weekly AI research of public news, plus DefiLlama's hack records. Each links its source. Not yet confirmed by members.
+        </p>
       )}
     </Tile>
   );

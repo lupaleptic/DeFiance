@@ -277,6 +277,7 @@ interface RawResearch {
     date: string;
     kind: EventItem["kind"];
     title: string;
+    link?: string;
     where: string;
     source: string;
   }[];
@@ -380,6 +381,7 @@ function researchFeed(slug: string): FeedItem[] {
     title: e.title,
     kind: e.kind,
     where: e.where,
+    link: e.link,
     source: "defiance",
     sourceUrl: e.source,
     auto: true,

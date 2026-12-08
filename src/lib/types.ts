@@ -165,6 +165,8 @@ export interface EventItem extends FeedBase {
   type: "event";
   kind: "AMA" | "Launch" | "Conference" | "Governance vote";
   where: string;
+  /** Where people attend or follow it: the stream, X Space, conference site or vote page. */
+  link?: string;
 }
 
 export interface AnnouncementItem extends FeedBase {

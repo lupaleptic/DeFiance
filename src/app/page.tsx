@@ -13,7 +13,8 @@ import updatesSnapshot from "@/data/updates-snapshot.json";
 
 /** When announcements were last collected: the 3-day window counts back from here. */
 const updatesAsOf =
-  (updatesSnapshot as { collectedAt?: string }).collectedAt ?? marketSnapshot.fetchedAt;
+  (updatesSnapshot as { collectedAt?: string }).collectedAt ??
+  marketSnapshot.fetchedAt;
 import { ValidatorCount } from "@/components/home/validator-count";
 import {
   AddressCheck,
@@ -58,7 +59,9 @@ function collect(projects: Project[]) {
       const own = p.feed
         .filter((i): i is AnnouncementItem => i.type === "announcement")
         // Only the last 3 days on the home page; older posts stay on the project page.
-        .filter((i) => Date.parse(updatesAsOf) - Date.parse(i.date) <= 3 * 86_400_000)
+        .filter(
+          (i) => Date.parse(updatesAsOf) - Date.parse(i.date) <= 3 * 86_400_000,
+        )
         .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
       const best = own.find((a) => words(a) >= 60) ?? own[0];
       return best ? { ...best, project: ref(p) } : null;
@@ -308,7 +311,18 @@ export default async function Home() {
                       {e.kind}
                     </div>
                     <p className="mt-2 text-[15px] leading-snug text-ink/90">
-                      {e.title}
+                      {e.link ? (
+                        <a
+                          href={e.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline"
+                        >
+                          {e.title}
+                        </a>
+                      ) : (
+                        e.title
+                      )}
                     </p>
                     <p className="mt-1 text-xs text-faint">{e.where}</p>
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -324,16 +338,28 @@ export default async function Home() {
                         />
                         {p.name}
                       </Link>
-                      {e.sourceUrl && (
-                        <a
-                          href={e.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted hover:text-ink"
-                        >
-                          Source ↗
-                        </a>
-                      )}
+                      <span className="flex items-center gap-4">
+                        {e.sourceUrl && (
+                          <a
+                            href={e.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-faint hover:text-ink"
+                          >
+                            Source
+                          </a>
+                        )}
+                        {e.link && (
+                          <a
+                            href={e.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-md bg-ink px-3 py-1 text-bg hover:bg-ink/85"
+                          >
+                            {e.kind === "AMA" ? "Join" : "Go to event"} ↗
+                          </a>
+                        )}
+                      </span>
                     </div>
                   </div>
                 </li>

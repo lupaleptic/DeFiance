@@ -55,9 +55,14 @@ const SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["date", "kind", "title", "where", "source"],
+        required: ["date", "kind", "title", "where", "link", "source"],
         properties: {
           date: { type: "string", description: "YYYY-MM-DD (use the 1st of the month if only the month is known)" },
+          link: {
+            type: "string",
+            description:
+              "URL where people attend or follow it: the X Space, YouTube or Twitch stream, Discord event, conference website, Snapshot or Tally vote, or the official upgrade page. Empty string if none was found.",
+          },
           kind: { type: "string", enum: ["AMA", "Launch", "Conference", "Governance vote"] },
           title: { type: "string", description: "Short, under 90 characters" },
           where: { type: "string", description: "Where it happens: mainnet, X Spaces, city, Snapshot..." },
@@ -200,7 +205,9 @@ function clean(d, today) {
     unlockStatus: d.unlockStatus,
     unlockNote: d.unlockNote,
     unlocks: (d.unlocks ?? []).filter((u) => isDate(u.date) && Date.parse(u.date) >= t && url(u.source) && u.amount > 0),
-    events: (d.events ?? []).filter((e) => isDate(e.date) && Date.parse(e.date) >= t && url(e.source)),
+    events: (d.events ?? [])
+      .filter((e) => isDate(e.date) && Date.parse(e.date) >= t && url(e.source))
+      .map(({ link, ...e }) => (url(link) ? { ...e, link } : e)),
     eventsNote: d.eventsNote ?? "",
     roadmapNote: d.roadmapNote ?? "",
     milestones: (d.milestones ?? []).filter((m) => isDate(m.promisedFor) && url(m.source)),

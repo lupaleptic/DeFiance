@@ -145,6 +145,16 @@ function NextUp({
             ? `${next.where} · ${longDate(next.date)}, ${timeUTC(next.date)}`
             : `${compact(next.amount)} ${ticker} · ${next.percentOfSupply}% of supply · ${longDate(next.date)}`}
         </div>
+        {next.type === "event" && next.link && (
+          <a
+            href={next.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block rounded-md bg-ink px-4 py-1.5 text-sm text-bg hover:bg-ink/85"
+          >
+            {next.kind === "AMA" ? "Join" : "Go to event"} ↗
+          </a>
+        )}
       </div>
       {later.length > 0 && (
         <div className="mt-auto pt-8">
@@ -153,7 +163,13 @@ function NextUp({
             <li key={i.id} className="flex items-center justify-between gap-4 py-3 text-sm">
               <span className="min-w-0 truncate">
                 <span className="mr-3 text-muted">{shortDate(i.date)}</span>
-                {i.title}
+                {i.type === "event" && i.link ? (
+                  <a href={i.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {i.title} ↗
+                  </a>
+                ) : (
+                  i.title
+                )}
               </span>
               <span className="shrink-0 text-xs text-muted">{i.type === "event" ? i.kind : "Unlock"}</span>
             </li>

@@ -26,6 +26,9 @@ const MARKET = new URL("../src/data/market-snapshot.json", import.meta.url);
 const OUT = new URL("../src/data/sentiment-snapshot.json", import.meta.url);
 const HISTORY = new URL("../src/data/sentiment-history.json", import.meta.url);
 const CG = "https://api.coingecko.com/api/v3";
+/** Stop starting new projects after this many minutes, so the job saves before GitHub's timeout. */
+const BUDGET = Number(process.env.TIME_BUDGET_MIN ?? 100) * 60_000;
+const STARTED = Date.now();
 const UA = "DeFianceSentiment/0.1 (+https://lupaleptic.github.io/DeFiance/)";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -378,11 +381,27 @@ function score(s) {
 async function main() {
   const market = JSON.parse(await readFile(MARKET, "utf8"));
   const history = JSON.parse(await readFile(HISTORY, "utf8").catch(() => "{}"));
+  const previous = JSON.parse(await readFile(OUT, "utf8").catch(() => '{"projects":{}}'));
   const now = new Date().toISOString();
   const today = now.slice(0, 10);
-  const projects = {};
+  // Keep every project's last score: a run that stops early still leaves a full file.
+  const listed = new Set(market.projects.map((p) => p.slug));
+  const projects = Object.fromEntries(Object.entries(previous.projects ?? {}).filter(([slug]) => listed.has(slug)));
+  const stamp = (slug) => Date.parse(projects[slug]?.collectedAt ?? "") || 0;
+  // Oldest first, so projects never scored (or scored longest ago) go before the rest.
+  const queue = [...market.projects].sort((a, b) => stamp(a.slug) - stamp(b.slug));
+  const save = async () => {
+    await writeFile(OUT, JSON.stringify({ collectedAt: now, unreachable: [...unreachable], projects }));
+    await writeFile(HISTORY, JSON.stringify(history));
+  };
+  let done = 0;
 
-  for (const p of market.projects) {
+  for (const p of queue) {
+    if (Date.now() - STARTED > BUDGET) {
+      console.log(`Time budget used after ${done} of ${queue.length} projects; the rest keep their last score and go first next run.`);
+      break;
+    }
+    try {
     const tgUrl = p.accounts.find((a) => a.kind === "telegram")?.url;
     const dcUrl = p.accounts.find((a) => a.kind === "discord")?.url;
     const { cg, subreddit } = p.coingeckoId ? await coingecko(p.coingeckoId) : { cg: null, subreddit: null };
@@ -404,6 +423,12 @@ async function main() {
       news: await rateComments(news, `${p.name} (${p.ticker})`),
     };
     const result = score(s);
+    // Every source down for this project this run: keep the last score instead of blanking it.
+    if (result.score === null && projects[p.slug]?.score != null) {
+      console.log(`  ${p.slug}: no data this run, keeping the last score`);
+      done++;
+      continue;
+    }
     projects[p.slug] = { ...result, sources: s, collectedAt: now };
 
     const rows = (history[p.slug] ??= []).filter((r) => r.date !== today);
@@ -417,15 +442,15 @@ async function main() {
     history[p.slug] = rows.slice(-90);
     const by = s.comments ? Object.entries(s.comments.platforms).map(([k, v]) => `${k} ${v}`).join(", ") : "no comments";
     console.log(`  ${p.slug}: ${result.score ?? "–"} (${result.parts.map((x) => x.id).join(", ") || "no data"}; ${by})`);
+    } catch (e) {
+      console.warn(`  ${p.slug}: failed (${e.message}); keeping its last score`);
+    }
+    if (++done % 5 === 0) await save();
   }
 
-  await writeFile(
-    OUT,
-    JSON.stringify({ collectedAt: now, unreachable: [...unreachable], projects }),
-  );
-  await writeFile(HISTORY, JSON.stringify(history));
+  await save();
   if (unreachable.size) console.warn(`Unreachable this run: ${[...unreachable].join(", ")}`);
-  console.log(`Scored ${Object.values(projects).filter((x) => x.score !== null).length} of ${market.projects.length} projects.`);
+  console.log(`Scored ${Object.values(projects).filter((x) => x.score !== null).length} of ${market.projects.length} projects (${done} refreshed this run).`);
 }
 
 main().catch((e) => {

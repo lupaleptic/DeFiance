@@ -1,6 +1,6 @@
-# Collects project activity once a day (and on demand) on GitHub's runners:
+# Collects project activity twice a day (and on demand) on GitHub's runners:
 # on-chain data and tracked wallets (GeckoTerminal, Blockscout, Blockchair),
-# project updates (official Telegram channels, GitHub releases), hacks
+# project updates (official Telegram channels, project blogs, GitHub releases), hacks
 # (DefiLlama) and news (Google News RSS), then cross-checks addresses and
 # accounts (read on chain, DEX Screener, DefiLlama; then the Special Squad).
 # Commits the data and redeploys.
@@ -9,6 +9,7 @@ name: Activity
 on:
   schedule:
     - cron: "47 5 * * *"
+    - cron: "47 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,8 @@ jobs:
       - name: Collect activity
         run: npm run data:activity
         env:
+          # Stops starting new projects after this, then saves; the rest go first next run.
+          TIME_BUDGET_MIN: "90"
           GITHUB_TOKEN: ${{ github.token }}
           NODEREAL_API_KEY: ${{ secrets.NODEREAL_API_KEY }}
       - name: Validate addresses and accounts

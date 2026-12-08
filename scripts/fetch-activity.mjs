@@ -34,6 +34,9 @@ const DAY = 86_400_000;
 const ONLY = process.env.ONLY?.split(",") ?? null; // e.g. ONLY=geckoterminal,hacks
 
 const use = (source) => !ONLY || ONLY.includes(source);
+/** Stop starting new projects after this many minutes, so the job saves before GitHub's timeout. */
+const BUDGET = Number(process.env.TIME_BUDGET_MIN ?? 90) * 60_000;
+const STARTED = Date.now();
 
 /* ------------------------------------------------------------------ */
 /* Chains                                                              */
@@ -492,13 +495,107 @@ async function githubReleases(url) {
 
 /** Turn a post into an announcement: first sentence is the headline, one more sentence of body. */
 function toAnnouncement(post) {
-  if (post.title) return { id: post.id, date: post.date, title: post.title, body: post.text, source: post.source, sourceUrl: post.url };
+  if (post.title) {
+    const body = (post.text ?? "").replace(/\s+/g, " ").trim();
+    return { id: post.id, date: post.date, title: post.title, body: body.length > 220 ? `${body.slice(0, 217).replace(/\s+\S*$/, "")}…` : body, source: post.source, sourceUrl: post.url };
+  }
   const clean = post.text.replace(/\s+/g, " ").trim();
   const parts = clean.match(/[^.!?\n]+[.!?]+(\s|$)/g) ?? [clean];
   let title = parts[0].trim();
   if (title.length > 140) title = `${title.slice(0, 137).replace(/\s+\S*$/, "")}…`;
   const body = parts.slice(1, 2).join("").trim();
   return { id: post.id, date: post.date, title, body: body.length > 220 ? `${body.slice(0, 217)}…` : body, source: post.source, sourceUrl: post.url };
+}
+
+/* ------------------------------------------------------------------ */
+/* Project blogs: the official website's RSS or Atom feed               */
+/* ------------------------------------------------------------------ */
+
+const FEED_LINK = /<link[^>]+type=["']application\/(?:rss|atom)\+xml["'][^>]*>/gi;
+const blogHosts = (html, origin) => {
+  const out = new Set();
+  for (const m of html.matchAll(/href=["']([^"']+)["']/gi)) {
+    const href = m[1];
+    let u;
+    try {
+      u = new URL(href, origin);
+    } catch {
+      continue;
+    }
+    const h = u.hostname;
+    if (h === "medium.com" && /^\/@?[\w.-]+\/?$/.test(u.pathname)) out.add(`https://medium.com/feed${u.pathname.replace(/\/$/, "")}`);
+    else if (h.endsWith(".medium.com")) out.add(`https://${h}/feed`);
+    else if (h.endsWith(".substack.com")) out.add(`https://${h}/feed`);
+    else if (/^(blog|news|medium)\./.test(h) || /^\/(blog|news)\/?$/.test(u.pathname)) out.add(`page:${u.origin}${u.pathname}`);
+  }
+  return [...out].slice(0, 4);
+};
+
+async function feedOnPage(url) {
+  const html = await get(url, { json: false, gap: 800, tries: 1, quiet: true });
+  if (!html) return { html: null, feed: null };
+  for (const tag of html.match(FEED_LINK) ?? []) {
+    const href = tag.match(/href=["']([^"']+)["']/i)?.[1];
+    if (href && !/comments/i.test(href)) return { html, feed: new URL(href, url).href };
+  }
+  return { html, feed: null };
+}
+
+const looksLikeFeed = (xml) => Boolean(xml && /<(rss|feed)[\s>]/i.test(xml.slice(0, 2000)) && /<(item|entry)[\s>]/i.test(xml));
+
+/** Find a blog feed for the official website: a <link> tag, a linked blog or Medium, or a common path. */
+async function findFeed(site) {
+  let origin;
+  try {
+    origin = new URL(site).origin;
+  } catch {
+    return null;
+  }
+  const home = await feedOnPage(site);
+  if (home.feed) return home.feed;
+  if (!home.html) return undefined; // site didn't answer: try again next run
+  for (const c of home.html ? blogHosts(home.html, origin) : []) {
+    if (!c.startsWith("page:")) {
+      if (looksLikeFeed(await get(c, { json: false, gap: 800, tries: 1, quiet: true }))) return c;
+      continue;
+    }
+    const page = c.slice(5);
+    const found = (await feedOnPage(page)).feed;
+    if (found) return found;
+    for (const path of ["rss.xml", "feed", "rss"]) {
+      const u = `${page.replace(/\/$/, "")}/${path}`;
+      if (looksLikeFeed(await get(u, { json: false, gap: 800, tries: 1, quiet: true }))) return u;
+    }
+  }
+  for (const path of ["/blog/rss.xml", "/feed", "/rss.xml"]) {
+    const u = `${origin}${path}`;
+    if (looksLikeFeed(await get(u, { json: false, gap: 800, tries: 1, quiet: true }))) return u;
+  }
+  return null;
+}
+
+const tag = (block, name) => {
+  const m = block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)<\\/${name}>`, "i"));
+  return m ? stripHtml(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")) : "";
+};
+
+/** The newest posts in a blog feed, last 60 days. */
+async function blogPosts(feed) {
+  const xml = await get(feed, { json: false, gap: 800, tries: 2, quiet: true });
+  if (!looksLikeFeed(xml)) return [];
+  const blocks = xml.split(/<item[\s>]|<entry[\s>]/i).slice(1);
+  return blocks
+    .map((b, i) => {
+      const title = tag(b, "title");
+      const link = b.match(/<link[^>]*href=["']([^"']+)["']/i)?.[1] ?? tag(b, "link");
+      const when = tag(b, "pubDate") || tag(b, "published") || tag(b, "updated") || tag(b, "dc:date");
+      const date = Date.parse(when);
+      if (!title || !date || Date.now() - date > 60 * DAY || date > Date.now() + DAY) return null;
+      const text = (tag(b, "description") || tag(b, "summary") || tag(b, "content:encoded") || tag(b, "content")).slice(0, 400);
+      return { id: `blog-${(link || title).replace(/[^a-z0-9]+/gi, "-").slice(-60)}-${i}`, date: new Date(date).toISOString(), title, text, url: link || undefined, source: "project" };
+    })
+    .filter(Boolean)
+    .slice(0, 5);
 }
 
 /* ------------------------------------------------------------------ */
@@ -594,10 +691,25 @@ async function main() {
   const research = JSON.parse(await readFile(RESEARCH, "utf8").catch(() => '{"projects":{}}'));
   const now = new Date().toISOString();
   const today = now.slice(0, 10);
-  const projects = {};
+  // Keep every project's last data: a run that stops early still leaves a full file.
+  const listed = new Set(market.projects.map((p) => p.slug));
+  const projects = Object.fromEntries(Object.entries(previous.projects ?? {}).filter(([slug]) => listed.has(slug)));
+  const stamp = (slug) => Date.parse(projects[slug]?.collectedAt ?? previous.collectedAt ?? "") || 0;
+  // Oldest first, so projects never collected (or collected longest ago) go before the rest.
+  const queue = [...market.projects].sort((a, b) => stamp(a.slug) - stamp(b.slug));
+  const save = async () => {
+    await writeFile(OUT, JSON.stringify({ collectedAt: now, unreachable: [...unreachable], projects }));
+    await writeFile(HISTORY, JSON.stringify(history));
+  };
+  let done = 0;
 
-  for (const p of market.projects) {
+  for (const p of queue) {
+    if (Date.now() - STARTED > BUDGET) {
+      console.log(`Time budget used after ${done} of ${queue.length} projects; the rest keep their last data and go first next run.`);
+      break;
+    }
     const prev = previous.projects?.[p.slug] ?? {};
+    try {
     const token = NO_TOKEN.has(p.slug) ? null : mainToken(p);
     const gt = token && use("geckoterminal") ? await geckoterminal(p, token) : prev.raw?.gt ?? null;
     const bsBase = token && BLOCKSCOUT[token.network];
@@ -606,12 +718,31 @@ async function main() {
 
     const tgHandle = p.accounts.find((a) => a.kind === "telegram")?.url.split("t.me/")[1]?.replace(/^s\//, "").split(/[/?]/)[0];
     const ghUrl = p.accounts.find((a) => a.kind === "github")?.url;
+    const site = p.accounts.find((a) => a.kind === "website")?.url;
+    // The blog feed is looked up once a week; in between the found address (or "none") is reused.
+    const recheck = !prev.feedCheckedAt || Date.parse(now) - Date.parse(prev.feedCheckedAt) > 7 * DAY;
+    const found = use("updates") && site && recheck ? await findFeed(site) : undefined;
+    const checked = found !== undefined;
+    const feedUrl = checked ? found : (prev.feedUrl ?? null);
     const posts = use("updates")
-      ? [...(tgHandle ? await telegramPosts(tgHandle) : []), ...(ghUrl ? await githubReleases(ghUrl) : [])]
+      ? [
+          ...(tgHandle ? await telegramPosts(tgHandle) : []),
+          ...(feedUrl ? await blogPosts(feedUrl) : []),
+          ...(ghUrl ? await githubReleases(ghUrl) : []),
+        ]
       : null;
-    const announcements = posts ? posts.map(toAnnouncement).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 8) : prev.announcements ?? [];
-    const articles = use("news") ? await news(p.name, p.ticker) : prev.topics ?? [];
-    const hacks = use("hacks") ? await hacksFor(p.name) : prev.hacks ?? [];
+    // New posts join the ones already collected, so a source that is down for a run loses nothing.
+    const fresh = (posts ?? []).map(toAnnouncement);
+    const seenIds = new Set(fresh.map((a) => a.id));
+    const announcements = [...fresh, ...(prev.announcements ?? []).filter((a) => !seenIds.has(a.id))]
+      .filter((a) => Date.now() - Date.parse(a.date) < 120 * DAY)
+      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+      .slice(0, 8);
+    const fetched = use("news") ? await news(p.name, p.ticker) : null;
+    // Google News down for this run: keep the last headlines rather than none.
+    const articles = fetched && !unreachable.has("news.google.com") ? fetched : (prev.topics ?? []);
+    const foundHacks = use("hacks") ? await hacksFor(p.name) : null;
+    const hacks = foundHacks && !unreachable.has("api.llama.fi") ? foundHacks : (prev.hacks ?? []);
 
     /* Tracked wallets: labelled top holders, the developer wallet, then the largest holders. */
     const wallets = [];
@@ -706,15 +837,21 @@ async function main() {
       dextools,
       pool: gt?.pool ? { network: token.network, address: gt.pool.address, name: gt.pool.name } : null,
       raw: { gt, bs, bc },
+      feedUrl,
+      feedCheckedAt: checked ? now : (prev.feedCheckedAt ?? null),
+      collectedAt: now,
     };
     console.log(
-      `  ${p.slug}: holders ${holders ?? "–"}, wallets ${tracked.length}, transfers ${transfers.length}, alerts ${onchain?.alerts.length ?? 0}, updates ${announcements.length}, news ${articles.length}, hacks ${hacks.length}${dextools ? ", dextools" : ""}`,
+      `  ${p.slug}: holders ${holders ?? "–"}, wallets ${tracked.length}, transfers ${transfers.length}, alerts ${onchain?.alerts.length ?? 0}, updates ${announcements.length}, news ${articles.length}, hacks ${hacks.length}${dextools ? ", dextools" : ""}${feedUrl ? ", blog" : ""}`,
     );
+    } catch (e) {
+      console.warn(`  ${p.slug}: failed (${e.message}); keeping its last data`);
+    }
+    if (++done % 5 === 0) await save();
   }
 
-  await writeFile(OUT, JSON.stringify({ collectedAt: now, unreachable: [...unreachable], projects }));
-  await writeFile(HISTORY, JSON.stringify(history));
-  console.log(`Wrote activity for ${Object.keys(projects).length} projects.${unreachable.size ? ` Unreachable: ${[...unreachable].join(", ")}` : ""}`);
+  await save();
+  console.log(`Wrote activity for ${Object.keys(projects).length} projects (${done} refreshed this run).${unreachable.size ? ` Unreachable: ${[...unreachable].join(", ")}` : ""}`);
 }
 
 main().catch((e) => {

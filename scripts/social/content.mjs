@@ -231,7 +231,7 @@ export function event(d, used) {
       where: e.where ?? "",
       footer: e.link
         ? new URL(e.link).hostname.replace(/^www\./, "")
-        : "lupaleptic.github.io/DeFiance",
+        : "Details on the project page",
     },
   };
 }

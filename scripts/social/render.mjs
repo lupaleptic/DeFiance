@@ -98,7 +98,7 @@ html,body{width:1200px;height:675px;background:${C.bg};color:${C.ink};font-famil
 </style></head><body><div class="card">
 <div class="top"><span class="eyebrow">${esc(c.eyebrow)}</span>${logo}</div>
 <div class="main">${body(c)}</div>
-<div class="foot"><span>${esc(c.footer)}</span><span class="url">lupaleptic.github.io/DeFiance</span></div>
+<div class="foot"><span>${esc(c.footer)}</span><span class="url">Visit DeFiance.app</span></div>
 </div></body></html>`;
 }
 

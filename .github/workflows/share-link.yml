@@ -1,0 +1,50 @@
+# Temporary share link: puts a copy of the site on Vercel under a random
+# project name, prints the link, and deletes the project after the set minutes
+# so the link stops working. Needs the VERCEL_TOKEN repository secret.
+name: Share link
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes before the link stops working"
+        required: false
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the site for the domain root
+        run: BASE_PATH= npm run build:pages
+      - name: Deploy to Vercel
+        id: deploy
+        run: |
+          NAME="defiance-share-$(openssl rand -hex 4)"
+          mv out "/tmp/$NAME"
+          cd "/tmp/$NAME"
+          npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" > /tmp/url.txt
+          DEPLOY="$(tail -1 /tmp/url.txt)"
+          LINK="$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/${DEPLOY#https://}" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s).alias||[];const n=a.find(x=>!x.includes("-git-")&&x.endsWith(".vercel.app"));console.log(n?"https://"+n:"")})')"
+          LINK="${LINK:-$DEPLOY}"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "SHARE LINK: $LINK"
+          echo "### Share link (expires in ${{ inputs.minutes }} min): $LINK" >> "$GITHUB_STEP_SUMMARY"
+      - name: Wait
+        run: sleep $(( ${{ inputs.minutes }} * 60 ))
+      - name: Delete the copy
+        if: always() && steps.deploy.outputs.name != ''
+        run: |
+          curl -s -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/${{ steps.deploy.outputs.name }}" -o /dev/null -w "Deleted: %{http_code}\n"

@@ -35,11 +35,15 @@ jobs:
           NAME="defiance-share-$(openssl rand -hex 4)"
           mv out "/tmp/$NAME"
           cd "/tmp/$NAME"
-          npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" > /tmp/url.txt
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          for try in 1 2 3; do
+            npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" > /tmp/url.txt && break
+            [ "$try" = 3 ] && exit 1
+            sleep 10
+          done
           DEPLOY="$(tail -1 /tmp/url.txt)"
           LINK="$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/${DEPLOY#https://}" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s).alias||[];const n=a.find(x=>!x.includes("-git-")&&x.endsWith(".vercel.app"));console.log(n?"https://"+n:"")})')"
           LINK="${LINK:-$DEPLOY}"
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "SHARE LINK: $LINK"
           echo "::notice title=Share link::$LINK"
           echo "### Share link (expires in ${{ inputs.minutes }} min): $LINK" >> "$GITHUB_STEP_SUMMARY"

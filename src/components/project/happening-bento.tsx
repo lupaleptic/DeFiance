@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AlertOwner } from "./alert-owner";
 import { gatheringNote, status } from "@/components/ui";
 import type {
   HappeningNotes,
@@ -522,6 +523,9 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
                     <span className="text-faint">· {a.category}</span>
                   )}
                   <span className="text-faint">· {shortDate(a.date)}</span>
+                  <span className="text-faint">
+                    · <AlertOwner id={a.sourceUrl || a.id} />
+                  </span>
                   {a.sourceUrl && (
                     <a
                       href={a.sourceUrl}
@@ -556,10 +560,9 @@ function Alerts({ items, note }: { items: AlertItem[]; note?: string }) {
       )}
       {open > 0 && (
         <p className="mt-auto pt-6 text-[11px] leading-relaxed text-faint">
-          Found automatically in public news, on-chain tracker channels and
-          exchange notices, plus DefiLlama&apos;s hack records. Matched by
-          keyword, so check the source. Alerts drop off after 30 days. Each
-          links its source. Not yet confirmed by members.
+          Submitted by DeFiants and verified by our admin team (the AI team).
+          Always do your own due diligence: check the source before you act.
+          Alerts drop off after 30 days.
         </p>
       )}
     </Tile>

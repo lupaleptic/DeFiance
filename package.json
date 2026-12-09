@@ -13,6 +13,8 @@
     "data:activity": "node scripts/fetch-activity.mjs",
     "data:updates": "node scripts/fetch-updates.mjs",
     "data:alerts": "node scripts/fetch-alerts.mjs",
+    "social:draft": "node scripts/social/draft.mjs",
+    "social:post": "node scripts/social/post.mjs",
     "data:research": "node scripts/research-projects.mjs",
     "data:watch": "node scripts/watch-projects.mjs",
     "data:profiles": "node scripts/research-profiles.mjs",

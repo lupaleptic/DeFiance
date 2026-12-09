@@ -1,0 +1,67 @@
+# Publishes an X draft when the repository owner comments "post" on its issue,
+# or closes it on "skip". Anyone else's comments are ignored.
+name: X post
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'social-draft') &&
+      github.event.issue.state == 'open' &&
+      github.event.comment.author_association == 'OWNER' &&
+      contains(fromJSON('["post","skip"]'), github.event.comment.body)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/beautiful-brahmagupta-19hows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Find the draft
+        id: find
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: echo "id=$(printf '%s' "$BODY" | sed -n 's/.*<!-- draft:\([A-Za-z0-9-]*\) -->.*/\1/p' | head -1)" >> "$GITHUB_OUTPUT"
+      - name: Post to X
+        id: post
+        if: github.event.comment.body == 'post' && steps.find.outputs.id != ''
+        run: node scripts/social/post.mjs "${{ steps.find.outputs.id }}"
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      - name: Record and close
+        if: steps.find.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.find.outputs.id }}
+          ACTION: ${{ github.event.comment.body }}
+          URL: ${{ steps.post.outputs.url }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          if [ "$ACTION" = "skip" ]; then
+            node -e "const f='social/drafts/$ID.json',fs=require('fs'),d=JSON.parse(fs.readFileSync(f));d.status='skipped';fs.writeFileSync(f,JSON.stringify(d,null,2)+'\n')"
+            gh issue close "$NUM" --comment "Skipped."
+          else
+            gh issue close "$NUM" --comment "Posted: $URL"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social
+          git commit -m "X draft $ID: $ACTION" || exit 0
+          git pull --rebase origin claude/beautiful-brahmagupta-19hows
+          git push

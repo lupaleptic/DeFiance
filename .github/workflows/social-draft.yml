@@ -1,0 +1,73 @@
+# Four X post drafts a day, written from templates using the site's own data.
+# Each draft is committed and opened as an issue. Nothing is posted until the
+# owner comments "post" on the issue (see social-post.yml).
+name: X post drafts
+
+on:
+  schedule:
+    - cron: "7 8,12,16,20 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "morning, midday, afternoon or evening (blank = by time)"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the card renderer
+        run: |
+          npm i -g playwright@1
+          npx -y playwright@1 install --with-deps chromium
+      - name: Write the draft
+        id: draft
+        run: |
+          export NODE_PATH="$(npm root -g)"
+          node scripts/social/draft.mjs
+        env:
+          SLOT: ${{ inputs.slot }}
+      - name: Commit the draft
+        if: steps.draft.outputs.id != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social
+          git commit -m "X draft ${{ steps.draft.outputs.id }}"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push
+      - name: Open the approval issue
+        if: steps.draft.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.draft.outputs.id }}
+          REF: ${{ github.ref_name }}
+        run: |
+          gh label create social-draft --color 9b8cff --description "X post waiting for approval" 2>/dev/null || true
+          TEXT="$(node -p "require('./social/drafts/$ID.json').text")"
+          {
+            echo "<!-- draft:$ID -->"
+            echo "**Post text**"
+            echo
+            echo '```'
+            echo "$TEXT"
+            echo '```'
+            echo
+            echo "![card](https://raw.githubusercontent.com/${{ github.repository }}/$REF/social/drafts/$ID.png)"
+            echo
+            echo "Comment **post** to publish it on X, or **skip** to drop it."
+          } > body.md
+          gh issue create --title "X draft: $ID" --label social-draft --body-file body.md

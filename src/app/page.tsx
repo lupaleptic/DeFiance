@@ -17,6 +17,8 @@ const updatesAsOf =
   (updatesSnapshot as { collectedAt?: string }).collectedAt ??
   marketSnapshot.fetchedAt;
 import { ValidatorCount } from "@/components/home/validator-count";
+import { CommunityAlerts } from "@/components/home/community-alerts";
+import { allCommunityAlerts } from "@/lib/real-data";
 import {
   AddressCheck,
   type AddressEntry,
@@ -186,6 +188,27 @@ const kindTone: Record<EventItem["kind"], string> = {
 
 export default async function Home() {
   const projects = await getProjects();
+  // Community alerts: high and medium from the last 7 days, else the newest.
+  const recentAlerts = allCommunityAlerts();
+  const weekAlerts = recentAlerts.filter(
+    (a) =>
+      a.severity !== "low" &&
+      Date.parse(updatesAsOf) - Date.parse(a.date) <= 7 * 86_400_000,
+  );
+  const homeAlerts = (weekAlerts.length ? weekAlerts : recentAlerts)
+    .slice(0, 8)
+    .map((a) => ({
+      id: a.id,
+      slug: a.slug,
+      date: a.date,
+      category: a.category,
+      severity: a.severity,
+      title: a.title,
+    }));
+  const projectNames = Object.fromEntries(
+    projects.map((p) => [p.slug, p.name]),
+  );
+
   const {
     addresses,
     projectEntries,
@@ -268,6 +291,17 @@ export default async function Home() {
         <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
           Collected from official channels, one per project. Open a project for
           its full feed.
+        </p>
+      </section>
+
+      {/* Community alerts */}
+      <section className="mt-20">
+        <SectionTitle id="alerts">Community alerts</SectionTitle>
+        <CommunityAlerts alerts={homeAlerts} names={projectNames} />
+        <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
+          Found in public news, tracker channels and exchange notices, or
+          flagged by DeFiants, and checked by the AI team (DeFiance admins).
+          Each alert says possible until confirmed: check the source.
         </p>
       </section>
 

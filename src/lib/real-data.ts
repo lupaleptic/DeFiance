@@ -171,7 +171,10 @@ const usd = (n: number) =>
 
 /** Announcements, security incidents: collected automatically, not yet confirmed by members. */
 const updates = rawUpdates as {
-  projects: Record<string, { announcements: (typeof activity.projects)[string]["announcements"] }>;
+  projects: Record<
+    string,
+    { announcements: (typeof activity.projects)[string]["announcements"] }
+  >;
 };
 
 function feedFor(slug: string): FeedItem[] {
@@ -347,7 +350,12 @@ function watchFeed(slug: string): AlertItem[] {
   const now = Date.parse(snapshot.fetchedAt);
   const ai = watch.projects[slug]?.alerts ?? [];
   const sources = new Set(ai.map((a) => a.source));
-  return [...ai, ...(keywordAlerts.projects[slug]?.alerts ?? []).filter((a) => !sources.has(a.source))]
+  return [
+    ...ai,
+    ...(keywordAlerts.projects[slug]?.alerts ?? []).filter(
+      (a) => !sources.has(a.source),
+    ),
+  ]
     .filter((a) => now - Date.parse(a.date) <= ALERT_DAYS * 86_400_000)
     .map((a, i) => ({
       type: "alert",
@@ -408,19 +416,22 @@ function researchFeed(slug: string): FeedItem[] {
     verification: aggregated(host(m.source)),
   }));
   // Alerts older than this drop off the page.
-  const fresh = (d: string) => Date.parse(snapshot.fetchedAt) - Date.parse(d) <= ALERT_DAYS * 86_400_000;
-  const alerts: AlertItem[] = r.alerts.filter((a) => fresh(a.date)).map((a, i) => ({
-    type: "alert",
-    id: `${slug}-ralert-${i}`,
-    date: a.date,
-    title: a.title,
-    body: a.detail,
-    severity: a.severity,
-    source: "defiance",
-    sourceUrl: a.source,
-    auto: true,
-    verification: aggregated(host(a.source)),
-  }));
+  const fresh = (d: string) =>
+    Date.parse(snapshot.fetchedAt) - Date.parse(d) <= ALERT_DAYS * 86_400_000;
+  const alerts: AlertItem[] = r.alerts
+    .filter((a) => fresh(a.date))
+    .map((a, i) => ({
+      type: "alert",
+      id: `${slug}-ralert-${i}`,
+      date: a.date,
+      title: a.title,
+      body: a.detail,
+      severity: a.severity,
+      source: "defiance",
+      sourceUrl: a.source,
+      auto: true,
+      verification: aggregated(host(a.source)),
+    }));
   // Official announcements found by research, unless the collector already has the same post.
   const known = new Set(
     (activity.projects[slug]?.announcements ?? []).map((a) => a.sourceUrl),
@@ -687,7 +698,12 @@ function toProject(p: RawProject): Project {
       })),
     market: p.market,
     prices: [...p.prices].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)),
-    feed: [...feedFor(p.slug), ...researchFeed(p.slug), ...dedupeAlerts(watchFeed(p.slug), researchFeed(p.slug)), ...reports],
+    feed: [
+      ...feedFor(p.slug),
+      ...researchFeed(p.slug),
+      ...dedupeAlerts(watchFeed(p.slug), researchFeed(p.slug)),
+      ...reports,
+    ],
     pulse: pulseFor(reports),
     notes: notesFor(p.slug),
     profile: profileFor(p.slug),
@@ -724,3 +740,53 @@ export const researchMeta = {
     at: r.researchedAt,
   })),
 };
+
+export interface CommunityAlert {
+  /** The source link, which also identifies the alert. */
+  id: string;
+  slug: string;
+  name: string;
+  ticker: string;
+  image: string | null;
+  date: string;
+  category: string;
+  severity: "low" | "medium" | "high";
+  title: string;
+  detail: string;
+}
+
+/** Every community alert across projects from the last 30 days, worst and newest first. */
+export function allCommunityAlerts(): CommunityAlert[] {
+  const now = Date.parse(snapshot.fetchedAt);
+  const rank = { high: 0, medium: 1, low: 2 };
+  const out: CommunityAlert[] = [];
+  for (const p of snapshot.projects) {
+    const ai = watch.projects[p.slug]?.alerts ?? [];
+    const sources = new Set(ai.map((a) => a.source));
+    for (const a of [
+      ...ai,
+      ...(keywordAlerts.projects[p.slug]?.alerts ?? []).filter(
+        (x) => !sources.has(x.source),
+      ),
+    ]) {
+      if (now - Date.parse(a.date) > ALERT_DAYS * 86_400_000) continue;
+      out.push({
+        id: a.source,
+        slug: p.slug,
+        name: p.name,
+        ticker: p.ticker,
+        image: p.image ?? null,
+        date: a.date,
+        category: a.category,
+        severity: a.severity,
+        // No emoji in the design (tracker posts use siren icons).
+        title: a.title.replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, "").replace(/\s+/g, " ").trim(),
+        detail: a.detail,
+      });
+    }
+  }
+  return out.sort(
+    (a, b) =>
+      rank[a.severity] - rank[b.severity] || b.date.localeCompare(a.date),
+  );
+}

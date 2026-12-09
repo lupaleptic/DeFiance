@@ -70,27 +70,22 @@ export interface ListingDecision {
   reason: string;
 }
 
-/** Kinds of risk a DeFiant can flag on a project. */
+/** Kinds of risk a DeFiant can flag. The same categories as the Community alerts. */
 export const RISK_CATEGORIES = [
   {
-    id: "contract",
-    label: "Smart contract",
-    hint: "Upgradeable without a timelock, owner can mint or freeze, unaudited code",
+    id: "wallets",
+    label: "Wallets and whales",
+    hint: "Team or whale wallets moving or dumping large amounts",
   },
   {
-    id: "team",
-    label: "Team or rug",
-    hint: "Anonymous team selling, wallets dumping, project gone quiet",
+    id: "exchange",
+    label: "Exchange issue",
+    hint: "Delisting, paused withdrawals, an exchange in trouble",
   },
   {
-    id: "liquidity",
-    label: "Liquidity",
-    hint: "Thin or unlocked liquidity, a single pool holding everything",
-  },
-  {
-    id: "tokenomics",
-    label: "Tokenomics and unlocks",
-    hint: "Big unlocks ahead, heavy emissions, a few wallets holding most of it",
+    id: "exploit",
+    label: "Exploit or hack",
+    hint: "A hack, an exploit, a bridge or contract problem",
   },
   {
     id: "scam",
@@ -98,14 +93,34 @@ export const RISK_CATEGORIES = [
     hint: "Fake site, copycat token, phishing links in official channels",
   },
   {
-    id: "security",
-    label: "Security incident",
-    hint: "A hack, an exploit or a bridge problem",
+    id: "founder",
+    label: "Founder or team",
+    hint: "Team selling, arrests, departures, project gone quiet",
+  },
+  {
+    id: "contract",
+    label: "Smart contract",
+    hint: "Upgradeable without a timelock, owner can mint or freeze, unaudited code",
+  },
+  {
+    id: "tokenomics",
+    label: "Tokenomics and unlocks",
+    hint: "Big unlocks ahead, heavy emissions, a few wallets holding most of it",
+  },
+  {
+    id: "liquidity",
+    label: "Liquidity",
+    hint: "Thin or unlocked liquidity, a single pool holding everything",
   },
   {
     id: "regulatory",
     label: "Regulatory",
-    hint: "Lawsuits, enforcement, exchange delistings",
+    hint: "Lawsuits, enforcement, bans",
+  },
+  {
+    id: "sentiment",
+    label: "Sentiment",
+    hint: "A sharp turn in community mood or trust",
   },
   {
     id: "other",
@@ -114,13 +129,31 @@ export const RISK_CATEGORIES = [
   },
 ] as const;
 export type RiskCategory = (typeof RISK_CATEGORIES)[number]["id"];
+/** Older saved flags used these ids. */
+const OLD_CATEGORY: Record<string, RiskCategory> = {
+  team: "founder",
+  security: "exploit",
+};
+export const riskLabel = (id: string) =>
+  RISK_CATEGORIES.find((c) => c.id === (OLD_CATEGORY[id] ?? id))?.label ?? id;
+
+export type FlagStatus = "pending" | "verified" | "rejected";
 
 export interface RiskFlag {
   id: string;
   project: string;
   category: RiskCategory;
+  /** What was found, in the DeFiant's words (optional when a link says it all). */
   note: string;
+  /** The link that shows it: a post, an article, a transaction. */
+  link?: string;
   at: string;
+  /** DeFiant number of whoever flagged it. */
+  by?: number;
+  /** Checked by the AI team (admins): sources and information verified or not. */
+  status?: FlagStatus;
+  reviewedBy?: number;
+  reviewedAt?: string;
 }
 
 interface State {
@@ -130,8 +163,10 @@ interface State {
   listings: Record<string, ListingDecision>;
   /** Your vote for the best Pulse Report, one per project: project slug to report id. */
   votes: Record<string, string>;
-  /** Risks you flagged on projects. */
+  /** Risks flagged on projects. */
   risks: RiskFlag[];
+  /** Community alert id (its source link) to the DeFiant it is linked to, set in God mode. */
+  alertOwners: Record<string, number>;
 }
 
 export const ROLE_NAMES: Record<Role, string> = {
@@ -160,7 +195,8 @@ const FOUNDER: MemberRecord = {
 const ROSTER: MemberRecord[] = squadData.roster.map((number) => ({
   number,
   tier: 3,
-  role: "member",
+  // The AI team: every squad account is an admin.
+  role: "admin",
   status: "active",
   joined: "2026-11-01",
   avatar: null,
@@ -197,6 +233,7 @@ const EMPTY: State = {
   listings: {},
   votes: {},
   risks: [],
+  alertOwners: {},
 };
 let cache: State | null = null;
 const listeners = new Set<() => void>();
@@ -215,7 +252,15 @@ function read(): State {
           : [FOUNDER, ...(saved.members ?? [])],
       ).map(
         // The Special Squad has no rank: it carries every permission, stored as the top tier.
-        (m) => (m.squad && m.tier !== 3 ? { ...m, tier: 3 as TierLevel } : m),
+        // The squad is the AI team: admins at the top tier.
+        (m) =>
+          m.squad && (m.tier !== 3 || m.role === "member")
+            ? {
+                ...m,
+                tier: 3 as TierLevel,
+                role: m.role === "member" ? "admin" : m.role,
+              }
+            : m,
       ),
     };
   } catch {
@@ -467,11 +512,12 @@ export function decideListing(slug: string, decision: ListingDecision | null) {
   });
 }
 
-/** Flags a risk on a project. */
+/** Flags a risk on a project. It waits for the AI team (admins) to verify it. */
 export function flagRisk(
   project: string,
   category: RiskCategory,
   note: string,
+  link = "",
 ) {
   update((s) => ({
     ...s,
@@ -481,11 +527,46 @@ export function flagRisk(
         project,
         category,
         note: note.trim(),
+        link: link.trim() || undefined,
         at: new Date().toISOString(),
+        by: ME.number,
+        status: "pending",
       },
       ...(s.risks ?? []),
     ],
   }));
+}
+
+/** The AI team's verdict on a flag. */
+export function reviewRisk(id: string, status: FlagStatus, by: number) {
+  update((s) => ({
+    ...s,
+    risks: (s.risks ?? []).map((r) =>
+      r.id === id
+        ? { ...r, status, reviewedBy: by, reviewedAt: new Date().toISOString() }
+        : r,
+    ),
+  }));
+}
+
+/** Links a community alert to a DeFiant. */
+export function setAlertOwner(alertId: string, number: number) {
+  update((s) => ({
+    ...s,
+    alertOwners: { ...(s.alertOwners ?? {}), [alertId]: number },
+  }));
+}
+
+/** The DeFiant an alert is linked to: the one set in God mode, else a steady pick from the AI team. */
+export function alertOwner(
+  alertId: string,
+  owners: Record<string, number> | undefined,
+): number {
+  const set = owners?.[alertId];
+  if (set) return set;
+  let h = 0;
+  for (const c of alertId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return squadData.roster[h % squadData.roster.length];
 }
 
 export function removeRisk(id: string) {

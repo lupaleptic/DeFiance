@@ -50,7 +50,7 @@ export function DashboardShell({
 
 function Sidebar() {
   const pathname = usePathname().replace(/\/$/, "");
-  const { members } = useDashboard();
+  const { members, risks = [] } = useDashboard();
   const me = useMe();
   const tasks = useProjectTasks();
   const pendingProjects = tasks.filter((t) => t.pending > 0).length;
@@ -72,6 +72,7 @@ function Sidebar() {
           label: "Task center",
           count: pendingProjects,
         },
+        { href: "/dashboard/flag", label: "Flag a risk" },
       ],
     },
     {
@@ -95,6 +96,13 @@ function Sidebar() {
           count: members.filter((m) => m.squad).length || undefined,
         },
         { href: "/dashboard/admin/listings", label: "Listings" },
+        {
+          href: "/dashboard/admin/alerts",
+          label: "Community alerts",
+          count:
+            risks.filter((r) => (r.status ?? "pending") === "pending").length ||
+            undefined,
+        },
         { href: "/dashboard/admin/data", label: "Aggregated data" },
       ],
     });

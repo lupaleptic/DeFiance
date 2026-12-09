@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { Meter } from "@/components/ui";
 import { AccountRows, ContractRows } from "./check-rows";
 import { PageHeader } from "./page-header";
 import { ReportComposer } from "./report-composer";
 import type { VoteProject } from "./report-voting";
 import { useMe } from "./store";
-import { RiskDialog } from "./task-center";
 import { useProjectTasks } from "./tasks";
 
 const buttonCls =
@@ -24,7 +23,6 @@ export function ProjectWorkspace({
 }) {
   const tasks = useProjectTasks();
   const me = useMe();
-  const [flagging, setFlagging] = useState(false);
   const t = tasks.find((x) => x.project.slug === slug);
 
   if (!t) {
@@ -87,13 +85,12 @@ export function ProjectWorkspace({
           <Link href={`/projects/${p.slug}`} className={buttonCls}>
             Project page ↗
           </Link>
-          <button
-            type="button"
-            onClick={() => setFlagging(true)}
+          <Link
+            href={`/dashboard/flag?project=${p.slug}`}
             className="rounded-md border border-down/40 px-5 py-2 text-sm text-down hover:bg-down/10"
           >
             Flag a risk{t.risks ? ` (${t.risks})` : ""}
-          </button>
+          </Link>
         </div>
       </header>
 
@@ -167,8 +164,6 @@ export function ProjectWorkspace({
           </Link>
         </div>
       )}
-
-      {flagging && <RiskDialog t={t} onClose={() => setFlagging(false)} />}
     </>
   );
 }

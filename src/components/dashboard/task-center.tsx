@@ -1,17 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import { shortDate } from "@/lib/format";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
 import { Meter } from "@/components/ui";
-import {
-  flagRisk,
-  removeRisk,
-  RISK_CATEGORIES,
-  useDashboard,
-  type RiskCategory,
-} from "./store";
 import { useProjectTasks, type ProjectTasks } from "./tasks";
 
 type Show = "all" | "pending" | "completed" | "new";
@@ -23,9 +15,6 @@ const FILTERS: { id: Show; label: string }[] = [
   { id: "completed", label: "Completed" },
   { id: "new", label: "New listings" },
 ];
-
-const riskLabel = (id: RiskCategory) =>
-  RISK_CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
 /** Every project as a box: what's left for you, or Completed. New listings stand out. */
 export function TaskCenter() {
@@ -39,7 +28,8 @@ export function TaskCenter() {
   const [view, setView] = useState<View>(() =>
     params.get("view") === "rows" ? "rows" : "boxes",
   );
-  const [flagging, setFlagging] = useState<ProjectTasks | null>(null);
+  const router = useRouter();
+  const flag = (slug: string) => router.push(`/dashboard/flag?project=${slug}`);
 
   const counts = {
     all: tasks.length,
@@ -153,7 +143,7 @@ export function TaskCenter() {
             <ProjectRow
               key={t.project.slug}
               t={t}
-              onFlag={() => setFlagging(t)}
+              onFlag={() => flag(t.project.slug)}
             />
           ))}
         </ul>
@@ -163,14 +153,10 @@ export function TaskCenter() {
             <ProjectBox
               key={t.project.slug}
               t={t}
-              onFlag={() => setFlagging(t)}
+              onFlag={() => flag(t.project.slug)}
             />
           ))}
         </div>
-      )}
-
-      {flagging && (
-        <RiskDialog t={flagging} onClose={() => setFlagging(null)} />
       )}
     </div>
   );
@@ -318,156 +304,5 @@ function ProjectRow({ t, onFlag }: { t: ProjectTasks; onFlag: () => void }) {
         </button>
       </div>
     </li>
-  );
-}
-
-export function RiskDialog({
-  t,
-  onClose,
-}: {
-  t: ProjectTasks;
-  onClose: () => void;
-}) {
-  const { risks } = useDashboard();
-  const [category, setCategory] = useState<RiskCategory | null>(null);
-  const [note, setNote] = useState("");
-  const [sent, setSent] = useState(false);
-  const mine = (risks ?? []).filter((r) => r.project === t.project.slug);
-  const ready = category && note.trim().length >= 10;
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Flag a risk on ${t.project.name}`}
-        onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-line bg-panel p-5 sm:p-7"
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <div className="text-xs text-down">Flag a risk</div>
-            <h2 className="mt-1 text-2xl font-light uppercase tracking-wide">
-              {t.project.name}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md bg-chip px-4 py-2 text-xs text-ink/80 hover:bg-line"
-          >
-            Close
-          </button>
-        </div>
-
-        {sent ? (
-          <div className="mt-6 border border-up/30 p-5 text-sm text-ink/90">
-            Thanks. Your flag is saved and the team looks at it before anything
-            changes on the project page.
-            <button
-              type="button"
-              onClick={() => {
-                setSent(false);
-                setCategory(null);
-                setNote("");
-              }}
-              className="ml-2 text-up hover:underline"
-            >
-              Flag another
-            </button>
-          </div>
-        ) : (
-          <>
-            <div className="mt-6 text-xs text-muted">What kind of risk?</div>
-            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {RISK_CATEGORIES.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setCategory(c.id)}
-                  aria-pressed={category === c.id}
-                  className={`border p-3 text-left transition ${category === c.id ? "border-down/60 bg-down/[0.06]" : "border-line hover:border-line-strong"}`}
-                >
-                  <div className="text-sm">{c.label}</div>
-                  <div className="mt-1 text-[11px] leading-snug text-muted">
-                    {c.hint}
-                  </div>
-                </button>
-              ))}
-            </div>
-            <label
-              className="mt-5 block text-xs text-muted"
-              htmlFor="risk-note"
-            >
-              What did you see? Add a link if you have one.
-            </label>
-            <textarea
-              id="risk-note"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              rows={3}
-              className="mt-2 w-full border border-line bg-bg p-3 text-sm text-ink focus:border-line-strong focus:outline-none"
-            />
-            <div className="mt-4 flex items-center justify-between gap-4">
-              <span className="text-[11px] text-faint">
-                At least 10 characters.
-              </span>
-              <button
-                type="button"
-                disabled={!ready}
-                onClick={() => {
-                  if (!category) return;
-                  flagRisk(t.project.slug, category, note);
-                  setSent(true);
-                }}
-                className="rounded-md bg-down px-5 py-2 text-sm text-bg disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Flag risk
-              </button>
-            </div>
-          </>
-        )}
-
-        {mine.length > 0 && (
-          <div className="mt-7 border-t border-line pt-5">
-            <div className="text-xs text-muted">
-              Your flags on {t.project.name}
-            </div>
-            <ul className="mt-3 space-y-2">
-              {mine.map((r) => (
-                <li
-                  key={r.id}
-                  className="flex items-start justify-between gap-4 border border-line p-3 text-sm"
-                >
-                  <span className="min-w-0 [overflow-wrap:anywhere]">
-                    <span className="text-down">{riskLabel(r.category)}</span> ·{" "}
-                    <span className="text-ink/80">{r.note}</span>
-                    <span className="mt-1 block text-[11px] text-faint">
-                      {shortDate(r.at)}
-                    </span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => removeRisk(r.id)}
-                    className="shrink-0 text-xs text-muted hover:text-ink"
-                  >
-                    Remove
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </div>
   );
 }

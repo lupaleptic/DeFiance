@@ -37,7 +37,7 @@ jobs:
           cd "/tmp/$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           for try in 1 2 3; do
-            npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" > /tmp/url.txt && break
+            npx -y vercel@latest deploy --prod --yes --archive=tgz --token "$VERCEL_TOKEN" > /tmp/url.txt && break
             [ "$try" = 3 ] && exit 1
             sleep 10
           done

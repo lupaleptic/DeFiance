@@ -43,9 +43,21 @@ jobs:
           echo "SHARE LINK: $LINK"
           echo "::notice title=Share link::$LINK"
           echo "### Share link (expires in ${{ inputs.minutes }} min): $LINK" >> "$GITHUB_STEP_SUMMARY"
+    outputs:
+      name: ${{ steps.deploy.outputs.name }}
+
+  # A separate job, so the first one finishes and its link shows right away.
+  expire:
+    needs: share
+    if: always() && needs.share.outputs.name != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
       - name: Wait
         run: sleep $(( ${{ inputs.minutes }} * 60 ))
       - name: Delete the copy
-        if: always() && steps.deploy.outputs.name != ''
+        if: always()
         run: |
-          curl -s -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/${{ steps.deploy.outputs.name }}" -o /dev/null -w "Deleted: %{http_code}\n"
+          curl -s -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/${{ needs.share.outputs.name }}" -o /dev/null -w "Deleted: %{http_code}\n"

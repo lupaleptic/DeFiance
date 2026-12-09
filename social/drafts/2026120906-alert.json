@@ -1,0 +1,12 @@
+{
+  "id": "2026120906-alert",
+  "kind": "alert",
+  "slot": "midday",
+  "createdAt": "2026-12-09T06:26:26.477Z",
+  "text": "Community alert · Solana ($SOL)\n\nPossible: latitude server outage hits Solana validators, users report stolen funds\n\nUnconfirmed until DeFiants check it. Source and details:\nhttps://lupaleptic.github.io/DeFiance/projects/solana",
+  "image": "social/drafts/2026120906-alert.png",
+  "refs": [
+    "alert:https://news.google.com/rss/articles/CBMilgFBVV95cUxPWXBuSGp6YmExUHlKaWJpVzNfdUgydVF1X0JXdXpCRXZWVUdVeGVoN3dLVGszQ3RQUDBJc3l0VUZvOEkyelRublYzcks5bXphem1jZXNuZ0VrRUNvejVBckI4WjBXVlN3UUN5VkxqSEZ5a3dmQTVpMHE2c1ZUTlB1NUZWUlRsaklpNTFBdWxLSFdCOUxxTVE?oc=5"
+  ],
+  "status": "pending"
+}

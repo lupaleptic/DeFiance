@@ -1,5 +1,6 @@
 import { TeamEmblem } from "@/components/team-emblem";
 import pulse from "@/data/pulse-reports.json";
+import { GUEST_NAME } from "@/lib/me";
 
 /** Every squad number that has published on the site, from the published reports. */
 export const SQUAD_NUMBERS = [
@@ -44,7 +45,7 @@ export function ValidationDisclosure() {
       <ul className="list-disc space-y-1 pl-5">
         <li>AI tools and automated checks that compare the item across independent sources (today CoinGecko, GeckoTerminal, DEX Screener and DefiLlama), and that re-check what people submit as well as their own results;</li>
         <li>DeFiants who confirm items blind and independently;</li>
-        <li>members of the DeFiance team, including the Special Squad.</li>
+        <li>{GUEST_NAME ? "members of the DeFiance team." : "members of the DeFiance team, including the Special Squad."}</li>
       </ul>
       <p>
         An item can be validated by any mix of these. Validated is not a guarantee and not financial advice: sources can be wrong

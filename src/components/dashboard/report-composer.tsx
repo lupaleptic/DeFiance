@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { defiantName, ME } from "@/lib/me";
+import { ME, myName } from "@/lib/me";
 import { update, useDashboard, type Draft } from "./store";
 import { VoteList, type VoteProject } from "./report-voting";
 
@@ -26,7 +26,7 @@ export function ReportComposer({
   voting: VoteProject[];
 }) {
   const { drafts, votes } = useDashboard();
-  const me = defiantName(ME.number);
+  const me = myName(ME.number);
   const asked = useSearchParams().get("project");
   const first = projects.some((p) => p.slug === asked)
     ? asked!
@@ -84,7 +84,7 @@ export function ReportComposer({
           Your Pulse Report
         </h3>
         <span className="text-xs text-faint">
-          Signed as {defiantName(ME.number)}
+          Signed as {myName(ME.number)}
         </span>
       </div>
 

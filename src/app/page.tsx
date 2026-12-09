@@ -9,6 +9,7 @@ import type {
 import { chainInfo, longDate, shortDate, timeUTC } from "@/lib/format";
 import { SectionTitle, status } from "@/components/ui";
 import squad from "@/data/squad.json";
+import { GUEST_NAME } from "@/lib/me";
 import updatesSnapshot from "@/data/updates-snapshot.json";
 
 /** When announcements were last collected: the 3-day window counts back from here. */
@@ -252,10 +253,12 @@ export default async function Home() {
         ))}
       </section>
       <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
-        Validators are the founder and the Special Squad, DeFiance team
-        accounts, until member validation opens. Validations count every
-        contract address and official account confirmed by independent sources
-        and DeFiants. Risks are the ones documented on each project page.
+        {GUEST_NAME
+          ? "Validators are the DeFiance team until member validation opens."
+          : "Validators are the founder and the Special Squad, DeFiance team accounts, until member validation opens."}{" "}
+        Validations count every contract address and official account confirmed
+        by independent sources and DeFiants. Risks are the ones documented on
+        each project page.
       </p>
 
       {/* Latest announcements */}
@@ -488,8 +491,9 @@ export default async function Home() {
           </div>
           {featured.r.author.team && (
             <p className="mt-2 px-1 text-[11px] text-faint sm:px-6">
-              Reports so far come from the Special Squad, DeFiance team accounts
-              that are AI assisted, until member reports open.
+              {GUEST_NAME
+                ? "Reports so far are written by the DeFiance team with AI assistance, until member reports open."
+                : "Reports so far come from the Special Squad, DeFiance team accounts that are AI assisted, until member reports open."}
             </p>
           )}
         </section>

@@ -2,6 +2,7 @@ import type { ContractAddress } from "@/lib/types";
 import { chainInfo, shortAddress, shortDate } from "@/lib/format";
 import { Card, VerificationBadge } from "../ui";
 import { CopyButton } from "./copy-button";
+import { GUEST_NAME } from "@/lib/me";
 
 /** Rows shown before "Show all" (some tokens live on dozens of chains). */
 const SHOWN = 6;
@@ -51,7 +52,7 @@ function Row({ c }: { c: ContractAddress }) {
         <VerificationBadge v={c.verification} />
         {verified && !!c.verification.squad && (
           <span className="mt-1 block whitespace-nowrap text-right text-[11px] text-muted lg:text-left">
-            {c.verification.squad} squad checks
+            {c.verification.squad} {GUEST_NAME ? "team" : "squad"} checks
           </span>
         )}
       </div>
@@ -132,8 +133,11 @@ export function ContractAddresses({
               Collected from <span className="text-ink">{collected}</span>. An
               address shows as <span className="text-ink">Validated</span> once
               it is read on its own blockchain and independent sources agree,
-              then cross-checked by the AI Special Squad (DeFiance team
-              accounts). Until then, check it on the explorer before you use it.
+              then cross-checked by{" "}
+              {GUEST_NAME
+                ? "the DeFiance team with AI assistance"
+                : "the AI Special Squad (DeFiance team accounts)"}
+              . Until then, check it on the explorer before you use it.
             </>
           ) : (
             <>

@@ -8,8 +8,8 @@
  * Once accounts exist this moves to the server, where tiers and roles must be
  * enforced: a browser can't be trusted with permissions.
  */
-import { useSyncExternalStore } from "react";
-import { ME } from "@/lib/me";
+import { useMemo, useSyncExternalStore } from "react";
+import { GUEST_NAME, ME } from "@/lib/me";
 import { rankLabel } from "@/lib/ranks";
 import squadData from "@/data/squad.json";
 
@@ -72,14 +72,46 @@ export interface ListingDecision {
 
 /** Kinds of risk a DeFiant can flag on a project. */
 export const RISK_CATEGORIES = [
-  { id: "contract", label: "Smart contract", hint: "Upgradeable without a timelock, owner can mint or freeze, unaudited code" },
-  { id: "team", label: "Team or rug", hint: "Anonymous team selling, wallets dumping, project gone quiet" },
-  { id: "liquidity", label: "Liquidity", hint: "Thin or unlocked liquidity, a single pool holding everything" },
-  { id: "tokenomics", label: "Tokenomics and unlocks", hint: "Big unlocks ahead, heavy emissions, a few wallets holding most of it" },
-  { id: "scam", label: "Scam or impersonation", hint: "Fake site, copycat token, phishing links in official channels" },
-  { id: "security", label: "Security incident", hint: "A hack, an exploit or a bridge problem" },
-  { id: "regulatory", label: "Regulatory", hint: "Lawsuits, enforcement, exchange delistings" },
-  { id: "other", label: "Something else", hint: "Anything that doesn't fit above" },
+  {
+    id: "contract",
+    label: "Smart contract",
+    hint: "Upgradeable without a timelock, owner can mint or freeze, unaudited code",
+  },
+  {
+    id: "team",
+    label: "Team or rug",
+    hint: "Anonymous team selling, wallets dumping, project gone quiet",
+  },
+  {
+    id: "liquidity",
+    label: "Liquidity",
+    hint: "Thin or unlocked liquidity, a single pool holding everything",
+  },
+  {
+    id: "tokenomics",
+    label: "Tokenomics and unlocks",
+    hint: "Big unlocks ahead, heavy emissions, a few wallets holding most of it",
+  },
+  {
+    id: "scam",
+    label: "Scam or impersonation",
+    hint: "Fake site, copycat token, phishing links in official channels",
+  },
+  {
+    id: "security",
+    label: "Security incident",
+    hint: "A hack, an exploit or a bridge problem",
+  },
+  {
+    id: "regulatory",
+    label: "Regulatory",
+    hint: "Lawsuits, enforcement, exchange delistings",
+  },
+  {
+    id: "other",
+    label: "Something else",
+    hint: "Anything that doesn't fit above",
+  },
 ] as const;
 export type RiskCategory = (typeof RISK_CATEGORIES)[number]["id"];
 
@@ -214,7 +246,12 @@ export function useDashboard(): State {
 /** The signed-in DeFiant's record. */
 export function useMe(): MemberRecord {
   const { members } = useDashboard();
-  return members.find((m) => m.number === ME.number) ?? FOUNDER;
+  const me = members.find((m) => m.number === ME.number) ?? FOUNDER;
+  // A guest preview sees the dashboard as a regular member.
+  return useMemo(
+    () => (GUEST_NAME ? { ...me, role: "member" as const } : me),
+    [me],
+  );
 }
 
 export const canUseGodMode = (m: MemberRecord) =>
@@ -431,11 +468,21 @@ export function decideListing(slug: string, decision: ListingDecision | null) {
 }
 
 /** Flags a risk on a project. */
-export function flagRisk(project: string, category: RiskCategory, note: string) {
+export function flagRisk(
+  project: string,
+  category: RiskCategory,
+  note: string,
+) {
   update((s) => ({
     ...s,
     risks: [
-      { id: `${project}:${Date.now()}`, project, category, note: note.trim(), at: new Date().toISOString() },
+      {
+        id: `${project}:${Date.now()}`,
+        project,
+        category,
+        note: note.trim(),
+        at: new Date().toISOString(),
+      },
       ...(s.risks ?? []),
     ],
   }));

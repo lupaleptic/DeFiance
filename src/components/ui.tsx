@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Verification } from "@/lib/types";
+import { GUEST_NAME } from "@/lib/me";
 
 export function Card({
   children,
@@ -69,7 +70,7 @@ export function VerificationBadge({
     return (
       <span
         className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-up/30 bg-up/10 px-2.5 py-0.5 text-[11px] text-up"
-        title={`Validated${v.source ? `: ${v.source} agree` : ""}.${v.squad ? ` Cross-checked ${v.squad} times by the AI Special Squad (DeFiance team accounts).` : ""} See About.`}
+        title={`Validated${v.source ? `: ${v.source} agree` : ""}.${v.squad ? ` Cross-checked ${v.squad} times by ${GUEST_NAME ? "the DeFiance team with AI assistance" : "the AI Special Squad (DeFiance team accounts)"}.` : ""} ${GUEST_NAME ? "" : " See About."}`}
       >
         <CheckIcon />
         Validated
@@ -167,7 +168,9 @@ export function Tile({
   className?: string;
 }) {
   return (
-    <div className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${className}`}>
+    <div
+      className={`flex min-w-0 flex-col border border-line bg-panel p-5 sm:p-7 ${className}`}
+    >
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h3 className="text-lg font-light uppercase tracking-wide">{title}</h3>
         {meta && <div className="text-xs text-muted">{meta}</div>}
@@ -178,10 +181,19 @@ export function Tile({
 }
 
 /** A thin progress line, as on the project page. */
-export function Meter({ value, className = "bg-up" }: { value: number; className?: string }) {
+export function Meter({
+  value,
+  className = "bg-up",
+}: {
+  value: number;
+  className?: string;
+}) {
   return (
     <div className="h-[3px] bg-line">
-      <div className={`h-full transition-all duration-500 ${className}`} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
+      <div
+        className={`h-full transition-all duration-500 ${className}`}
+        style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
+      />
     </div>
   );
 }

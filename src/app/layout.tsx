@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GUEST_NAME } from "@/lib/me";
 import { SiteHeader } from "@/components/site-header";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
@@ -20,11 +21,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <footer className="mx-auto flex w-full max-w-[1720px] flex-wrap items-center justify-between gap-3 px-5 py-10 text-xs text-faint sm:px-10">
-          <span>DeFiance · Every address validated. Every approval on the record.</span>
+          <span>
+            DeFiance · Every address validated. Every approval on the record.
+          </span>
           <nav aria-label="Legal" className="flex gap-5">
-            <Link href="/about" className="hover:text-ink">About</Link>
-            <Link href="/terms" className="hover:text-ink">Terms</Link>
-            <Link href="/join" className="hover:text-ink">Join</Link>
+            {!GUEST_NAME && (
+              <Link href="/about" className="hover:text-ink">
+                About
+              </Link>
+            )}
+            <Link href="/terms" className="hover:text-ink">
+              Terms
+            </Link>
+            <Link href="/join" className="hover:text-ink">
+              Join
+            </Link>
           </nav>
         </footer>
       </body>

@@ -41,6 +41,7 @@ jobs:
           LINK="${LINK:-$DEPLOY}"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "SHARE LINK: $LINK"
+          echo "::notice title=Share link::$LINK"
           echo "### Share link (expires in ${{ inputs.minutes }} min): $LINK" >> "$GITHUB_STEP_SUMMARY"
       - name: Wait
         run: sleep $(( ${{ inputs.minutes }} * 60 ))

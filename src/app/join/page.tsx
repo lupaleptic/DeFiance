@@ -14,6 +14,11 @@ export default function Join() {
           Become a DeFiant
         </h1>
         <p className="mt-4 text-muted">
+          DeFiants check contract addresses and official accounts, flag risks
+          and write Pulse Reports. You&apos;re known only by your number, and
+          you move up by building a track record.
+        </p>
+        <p className="mt-3 text-sm text-faint">
           Read this before you sign up. It is part of the terms you accept.
         </p>
 

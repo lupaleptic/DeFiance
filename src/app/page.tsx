@@ -247,6 +247,11 @@ export default async function Home() {
           <p className="mt-5 text-lg font-light text-muted sm:text-2xl">
             Every approval on the record.
           </p>
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted">
+            Crypto projects in one place, with the contract addresses and
+            official accounts checked by the community. Plus the news, events,
+            unlocks and risks that matter, each with its source.
+          </p>
         </div>
         <div className="flex items-end lg:col-span-6">
           <AddressCheck addresses={addresses} projects={projectEntries} />

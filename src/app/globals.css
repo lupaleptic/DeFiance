@@ -48,3 +48,38 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pulse-dot { animation: none; }
 }
+
+/* Motion (src/components/motion): product demo scenes, from the motion lab */
+.mo-stage { position: relative; height: 380px; overflow: hidden; font-size: 13px; }
+.mo-in { position: absolute; inset: 22px; }
+.mo-cursor { position: absolute; left: 90%; top: 90%; width: 18px; height: 18px; z-index: 9; pointer-events: none; transition: left .9s cubic-bezier(.45,0,.2,1), top .9s cubic-bezier(.45,0,.2,1), transform .15s; }
+.mo-cursor.click { transform: scale(.82); }
+.mo-lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--color-faint); }
+.mo-box { border: 1px solid var(--color-line); background: var(--color-bg); border-radius: 6px; padding: 9px 12px; color: var(--color-muted); transition: border-color .3s, color .3s; }
+.mo-box.on { border-color: #3a3a3a; color: var(--color-ink); }
+.mo-mono { font-family: var(--font-mono), ui-monospace, monospace; }
+.mo-btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 18px; border-radius: 6px; background: var(--color-ink); color: var(--color-bg); transition: transform .15s, opacity .3s; }
+.mo-btn.press { transform: scale(.96); }
+.mo-btn.off { opacity: .35; }
+.mo-row { display: grid; grid-template-columns: 9px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--color-line); transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.mo-dot { width: 9px; height: 9px; border-radius: 50%; background: #2a2a2a; transition: background .35s; }
+.mo-pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--color-chip); color: var(--color-muted); transition: background .3s, color .3s; }
+.mo-pill.v { background: rgba(31,224,122,.12); color: var(--color-up); }
+.mo-pill.p { background: rgba(255,178,31,.12); color: var(--color-warn); }
+.mo-toast { position: absolute; left: 22px; right: 22px; bottom: 22px; border: 1px solid #3a3a3a; background: var(--color-panel); padding: 12px 14px; display: flex; gap: 10px; align-items: center; transform: translateY(140%); opacity: 0; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.mo-toast.show { transform: none; opacity: 1; }
+.mo-meter { height: 3px; background: var(--color-line); overflow: hidden; }
+.mo-meter i { display: block; height: 100%; width: 0; background: var(--color-ink); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.mo-big { font-weight: 200; font-size: 64px; line-height: 1; letter-spacing: -.03em; }
+.mo-caret { display: inline-block; width: 1px; height: 14px; background: var(--color-ink); vertical-align: -2px; margin-left: 1px; animation: mo-blink 1s steps(1) infinite; }
+@keyframes mo-blink { 50% { opacity: 0; } }
+.mo-bell { width: 18px; height: 18px; transform-origin: 50% 10%; }
+.mo-bell.ring { animation: mo-ring 1s ease; }
+@keyframes mo-ring { 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
+.mo-opt { padding: 8px 12px; color: var(--color-muted); transition: background .2s, color .2s; }
+.mo-opt.hi { background: var(--color-chip); color: var(--color-ink); }
+.mo-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); border: 1px solid #3a3a3a; background: var(--color-panel); border-radius: 6px; overflow: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .25s; z-index: 5; pointer-events: none; }
+.mo-menu.open { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mo-stage *, .mo-cursor { transition: none !important; animation: none !important; }
+}

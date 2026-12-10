@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s · DeFiance",
   },
   description:
-    "Every address validated. Every approval on the record. Validated DeFi and crypto projects.",
+    "Every address validated. Every approval on the record. Crypto projects in one place, with contract addresses and official accounts checked by the community.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

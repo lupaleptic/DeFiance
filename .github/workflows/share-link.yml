@@ -40,7 +40,9 @@ jobs:
       - name: Deploy to Vercel
         id: deploy
         run: |
-          NAME="defiance-share-$(openssl rand -hex 4)"
+          # The end time (unix minutes) is in the name, so the hourly cleanup
+          # (share-cleanup.yml) can delete links that outlast a job.
+          NAME="defiance-share-$(openssl rand -hex 4)-e$(( $(date +%s) / 60 + ${{ inputs.minutes }} ))"
           mv out "/tmp/$NAME"
           cd "/tmp/$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
@@ -61,9 +63,10 @@ jobs:
   # A separate job, so the first one finishes and its link shows right away.
   expire:
     needs: share
-    if: always() && needs.share.outputs.name != ''
+    # A job can wait at most a few hours; longer links are deleted by share-cleanup.yml.
+    if: always() && needs.share.outputs.name != '' && fromJSON(inputs.minutes) <= 300
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 330
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:

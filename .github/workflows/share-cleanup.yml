@@ -1,0 +1,35 @@
+# Deletes expired share links on Vercel. Each share project's name ends with
+# -e<unix minutes>, its end time; anything past it is removed. Runs hourly.
+name: Share link cleanup
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Delete expired share projects
+        run: |
+          [ -z "$VERCEL_TOKEN" ] && { echo "No VERCEL_TOKEN"; exit 0; }
+          NOW=$(( $(date +%s) / 60 ))
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects?search=defiance-share&limit=100" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s).projects||[])console.log(p.name)})' \
+            | while read -r NAME; do
+                case "$NAME" in defiance-share-*) ;; *) continue;; esac
+                EXP="${NAME##*-e}"
+                case "$EXP" in ''|*[!0-9]*) continue;; esac
+                if [ "$NOW" -ge "$EXP" ]; then
+                  curl -s -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$NAME" -o /dev/null -w "Deleted $NAME: %{http_code}\n"
+                else
+                  echo "Keeping $NAME ($(( EXP - NOW )) min left)"
+                fi
+              done

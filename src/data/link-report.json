@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-07T15:50:01.874Z",
+  "checkedAt": "2026-12-14T21:16:36.231Z",
   "total": 1184,
   "count": {
-    "ok": 812,
+    "ok": 803,
     "broken": 17,
-    "blocked": 355,
-    "error": 0
+    "blocked": 363,
+    "error": 1
   },
   "problems": [
     {
@@ -145,6 +145,15 @@
       "result": "broken",
       "where": [
         "account › pump-fun › x"
+      ]
+    },
+    {
+      "url": "https://dogwifcoin.org/",
+      "status": 0,
+      "result": "error",
+      "reason": "ETIMEDOUT",
+      "where": [
+        "account › dogwifhat › website"
       ]
     },
     {
@@ -1204,19 +1213,19 @@
       ]
     },
     {
-      "url": "https://dogwifcoin.org/",
-      "status": 403,
-      "result": "blocked",
-      "where": [
-        "account › dogwifhat › website"
-      ]
-    },
-    {
       "url": "https://etherscan.io/address/0x031de51f3e8016514bd0963d0b2ab825a591db9a",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › espresso › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › basic-attention › ethereum"
       ]
     },
     {
@@ -1228,19 +1237,19 @@
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x111111111117dc0aa78b770fa6a738034120c302",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › 1inch › ethereum"
-      ]
-    },
-    {
       "url": "https://etherscan.io/address/0x1151cb3d861920e07a38e03eead12c32178567f6",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › bonk › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x118b70df4f06fa5678e7d543e6066e028c8ea0c0",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › kite › ethereum"
       ]
     },
     {
@@ -1252,11 +1261,27 @@
       ]
     },
     {
+      "url": "https://etherscan.io/address/0x12e2b8033420270db2f3b328e32370cb5b2ca134",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › safepal › ethereum"
+      ]
+    },
+    {
       "url": "https://etherscan.io/address/0x152649ea73beab28c5b49b26eb48f7ead6d4c898",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › pancakeswap › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x198d14f2ad9ce69e76ea330b374de4957c3f850a",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › ainft › ethereum"
       ]
     },
     {
@@ -1268,35 +1293,11 @@
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x3506424f91fd33084466f402d5d97f05f8e3b4af",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › chiliz › ethereum"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/0x3845badade8e6dff049820680d1f14bd3903a5d0",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › the-sandbox › ethereum"
-      ]
-    },
-    {
       "url": "https://etherscan.io/address/0x44ff8620b8ca30902395a7bd3f2407e1a091bf73",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › virtuals-protocol › ethereum"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/0x455e53cbb86018ac2b8092fdcd39d8444affc3f6",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › pol-ex-matic › ethereum"
       ]
     },
     {
@@ -1308,11 +1309,35 @@
       ]
     },
     {
+      "url": "https://etherscan.io/address/0x626e8036deb333b408be468f951bdb42433cbf18",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › aioz-network › ethereum"
+      ]
+    },
+    {
       "url": "https://etherscan.io/address/0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › beam › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x6418c0dd099a9fda397c766304cdd918233e8847",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › pudgy-penguins › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › maple-finance › ethereum"
       ]
     },
     {
@@ -1324,19 +1349,27 @@
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x666d875c600aa06ac1cf15641361dec3b00432ef",
+      "url": "https://etherscan.io/address/0x64d0f55cd8c7133a9d7102b13987235f486f2224",
       "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › btse-token › ethereum"
+        "explorer › swissborg › ethereum"
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x6810e776880c02933d47db1b9fc05908e5386b96",
+      "url": "https://etherscan.io/address/0x66a5cfb2e9c529f14fe6364ad1075df3a649c0a5",
       "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › gnosis › ethereum"
+        "explorer › zksync › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0x6944e1df6bf5972305f9ab25df47ef10de01bcc8",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › unibase › ethereum"
       ]
     },
     {
@@ -1348,11 +1381,11 @@
       ]
     },
     {
-      "url": "https://etherscan.io/address/0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24",
+      "url": "https://etherscan.io/address/0x699ccf919c1dfdfa4c374292f42cadc9899bf753",
       "status": 429,
       "result": "blocked",
       "where": [
-        "explorer › render › ethereum"
+        "explorer › vision › ethereum"
       ]
     },
     {
@@ -1377,14 +1410,6 @@
       "result": "blocked",
       "where": [
         "explorer › sosovalue › ethereum"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/0x7dd9c5cba05e151c895fde1cf355c9a1d5da6429",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › golem › ethereum"
       ]
     },
     {
@@ -1436,14 +1461,6 @@
       ]
     },
     {
-      "url": "https://etherscan.io/address/0xa12cc123ba206d4031d1c7f6223d1c2ec249f4f3",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › zama › ethereum"
-      ]
-    },
-    {
       "url": "https://etherscan.io/address/0xa1313eb9f3a445606d9583bcac3ebeb56a858279",
       "status": 429,
       "result": "blocked",
@@ -1460,11 +1477,27 @@
       ]
     },
     {
+      "url": "https://etherscan.io/address/0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › artificial-superintelligence-alliance › ethereum"
+      ]
+    },
+    {
       "url": "https://etherscan.io/address/0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › derive › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xb50721bcf8d664c30412cfbc6cf7a15145234ad1",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › arbitrum › ethereum"
       ]
     },
     {
@@ -1476,11 +1509,51 @@
       ]
     },
     {
+      "url": "https://etherscan.io/address/0xbb0e17ef65f82ab018d8edd776e8dd940327b28b",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › axie-infinity › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xc07e1300dc138601fa6b0b59f8d0fa477e690589",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › quack-ai › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › ethereum-name-service › ethereum"
+      ]
+    },
+    {
       "url": "https://etherscan.io/address/0xc669928185dbce49d2230cc9b0979be6dc797957",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › bittorrent › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › the-graph › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xca14007eff0db1f8135f4c25b34de49ab0d42766",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › starknet › ethereum"
       ]
     },
     {
@@ -1492,27 +1565,11 @@
       ]
     },
     {
-      "url": "https://etherscan.io/address/0xd533a949740bb3306d119cc777fa900ba034cd52",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › curve-dao › ethereum"
-      ]
-    },
-    {
       "url": "https://etherscan.io/address/0xd7c49cee7e9188cca6ad8ff264c1da2e69d4cf3b",
       "status": 429,
       "result": "blocked",
       "where": [
         "explorer › nexus-mutual › ethereum"
-      ]
-    },
-    {
-      "url": "https://etherscan.io/address/0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
-      "status": 429,
-      "result": "blocked",
-      "where": [
-        "explorer › world-liberty-financial › ethereum"
       ]
     },
     {
@@ -1545,6 +1602,22 @@
       "result": "blocked",
       "where": [
         "explorer › eigencloud-prev-eigenlayer › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xf091867ec603a6628ed83d274e835539d82e9cc8",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › zetachain › ethereum"
+      ]
+    },
+    {
+      "url": "https://etherscan.io/address/0xf57e7e7c23978c3caec3c3548e3d615c346e79ff",
+      "status": 429,
+      "result": "blocked",
+      "where": [
+        "explorer › immutable › ethereum"
       ]
     },
     {

@@ -5,9 +5,11 @@
     "brief:2026-12-11",
     "brief:2026-12-12",
     "brief:2026-12-13",
-    "report:provenance-blockchain:6"
+    "report:provenance-blockchain:6",
+    "brief:2026-12-15"
   ],
   "drafts": [
+    "2026121505-brief",
     "2026121323-report",
     "2026121300-brief",
     "2026121201-brief",

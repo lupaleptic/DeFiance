@@ -1,0 +1,12 @@
+{
+  "id": "2026121618-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2026-12-16T18:53:28.584Z",
+  "text": "New on DeFiance · Nexus Mutual ($NXM)\n\nNexus Mutual is a decentralized insurance protocol built on Ethereum that currently offers cover for smart contracts on the Ethereum blockchain,…\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/nexus-mutual",
+  "image": "social/drafts/2026121618-listing.png",
+  "refs": [
+    "listing:nexus-mutual"
+  ],
+  "status": "pending"
+}

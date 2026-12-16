@@ -7,9 +7,11 @@
     "brief:2026-12-13",
     "report:provenance-blockchain:6",
     "brief:2026-12-15",
-    "brief:2026-12-16"
+    "brief:2026-12-16",
+    "listing:nexus-mutual"
   ],
   "drafts": [
+    "2026121618-listing",
     "2026121603-brief",
     "2026121505-brief",
     "2026121323-report",

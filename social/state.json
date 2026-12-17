@@ -9,9 +9,11 @@
     "brief:2026-12-15",
     "brief:2026-12-16",
     "listing:nexus-mutual",
-    "brief:2026-12-17"
+    "brief:2026-12-17",
+    "listing:1inch"
   ],
   "drafts": [
+    "2026121715-listing",
     "2026121701-brief",
     "2026121618-listing",
     "2026121603-brief",

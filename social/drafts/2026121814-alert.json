@@ -1,0 +1,12 @@
+{
+  "id": "2026121814-alert",
+  "kind": "alert",
+  "slot": "midday",
+  "createdAt": "2026-12-18T14:57:10.105Z",
+  "text": "Community alert · Bitcoin ($BTC)\n\nPossible: mercado Bitcoin Reopens 191 Coins After $46M Hack Explained\n\nUnconfirmed until DeFiants check it. Source and details:\nhttps://lupaleptic.github.io/DeFiance/projects/bitcoin",
+  "image": "social/drafts/2026121814-alert.png",
+  "refs": [
+    "alert:https://news.google.com/rss/articles/CBMiO0FVX3lxTE82eDRxR3E4SXZCWmtGU2dvZzU0aHV0dF9EVzVzY253a1NRSWNrUXhtMDVpYTl6LUZ3NVBV?oc=5"
+  ],
+  "status": "pending"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "2026121820-report",
+  "kind": "report",
+  "slot": "evening",
+  "createdAt": "2026-12-18T20:29:31.062Z",
+  "text": "Pulse Report · Filecoin ($FIL) · 5.0/10\n\n\"Balanced view: big capacity, demand test\"\n\nFilecoin has massive capacity, a respected team and a clear new focus on paid deals with Onchain Cloud. but real demand is still small,…\n\nAll reports: https://lupaleptic.github.io/DeFiance/projects/filecoin#pulse",
+  "image": "social/drafts/2026121820-report.png",
+  "refs": [
+    "report:filecoin:6"
+  ],
+  "status": "pending"
+}

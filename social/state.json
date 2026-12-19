@@ -13,9 +13,11 @@
     "listing:1inch",
     "report:binancelife:14",
     "alert:https://news.google.com/rss/articles/CBMiO0FVX3lxTE82eDRxR3E4SXZCWmtGU2dvZzU0aHV0dF9EVzVzY253a1NRSWNrUXhtMDVpYTl6LUZ3NVBV?oc=5",
-    "report:filecoin:6"
+    "report:filecoin:6",
+    "alert:https://t.me/lookonchainchannel/11670"
   ],
   "drafts": [
+    "2026121914-alert",
     "2026121820-report",
     "2026121814-alert",
     "2026121720-report",

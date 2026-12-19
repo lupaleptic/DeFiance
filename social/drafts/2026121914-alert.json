@@ -1,0 +1,12 @@
+{
+  "id": "2026121914-alert",
+  "kind": "alert",
+  "slot": "midday",
+  "createdAt": "2026-12-19T14:03:37.122Z",
+  "text": "Community alert · Ethereum ($ETH)\n\nPossible: gala Games(@GoGalaGames) has been exploited, with a large amount of assets stolen from the Gala Games Bridge…\n\nUnconfirmed until DeFiants check it. Source and details:\nhttps://lupaleptic.github.io/DeFiance/projects/ethereum",
+  "image": "social/drafts/2026121914-alert.png",
+  "refs": [
+    "alert:https://t.me/lookonchainchannel/11670"
+  ],
+  "status": "pending"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "2026121919-report",
+  "kind": "report",
+  "slot": "evening",
+  "createdAt": "2026-12-19T19:46:59.632Z",
+  "text": "Pulse Report · Aave ($AAVE) · 7.0/10\n\n\"Excellent protocol, messy governance\"\n\nAave has the strongest lending record in DeFi, real revenue and a clean 16 million supply, with V4 now live. The concerns are governance:…\n\nAll reports: https://lupaleptic.github.io/DeFiance/projects/aave#pulse",
+  "image": "social/drafts/2026121919-report.png",
+  "refs": [
+    "report:aave:14"
+  ],
+  "status": "pending"
+}

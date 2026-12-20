@@ -17,9 +17,11 @@
     "alert:https://t.me/lookonchainchannel/11670",
     "report:aave:14",
     "report:just:14",
-    "alert:https://t.me/lookonchainchannel/11683"
+    "alert:https://t.me/lookonchainchannel/11683",
+    "report:pump-fun:14"
   ],
   "drafts": [
+    "2026122019-report",
     "2026122014-alert",
     "2026121922-report",
     "2026121919-report",

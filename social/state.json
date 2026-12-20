@@ -16,9 +16,11 @@
     "report:filecoin:6",
     "alert:https://t.me/lookonchainchannel/11670",
     "report:aave:14",
-    "report:just:14"
+    "report:just:14",
+    "alert:https://t.me/lookonchainchannel/11683"
   ],
   "drafts": [
+    "2026122014-alert",
     "2026121922-report",
     "2026121919-report",
     "2026121914-alert",

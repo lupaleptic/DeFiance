@@ -1,0 +1,12 @@
+{
+  "id": "2026122014-alert",
+  "kind": "alert",
+  "slot": "midday",
+  "createdAt": "2026-12-20T14:25:28.425Z",
+  "text": "Community alert · Uniswap ($UNI)\n\nPossible: this guy bought 648,485 $UNI ($3.86M) at $5.95 three months ago.\n\nUnconfirmed until DeFiants check it. Source and details:\nhttps://lupaleptic.github.io/DeFiance/projects/uniswap",
+  "image": "social/drafts/2026122014-alert.png",
+  "refs": [
+    "alert:https://t.me/lookonchainchannel/11683"
+  ],
+  "status": "pending"
+}

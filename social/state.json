@@ -19,9 +19,11 @@
     "report:just:14",
     "alert:https://t.me/lookonchainchannel/11683",
     "report:pump-fun:14",
-    "report:official-trump:6"
+    "report:official-trump:6",
+    "listing:zksync"
   ],
   "drafts": [
+    "2026122117-listing",
     "2026122023-report",
     "2026122019-report",
     "2026122014-alert",

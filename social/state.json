@@ -21,9 +21,11 @@
     "report:pump-fun:14",
     "report:official-trump:6",
     "listing:zksync",
-    "brief:2026-12-22"
+    "brief:2026-12-22",
+    "listing:immutable"
   ],
   "drafts": [
+    "2026122215-listing",
     "2026122202-brief",
     "2026122117-listing",
     "2026122023-report",

@@ -1,0 +1,12 @@
+{
+  "id": "2026122215-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2026-12-22T15:49:07.653Z",
+  "text": "New on DeFiance · Immutable ($IMX)\n\nIMX is the native token for the Immutable X network, the first zk-rollup for NFT on Ethereum.\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/immutable",
+  "image": "social/drafts/2026122215-listing.png",
+  "refs": [
+    "listing:immutable"
+  ],
+  "status": "pending"
+}

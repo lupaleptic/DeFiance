@@ -20,9 +20,11 @@
     "alert:https://t.me/lookonchainchannel/11683",
     "report:pump-fun:14",
     "report:official-trump:6",
-    "listing:zksync"
+    "listing:zksync",
+    "brief:2026-12-22"
   ],
   "drafts": [
+    "2026122202-brief",
     "2026122117-listing",
     "2026122023-report",
     "2026122019-report",

@@ -22,9 +22,11 @@
     "report:official-trump:6",
     "listing:zksync",
     "brief:2026-12-22",
-    "listing:immutable"
+    "listing:immutable",
+    "report:render:14"
   ],
   "drafts": [
+    "2026122221-report",
     "2026122215-listing",
     "2026122202-brief",
     "2026122117-listing",

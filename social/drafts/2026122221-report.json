@@ -1,0 +1,12 @@
+{
+  "id": "2026122221-report",
+  "kind": "report",
+  "slot": "evening",
+  "createdAt": "2026-12-22T21:25:09.896Z",
+  "text": "Pulse Report · Render ($RENDER) · 6.0/10\n\n\"Balanced view: real network, revenue gap\"\n\nRender has a working GPU network, strong creative roots, a sound burn model and growing AI demand. but revenue is small, minting runs on a…\n\nAll reports: https://lupaleptic.github.io/DeFiance/projects/render#pulse",
+  "image": "social/drafts/2026122221-report.png",
+  "refs": [
+    "report:render:14"
+  ],
+  "status": "pending"
+}

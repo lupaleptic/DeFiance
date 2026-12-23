@@ -1,0 +1,12 @@
+{
+  "id": "2026122315-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2026-12-23T15:44:30.795Z",
+  "text": "New on DeFiance · SafePal ($SFP)\n\nSafePal is a cryptocurrency wallet that aims to provide a secure and user-friendly crypto management platform for the masses.\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/safepal",
+  "image": "social/drafts/2026122315-listing.png",
+  "refs": [
+    "listing:safepal"
+  ],
+  "status": "pending"
+}

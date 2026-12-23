@@ -24,9 +24,11 @@
     "brief:2026-12-22",
     "listing:immutable",
     "report:render:14",
-    "listing:safepal"
+    "listing:safepal",
+    "report:gate:14"
   ],
   "drafts": [
+    "2026122321-report",
     "2026122315-listing",
     "2026122221-report",
     "2026122215-listing",

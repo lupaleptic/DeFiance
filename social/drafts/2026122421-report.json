@@ -1,0 +1,12 @@
+{
+  "id": "2026122421-report",
+  "kind": "report",
+  "slot": "evening",
+  "createdAt": "2026-12-24T21:15:34.053Z",
+  "text": "Pulse Report · Aptos ($APT) · 6.0/10\n\n\"Balanced view: fixed token, adoption next\"\n\nAptos fixed its token model with a cap, lower rewards and fee burns, and most unlocks are done. it has strong tech and a known team. but…\n\nAll reports: https://lupaleptic.github.io/DeFiance/projects/aptos#pulse",
+  "image": "social/drafts/2026122421-report.png",
+  "refs": [
+    "report:aptos:6"
+  ],
+  "status": "pending"
+}

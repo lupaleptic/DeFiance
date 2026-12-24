@@ -25,9 +25,11 @@
     "listing:immutable",
     "report:render:14",
     "listing:safepal",
-    "report:gate:14"
+    "report:gate:14",
+    "listing:cheems-token"
   ],
   "drafts": [
+    "2026122415-listing",
     "2026122321-report",
     "2026122315-listing",
     "2026122221-report",

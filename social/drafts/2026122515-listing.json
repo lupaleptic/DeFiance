@@ -1,0 +1,12 @@
+{
+  "id": "2026122515-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2026-12-25T15:39:45.375Z",
+  "text": "New on DeFiance · Diem ($DIEM)\n\nDIEM transforms AI compute from a service you rent into an onchain asset you own: tokenized intelligence.\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/diem",
+  "image": "social/drafts/2026122515-listing.png",
+  "refs": [
+    "listing:diem"
+  ],
+  "status": "pending"
+}

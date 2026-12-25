@@ -27,9 +27,11 @@
     "listing:safepal",
     "report:gate:14",
     "listing:cheems-token",
-    "report:aptos:6"
+    "report:aptos:6",
+    "listing:diem"
   ],
   "drafts": [
+    "2026122515-listing",
     "2026122421-report",
     "2026122415-listing",
     "2026122321-report",

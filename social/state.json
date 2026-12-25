@@ -28,9 +28,11 @@
     "report:gate:14",
     "listing:cheems-token",
     "report:aptos:6",
-    "listing:diem"
+    "listing:diem",
+    "report:terra-luna-classic:6"
   ],
   "drafts": [
+    "2026122521-report",
     "2026122515-listing",
     "2026122421-report",
     "2026122415-listing",

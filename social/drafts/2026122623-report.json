@@ -1,0 +1,12 @@
+{
+  "id": "2026122623-report",
+  "kind": "report",
+  "slot": "evening",
+  "createdAt": "2026-12-26T23:38:43.506Z",
+  "text": "Pulse Report · LayerZero ($ZRO) · 6.0/10\n\n\"Balanced view: key infrastructure, token catching up\"\n\nLayerZero is core cross chain infrastructure with strong audits, a buyback from investors and new burns through Zero and ATLAS. but the…\n\nAll reports: https://lupaleptic.github.io/DeFiance/projects/layerzero#pulse",
+  "image": "social/drafts/2026122623-report.png",
+  "refs": [
+    "report:layerzero:6"
+  ],
+  "status": "pending"
+}

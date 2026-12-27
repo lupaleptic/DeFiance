@@ -1,0 +1,12 @@
+{
+  "id": "2026122715-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2026-12-27T15:16:29.681Z",
+  "text": "New on DeFiance · Bedrock ($BR)\n\nBedrock DAO is a governance framework for managing decisions within the Bedrock ecosystem.\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/bedrock",
+  "image": "social/drafts/2026122715-listing.png",
+  "refs": [
+    "listing:bedrock"
+  ],
+  "status": "pending"
+}

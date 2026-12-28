@@ -34,9 +34,11 @@
     "report:htx-dao:14",
     "report:layerzero:6",
     "listing:bedrock",
-    "report:pearl:14"
+    "report:pearl:14",
+    "listing:doublezero"
   ],
   "drafts": [
+    "2026122818-listing",
     "2026122720-report",
     "2026122715-listing",
     "2026122623-report",

@@ -1,0 +1,12 @@
+{
+  "id": "2026122916-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2026-12-29T16:35:29.666Z",
+  "text": "New on DeFiance · EigenCloud (prev. EigenLayer) ($EIGEN)\n\nRenzo is a restaking protocol that abstracts and manages AVS strategies for Liquid Restaking Tokens (LRTs), making Ethereum…\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/eigencloud-prev-eigenlayer",
+  "image": "social/drafts/2026122916-listing.png",
+  "refs": [
+    "listing:eigencloud-prev-eigenlayer"
+  ],
+  "status": "pending"
+}

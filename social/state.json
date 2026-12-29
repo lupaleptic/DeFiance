@@ -35,9 +35,11 @@
     "report:layerzero:6",
     "listing:bedrock",
     "report:pearl:14",
-    "listing:doublezero"
+    "listing:doublezero",
+    "brief:2026-12-29"
   ],
   "drafts": [
+    "2026122902-brief",
     "2026122818-listing",
     "2026122720-report",
     "2026122715-listing",

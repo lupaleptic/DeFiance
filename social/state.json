@@ -37,9 +37,11 @@
     "report:pearl:14",
     "listing:doublezero",
     "brief:2026-12-29",
-    "listing:eigencloud-prev-eigenlayer"
+    "listing:eigencloud-prev-eigenlayer",
+    "brief:2026-12-30"
   ],
   "drafts": [
+    "2026123001-brief",
     "2026122916-listing",
     "2026122902-brief",
     "2026122818-listing",

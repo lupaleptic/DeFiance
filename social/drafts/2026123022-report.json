@@ -1,0 +1,12 @@
+{
+  "id": "2026123022-report",
+  "kind": "report",
+  "slot": "evening",
+  "createdAt": "2026-12-30T22:00:52.561Z",
+  "text": "Pulse Report · Celestia ($TIA) · 5.0/10\n\n\"Balanced view: great tech, revenue gap\"\n\nCelestia has proven data availability tech, a strong team, audits and a long runway, with serious proposals to fix token economics. but…\n\nAll reports: https://lupaleptic.github.io/DeFiance/projects/celestia#pulse",
+  "image": "social/drafts/2026123022-report.png",
+  "refs": [
+    "report:celestia:6"
+  ],
+  "status": "pending"
+}

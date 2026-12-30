@@ -38,9 +38,11 @@
     "listing:doublezero",
     "brief:2026-12-29",
     "listing:eigencloud-prev-eigenlayer",
-    "brief:2026-12-30"
+    "brief:2026-12-30",
+    "listing:non-playable-coin"
   ],
   "drafts": [
+    "2026123015-listing",
     "2026123001-brief",
     "2026122916-listing",
     "2026122902-brief",

@@ -40,9 +40,11 @@
     "listing:eigencloud-prev-eigenlayer",
     "brief:2026-12-30",
     "listing:non-playable-coin",
-    "report:celestia:6"
+    "report:celestia:6",
+    "listing:gmx"
   ],
   "drafts": [
+    "2026123116-listing",
     "2026123022-report",
     "2026123015-listing",
     "2026123001-brief",

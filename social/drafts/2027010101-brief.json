@@ -1,0 +1,12 @@
+{
+  "id": "2027010101-brief",
+  "kind": "brief",
+  "slot": "morning",
+  "createdAt": "2027-01-01T01:21:52.945Z",
+  "text": "DeFiance daily brief, Jan 1\n\nPossible · Solana: COIN: Coinbase Loses $87.5M to Solana Deposit Exploit\nPossible · Bittensor: Bittensor’s 229K TAO Exploit: A Quantum Lesson for Bitcoin\n+ 14 project announcements in the last 24h\n\nhttps://lupaleptic.github.io/DeFiance",
+  "image": "social/drafts/2027010101-brief.png",
+  "refs": [
+    "brief:2027-01-01"
+  ],
+  "status": "pending"
+}

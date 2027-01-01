@@ -42,9 +42,11 @@
     "listing:non-playable-coin",
     "report:celestia:6",
     "listing:gmx",
-    "brief:2027-01-01"
+    "brief:2027-01-01",
+    "listing:kinetiq"
   ],
   "drafts": [
+    "2027010116-listing",
     "2027010101-brief",
     "2026123116-listing",
     "2026123022-report",

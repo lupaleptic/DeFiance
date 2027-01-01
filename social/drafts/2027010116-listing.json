@@ -1,0 +1,12 @@
+{
+  "id": "2027010116-listing",
+  "kind": "listing",
+  "slot": "afternoon",
+  "createdAt": "2027-01-01T16:36:17.098Z",
+  "text": "New on DeFiance · Kinetiq ($KNTQ)\n\nThe native token for Kinetiq.\n\nContracts and official accounts open for community validation:\nhttps://lupaleptic.github.io/DeFiance/projects/kinetiq",
+  "image": "social/drafts/2027010116-listing.png",
+  "refs": [
+    "listing:kinetiq"
+  ],
+  "status": "pending"
+}

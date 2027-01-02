@@ -44,9 +44,11 @@
     "listing:gmx",
     "brief:2027-01-01",
     "listing:kinetiq",
-    "brief:2027-01-02"
+    "brief:2027-01-02",
+    "listing:aioz-network"
   ],
   "drafts": [
+    "2027010215-listing",
     "2027010201-brief",
     "2027010116-listing",
     "2027010101-brief",
